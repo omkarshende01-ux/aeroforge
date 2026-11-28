@@ -266,6 +266,10 @@ Implemented the pure `aerodynamicPolars` evaluator, logarithmic-Reynolds/piecewi
 
 Added a dedicated analysis workspace with multi-profile geometry overlays, upper/lower surfaces, mean camber and chord lines, derived thickness/camber metrics, gap-aware sectional polar plots, sampled comparison summaries, operating-condition evaluation controls, provenance/validity warnings, and lightweight CSV export. Pure analysis helpers are independently tested; no coefficients are fabricated and no aircraft-level aerodynamic model is changed.
 
+## M6.4 — independent airfoil verification and integration readiness
+
+Added [AIRFOIL_BENCHMARKS.md](docs/AIRFOIL_BENCHMARKS.md), a reproducible NASA/NACA 0012 reference fixture, and independent regression tests for NACA 0012/2412/4415 geometry, imported normalization, synthetic alpha/Re/Mach interpolation, ISA/Sutherland calculations, sampled performance analysis, gap-aware plots, and provenance-aware export. No production equation required correction. The published table's missing row-specific Mach is preserved and correctly rejected for Mach-qualified evaluation. M7 is contract-ready for geometry, local chord, sectional coefficients, validity bounds, and provenance, but no VLM coupling or aerodynamic prediction validation is claimed.
+
 ## Current stop point
 
 M6.3 is complete and ready for owner review. The interactive workspace remains sectional and data-bound: no wake, Biot-Savart solver, influence matrix, circulation, aircraft aerodynamic force model, trim, stall prediction, or control-effectiveness model is implemented. Provisional candidates remain isolated with no apply action; takeoff and full segment mission analysis remain unavailable, so mission feasibility remains indeterminate.

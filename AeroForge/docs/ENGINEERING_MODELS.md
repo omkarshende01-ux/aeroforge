@@ -182,6 +182,10 @@ The evaluator is intentionally not an XFOIL, CFD, VLM, aircraft-performance, or 
 
 `engineering/airfoilAnalysis.ts` derives geometry metrics from actual normalized surfaces, creates gap-aware segmented plot data, summarizes sampled polar extrema and a documented `[-5,5] deg` lift-slope fit, compares compatible datasets through the M6.2 evaluator, and exports traceable CSV rows. Continuous curves are never drawn through unsupported or rejected points. All values remain sectional two-dimensional results.
 
+## M6.4 verification and M7 boundary
+
+Independent verification is maintained in `docs/AIRFOIL_BENCHMARKS.md` and `src/validation/m6_4AirfoilBenchmarks.test.ts`. It checks NACA geometry, imported normalization, synthetic interpolation, atmosphere/viscosity, sampled performance analysis, gap handling, and published-data provenance. Future VLM work may consume local geometry, airfoil IDs, chord, operating conditions, sectional coefficients, validity bounds, dataset IDs, and provenance, but must separately define geometric versus effective sectional angle of attack and avoid double-counting profile drag, induced drag, or moments.
+
 ## Later physics
 - Aerodynamics: add sourced airfoil polars, lifting-line or VLM, geometry-sensitive spanwise loads and component drag buildup. VLM is inviscid and is not a stall/viscous drag model.
 - Structures: add geometry-varying stiffness, wing self-weight, torsion, shear stress and validated aerodynamic load transfer; later buckling, modal, fatigue and FEA comparison.

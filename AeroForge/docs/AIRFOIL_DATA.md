@@ -54,6 +54,10 @@ Geometry and polar records may retain source name, URL, citation, license, origi
 
 The analysis workspace computes thickness, thickness location, camber, camber location, mean-camber coordinates, and chord lines from normalized stored geometry. Polar plots use raw tabulated markers and segmented lines: missing coefficients, rejected points, and non-converged points create visible gaps rather than fabricated curves. Sampled maximum CL, minimum CD, maximum sampled CL/CD, zero-lift interpolation, and least-squares lift slope are table-derived quantities, not stall limits or validated aerodynamic maxima. CSV export includes units, operating conditions, source identifiers, and raw/evaluated status.
 
+## M6.4 independent verification
+
+Independent benchmark fixtures and results are recorded in [AIRFOIL_BENCHMARKS.md](./AIRFOIL_BENCHMARKS.md). They distinguish nominal NACA parameters from discretized measurements, independently calculate interpolation and atmosphere answers, preserve a NASA/NACA 0012 reference table with its incomplete Mach metadata, and verify that incomplete published metadata remains unsupported rather than being fabricated. This is processing verification, not validation that AeroForge predicts experimental aerodynamics.
+
 ## Limitations
 
 M6.2 adds a deterministic operating-point evaluator. Alpha interpolation is piecewise linear within one dataset; Reynolds interpolation is piecewise linear in `ln(Re)`; Mach interpolation is piecewise linear in Mach. A two-dimensional result requires compatible bracketing data (including all corners for a bilinear cell); irregular gaps, missing metadata, incompatible moment references/methodology, and non-converged points are rejected or reported. No extrapolation is performed, unknown Mach is never treated as zero, and raw provenance is carried into results. Results identify status, bounds, methods, supporting dataset IDs, assumptions, and library revision for stale-result detection.
