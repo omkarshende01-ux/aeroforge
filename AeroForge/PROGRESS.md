@@ -258,6 +258,10 @@ The codebase is a functional conceptual-design demonstrator with three prelimina
 - `docs/BACKLOG.md`: dependency-ordered weekly delivery backlog, exit gates, risk responses, and post-MVP work.
 - `docs/VALIDATION.md`: evidence levels, audited baseline, discipline benchmarks, tolerances, and release gates.
 
+## M6.2 — aerodynamic polar interpolation and operating-condition evaluation
+
+Implemented the pure `aerodynamicPolars` evaluator, logarithmic-Reynolds/piecewise-linear Mach and angle-of-attack interpolation, compatibility and non-convergence checks, structured provenance/bounds/status results, stale-result revision checks, and ISA/Sutherland operating-condition calculations. The airfoil workspace now includes a compact evaluator for sectional `CL`, `CD`, `CM`, and `L/D`. Focused tests cover exact recovery, alpha/Re/Mach and bilinear interpolation, incomplete grids, metadata/convergence rejection, provenance, stale results, and atmospheric calculations. No extrapolation, solver, stall prediction, or aircraft coefficient substitution is present.
+
 ## Current stop point
 
 M5.7 and the bounded conventional M5 geometry phase are complete. Development stops here pending owner review. Independent analytical, published-dimension, render-topology, migration, integration, and geometric-refinement evidence supports proceeding to M6 airfoil/polar work and M7 neutral conventional VLM geometry use. No wake, Biot-Savart solver, influence matrix, circulation, aerodynamic force, trim, or control-effectiveness model is implemented. Provisional candidates remain isolated with no apply action; takeoff and full segment mission analysis remain unavailable, so mission feasibility remains indeterminate.

@@ -6,6 +6,8 @@ The model-v1 airfoil library is versioned independently from aircraft schema v3.
 
 Imported geometry stores normalized leading-edge-to-trailing-edge upper/lower surfaces plus raw source and provenance. Polar datasets reference an airfoil identifier but remain separate 2-D sectional records. Store operations enforce unique IDs, prevent removal of referenced profiles, and increment the aircraft design revision when a station selection changes, so retained computational meshes become stale through the existing revision contract.
 
+M6.2 adds `engineering/aerodynamicPolars.ts` as a pure boundary over those records. It never mutates aircraft performance coefficients. Evaluations bind the query and library revision, retain supporting IDs/provenance, and report stale state when either changes. The evaluator uses only complete compatible operating-condition support; unknown Mach, incompatible conventions, rejected/non-converged points, and incomplete grid cells remain explicit warnings or unsupported results.
+
 ## Stack
 React + strict TypeScript + Vite, Three.js via React Three Fiber, Zustand for shared state, Tailwind CSS, Vitest; Plotly.js for plots when needed. Start browser-only. Later use Python with NumPy/SciPy/AeroSandbox and FastAPI for advanced computation, potentially hosted on Railway/Render, while Vercel serves the frontend. GitHub for version control. Verify current library compatibility before installation.
 

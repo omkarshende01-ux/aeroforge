@@ -172,6 +172,12 @@ The default is an invented, editable conventional subsonic light-aircraft config
 
 The extra nose, cabin, tail-cone, and empennage break stations are authoritative inputs. They provide a rounded nose, nearly constant cabin, gradual upswept tail cone, low-wing attachment, fuselage-mounted horizontal stabilizer, and dorsal vertical stabilizer. Component paint uses smooth normals from those generated meshes with physically based roughness/clearcoat settings; no decorative shell, fairing, hidden attachment mesh, or hardcoded aircraft asset is added. These geometry assumptions do not alter the entered mass model or imply internal accommodation, structural continuity, aerodynamic optimization, or flightworthiness.
 
+## M6.2 sectional polar evaluation
+
+`src/engineering/aerodynamicPolars.ts` is a pure, deterministic evaluator for versioned two-dimensional airfoil datasets. It uses linear interpolation in angle of attack and Mach and linear interpolation in `ln(Re)`; no extrapolation or stall behavior is inferred. Only compatible geometry identity, coefficient/moment convention, transition assumptions, and known methodology groups are combined. Exact, interpolated, unsupported, and invalid statuses include bounds, support IDs, provenance, warnings, and library revision. Operating conditions use the existing ISA troposphere plus Sutherland air viscosity.
+
+The evaluator is intentionally not an XFOIL, CFD, VLM, aircraft-performance, or 2-D-to-3-D substitution model.
+
 ## Later physics
 - Aerodynamics: add sourced airfoil polars, lifting-line or VLM, geometry-sensitive spanwise loads and component drag buildup. VLM is inviscid and is not a stall/viscous drag model.
 - Structures: add geometry-varying stiffness, wing self-weight, torsion, shear stress and validated aerodynamic load transfer; later buckling, modal, fatigue and FEA comparison.

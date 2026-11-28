@@ -52,4 +52,6 @@ Geometry and polar records may retain source name, URL, citation, license, origi
 
 ## Limitations
 
-M6.1 provides storage, validation, preview, selection, and exact-condition data inspection only. It does not implement XFOIL, CFD, VLM, stall prediction, Reynolds/Mach interpolation, polar extrapolation, automatic 2-D-to-3-D conversion, or automatic replacement of the existing aircraft-level `CL`, `CD`, or `CM` assumptions. Those distinctions remain explicit in the interface and contracts.
+M6.2 adds a deterministic operating-point evaluator. Alpha interpolation is piecewise linear within one dataset; Reynolds interpolation is piecewise linear in `ln(Re)`; Mach interpolation is piecewise linear in Mach. A two-dimensional result requires compatible bracketing data (including all corners for a bilinear cell); irregular gaps, missing metadata, incompatible moment references/methodology, and non-converged points are rejected or reported. No extrapolation is performed, unknown Mach is never treated as zero, and raw provenance is carried into results. Results identify status, bounds, methods, supporting dataset IDs, assumptions, and library revision for stale-result detection.
+
+Operating-condition helpers use the existing ISA-1976 troposphere (0–11,000 m), `a=sqrt(gamma R T)`, `q=0.5 rho V^2`, `Re=rho |V| c/mu`, and Sutherland air viscosity (`mu0=1.716e-5 Pa s`, `T0=273.15 K`, `S=110.4 K`, documented validity 180–2000 K). These are sectional 2-D evaluations only and do not alter aircraft-level coefficients.
