@@ -178,6 +178,10 @@ The extra nose, cabin, tail-cone, and empennage break stations are authoritative
 
 The evaluator is intentionally not an XFOIL, CFD, VLM, aircraft-performance, or 2-D-to-3-D substitution model.
 
+## M6.3 interactive airfoil analysis
+
+`engineering/airfoilAnalysis.ts` derives geometry metrics from actual normalized surfaces, creates gap-aware segmented plot data, summarizes sampled polar extrema and a documented `[-5,5] deg` lift-slope fit, compares compatible datasets through the M6.2 evaluator, and exports traceable CSV rows. Continuous curves are never drawn through unsupported or rejected points. All values remain sectional two-dimensional results.
+
 ## Later physics
 - Aerodynamics: add sourced airfoil polars, lifting-line or VLM, geometry-sensitive spanwise loads and component drag buildup. VLM is inviscid and is not a stall/viscous drag model.
 - Structures: add geometry-varying stiffness, wing self-weight, torsion, shear stress and validated aerodynamic load transfer; later buckling, modal, fatigue and FEA comparison.

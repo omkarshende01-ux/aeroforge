@@ -50,6 +50,10 @@ The importer reads the conventional `alpha CL CD ... CM Top_Xtr Bot_Xtr` table a
 
 Geometry and polar records may retain source name, URL, citation, license, original file name, import timestamp, notes, generation method, and model applicability. Redistribution permission must be verified before adding any external dataset to the repository. The M6.1 automated fixtures are synthetic project-authored parser fixtures, not sourced measurements.
 
+## M6.3 analysis workspace
+
+The analysis workspace computes thickness, thickness location, camber, camber location, mean-camber coordinates, and chord lines from normalized stored geometry. Polar plots use raw tabulated markers and segmented lines: missing coefficients, rejected points, and non-converged points create visible gaps rather than fabricated curves. Sampled maximum CL, minimum CD, maximum sampled CL/CD, zero-lift interpolation, and least-squares lift slope are table-derived quantities, not stall limits or validated aerodynamic maxima. CSV export includes units, operating conditions, source identifiers, and raw/evaluated status.
+
 ## Limitations
 
 M6.2 adds a deterministic operating-point evaluator. Alpha interpolation is piecewise linear within one dataset; Reynolds interpolation is piecewise linear in `ln(Re)`; Mach interpolation is piecewise linear in Mach. A two-dimensional result requires compatible bracketing data (including all corners for a bilinear cell); irregular gaps, missing metadata, incompatible moment references/methodology, and non-converged points are rejected or reported. No extrapolation is performed, unknown Mach is never treated as zero, and raw provenance is carried into results. Results identify status, bounds, methods, supporting dataset IDs, assumptions, and library revision for stale-result detection.

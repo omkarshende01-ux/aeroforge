@@ -262,6 +262,10 @@ The codebase is a functional conceptual-design demonstrator with three prelimina
 
 Implemented the pure `aerodynamicPolars` evaluator, logarithmic-Reynolds/piecewise-linear Mach and angle-of-attack interpolation, compatibility and non-convergence checks, structured provenance/bounds/status results, stale-result revision checks, and ISA/Sutherland operating-condition calculations. The airfoil workspace now includes a compact evaluator for sectional `CL`, `CD`, `CM`, and `L/D`. Focused tests cover exact recovery, alpha/Re/Mach and bilinear interpolation, incomplete grids, metadata/convergence rejection, provenance, stale results, and atmospheric calculations. No extrapolation, solver, stall prediction, or aircraft coefficient substitution is present.
 
+## M6.3 — interactive airfoil analysis and comparison
+
+Added a dedicated analysis workspace with multi-profile geometry overlays, upper/lower surfaces, mean camber and chord lines, derived thickness/camber metrics, gap-aware sectional polar plots, sampled comparison summaries, operating-condition evaluation controls, provenance/validity warnings, and lightweight CSV export. Pure analysis helpers are independently tested; no coefficients are fabricated and no aircraft-level aerodynamic model is changed.
+
 ## Current stop point
 
-M5.7 and the bounded conventional M5 geometry phase are complete. Development stops here pending owner review. Independent analytical, published-dimension, render-topology, migration, integration, and geometric-refinement evidence supports proceeding to M6 airfoil/polar work and M7 neutral conventional VLM geometry use. No wake, Biot-Savart solver, influence matrix, circulation, aerodynamic force, trim, or control-effectiveness model is implemented. Provisional candidates remain isolated with no apply action; takeoff and full segment mission analysis remain unavailable, so mission feasibility remains indeterminate.
+M6.3 is complete and ready for owner review. The interactive workspace remains sectional and data-bound: no wake, Biot-Savart solver, influence matrix, circulation, aircraft aerodynamic force model, trim, stall prediction, or control-effectiveness model is implemented. Provisional candidates remain isolated with no apply action; takeoff and full segment mission analysis remain unavailable, so mission feasibility remains indeterminate.
