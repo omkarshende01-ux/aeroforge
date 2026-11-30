@@ -162,6 +162,7 @@ export function importPolarData(rawSource: string, options: { format: PolarImpor
     datasets.push({ modelVersion: AERODYNAMIC_POLAR_MODEL_VERSION, id: cleanId(options.datasetId), airfoilId: cleanId(options.airfoilId), displayName: options.displayName?.trim() || cleanId(options.datasetId), reynoldsNumber, machNumber, nCrit: nCritMatch ? Number(nCritMatch[1]) : undefined, momentReference: defaultMoment, generationMethod: options.generationMethod ?? 'xfoil', provenance: options.provenance, points: points.sort((a, b) => a.angleOfAttackDeg - b.angleOfAttackDeg), rawSource });
   }
   if (datasets.some((dataset) => dataset.points.length === 0)) messages.push(message('error', 'empty-polar', 'A polar dataset must contain at least one valid point.'));
+  if (datasets.some((dataset) => dataset.machNumber === undefined)) messages.push(message('warning', 'missing-mach', 'Mach metadata is unknown. The dataset may be stored and plotted, but it is not eligible for operating-condition interpolation until Mach is supplied by source data.'));
   if (messages.some((item) => item.severity === 'error')) return { messages };
   return { value: datasets, messages };
 }

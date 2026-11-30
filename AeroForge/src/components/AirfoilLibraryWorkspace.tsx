@@ -4,6 +4,7 @@ import type { DataSourceKind, ImportMessage, MomentReference } from '../domain/a
 import { airfoilDisplayOptions, cosineSampledAirfoilCoordinates, importAirfoilCoordinates, importPolarData } from '../engineering/airfoilData';
 import { evaluateAirfoilPolar, type PolarEvaluationResult } from '../engineering/aerodynamicPolars';
 import { useDesignStore } from '../state/useDesignStore';
+import { coordinateFormatForFile, polarFormatForFile, readAirfoilImportFile } from './airfoilFileImport';
 
 function ProfilePreview({ airfoilId }: { airfoilId: string }) {
   const library = useDesignStore((state) => state.airfoilLibrary);
@@ -22,14 +23,25 @@ export function AirfoilLibraryWorkspace() {
   const options = useMemo(() => airfoilDisplayOptions(library), [library]); const [selected, setSelected] = useState(options[0].id); const [messages, setMessages] = useState<ImportMessage[]>([]); const [evaluation, setEvaluation] = useState<PolarEvaluationResult>(); const [operatingPoint, setOperatingPoint] = useState({ alpha: 0, reynolds: 1000000, mach: 0.1 });
   const [coordinate, setCoordinate] = useState({ id: '', name: '', format: 'selig-dat' as 'selig-dat' | 'lednicer-dat' | 'csv', raw: '', fileName: '', sourceKind: 'user-supplied' as DataSourceKind, sourceName: '', license: '' });
   const [polar, setPolar] = useState({ id: '', airfoilId: options[0].id, format: 'xfoil' as 'xfoil' | 'csv', raw: '', fileName: '', sourceKind: 'computational' as DataSourceKind, sourceName: '', license: '', momentAxis: 'airfoil-quarter-chord' as MomentReference['axis'], momentSign: 'positive-nose-up' as MomentReference['signConvention'] });
-  const readFile = async (file: File | undefined, kind: 'coordinate' | 'polar') => { if (!file) return; const raw = await file.text(); if (kind === 'coordinate') setCoordinate((current) => ({ ...current, raw, fileName: file.name })); else setPolar((current) => ({ ...current, raw, fileName: file.name })); };
+  const readFile = async (file: File | undefined, kind: 'coordinate' | 'polar') => {
+    if (!file) return;
+    const result = await readAirfoilImportFile(file); setMessages(result.messages);
+    if (!result.value) return;
+    const { raw, fileName } = result.value;
+    if (kind === 'coordinate') setCoordinate((current) => ({ ...current, raw, fileName, format: coordinateFormatForFile(fileName, current.format) }));
+    else setPolar((current) => ({ ...current, raw, fileName, format: polarFormatForFile(fileName, current.format) }));
+  };
   const importCoordinates = () => {
-    const result = importAirfoilCoordinates(coordinate.raw, { format: coordinate.format, airfoilId: coordinate.id, displayName: coordinate.name, provenance: { sourceKind: coordinate.sourceKind, sourceName: coordinate.sourceName || undefined, license: coordinate.license || undefined, importedFileName: coordinate.fileName || undefined, importedAtIso: new Date().toISOString() } });
-    const registration = result.value ? addGeometry(result.value) : []; setMessages([...result.messages, ...registration.map((text) => ({ severity: 'error' as const, code: 'registration', message: text }))]); if (result.value && !registration.length) { setSelected(result.value.airfoilId); setPolar((current) => ({ ...current, airfoilId: result.value!.airfoilId })); }
+    try {
+      const result = importAirfoilCoordinates(coordinate.raw, { format: coordinate.format, airfoilId: coordinate.id, displayName: coordinate.name, provenance: { sourceKind: coordinate.sourceKind, sourceName: coordinate.sourceName || undefined, license: coordinate.license || undefined, importedFileName: coordinate.fileName || undefined, importedAtIso: new Date().toISOString() } });
+      const registration = result.value ? addGeometry(result.value) : []; setMessages([...result.messages, ...registration.map((text) => ({ severity: 'error' as const, code: 'registration', message: text }))]); if (result.value && !registration.length) { setSelected(result.value.airfoilId); setPolar((current) => ({ ...current, airfoilId: result.value!.airfoilId })); }
+    } catch (cause) { setMessages([{ severity: 'error', code: 'coordinate-import', message: `Coordinate import failed safely. ${cause instanceof Error ? cause.message : 'Unexpected import error.'}` }]); }
   };
   const importPolar = () => {
-    const result = importPolarData(polar.raw, { format: polar.format, datasetId: polar.id, airfoilId: polar.airfoilId, provenance: { sourceKind: polar.sourceKind, sourceName: polar.sourceName || undefined, license: polar.license || undefined, importedFileName: polar.fileName || undefined, importedAtIso: new Date().toISOString() }, momentReference: { axis: polar.momentAxis, chordFraction: polar.momentAxis === 'airfoil-quarter-chord' ? 0.25 : undefined, signConvention: polar.momentSign } });
-    const registration = result.value ? addPolars(result.value) : []; setMessages([...result.messages, ...registration.map((text) => ({ severity: 'error' as const, code: 'registration', message: text }))]);
+    try {
+      const result = importPolarData(polar.raw, { format: polar.format, datasetId: polar.id, airfoilId: polar.airfoilId, provenance: { sourceKind: polar.sourceKind, sourceName: polar.sourceName || undefined, license: polar.license || undefined, importedFileName: polar.fileName || undefined, importedAtIso: new Date().toISOString() }, momentReference: { axis: polar.momentAxis, chordFraction: polar.momentAxis === 'airfoil-quarter-chord' ? 0.25 : undefined, signConvention: polar.momentSign } });
+      const registration = result.value ? addPolars(result.value) : []; setMessages([...result.messages, ...registration.map((text) => ({ severity: 'error' as const, code: 'registration', message: text }))]);
+    } catch (cause) { setMessages([{ severity: 'error', code: 'polar-import', message: `Polar import failed safely. ${cause instanceof Error ? cause.message : 'Unexpected import error.'}` }]); }
   };
   const removeSelectedGeometry = () => { const errors = removeGeometry(selected); setMessages(errors.map((text) => ({ severity: 'error', code: 'remove', message: text }))); if (!errors.length) { setSelected('NACA 0012'); setPolar((current) => ({ ...current, airfoilId: 'NACA 0012' })); } };
   const selectedGeometry = library.geometries.find((item) => item.airfoilId === selected); const selectedPolars = library.polarDatasets.filter((item) => item.airfoilId === selected); const evaluate = () => setEvaluation(evaluateAirfoilPolar(library, { airfoilId: selected, angleOfAttackDeg: operatingPoint.alpha, reynoldsNumber: operatingPoint.reynolds, machNumber: operatingPoint.mach }));
