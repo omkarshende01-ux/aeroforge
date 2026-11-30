@@ -28,8 +28,15 @@ export function AirfoilLibraryWorkspace() {
     const result = await readAirfoilImportFile(file); setMessages(result.messages);
     if (!result.value) return;
     const { raw, fileName } = result.value;
-    if (kind === 'coordinate') setCoordinate((current) => ({ ...current, raw, fileName, format: coordinateFormatForFile(fileName, current.format) }));
-    else setPolar((current) => ({ ...current, raw, fileName, format: polarFormatForFile(fileName, current.format) }));
+    try {
+      if (kind === 'coordinate') {
+        const format = coordinateFormatForFile(fileName, coordinate.format);
+        setCoordinate((current) => ({ ...current, raw, fileName, format }));
+      } else {
+        const format = polarFormatForFile(fileName, polar.format);
+        setPolar((current) => ({ ...current, raw, fileName, format }));
+      }
+    } catch (cause) { setMessages([{ severity: 'error', code: 'file-selection', message: `The selected file could not be prepared safely. ${cause instanceof Error ? cause.message : 'Unexpected file-selection error.'}` }]); }
   };
   const importCoordinates = () => {
     try {

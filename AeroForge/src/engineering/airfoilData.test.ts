@@ -16,6 +16,15 @@ function geometry(raw: string, format: 'selig-dat' | 'lednicer-dat' | 'csv', id 
 }
 
 describe('M6.1 airfoil coordinate import and library', () => {
+  it('imports DAT coordinates when Array.prototype.at is unavailable', () => {
+    const arrayAt = Array.prototype.at;
+    let result;
+    Object.defineProperty(Array.prototype, 'at', { configurable: true, value: undefined });
+    try { result = geometry(seligDat, 'selig-dat'); }
+    finally { Object.defineProperty(Array.prototype, 'at', { configurable: true, value: arrayAt }); }
+    expect(result?.value?.trailingEdgeUpper[0]).toBeCloseTo(1, 12);
+  });
+
   it.each([['selig-dat', seligDat], ['lednicer-dat', lednicerDat], ['csv', coordinateCsv]] as const)('parses and normalizes %s coordinates without fabricating source metadata', (format, raw) => {
     const result = geometry(raw, format); expect(result.value).toBeDefined(); expect(result.value?.rawSource).toBe(raw);
     expect(result.value?.upperSurface.ordering).toBe('leading-edge-to-trailing-edge'); expect(result.value?.upperSurface.points[0][0]).toBeCloseTo(0, 12); expect(result.value?.upperSurface.points.at(-1)?.[0]).toBeCloseTo(1, 12);

@@ -18,7 +18,12 @@ describe('airfoil file input boundary', () => {
   });
 
   it('selects only unambiguous formats from file extensions', () => {
-    expect(polarFormatForFile('nasa.csv', 'xfoil')).toBe('csv');
+    const arrayAt = Array.prototype.at;
+    let csvFormat;
+    Object.defineProperty(Array.prototype, 'at', { configurable: true, value: undefined });
+    try { csvFormat = polarFormatForFile('nasa.csv', 'xfoil'); }
+    finally { Object.defineProperty(Array.prototype, 'at', { configurable: true, value: arrayAt }); }
+    expect(csvFormat).toBe('csv');
     expect(polarFormatForFile('xfoil.pol', 'csv')).toBe('xfoil');
     expect(polarFormatForFile('ambiguous.dat', 'csv')).toBe('csv');
     expect(coordinateFormatForFile('profile.csv', 'selig-dat')).toBe('csv');

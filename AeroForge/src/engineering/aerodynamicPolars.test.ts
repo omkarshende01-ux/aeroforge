@@ -6,6 +6,15 @@ const dataset = (id: string, re: number, mach: number, values: [number, number, 
 const library = (datasets: AerodynamicPolarDataset[]) => ({ ...emptyAirfoilLibrary(), polarDatasets: datasets });
 
 describe('aerodynamic polar interpolation', () => {
+  it('evaluates imported polar points when Array.prototype.at is unavailable', () => {
+    const arrayAt = Array.prototype.at;
+    let result;
+    Object.defineProperty(Array.prototype, 'at', { configurable: true, value: undefined });
+    try { result = evaluateAirfoilPolar(library([dataset('compat', 1e6, 0.1, [[-2, -0.2, 0.03], [2, 0.6, 0.05]])]), { airfoilId: 'TEST', angleOfAttackDeg: 0, reynoldsNumber: 1e6, machNumber: 0.1 }); }
+    finally { Object.defineProperty(Array.prototype, 'at', { configurable: true, value: arrayAt }); }
+    expect(result?.CL).toBeCloseTo(0.2);
+  });
+
   it('recovers exact and alpha-interpolated values', () => {
     const result = evaluateAirfoilPolar(library([dataset('p', 1e6, 0.1, [[-2, -0.2, 0.03], [2, 0.6, 0.05]])]), { airfoilId: 'TEST', angleOfAttackDeg: 2, reynoldsNumber: 1e6, machNumber: 0.1 });
     expect(result.status).toBe('exact-match'); expect(result.CL).toBe(0.6);

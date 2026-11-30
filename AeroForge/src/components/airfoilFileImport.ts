@@ -18,7 +18,9 @@ export async function readAirfoilImportFile(file: AirfoilImportFile): Promise<Im
 }
 
 export function polarFormatForFile(fileName: string, current: PolarImportFormat): PolarImportFormat {
-  const extension = fileName.toLowerCase().split('.').at(-1);
+  const normalized = fileName.toLowerCase();
+  const dot = normalized.lastIndexOf('.');
+  const extension = dot >= 0 ? normalized.slice(dot + 1) : '';
   if (extension === 'csv') return 'csv';
   if (extension === 'pol' || extension === 'txt') return 'xfoil';
   return current;

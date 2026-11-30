@@ -43,7 +43,7 @@ function compatibilityKey(dataset: AerodynamicPolarDataset): string {
 
 function alphaValue(dataset: AerodynamicPolarDataset, alpha: number, coefficient: keyof Pick<PolarPoint, 'liftCoefficient' | 'dragCoefficient' | 'pitchingMomentCoefficient'>): { value?: number; method?: PolarInterpolationMethod; bounds?: [number, number]; warning?: ImportMessage } {
   const points = dataset.points.slice().sort((a, b) => a.angleOfAttackDeg - b.angleOfAttackDeg);
-  if (!points.length || alpha < points[0].angleOfAttackDeg || alpha > points.at(-1)!.angleOfAttackDeg) return { warning: message('alpha-out-of-range', `Angle of attack ${alpha} deg is outside dataset ${dataset.id}.`) };
+  if (!points.length || alpha < points[0].angleOfAttackDeg || alpha > points[points.length - 1].angleOfAttackDeg) return { warning: message('alpha-out-of-range', `Angle of attack ${alpha} deg is outside dataset ${dataset.id}.`) };
   const index = points.findIndex((point) => close(point.angleOfAttackDeg, alpha));
   if (index >= 0) {
     const point = points[index]; if (point.converged === false) return { warning: message('non-converged-point', `Dataset ${dataset.id} marks alpha ${alpha} deg as non-converged.`) };

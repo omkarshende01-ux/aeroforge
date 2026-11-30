@@ -37,7 +37,7 @@ function selfIntersects(upper: NormalizedAirfoilPoint[], lower: NormalizedAirfoi
 }
 
 function interpolateSurface(points: NormalizedAirfoilPoint[], x: number): number {
-  let index = points.findIndex((point) => point[0] >= x - tolerance); if (index <= 0) return points[0][1]; if (index < 0) return points.at(-1)![1];
+  let index = points.findIndex((point) => point[0] >= x - tolerance); if (index <= 0) return points[0][1]; if (index < 0) return points[points.length - 1][1];
   const from = points[index - 1]; const to = points[index]; const fraction = Math.abs(to[0] - from[0]) <= tolerance ? 0 : (x - from[0]) / (to[0] - from[0]);
   return from[1] + fraction * (to[1] - from[1]);
 }
@@ -45,8 +45,8 @@ function interpolateSurface(points: NormalizedAirfoilPoint[], x: number): number
 function normalizeSurfaces(upperInput: MutablePoint[], lowerInput: MutablePoint[], messages: ImportMessage[]): { upper: NormalizedAirfoilPoint[]; lower: NormalizedAirfoilPoint[] } | undefined {
   let upper = removeConsecutiveDuplicates(upperInput, messages); let lower = removeConsecutiveDuplicates(lowerInput, messages);
   if (upper.length < 3 || lower.length < 3) { messages.push(message('error', 'insufficient-points', 'Upper and lower surfaces each require at least three coordinates.')); return undefined; }
-  if (upper[0][0] > upper.at(-1)![0]) upper = upper.slice().reverse();
-  if (lower[0][0] > lower.at(-1)![0]) lower = lower.slice().reverse();
+  if (upper[0][0] > upper[upper.length - 1][0]) upper = upper.slice().reverse();
+  if (lower[0][0] > lower[lower.length - 1][0]) lower = lower.slice().reverse();
   if (![...upper, ...lower].every((point) => point.every(finite))) { messages.push(message('error', 'non-finite-coordinate', 'Coordinates must contain only finite numbers.')); return undefined; }
   const minX = Math.min(...upper.map((p) => p[0]), ...lower.map((p) => p[0])); const maxX = Math.max(...upper.map((p) => p[0]), ...lower.map((p) => p[0])); const chord = maxX - minX;
   if (!finite(chord) || chord <= tolerance) { messages.push(message('error', 'degenerate-chord', 'Leading and trailing edges do not define a positive chord.')); return undefined; }
@@ -55,7 +55,7 @@ function normalizeSurfaces(upperInput: MutablePoint[], lowerInput: MutablePoint[
   const normalizedUpper = upper.map(normalize); const normalizedLower = lower.map(normalize);
   const monotonic = (points: NormalizedAirfoilPoint[]) => points.every((point, index) => index === 0 || point[0] >= points[index - 1][0] - tolerance);
   if (!monotonic(normalizedUpper) || !monotonic(normalizedLower)) { messages.push(message('error', 'invalid-ordering', 'Each separated surface must be monotonic from leading edge to trailing edge.')); return undefined; }
-  if ([normalizedUpper, normalizedLower].some((points) => Math.abs(points[0][0]) > tolerance || Math.abs(points.at(-1)![0] - 1) > tolerance)) { messages.push(message('error', 'incomplete-chord', 'Both surfaces must contain the detected leading and trailing edges.')); return undefined; }
+  if ([normalizedUpper, normalizedLower].some((points) => Math.abs(points[0][0]) > tolerance || Math.abs(points[points.length - 1][0] - 1) > tolerance)) { messages.push(message('error', 'incomplete-chord', 'Both surfaces must contain the detected leading and trailing edges.')); return undefined; }
   const signature = new Set<string>();
   for (const point of [...normalizedUpper, ...normalizedLower]) { const key = `${point[0].toPrecision(14)},${point[1].toPrecision(14)}`; if (signature.has(key) && point[0] > tolerance && point[0] < 1 - tolerance) { messages.push(message('error', 'duplicate-point', 'A non-adjacent interior coordinate is duplicated.')); return undefined; } signature.add(key); }
   const samples = Array.from({ length: 49 }, (_, index) => (index + 1) / 50);
@@ -103,7 +103,7 @@ export function importAirfoilCoordinates(rawSource: string, options: { format: C
     coordinateConvention: 'x-over-chord-z-over-chord', contourOrdering: 'upper-te-to-le-lower-le-to-te',
     upperSurface: { ordering: 'leading-edge-to-trailing-edge', points: normalized.upper }, lowerSurface: { ordering: 'leading-edge-to-trailing-edge', points: normalized.lower },
     leadingEdge: [(normalized.upper[0][0] + normalized.lower[0][0]) / 2, (normalized.upper[0][1] + normalized.lower[0][1]) / 2],
-    trailingEdgeUpper: normalized.upper.at(-1)!, trailingEdgeLower: normalized.lower.at(-1)!, geometryMethod: method[options.format], provenance: options.provenance, rawSource,
+    trailingEdgeUpper: normalized.upper[normalized.upper.length - 1], trailingEdgeLower: normalized.lower[normalized.lower.length - 1], geometryMethod: method[options.format], provenance: options.provenance, rawSource,
   };
   messages.push(message('info', 'normalized', 'Coordinates were translated and scaled by the detected chord; no smoothing or geometric repair was applied.'));
   return { value, messages };
