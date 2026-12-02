@@ -1,5 +1,12 @@
 # Engineering model specification (preliminary)
 
+## M7.2 fixed-wake topology and influence assembly
+
+- Model-v1 independent panel circulation is the strength of an oriented finite ring; its front edge is the existing ordered quarter-chord bound segment. Interior rear edges coincide with the following chord row's front edges. Unique edge strength is the signed sum of owning panel circulations.
+- The last chord row connects to the actual trailing edge and sheds semi-infinite wake rays along aircraft `+x`, not freestream-aligned. The trailing spanwise surface edge and wake-sheet front edge cancel. No wake rays attach to interior chord rows.
+- `A_ij = n_i dot V_ij` in `1/m` and `b_i = -n_i dot V_inf` in `m/s`; `V_ij` is the velocity for unit `m^2/s` panel circulation. The deterministic dense row-major system is `A Gamma = b`. `A` depends on geometry and fixed wake, not freestream speed. No solve or empirical diagonal correction is performed.
+- Input mesh must be current, neutral, conventional, connected and valid. Singular/nonfinite influence, unsupported controls, malformed topology and panel counts over 1024 return structured diagnostics without a matrix. See `VLM_METHOD.md` for limitations, independent matrices, and performance measurements.
+
 ## M6.1 imported airfoil geometry and polar data
 
 - Imported coordinates use normalized `(x/c,z/c)` with x aft from the leading edge and positive z on the upper surface. Import normalization translates the detected leading edge to `(0,0)` and uniformly scales by detected chord; it does not rotate, smooth, fit, or close data.

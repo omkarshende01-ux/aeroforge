@@ -1,8 +1,57 @@
 # M7.1 vortex element mathematics and numerical foundation
 
+## M7.2 fixed-wake ring topology and influence system
+
+M7.2 extends the M7.1 element foundation with a solver-independent model-v1 lattice and dense aerodynamic influence system. Aircraft axes, circulation signs, M5.7 normal orientations, and SI units remain unchanged. The wake is fixed to the **aircraft `+x` axis**, not rotated to follow freestream angle of attack or sideslip. No wake relaxation is performed.
+
+For each span strip and chord row `c`, the front span edge is the existing panel-local quarter-chord bound segment `A_c -> B_c`. For a non-trailing row the back span edge is the next row's bound segment, with opposite direction. The lateral connectors join corresponding endpoints. For the final row, lateral connectors end at the physical trailing-edge corners and continue downstream as semi-infinite rays; the physical trailing-edge span edge of a closed surface ring is exactly cancelled by the front edge of its wake sheet. There is consequently no remaining physical trailing-edge span filament in this equivalent open-ring basis:
+
+```text
+          A_c -----> B_c                +span
+           ^          |                 (port -> starboard / base -> tip)
+           |          v
+       A_(c+1) <--- B_(c+1)             interior ring, opposite rear edge
+
+          A_TE <---- B_TE               cancelled sheet interface (not evaluated)
+           ^          |
+      infinity       infinity            A ray carries -Gamma; B ray +Gamma
+```
+
+Each panel's independent unknown `Gamma_c` is its oriented ring/wake-sheet strength in `m^2/s`. Each unique physical edge stores its ordered geometry and signed panel uses. Its physical strength is `sum(sign * Gamma_panel)`. For a shared chordwise bound edge, strength is `Gamma_c - Gamma_(c-1)` in global increasing-span orientation; the front edge of the leading row carries `Gamma_0`. Shared spanwise connectors carry the difference of neighboring strip strengths. Wake ray strength at an internal span station is the difference between the trailing-row strengths of adjacent strips; outside tips carry the corresponding signed trailing-row strength. Equal adjacent values cancel exactly; unequal values remain. No complete horseshoe wake is attached to interior chord rows.
+
+Topology is ordered by wing, horizontal tail, vertical tail, increasing physical span index, then increasing chord index. Each panel records chordwise and spanwise neighbors; each strip records its panel IDs and trailing panel. Edges retain parent surface, orientation, owners, and unit-strength signs. Grid neighbors must share panel corners and vortex nodes. Fixed wake rays originate only at physical trailing-edge nodes, with one ray per span station per surface.
+
+For panel `i`, normal `n_i`, prescribed freestream `V_inf` and unit-circulation basis velocity `V_ij`, no penetration requires
+
+```text
+n_i dot (V_inf + sum_j Gamma_j V_ij) = 0
+A_ij = n_i dot V_ij       b_i = -n_i dot V_inf       A Gamma = b
+```
+
+Rows are collocation panels, columns are independent panel rings; the explicit row/column ID arrays describe the row-major `Float64Array` index `i*N+j`. `A` is `1/m`, `Gamma` is `m^2/s`, and `b` is `m/s`. Each unit edge is evaluated once per collocation point via the verified M7.1 finite/ray kernel, then its signed projection is accumulated into its owner columns. There is no diagonal correction, core regularization, inversion, or circulation solve. For fixed geometry and the fixed `+x` wake, `A` is independent of freestream speed and direction; `b` varies linearly with the freestream vector.
+
+Construction rejects stale revisions, invalid/unsupported mesh versions and configurations, deflected controls, invalid geometry/normals, duplicate panel IDs, positive-area projected overlap within each surface, nonconforming or incomplete grid adjacency, inconsistent trailing flags, invalid edge ownership, non-finite/zero freestream, and more than 1024 panels. Singular M7.1 evaluations reject the matrix; near-singular warnings remain visible. A matrix is returned only if every entry and boundary value is finite. The source mesh's own validation remains required. The overlap check conservatively assumes convex conventional panels in their `x-y` or `x-z` reference projection; it is not a general three-dimensional intersection detector and does not test intersections between distinct surfaces. Grid-connected conventional neutral surfaces are the supported domain, not arbitrary nonconforming or intersecting geometries.
+
+For `N` panels and `E=O(N)` unique edges, the current evaluation costs `O(N E)`, projected-overlap checks cost `O(N^2)`, and storage for `A` is exactly `8N^2` bytes, plus `O(N)` topology, boundary vector and diagnostics. A cost warning is emitted above 512 panels; the 1024-panel hard cap limits the matrix itself to 8 MiB, not a responsiveness guarantee. On Windows with Node v26.13.1, one local non-browser run including topology construction and matrix assembly measured: 128 panels, `61.8 ms`, `131,072` matrix bytes; 512 panels, `646.7 ms`, `2,097,152` matrix bytes. Both returned no errors or warnings. Reproduce with `npx vite-node src/validation/m7_2PerformanceAudit.ts`. Timing is machine- and runtime-dependent and should not be treated as a browser responsiveness guarantee.
+
+### M7.2 independent benchmarks
+
+For a flat rectangular panel spanning `y=-1..1 m`, `x=0..1 m`, with collocation at `x=0.75 m`, unit circulation and normal `+z`, direct finite-segment and semi-infinite line integration gives `A_00=-0.5150362148004839 1/m`. The implemented result agrees within `5e-14` absolute. For two chordwise panels on the same geometry, bound positions are `x=0.125,0.625 m`, collocation positions `0.375,0.875 m`; independently integrating the four finite edges of the front ring and the rear horseshoe yields
+
+```text
+A = [ -1.3124252824141047   0.4970576981151570 ]  1/m
+    [  0.3909544027205601  -0.8153675842989476 ]
+```
+
+All four entries pass `5e-13` absolute tolerance. For `V_inf=(10,0,1) m/s`, independent `-n dot V_inf` gives `b=(-1,-1) m/s` exactly. The test suite also checks equal-strength cancellation, unequal strength `5-2=3 m^2/s`, trailing wake strength, mirrored matrix symmetry, asymmetric geometry, tails, sweep/taper/twist/dihedral, sideslip, speed scaling, deterministic IDs, translation, rotation about the fixed wake axis, stale/invalid/singular/near-singular cases and the cap. These verify matrix construction, not a converged aircraft aerodynamic solution.
+
+### M7.3 readiness
+
+The matrix and boundary vector are ready for a separately approved circulation-solver milestone. M7.3 must add a robust linear solve with pivoting and explicit singular/ill-conditioned handling, condition and residual diagnostics, tests against independent systems, and a solver-specific size/performance strategy before claiming a circulation solution. Forces, moments, wake relaxation, compressibility, profile drag, and stall remain out of scope here.
+
 ## Scope and model identity
 
-M7.1 implements model-v1 ideal vortex elements for a future conventional, steady, incompressible, inviscid, attached-flow vortex lattice method. It provides analytical induced-velocity kernels and versioned result contracts only. It does not build an aircraft wake, assemble an aerodynamic influence matrix, solve circulation, calculate forces or moments, add viscous/profile drag, predict stall, or apply compressibility corrections.
+M7.1 implements model-v1 ideal vortex elements for a conventional, steady, incompressible, inviscid, attached-flow vortex lattice method. M7.1 itself provides analytical induced-velocity kernels and versioned result contracts only; the M7.2 extension above builds the fixed-wake influence system. Neither milestone solves circulation, calculates forces or moments, adds viscous/profile drag, predicts stall, or applies compressibility corrections.
 
 All geometry is in metres, circulation `Gamma` is in `m^2/s`, and induced velocity is in `m/s`. Angles passed to the M7.1 freestream helper are radians. The implementation is pure TypeScript and has no React, Three.js, state, or visualization dependency.
 
@@ -141,7 +190,7 @@ Additional automated checks cover circulation linearity, negative circulation, e
 
 - Ideal line vortices have no viscous core and are undefined on their active filaments.
 - Semi-infinite wakes are straight analytical rays; no finite wake length, roll-up, relaxation, or ground effect is modeled.
-- M7.1 has no no-penetration boundary condition, influence matrix, condition number, residual, circulation solution, aerodynamic loads, reference coefficients, or convergence claim.
+- M7.1 alone has no no-penetration boundary condition or influence matrix; M7.2 adds both but still has no condition number, residual, circulation solution, aerodynamic loads, reference coefficients, or convergence claim.
 - Incompressible inviscid VLM cannot provide profile drag, separation, transition, stall, maximum lift, transonic effects, or viscous pitching moments.
 - Existing imported sectional polars remain separate. Their profile drag and moments must not be merged with future inviscid results without an explicit coupling model.
 - Deflected-control geometry, unconventional/canted/twin tails, bodies, propeller slipstream, and aeroelastic deformation remain unsupported.

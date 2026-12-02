@@ -1,5 +1,9 @@
 # Proposed architecture
 
+## M7.2 fixed-wake influence boundary
+
+`domain/vortexLattice.ts` defines model-v1 lattice, signed shared edges, strips, neighbor relationships, fixed-wake configuration, diagnostics, and row-major dense influence contracts. Pure `engineering/vortexLattice.ts` consumes the current neutral M5.7 mesh and design revision, reuses M7.1 ideal elements, and assembles `A` and `b`. It does not depend on the renderer or state. Each interior chordwise ring shares the next bound edge; only trailing panels connect to the physical trailing edge and `+x` semi-infinite wake. Shared edge ownership expresses signed circulation differences. The dense matrix is capped at 1024 panels; no circulation solve, load, or result UI is included.
+
 ## M6.1 airfoil data boundary
 
 The model-v1 airfoil library is versioned independently from aircraft schema v3. Aircraft lifting-surface stations continue to store stable airfoil identifiers. Pure resolvers map an identifier to either the deterministic NACA four-digit generator or a registered imported geometry, and the library is passed explicitly into render-loft, control-surface, and computational-mesh generation. This avoids global mutable registries and avoids a schema-v4 migration solely for source data.
