@@ -10,6 +10,12 @@ M6.2 adds `engineering/aerodynamicPolars.ts` as a pure boundary over those recor
 
 M6.4 establishes the verification boundary in `docs/AIRFOIL_BENCHMARKS.md`. M7 can consume airfoil IDs, normalized geometry, local chord, operating conditions, sectional coefficients, validity bounds, dataset IDs, and provenance. It must not treat geometric angle of attack as induced-flow-corrected effective angle of attack, nor merge sectional profile drag or pitching moments into aircraft totals without an explicit coupling model.
 
+## M7.1 vortex-element boundary
+
+M7.1 adds a separately versioned model-v1 vortex-element contract without changing aircraft schema v3 or analysis-geometry model v1. `domain/vortexElements.ts` owns finite-segment, semi-infinite-filament, horseshoe, units, validity, warning, limitation, and scale-aware numerical-policy types. Pure `engineering/vector3.ts` and `engineering/vortexElements.ts` own analytical vector and Biot-Savart calculations. They do not import React, Three.js, Zustand, rendering, or visualization code.
+
+An evaluation retains its complete element geometry/circulation, evaluation position, optional induced velocity, SI units, status, warnings, and limitations. Invalid and ideal-singular cases omit velocity rather than substituting zero; legitimate zero cases remain distinct. The foundation has no matrix, aircraft wake topology, circulation solve, aerodynamic load, or result state. M7.2 may consume M5.7 ordered bound endpoints and panel normals, but must construct solver-owned shared-edge/ring adjacency and attach downstream wake legs only at trailing edges so multiple chordwise panels do not double-count wakes.
+
 ## Stack
 React + strict TypeScript + Vite, Three.js via React Three Fiber, Zustand for shared state, Tailwind CSS, Vitest; Plotly.js for plots when needed. Start browser-only. Later use Python with NumPy/SciPy/AeroSandbox and FastAPI for advanced computation, potentially hosted on Railway/Render, while Vercel serves the frontend. GitHub for version control. Verify current library compatibility before installation.
 

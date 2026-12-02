@@ -48,11 +48,12 @@ At the end of week 12, a user should be able to define a mission, size and edit 
 - **Validation:** analytic rectangular/trapezoidal cases, mesh invariants, snapshot/reference views, and convergence of derived geometry with discretization.
 - **Remaining effort:** 1–2 days for geometry export and independent CAD comparison; 8–12 additional days for stretch geometry.
 
-### 3. Airfoil analysis and vortex-lattice methods — partial precursor, MVP
+### 3. Airfoil analysis and vortex-lattice methods — M7.1 foundation complete, MVP partial
 
 **Completed (M6.1):** versioned airfoil geometry/polar contracts; Selig, Lednicer, coordinate CSV, XFOIL polar, and polar CSV parsing; provenance/raw-source retention; imported cosine loft/mesh compatibility; profile preview/library metadata; reference-safe removal; and wing/tail selection. **M6.2:** deterministic alpha, logarithmic-Reynolds, and Mach interpolation; operating-condition calculations; compatibility/convergence/domain reporting; and compact evaluator UI.
 **M6.3:** interactive airfoil comparison, geometry metrics, gap-aware plots, sampled polar summaries, operating-condition inspection, and traceable CSV export.
 **M6.4:** independent geometry, interpolation, atmosphere, performance, published-data processing, and M7 integration-readiness verification.
+**M7.1:** versioned ideal vortex-element contracts; pure three-dimensional vector operations; analytical finite, semi-infinite, and horseshoe Biot-Savart kernels; scale-aware singularity handling; explicit aircraft/flow/circulation conventions; and independent analytical, invariance, scaling, far-field, symmetry, and invalid-case benchmarks. No aircraft wake or solve is present.
 
 - **Objective:** replace purely supplied aerodynamic coefficients with geometry-sensitive attached-flow analysis while keeping viscous and stall limits explicit.
 - **Milestones:** airfoil coordinate/polar import with provenance; polar interpolation; horseshoe/ring VLM lattice; boundary conditions and linear solve; force/moment/span-load results; mesh convergence UI; comparison against the current analytical model.
@@ -60,7 +61,7 @@ At the end of week 12, a user should be able to define a mission, size and edit 
 - **Dependencies:** analysis-ready geometry, reference axes, robust matrix solver, atmosphere, and validated sign conventions.
 - **Acceptance:** lift-curve slope and induced drag converge with panel refinement; symmetric zero-sideslip cases produce negligible side force/roll/yaw moment; results include convergence and validity warnings.
 - **Validation:** flat-plate/elliptic-wing analytical trends, published VLM/OpenVSP VSPAERO cases where licensing permits, and reciprocal/reference-frame checks.
-- **Remaining effort:** 10–14 days; the largest MVP technical risk.
+- **Remaining effort:** 8–12 days for wake/ring topology, boundary conditions, robust circulation solve, loads, convergence, UI, and external comparison; this remains the largest MVP technical risk.
 
 ### 4. Structural analysis and material selection — partial precursor, MVP-lite
 

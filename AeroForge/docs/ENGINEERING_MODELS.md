@@ -8,6 +8,16 @@
 - Experimental, computational, user-supplied, and generated sources are distinct. XFOIL text is classified as computational prediction. No imported polar is assumed to be truth or copied into the existing three-dimensional aircraft analytical model.
 - M6.1 adds no Reynolds/Mach interpolation, extrapolation, XFOIL/CFD/VLM solve, stall model, or automatic 2-D-to-3-D correction. See `docs/AIRFOIL_DATA.md` for exact formats and validation rules.
 
+## M7.1 vortex element foundation
+
+- Aircraft axes remain right-handed `x` aft, `y` starboard, `z` up. Freestream is air velocity relative to the aircraft and points `+x` at zero angle. Positive angle of attack gives `+z` freestream velocity; positive sideslip means wind from starboard and gives `-y` freestream velocity.
+- Horizontal bound segments are ordered port-to-starboard, vertical-tail segments base-to-tip, and positive circulation follows the right-hand rule about the ordered filament. For `V_inf` in `+x`, a positive horizontal bound circulation gives `+z` Kutta-Joukowski force.
+- Model-v1 finite, semi-infinite, and horseshoe elements use metres and `m^2/s`; evaluations return `m/s` with explicit valid/singular/invalid status, numerical warnings, and limitations.
+- Finite and semi-infinite induced velocities use closed-form Biot-Savart integrals. The initial horseshoe is one ordered finite bound leg plus a `+Gamma` wake ray from its higher-span endpoint and a `-Gamma` outward ray from its lower-span endpoint, both sharing the prescribed downstream direction.
+- No vortex core is used. A default relative singularity tolerance of `1e-10` and warning band of `1e-6` are applied to local geometric scales. Ideal singularities and invalid inputs return no velocity; zero circulation and collinear extensions outside the active filament are valid zeros.
+- Difference vectors are nondimensionalized by a local scale before products. Independent benchmarks cover `1e-150` through `1e150` similar geometry with maximum relative error `6.0549e-16`; nominal analytical maximum absolute error is `4.1633e-17 m/s`.
+- M7.1 does not create a wake topology, influence matrix, boundary-condition system, circulation solve, force/moment result, compressibility correction, profile drag, or stall model. Full formulation and verification are in `docs/VLM_METHOD.md`.
+
 ## Phase 1
 - Geometry and rendering use a right-handed aircraft-fixed convention: `x` aft from the nose, `y` starboard and `z` up. Positive sweep moves an outboard leading edge aft; positive dihedral raises both tips; twist is applied about each section's quarter-chord. Component placement stations use the same axes as mass and stability inputs.
 For a symmetric, single trapezoidal wing, span b, root chord cr, tip chord ct, taper lambda=ct/cr:

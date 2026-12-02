@@ -52,9 +52,10 @@ Priority: **P0** is required for a releasable MVP, **P1** is desired if it does 
 | AER-003 | Interpolate only inside supported polar domains unless explicit, warned extrapolation is selected. | P0 | **Implemented (M6.2):** deterministic alpha/Re/Mach interpolation with strict compatibility, incomplete-grid, convergence, metadata, and out-of-domain reporting; no extrapolation |
 | AER-004 | Inspect and compare supported airfoil geometry and sectional aerodynamic data. | P0 | **Implemented (M6.3):** geometry metrics, comparison overlays, gap-aware plots, sampled summaries, operating-point integration, and traceable CSV export |
 | AER-005 | Independently verify airfoil data processing and document future VLM integration readiness. | P0 | **Implemented (M6.4):** independent geometry/interpolation/atmosphere/performance benchmarks, published reference ingestion audit, and M7 boundary/readiness documentation |
-| AER-004 | Compute geometry-sensitive attached-flow forces, moments, and span loads with a documented VLM and panel-convergence controls. | P0 | Planned |
-| AER-005 | Keep profile/viscous drag and stall treatment separate from inviscid VLM; never present VLM as stall-capable CFD. | P0 | Planned |
-| AER-006 | CFD coupling, transonic flow, unsteady aerodynamics, and aeroelasticity are P2. | P2 | Planned |
+| AER-006 | Provide independently verified, versioned ideal vortex elements with documented frames, signs, units, singularity policy, and numerical limitations. | P0 | **Implemented (M7.1):** finite, semi-infinite, horseshoe, superposition, scale-aware validity, and analytical/invariance/scaling benchmarks pass |
+| AER-007 | Compute geometry-sensitive attached-flow forces, moments, and span loads with a documented VLM and panel-convergence controls. | P0 | Planned |
+| AER-008 | Keep profile/viscous drag and stall treatment separate from inviscid VLM; never present VLM as stall-capable CFD. | P0 | Planned |
+| AER-009 | CFD coupling, transonic flow, unsteady aerodynamics, and aeroelasticity are P2. | P2 | Planned |
 
 ### Structures and materials
 

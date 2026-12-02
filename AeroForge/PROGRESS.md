@@ -1,5 +1,21 @@
 # AeroForge progress
 
+## M7.1 checkpoint - 2026-12-02
+
+M7.1, Vortex Element Mathematics and Numerical Foundation, is complete on the `development` branch. AeroForge now has independently verified analytical ideal-vortex primitives and explicit frame/sign/numerical contracts suitable for M7.2 topology and influence assembly. No aircraft wake, aerodynamic influence matrix, circulation solve, force/moment result, contour plot, compressibility correction, viscous drag, stall model, deflected-control aerodynamic analysis, CFD, FEA, or optimization was added.
+
+## M7.1 completed
+
+- Added model-v1 finite-segment, semi-infinite-filament, horseshoe, induced-velocity, SI-unit, validity, warning, limitation, and scale-aware numerical-policy contracts.
+- Added pure three-dimensional vector operations and analytical Biot-Savart functions for arbitrary orientations, positive/negative/zero circulation, endpoint reversal, and superposition.
+- Defined aircraft axes, freestream/angle conventions, bound and wake ordering, circulation signs, induced-velocity signs, panel normals, and Kutta-Joukowski consistency with M5.7 analysis geometry.
+- Kept the ideal zero-core model explicit. Nonzero on-filament/endpoint evaluations are singular; zero-length/non-finite inputs are invalid; neither returns a fabricated zero. Zero circulation and exact collinear extensions outside active filaments remain valid zeros.
+- Used scale-normalized algebra and a stable finite-segment form. Independent tests cover infinite, finite, ray, horseshoe, sign, superposition, translation, rotation, scaling, symmetry, far field, near singularity, invalid inputs, vector operations, contracts, and angle conventions.
+- Nominal analytical maximum error is `4.1633e-17 m/s` (`3.6995e-16` relative); similar geometry from `1e-150` through `1e150` has maximum relative error `6.0549e-16` against a `2e-13` tolerance.
+- Documented M7.2 shared-edge/ring topology: internal edges must cancel through orientation/circulation differences and only physical trailing-edge panels shed wake legs, preventing multiple chordwise panels from double-counting wakes.
+- Before M7.1, independently corrected the NASA Table I fixture and written affine interpolation benchmark in separate commit `9ac74cd`. All seven `Re=0.5e6` source rows now match the cited table; unknown Mach remains unset and Mach-qualified evaluation remains rejected.
+- Full formulation, derivations, numerical policy, benchmark ledger, limitations, and readiness are in [VLM_METHOD.md](docs/VLM_METHOD.md).
+
 ## M6.1 checkpoint - 2026-11-27
 
 M6.1, Airfoil Coordinate and Aerodynamic Polar Data Foundation, is complete on the `development` branch. AeroForge now has a separately versioned model-v1 airfoil library while retaining aircraft schema v3 and the existing NACA four-digit generator. Imported geometry and two-dimensional polar data remain source records; they do not alter aircraft-level aerodynamic coefficients automatically.
@@ -204,22 +220,22 @@ The codebase is a functional conceptual-design demonstrator with three prelimina
 | Geometry | Validated multi-section wing and conventional empennage, independent station airfoils/twist, cosine-interpolated lofts, generalized fuselage stations/cross-sections, component editors/history, conventional controls, and separate thin mean-camber analysis panels | M5.7 independently verified conventional neutral geometry complete; no unconventional tails, complex high-lift devices, deflected lattice, or VLM solve |
 | Geometry metrics | Wing/tail projected area, span, aspect ratio, MAC/reference locations, tail moment arms/volume coefficients, fuselage area distribution/volume/wetted area/centroid, wing loading, and conditional stall speed | Implemented and analytically tested in declared scope |
 | Atmosphere | ISA 1976-style troposphere from 0–11 km plus manual density | Implemented and tested; manual-density Mach uses sea-level sound speed with warning |
-| Aerodynamics | Linear finite-wing lift slope, pre-stall CL, parabolic polar, forces, Mach, L/D, analytical elliptical span load | Implemented low-fidelity baseline; key coefficients are supplied assumptions |
+| Aerodynamics | Linear finite-wing baseline; imported sectional polar processing; independently verified ideal finite, semi-infinite, and horseshoe vortex elements | M7.1 mathematical foundation complete; no aircraft wake, influence matrix, circulation, or VLM force result |
 | Weight/CG | Four lumped component masses, longitudinal moments, CG, mismatch warning | Implemented baseline; no hierarchy, envelope, or inertia |
 | Propulsion/performance | Supplied shaft power/efficiency/energy, level-flight power, excess-power climb, endurance, range, and aggregate electric/fuel preliminary sizing | Implemented baseline; no maps, derating, takeoff, or segment mission simulation |
 | Stability | Tail area/volume, neutral point, static margin from supplied tail/downwash assumptions | Implemented baseline; no trim, control authority, lateral or dynamic stability |
 | Flight envelope | Simplified aerodynamic/structural maneuver envelope | Implemented baseline; no gust or dynamic effects |
 | Structures | Half-wing Euler–Bernoulli cantilever, constant EI, elliptical limit load, shear/moment/stress/deflection/safety factor | Implemented benchmark model; no wing box, materials workflow, self-weight, torsion, buckling, or FEA |
-| Tests | 136 automated tests in 21 files, including independent schema-v3 geometry/panel benchmarks, published NASA dimensions, geometric convergence, analysis-panel topology/refinement/quality/staleness, fuselage/tail geometry, watertight render topology, control compatibility, migrations/isolation, mission/constraint benchmarks, mass/energy closure, robustness, version contracts, and units | Conventional geometry and M4.2–M4.4 equations are independently verified in their declared scope; full-aircraft external validation remains incomplete |
+| Tests | 179 automated tests in 27 files, including M6 airfoil-source corrections and M7.1 analytical/invariance/scaling/singularity vortex benchmarks in addition to the existing geometry, sizing, mission, and regression suites | Vortex-element mathematics is V2 analytical; full-aircraft VLM and external validation remain incomplete |
 | Optimization, 6-DOF, flight controls | Conventional movable geometry only; no aerodynamic effectiveness, dynamics, or controller implementation | Planned beyond geometry |
 | Save/load, reports, geometry/data export, public release workflow | No implementation found | Planned |
 
 ## Verification performed at this checkpoint
 
 - `npm.cmd run typecheck`: **passed**.
-- `npm.cmd test`: **passed**, 136 tests across 21 files.
+- `npm.cmd test`: **passed**, 179 tests across 27 files.
 - `npm.cmd run build`: **passed**.
-- Vite reports the existing production chunk warning: approximately 1.220 MB minified / 334 kB gzip for the main JavaScript asset.
+- Vite reports the existing production chunk warning: approximately 1.270 MB minified / 349.04 kB gzip for the main JavaScript asset.
 
 ## Phase status against the long-term objective
 
@@ -227,7 +243,7 @@ The codebase is a functional conceptual-design demonstrator with three prelimina
 |---:|---|---|
 | 1. Mission requirements and preliminary sizing | M4.2–M4.5 complete; broader phase partial | Analytical pipeline independently verified; no takeoff model, matched full-aircraft closure validation, sourced empty-mass correlation, or segment mission sizing |
 | 2. Advanced parametric geometry | M5.7 conventional aircraft and neutral analysis geometry complete | Independently benchmarked schema-v3 definitions, migrations, render lofts, references, controls, and analysis lattice exist; unconventional configurations, complex mechanisms, deflected lattice, persistence, and export remain later extensions |
-| 3. Airfoil analysis and VLM | Partial precursor | NACA coordinates, analytical lift model, and solver-ready panels exist; no polar import, wake, influence matrix, circulation, or VLM results |
+| 3. Airfoil analysis and VLM | M7.1 mathematical foundation complete; phase partial | Imported sectional data and verified ideal vortex elements exist; no aircraft wake, influence matrix, circulation solve, loads, or VLM results |
 | 4. Structures and materials | Partial precursor | Constant-EI beam only; no load transfer, wing box, materials, or advanced failure modes |
 | 5. Propulsion sizing | Partial precursor | Aggregate electric/fuel cruise sizing exists; no component maps, electrical details, derating, or operating-point coverage |
 | 6. Weight and CG | Partial | Fixed-mass closure and four lumped CG masses exist; no hierarchy, loading envelope, inertia, or consumable CG changes |
@@ -272,4 +288,4 @@ Added [AIRFOIL_BENCHMARKS.md](docs/AIRFOIL_BENCHMARKS.md), a reproducible NASA/N
 
 ## Current stop point
 
-M6.3 is complete and ready for owner review. The interactive workspace remains sectional and data-bound: no wake, Biot-Savart solver, influence matrix, circulation, aircraft aerodynamic force model, trim, stall prediction, or control-effectiveness model is implemented. Provisional candidates remain isolated with no apply action; takeoff and full segment mission analysis remain unavailable, so mission feasibility remains indeterminate.
+M7.1 is complete and ready for owner review. Individual ideal Biot-Savart elements are implemented and independently verified, but no aircraft wake topology, aerodynamic influence matrix, circulation solve, aircraft force/moment model, trim, stall prediction, or control-effectiveness model is implemented. M7.2 may proceed only after approval. Provisional candidates remain isolated with no apply action; takeoff and full segment mission analysis remain unavailable, so mission feasibility remains indeterminate.
