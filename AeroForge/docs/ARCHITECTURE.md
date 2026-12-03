@@ -1,5 +1,9 @@
 # Proposed architecture
 
+## M7.3 circulation and load boundary
+
+Pure `engineering/linearSystem.ts` owns copied dense LU factorization with partial pivoting and residual diagnostics. Pure `engineering/vlmAnalysis.ts` consumes the M7.2 influence system, reconstructs signed physical edge strengths, recovers midpoint Kutta–Joukowski forces, and produces model-v1 panel/strip/component results with fixed-wake limitations. `domain/linearSystem.ts` and `domain/vlmAnalysis.ts` define typed results; neither solver nor analysis depends on UI, state or rendering. Reference dimensions and moment point are explicit caller inputs, not inferred display settings. No structural coupling, contour UI, or total-drag substitution is performed.
+
 ## M7.2 fixed-wake influence boundary
 
 `domain/vortexLattice.ts` defines model-v1 lattice, signed shared edges, strips, neighbor relationships, fixed-wake configuration, diagnostics, and row-major dense influence contracts. Pure `engineering/vortexLattice.ts` consumes the current neutral M5.7 mesh and design revision, reuses M7.1 ideal elements, and assembles `A` and `b`. It does not depend on the renderer or state. Each interior chordwise ring shares the next bound edge; only trailing panels connect to the physical trailing edge and `+x` semi-infinite wake. Shared edge ownership expresses signed circulation differences. The dense matrix is capped at 1024 panels; no circulation solve, load, or result UI is included.

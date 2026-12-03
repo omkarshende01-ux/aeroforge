@@ -1,5 +1,14 @@
 # Engineering model specification (preliminary)
 
+## M7.3 circulation and inviscid loads
+
+- Solve the unmodified M7.2 `A Gamma=b` with dense double-precision LU, partial pivoting and scale-aware singular-pivot rejection. Record the residual vector, normalized residual, backward error, pivot-growth and minimum-pivot conditioning proxy; do not interpret a small residual as proof of a well-conditioned or accurate solution.
+- Reconstruct physical surface/wake edge circulation as signed sums of panel ring strengths. The chordwise bound strengths telescope to the trailing-panel strip circulation; shared edges and wake rays are counted once.
+- Apply `F=rho Gamma_e (V_local cross dl_e)` to each finite physical surface edge, at its midpoint, using freestream plus all other nonzero-strength physical edge and wake velocities; omit that edge's self-induced singular velocity. Shared connector forces are allocated equally to adjacent strips for bookkeeping.
+- `D=F dot Vhat`, `L=F dot normalize([-Vz,0,Vx])`, and `Y=F dot (Lhat cross Vhat)`. Near-field induced drag is signed, not clamped, and is not total aircraft drag. Explicit `S`, `b`, `c` and moment reference determine dimensionless coefficients.
+- Aircraft-axis positive roll is about aft `+x` (starboard wing up), pitch about starboard `+y` (nose up), and yaw about up `+z` (nose turns port). Force/moment sign and reference translation are tested.
+- Fixed-aircraft-`+x` wake remains unchanged; warn for angle of attack or sideslip above 10 degrees. Near-singular edge interactions warn and singular interactions fail. These are preliminary attached-flow results, not stall, viscous, compressible or validated full-aircraft predictions. See `docs/VLM_METHOD.md`.
+
 ## M7.2 fixed-wake topology and influence assembly
 
 - Model-v1 independent panel circulation is the strength of an oriented finite ring; its front edge is the existing ordered quarter-chord bound segment. Interior rear edges coincide with the following chord row's front edges. Unique edge strength is the signed sum of owning panel circulations.

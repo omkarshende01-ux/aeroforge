@@ -1,5 +1,53 @@
 # M7.1 vortex element mathematics and numerical foundation
 
+## M7.3 circulation, forces, and moments
+
+M7.3 solves the M7.2 fixed-`+x` ring system `A Gamma=b` and recovers preliminary steady, incompressible, inviscid, attached-flow loads. Inputs include density, the aircraft-axis air-relative freestream vector, explicit reference area `S`, span `b`, mean chord `c`, and moment-reference point. The result is versioned and retains the source design revision, mesh configuration, operating conditions, input matrix and boundary vector, panel circulations, edge strengths, distributed loads, units implicit in field names, diagnostics, timings, warnings and limitations. `isVlmResultStale` compares the stored schema/revision with the current authoritative design and, when supplied, the current mesh configuration and panel IDs; callers must apply it after later edits. It relies on the authoritative design revision and does not fingerprint arbitrary in-place mesh-coordinate mutations.
+
+### Linear system and diagnostics
+
+Dense double-precision LU factorization uses deterministic partial row pivoting. It copies `A`, applies a row permutation, and performs forward/back substitution; neither `A` nor `b` is changed, no inverse is formed, and no diagonal correction is added. A pivot no greater than `epsilon_machine * N * ||A||_infinity` is rejected as numerically unresolved. Non-finite matrices, solutions, diagnostics and invalid dimensions are rejected. A minimum absolute LU pivot divided by `||A||_infinity` below `1e-10` generates a warning. This is a **pivot proxy**, not a condition-number estimate or a guarantee that the system is well conditioned; pivot growth above `1e8` also warns.
+
+The stored collocation residual vector is `r=A Gamma-b` in `m/s`, the absolute residual is `||r||_infinity`, the normalized residual is `||r||_infinity/||b||_infinity` (zero when both are zero), and the relative backward error is `||r||_infinity/(||A||_infinity ||Gamma||_infinity+||b||_infinity)`. A backward error above `1e-10` warns. A small residual only shows that the computed vector nearly satisfies the supplied discrete equations: an ill-conditioned system can still have a large solution error. The pivot proxy cannot detect every ill-conditioned matrix. `success`, `warning`, `invalid`, and `failed` statuses preserve these distinctions.
+
+### Circulation and near-field force recovery
+
+Panel `Gamma_c` is a ring strength, not a physical bound-filament strength. Every unique edge uses the signed owner sum from M7.2: a chordwise bound edge carries `Gamma_c-Gamma_(c-1)`, each spanwise connector carries the corresponding difference between strips, and trailing wake rays carry signed differences of trailing-row strengths. Summing the chordwise bound strengths on a strip telescopes to the trailing panel's `Gamma`, which is recorded as the strip circulation. No wake or shared edge is counted twice.
+
+For each unique finite surface edge (spanwise bound **and** chordwise connector), the midpoint local velocity is freestream plus the induced velocity of all other nonzero-strength physical edges and wake rays. The target edge's own singular induced velocity is excluded in its entirety. Each source uses the M7.1 analytical ideal-filament kernel; a truly singular interaction fails force recovery, and near-singular/scale warnings are retained. The steady Kutta–Joukowski edge force and moment are
+
+```text
+F_e = rho * Gamma_e * (V_local,e cross (end_e - start_e))
+M_e = (midpoint_e - reference_point) cross F_e
+```
+
+This is a midpoint near-field force estimate, including finite chordwise surface filaments. Wake rays induce velocity but are not themselves assigned body forces. For a connector shared by two strips, its single physical force and moment are apportioned one half to each strip for bookkeeping; an edge on an outer boundary belongs wholly to its one strip. Allocations sum to one and therefore preserve integrated component loads. Such allocation is a discretization convention, not a claim of resolved structural load distribution. Spanwise lift per unit span divides strip lift by projected `y` width (horizontal surfaces) or `z` width (vertical tail). Each strip retains its physical edge positions, vectors, local velocities, circulations, forces and moments for later load-transfer design.
+
+The method follows the usual vortex-filament Kutta–Joukowski formulation and oriented-ring effective strengths; see the primary research formulation in [Aerodynamic Modeling and Simulation of Multi-Lifting Surfaces Based on the Unsteady Vortex Lattice Method](https://www.mdpi.com/2226-4310/10/2/203). M7.3 uses only the steady part. The near-field wind-axis drag is the signed projection of the integrated inviscid force on the freestream direction; it is not aircraft-axis `Fx`, total aircraft drag, or a Trefftz-plane result. A negative net value beyond `1e-10 max(qS,1 N)` is returned unchanged with a nonphysical-result warning, never clamped. Cross-component interference may yield negative *individual* strip or component contributions; only the net check is used. Near-field induced drag is sensitive to discretization and fixed-wake assumptions and must be independently checked in M7.5.
+
+### Wind axes, moment signs, and coefficients
+
+With `Dhat=V_inf/|V_inf|`, `Lhat=normalize([-V_z,0,V_x])`, and `Yhat=Lhat cross Dhat`, `D=F dot Dhat`, `L=F dot Lhat`, `Y=F dot Yhat`. Thus drag is positive downstream, lift is positive generally up, and side force is positive generally starboard. Freestream must have positive aircraft `x` and a nonzero `x-z` component. `q=rho|V_inf|^2/2`, `CL=L/(qS)`, `CDi=D/(qS)`, and `CY=Y/(qS)`.
+
+Moments remain right-handed aircraft-axis vector components: `Cl=M_x/(qSb)` is positive about `+x` aft (starboard wing rises), `Cm=M_y/(qSc)` is positive about `+y` starboard (nose up), and `Cn=M_z/(qSb)` is positive about `+z` up (nose turns port). Reference translation is `M_new=M_old+(r_old-r_new) cross F`. These are not conventional forward-right-down body-axis roll/yaw signs; consumers must transform explicitly. No total drag or lift-to-drag ratio is reported.
+
+### Verification, preliminary results and performance
+
+Independent linear tests cover known and row-pivoted systems, manufactured circulation, singular and near-singular matrices, preserved inputs, per-row residuals, and independently recomputed backward error. For the flat single-panel M7.2 case, `A=-0.5150362148004839 1/m`, hence `Gamma=-V sin(alpha)/A`; the wake induces `w=-Gamma/(2pi)` at the bound midpoint, yielding `Fx=-2 rho Gamma (V sin(alpha)+w)` and `Fz=2 rho Gamma V cos(alpha)`. The tests reproduce this force, its wind-axis projection, zero/positive/negative incidence, density/speed scaling, moment translation, fin/sideslip sign, equal/unequal shared strengths and exact strip/component allocation. These checks do not establish aerodynamic convergence.
+
+For a flat rectangular wing `b=10 m`, `c=2 m`, `AR=5`, `alpha=0.05 rad`, `V=30 m/s`, `rho=1.225 kg/m^3`, 4 chordwise by 16 full-span uniform panels, the computed `CL=0.205429` and near-field `CDi=0.00255664`. The elementary elliptic-loading lifting-line estimate `CL=2pi AR/(AR+2) * alpha=0.224399` is 8.46% higher; using the computed CL, `CL^2/(pi AR)=0.0026866`, about 4.8% higher than the near-field drag. These are preliminary sanity checks with different loading/discretization assumptions, not external validation or convergence acceptance.
+
+On Windows with Node v26.13.1, a single local run of `npx vite-node src/validation/m7_3PerformanceAudit.ts` on the illustrative default aircraft at `V=50 m/s`, `alpha=4 deg`, `rho=1.225 kg/m^3` and moment reference `(0,0,0) m` measured:
+
+| Panels | Assembly | LU factorization | Substitution | Force recovery | Total | Matrix bytes | Max residual | Backward error | Minimum relative pivot |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 128 | 61.4 ms | 9.5 ms | 1.1 ms | 156.6 ms | 232.1 ms | 131,072 | 2.22e-14 m/s | 8.32e-17 | 0.0674 |
+| 512 | 878.7 ms | 149.4 ms | 0.57 ms | 2246.8 ms | 3286.8 ms | 2,097,152 | 1.61e-13 m/s | 1.44e-16 | 0.0357 |
+
+The 128/512 runs yield `CL=0.454621/0.465109` and `CDi=0.0076140/0.0083624`; moments are about the stated origin, not the aircraft CG. Both carry near-singular/extreme-scale warnings from almost collinear extensions of adjacent surface filaments. They are preliminary results, not proof of convergence. Timings are machine- and runtime-dependent. The original dense matrix plus LU copy require `16N^2` bytes (4 MiB at 512, 16 MiB at the 1024 cap), excluding topology, vectors, objects and runtime overhead; a 512-panel original matrix alone is 2 MiB. LU costs `O(N^3)`, assembly and edge-induced velocity recovery `O(N^2)` in this implementation, while strip allocation adds bookkeeping overhead. A worker may be necessary for interactive use.
+
+Comprehensive published aerodynamic comparisons, systematic panel refinement, cross-surface-intersection checks, and a far-field drag cross-check remain future gates. Fixed-axis wake alignment is warned above 10 degrees angle of attack or sideslip; the threshold is a warning convention, not a validated physical boundary. Viscous/profile drag, stall, compressibility, wake roll-up, deflected-control aerodynamics and structural coupling remain unavailable.
+
 ## M7.2 fixed-wake ring topology and influence system
 
 M7.2 extends the M7.1 element foundation with a solver-independent model-v1 lattice and dense aerodynamic influence system. Aircraft axes, circulation signs, M5.7 normal orientations, and SI units remain unchanged. The wake is fixed to the **aircraft `+x` axis**, not rotated to follow freestream angle of attack or sideslip. No wake relaxation is performed.
@@ -45,13 +93,13 @@ A = [ -1.3124252824141047   0.4970576981151570 ]  1/m
 
 All four entries pass `5e-13` absolute tolerance. For `V_inf=(10,0,1) m/s`, independent `-n dot V_inf` gives `b=(-1,-1) m/s` exactly. The test suite also checks equal-strength cancellation, unequal strength `5-2=3 m^2/s`, trailing wake strength, mirrored matrix symmetry, asymmetric geometry, tails, sweep/taper/twist/dihedral, sideslip, speed scaling, deterministic IDs, translation, rotation about the fixed wake axis, stale/invalid/singular/near-singular cases and the cap. These verify matrix construction, not a converged aircraft aerodynamic solution.
 
-### M7.3 readiness
+### M7.2-to-M7.3 handoff
 
-The matrix and boundary vector are ready for a separately approved circulation-solver milestone. M7.3 must add a robust linear solve with pivoting and explicit singular/ill-conditioned handling, condition and residual diagnostics, tests against independent systems, and a solver-specific size/performance strategy before claiming a circulation solution. Forces, moments, wake relaxation, compressibility, profile drag, and stall remain out of scope here.
+M7.2 left the matrix and boundary vector ready for a circulation-solver milestone; M7.3 adds the pivoted solve, residuals, conditioning proxy and preliminary force/moment method described above. A reliable condition-number estimate, systematic aerodynamic convergence, and independent published-case validation remain open. Wake relaxation, compressibility, profile drag and stall remain out of scope.
 
 ## Scope and model identity
 
-M7.1 implements model-v1 ideal vortex elements for a conventional, steady, incompressible, inviscid, attached-flow vortex lattice method. M7.1 itself provides analytical induced-velocity kernels and versioned result contracts only; the M7.2 extension above builds the fixed-wake influence system. Neither milestone solves circulation, calculates forces or moments, adds viscous/profile drag, predicts stall, or applies compressibility corrections.
+M7.1 implements model-v1 ideal vortex elements for a conventional, steady, incompressible, inviscid, attached-flow vortex lattice method. M7.1 itself provides analytical induced-velocity kernels and versioned result contracts only; M7.2 builds the fixed-wake influence system and M7.3 solves it and recovers preliminary loads. No milestone adds viscous/profile drag, predicts stall, or applies compressibility corrections.
 
 All geometry is in metres, circulation `Gamma` is in `m^2/s`, and induced velocity is in `m/s`. Angles passed to the M7.1 freestream helper are radians. The implementation is pure TypeScript and has no React, Three.js, state, or visualization dependency.
 

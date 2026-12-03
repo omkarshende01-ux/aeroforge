@@ -1,0 +1,36 @@
+import type { AnalysisMeshConfiguration, AnalysisSurfaceId } from './analysisGeometry';
+import type { LinearDiagnostics } from './linearSystem';
+import type { VortexVector3 } from './vortexElements';
+
+export const VLM_ANALYSIS_MODEL_VERSION = 1 as const;
+export type VlmReference = { areaM2: number; spanM: number; meanChordM: number; momentPointM: VortexVector3 };
+export type VlmOperatingConditions = { densityKgM3: number; freestreamVelocityMps: VortexVector3 };
+export type VlmForce = { forceN: VortexVector3; momentNm: VortexVector3; liftN: number; sideForceN: number; inducedDragN: number };
+export type VlmBoundLoad = VlmForce & { edgeId: string; kind: 'bound' | 'connector'; panelId: string; surfaceId: AnalysisSurfaceId; positionM: VortexVector3; edgeVectorM: VortexVector3; circulationM2PerS: number; localVelocityMps: VortexVector3; allocationFraction: number };
+export type VlmStripLoad = VlmForce & { stripId: string; surfaceId: AnalysisSurfaceId; spanIndex: number; spanStartM: number; spanEndM: number; spanWidthM: number; circulationM2PerS: number; liftPerSpanNPerM: number; boundLoads: VlmBoundLoad[]; connectorLoads: VlmBoundLoad[] };
+export type VlmCoefficients = { CL: number; CDi: number; CY: number; Cl: number; Cm: number; Cn: number };
+export type VlmResult = {
+  modelVersion: typeof VLM_ANALYSIS_MODEL_VERSION;
+  formulation: 'fixed-x-ring-near-field-kutta-joukowski';
+  status: 'success' | 'warning' | 'invalid' | 'failed';
+  designSchemaVersion: 3;
+  designRevision: number;
+  meshModelVersion: 1;
+  meshConfiguration: AnalysisMeshConfiguration;
+  conditions: VlmOperatingConditions;
+  dynamicPressurePa?: number;
+  reference: VlmReference;
+  panelIds: string[];
+  panelCirculationM2PerS?: Float64Array;
+  edgeCirculationM2PerS?: Record<string, number>;
+  strips?: VlmStripLoad[];
+  components?: Partial<Record<AnalysisSurfaceId, VlmForce>>;
+  total?: VlmForce;
+  coefficients?: VlmCoefficients;
+  solverDiagnostics?: LinearDiagnostics;
+  matrixPerM?: Float64Array;
+  boundaryMps?: Float64Array;
+  timingMs: { assembly: number; factorization: number; solution: number; forceRecovery: number; total: number };
+  warnings: string[];
+  limitations: string[];
+};

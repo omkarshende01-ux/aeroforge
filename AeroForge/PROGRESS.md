@@ -1,5 +1,15 @@
 # AeroForge progress
 
+## M7.3 checkpoint - 2026-12-02
+
+M7.3, Circulation Solver, Aerodynamic Forces and Moment Integration, is complete on `development` for the declared fixed-wake, neutral-control, steady incompressible inviscid attached-flow scope. Partial-pivot LU solves `A Gamma=b`; physical edge strengths reconstruct the oriented rings; near-field Kutta–Joukowski forces and moments are integrated into strip, component and aircraft results with explicit wind axes and references. No visualization workspace, viscous/profile drag, stall, compressibility, wake relaxation or structural coupling was added.
+
+- Results retain geometry revision/mesh configuration, conditions, references, matrix/RHS, panel/edge circulation, strip/component loads, per-collocation residuals, backward error, pivot/growth diagnostics, timings, warnings and limitations. No matrix inverse or diagonal regularization is used.
+- All unique finite surface edges contribute midpoint forces using the local freestream plus all other physical filament velocities. Each edge's singular self-velocity is excluded; shared connector forces are apportioned to their adjacent strips without double-counting. Induced drag is the signed near-field force projected onto freestream, never clamped.
+- A flat `AR=5` rectangular wing at `alpha=0.05 rad` gives `CL=0.205429`, `CDi=0.00255664`; a simple elliptic-loading lifting-line CL estimate is `0.224399`. This is a preliminary check, not comprehensive aerodynamic validation or convergence acceptance.
+- One local 128/512-panel default-aircraft run produced absolute residuals `2.22e-14/1.61e-13 m/s`, backward errors `8.32e-17/1.44e-16`, and minimum relative LU pivot proxies `0.0674/0.0357`. Local total runtimes were `232.1/3286.8 ms`; nearly collinear filament-extension warnings remain visible. See [VLM_METHOD.md](docs/VLM_METHOD.md) for phase timings, force conventions, independent benchmarks and limitations.
+- M7.4 may implement the dedicated visualization workspace after owner approval. Comprehensive published comparisons and aerodynamic mesh-convergence acceptance remain M7.5 gates.
+
 ## M7.2 checkpoint - 2026-12-02
 
 M7.2, Fixed-Wake Topology and Aerodynamic Influence Matrix, is complete on `development`. Model-v1 ring/shared-edge topology consumes current neutral M5.7 computational meshes, connects only the trailing row to physical trailing-edge nodes and fixed `+x` semi-infinite wake rays, and assembles the dense no-penetration system `A Gamma = b`. It does not solve circulation or calculate aircraft forces, moments, pressure, or drag.
@@ -230,20 +240,20 @@ The codebase is a functional conceptual-design demonstrator with three prelimina
 | Geometry | Validated multi-section wing and conventional empennage, independent station airfoils/twist, cosine-interpolated lofts, generalized fuselage stations/cross-sections, component editors/history, conventional controls, and separate thin mean-camber analysis panels | M5.7 independently verified conventional neutral geometry complete; no unconventional tails, complex high-lift devices, deflected lattice, or VLM solve |
 | Geometry metrics | Wing/tail projected area, span, aspect ratio, MAC/reference locations, tail moment arms/volume coefficients, fuselage area distribution/volume/wetted area/centroid, wing loading, and conditional stall speed | Implemented and analytically tested in declared scope |
 | Atmosphere | ISA 1976-style troposphere from 0–11 km plus manual density | Implemented and tested; manual-density Mach uses sea-level sound speed with warning |
-| Aerodynamics | Linear finite-wing baseline; imported sectional polar processing; verified ideal vortex elements, fixed-wake ring topology and influence system | M7.2 assembly complete; no circulation solve or VLM force result |
+| Aerodynamics | Linear finite-wing baseline; imported sectional polar processing; fixed-wake VLM circulation, preliminary near-field force/moment integration and strip loads | M7.3 complete for declared inviscid scope; external aerodynamic validation and convergence remain open |
 | Weight/CG | Four lumped component masses, longitudinal moments, CG, mismatch warning | Implemented baseline; no hierarchy, envelope, or inertia |
 | Propulsion/performance | Supplied shaft power/efficiency/energy, level-flight power, excess-power climb, endurance, range, and aggregate electric/fuel preliminary sizing | Implemented baseline; no maps, derating, takeoff, or segment mission simulation |
 | Stability | Tail area/volume, neutral point, static margin from supplied tail/downwash assumptions | Implemented baseline; no trim, control authority, lateral or dynamic stability |
 | Flight envelope | Simplified aerodynamic/structural maneuver envelope | Implemented baseline; no gust or dynamic effects |
 | Structures | Half-wing Euler–Bernoulli cantilever, constant EI, elliptical limit load, shear/moment/stress/deflection/safety factor | Implemented benchmark model; no wing box, materials workflow, self-weight, torsion, buckling, or FEA |
-| Tests | 188 automated tests in 28 files, including M7.2 independently integrated matrices and topology checks plus existing vortex, airfoil, geometry, sizing, mission, and regression suites | Element and fixed-wake assembly are analytically verified; full-aircraft VLM and external validation remain incomplete |
+| Tests | 200 automated tests in 29 files, including M7.3 LU, force, moment, reconstruction and load-conservation checks plus existing vortex, airfoil, geometry, sizing, mission, and regression suites | Bounded numerical/analytical verification complete; full-aircraft VLM convergence and external validation remain incomplete |
 | Optimization, 6-DOF, flight controls | Conventional movable geometry only; no aerodynamic effectiveness, dynamics, or controller implementation | Planned beyond geometry |
 | Save/load, reports, geometry/data export, public release workflow | No implementation found | Planned |
 
 ## Verification performed at this checkpoint
 
 - `npm.cmd run typecheck`: **passed**.
-- `npm.cmd test`: **passed**, 188 tests across 28 files.
+- `npm.cmd test`: **passed**, 200 tests across 29 files.
 - `npm.cmd run build`: **passed**.
 - Vite reports the existing production chunk warning: approximately 1.270 MB minified / 349.04 kB gzip for the main JavaScript asset.
 
@@ -253,7 +263,7 @@ The codebase is a functional conceptual-design demonstrator with three prelimina
 |---:|---|---|
 | 1. Mission requirements and preliminary sizing | M4.2–M4.5 complete; broader phase partial | Analytical pipeline independently verified; no takeoff model, matched full-aircraft closure validation, sourced empty-mass correlation, or segment mission sizing |
 | 2. Advanced parametric geometry | M5.7 conventional aircraft and neutral analysis geometry complete | Independently benchmarked schema-v3 definitions, migrations, render lofts, references, controls, and analysis lattice exist; unconventional configurations, complex mechanisms, deflected lattice, persistence, and export remain later extensions |
-| 3. Airfoil analysis and VLM | M7.2 fixed-wake topology and influence assembly complete; phase partial | No circulation solve, aerodynamic loads, convergence assessment, or external VLM validation |
+| 3. Airfoil analysis and VLM | M7.3 circulation and preliminary inviscid loads complete; phase partial | Visualization, aerodynamic convergence assessment, external VLM validation, and viscous/profile coupling remain |
 | 4. Structures and materials | Partial precursor | Constant-EI beam only; no load transfer, wing box, materials, or advanced failure modes |
 | 5. Propulsion sizing | Partial precursor | Aggregate electric/fuel cruise sizing exists; no component maps, electrical details, derating, or operating-point coverage |
 | 6. Weight and CG | Partial | Fixed-mass closure and four lumped CG masses exist; no hierarchy, loading envelope, inertia, or consumable CG changes |
@@ -298,4 +308,4 @@ Added [AIRFOIL_BENCHMARKS.md](docs/AIRFOIL_BENCHMARKS.md), a reproducible NASA/N
 
 ## Current stop point
 
-M7.2 is complete and ready for owner review. Fixed-wake topology and the influence system are independently verified, but no circulation solve, aircraft force/moment model, trim, stall prediction, or control-effectiveness model is implemented. M7.3 may proceed only after approval. Provisional candidates remain isolated with no apply action; takeoff and full segment mission analysis remain unavailable, so mission feasibility remains indeterminate.
+M7.3 is complete and ready for owner review. Circulation and preliminary inviscid forces/moments are available as pure numerical results; the dedicated visualization workspace, published-case validation, convergence gate, trim, stall prediction and control-effectiveness model remain unimplemented. M7.4 may proceed only after approval. Provisional candidates remain isolated with no apply action; takeoff and full segment mission analysis remain unavailable, so mission feasibility remains indeterminate.
