@@ -185,6 +185,10 @@ Contingency rule: if VLM has not passed convergence and reference checks by the 
 5. Advanced MDO: Pareto fronts, surrogate/robust optimization, distributed jobs.
 6. Rich geometry/configurations, STEP/IGES workflow, backend compute service, collaboration, and accounts only when justified.
 
+## M7.6 checkpoint
+
+M7.6 is complete for the documented one-way sectional-polar/profile-drag scope. M8 should begin only after owner approval and should preserve the explicit lifting-surface-only, incomplete-data-safe result contract.
+
 ## Recommended next milestone
 
 Approve **Milestone M4: Traceable mission sizing and versioned design contract** (weeks 1–2). It should add no advanced solver yet. First freeze the versioned input/result contracts and validation ledger, then implement the mission constraint diagram and iterative mass/wing/power closure using the already-tested atmosphere, metrics, performance, and mass modules. This closes the largest workflow gap, creates inputs for every later discipline, and provides an end-to-end portfolio story before taking on VLM risk.

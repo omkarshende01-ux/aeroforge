@@ -236,6 +236,10 @@ The current suite contains 209 tests across 32 test files. Detailed M4.5 evidenc
 | Inputs/configuration | Values, units, axes, options, discretization |
 | Reference | Source, edition/version, URL/DOI where applicable, license |
 | Independent expected result | Value/curve and derivation method |
+## M7.6 sectional coupling evidence
+
+Manufactured analytical polar data are used only to verify numerical behavior: Reynolds/Mach operating conditions, exact constant and variable `q CD dS` strip sums, unique CL inversion, ambiguous-branch rejection, missing-data/partial-coverage handling, profile/induced bookkeeping and airfoil-library revision invalidation. These fixtures are explicitly synthetic and are not experimental aerodynamic validation. The default-aircraft inviscid regression remains `CL/CDi = 0.454621/0.00761401` at 128 panels and `0.465109/0.00836239` at 512 panels when coupling is disabled; the one-way layer does not mutate circulation.
+
 | Tolerance | Absolute/relative and rationale |
 | Actual result | Value/curve, residual, convergence |
 | Environment | Browser/OS/runtime/tool versions |

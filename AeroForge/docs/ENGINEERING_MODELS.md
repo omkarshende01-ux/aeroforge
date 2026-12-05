@@ -226,5 +226,9 @@ Independent verification is maintained in `docs/AIRFOIL_BENCHMARKS.md` and `src/
 - Weight: empirical or component-based estimates with applicability and source; distinguish mass/force; iterate mass closure.
 - Optimization: bounded design variables such as span, area, taper, power, spar sizing. Minimize fuel/energy or mass under range, stall, takeoff, stress, static margin and other justified constraints. Start with parameter sweeps; later constrained numerical algorithms and Pareto fronts. Never label an infeasible design as optimized.
 
+## M7.6 sectional profile-drag model
+
+The optional VLM post-processor uses the existing M6 polar and atmosphere contracts. It computes strip area, local chord, `q`, Reynolds and Mach, then inverts a compatible polar on a unique monotone attached-flow `CL` branch. Profile drag is integrated as `q * CD * strip area`; finite-wing induced drag remains the independent VLM result. Missing/unknown/incompatible data, mixed airfoils, unsupported ranges, non-monotone branches, sweep and crossflow are explicit unsupported states. No extrapolation, nonlinear viscous circulation iteration, stall, compressibility, fuselage or aircraft parasite drag is included. `CDp` and `CDi + CDp` are lifting-surface-only quantities.
+
 ## Limits
 These are preliminary model proposals, not a complete derivation or an airworthiness analysis. Document source, assumptions, valid regime, uncertainty and benchmarks before releasing a model. Do not silently implement arbitrary coefficients or build-critical dimensions. Advanced models may use AeroSandbox/SciPy rather than reinventing solvers.

@@ -105,6 +105,12 @@ Estimated workload is 49.5 focused days for P0 and 11.5 days for P1. A one-engin
 | One engineer exceeds capacity | P0 burn exceeds 80% by week 8 | Drop P1 and advanced solver polish; preserve validation and release work |
 | Public demo overstates fidelity | Result shown without validity/provenance | Block release via result-contract and report checks |
 
+## M7.6 follow-up backlog
+
+- Add independently sourced polar coverage only after source metadata, applicability and licensing are reviewed.
+- Add a separately justified induced-velocity/effective-angle method if owner approval requires it; do not alter the CL-inversion baseline silently.
+- Keep complete aircraft parasite drag and nonlinear viscous circulation outside M7.
+
 ## Approval gate
 
 The owner approved and completed the bounded Phase 4A mission-requirements/feasibility slice. Further implementation in this backlog remains gated by owner approval. Before propulsion sizing begins, select the MVP propulsion demonstration: electric, fuel-powered, or one primary path with the other retained as a schema-only extension.

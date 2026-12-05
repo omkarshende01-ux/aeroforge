@@ -25,7 +25,7 @@ export function executeVlmRequest(request: VlmWorkspaceRequest, send: (response:
       send({ id: request.id, type: 'stage', message: `Solving point ${index + 1} of ${request.alphaDeg.length}` });
       const velocity = freestreamVelocityAircraftAxes(request.speedMps, alphaDeg * Math.PI / 180, request.betaDeg * Math.PI / 180);
       if (!velocity) throw new Error('Invalid freestream direction.');
-      const result = analyzeVlm(mesh, request.design, { densityKgM3: request.densityKgM3, freestreamVelocityMps: velocity }, request.reference);
+      const result = analyzeVlm(mesh, request.design, { densityKgM3: request.densityKgM3, freestreamVelocityMps: velocity, altitudeM: request.altitudeM }, request.reference, request.sectionalPolar, request.airfoilLibrary);
       send({ id: request.id, type: 'point', index, alphaDeg, result, mesh });
     });
     send({ id: request.id, type: 'complete' });

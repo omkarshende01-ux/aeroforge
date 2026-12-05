@@ -141,6 +141,10 @@ Priority: **P0** is required for a releasable MVP, **P1** is desired if it does 
 - **Security/privacy:** local-first MVP, safe file parsing, dependency audit, CSP-compatible deployment, no uploaded design data or telemetry without explicit disclosure and consent.
 - **Performance budget:** initial compressed JavaScript target below 500 kB where practical; code-split Three.js and advanced solvers; document justified exceptions.
 
+## M7.6 requirements and restrictions
+
+Sectional profile drag is optional, traceable and incomplete-data-safe. It must preserve the inviscid circulation solution, use compatible M6 polar metadata and ISA/Sutherland conditions, distinguish geometric/inferred angles, reject extrapolation and ambiguous branches, and expose strip/surface/lifting-surface coverage. Combined drag is not total aircraft drag. Nonlinear viscous iteration, stall, compressibility, wake relaxation, fuselage/interference drag and structural coupling remain excluded.
+
 ## MVP exclusions
 
 The 12-week MVP excludes certification compliance, general-purpose CAD, arbitrary aircraft configurations, viscous/transonic CFD, nonlinear stall/departure, high-fidelity FEA, flutter/aeroelasticity, fatigue/life prediction, real-time pilot training, hardware-in-the-loop, production autopilots, collaboration/accounts, and claims of global optimization. These may be researched only after their dependencies and validation evidence exist.

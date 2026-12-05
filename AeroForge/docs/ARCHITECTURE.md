@@ -90,6 +90,10 @@ Engineering station boundaries and enabled control-surface span/hinge boundaries
 
 M5.7 independently verifies that schema-v3 station boundaries appear identically in the closed render loft and thin analysis lattice while retaining their intentionally separate surface definitions. The analysis contract is suitable input to a future neutral conventional horseshoe or vortex-ring solver: bound segments have a deterministic global increasing-span orientation, normals and frames are explicit, and trailing-edge panels are identified. Wake nodes/legs, neighbor and strip topology, circulation signs, solver frames, and force integration remain solver-owned contracts rather than geometry fields. Invalid selected parent geometry now short-circuits dependent control validation so mesh generation always returns structured diagnostics instead of throwing.
 
+## M7.6 integration boundary
+
+Sectional coupling lives in pure engineering modules and is invoked by the existing VLM worker after the inviscid solve. The React workspace selects whether to enable it and which registered polar datasets are eligible; Three.js only renders results. Versioned result data retain geometry/mesh/library revisions, polar provenance, coverage, warnings and unsupported reasons. CSV/JSON serialization consumes the same result contract, preventing UI-only values from becoming exported engineering data.
+
 ## Milestone 1 acceptance
 - Local app opens; parameter edits visibly update mathematically generated geometry.
 - Orbit/pan/zoom and standard orthographic views work.

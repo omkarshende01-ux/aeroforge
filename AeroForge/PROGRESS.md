@@ -326,6 +326,12 @@ Added a dedicated analysis workspace with multi-profile geometry overlays, upper
 
 Added [AIRFOIL_BENCHMARKS.md](docs/AIRFOIL_BENCHMARKS.md), a reproducible NASA/NACA 0012 reference fixture, and independent regression tests for NACA 0012/2412/4415 geometry, imported normalization, synthetic alpha/Re/Mach interpolation, ISA/Sutherland calculations, sampled performance analysis, gap-aware plots, and provenance-aware export. No production equation required correction. The published table's missing row-specific Mach is preserved and correctly rejected for Mach-qualified evaluation. M7 is contract-ready for geometry, local chord, sectional coefficients, validity bounds, and provenance, but no VLM coupling or aerodynamic prediction validation is claimed.
 
+## M7.6 checkpoint - 2026-12-05
+
+M7.6 adds optional one-way sectional polar coupling as post-processing around the validated inviscid VLM result. The CL-based inversion method requires a unique monotone attached-flow branch, compatible Reynolds/Mach metadata and a single airfoil assignment per strip. It rejects extrapolation, unknown Mach, incompatible datasets, negative polar drag, ambiguous branches, mixed-airfoil interpolation, excessive sweep and crossflow. Profile drag is integrated from `q C_D dS`, with separate force/moment vectors, surface totals, coverage diagnostics and combined lifting-surface `CD = CDi + CDp`; it is never reported as total aircraft drag. Disabling coupling preserves the M7.5 circulation and induced-drag path.
+
+The worker, sectional result contract, VLM workspace, plots and CSV/JSON exports carry geometry/mesh/library revisions, operating conditions, dataset provenance, unsupported reasons and stale-result protection. Manufactured analytical benchmarks cover exact constant/variable strip integration, polar inversion and branch rejection, unsupported coverage and library revision invalidation. No physical polar is bundled or represented as experimental evidence.
+
 ## Current stop point
 
 M7.3 is complete and ready for owner review. Circulation and preliminary inviscid forces/moments are available as pure numerical results; the dedicated visualization workspace, published-case validation, convergence gate, trim, stall prediction and control-effectiveness model remain unimplemented. M7.4 may proceed only after approval. Provisional candidates remain isolated with no apply action; takeoff and full segment mission analysis remain unavailable, so mission feasibility remains indeterminate.

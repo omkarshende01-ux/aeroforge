@@ -24,6 +24,18 @@ export type PolarEvaluationResult = {
   assumptions: string[];
   libraryRevision: number;
 };
+export type PolarInversionResult = {
+  status: 'supported' | 'unsupported' | 'invalid';
+  angleOfAttackDeg?: number;
+  liftCoefficient?: number;
+  dragCoefficient?: number;
+  pitchingMomentCoefficient?: number;
+  datasetIds: string[];
+  provenance: DataProvenance[];
+  alphaBounds?: [number, number];
+  warnings: ImportMessage[];
+  reason?: string;
+};
 
 export type OperatingConditions = {
   altitudeM: number; trueAirspeedMs: number; localChordM: number; temperatureK: number; pressurePa: number; densityKgM3: number;
@@ -95,6 +107,47 @@ export function evaluateAirfoilPolar(library: AirfoilLibrary, query: PolarEvalua
   const provenance = group.filter((dataset) => supportingDatasetIds.includes(dataset.id)).map((dataset) => dataset.provenance); const bounds = { alpha: cl.alphaBounds ?? cd.alphaBounds ?? cm.alphaBounds, reynolds: cl.reynoldsBounds ?? cd.reynoldsBounds ?? cm.reynoldsBounds, mach: cl.machBounds ?? cd.machBounds ?? cm.machBounds };
   const result: PolarEvaluationResult = { requested: query, status, liftCoefficient: cl.value, dragCoefficient: cd.value, pitchingMomentCoefficient: cm.value, liftToDragRatio: cl.value !== undefined && cd.value !== undefined && cd.value > 0 ? cl.value / cd.value : undefined, CL: cl.value, CD: cd.value, CM: cm.value, coefficients, supportingDatasetIds, interpolationMethods: methods, interpolationBounds: bounds, provenance, warnings, assumptions, libraryRevision: library.revision };
   return result;
+}
+
+/**
+ * Invert CL on the sampled attached-flow branch without extrapolation. The
+ * branch must be strictly monotone; a non-monotone or flat branch is rejected
+ * because the same sectional CL could otherwise map to multiple angles.
+ */
+export function invertAirfoilPolar(library: AirfoilLibrary, query: Omit<PolarEvaluationQuery, 'angleOfAttackDeg'> & { liftCoefficient: number; datasetIds?: string[] }): PolarInversionResult {
+  const warnings: ImportMessage[] = [];
+  if (!finite(query.liftCoefficient) || !finite(query.reynoldsNumber) || query.reynoldsNumber <= 0 || !finite(query.machNumber) || query.machNumber < 0) {
+    return { status: 'invalid', datasetIds: [], provenance: [], warnings: [message('invalid-inversion-query', 'Sectional CL, Reynolds number and Mach number must be finite; Reynolds must be positive and Mach nonnegative.')], reason: 'invalid inversion query' };
+  }
+  const allowed = query.datasetIds ? new Set(query.datasetIds) : undefined;
+  const candidates = library.polarDatasets.filter((dataset) => dataset.airfoilId === query.airfoilId && (!allowed || allowed.has(dataset.id)) && dataset.reynoldsNumber !== undefined && dataset.machNumber !== undefined);
+  if (!candidates.length) return { status: 'unsupported', datasetIds: [], provenance: [], warnings: [message('no-compatible-dataset', `No complete operating-condition polar data is available for ${query.airfoilId}.`)], reason: 'no compatible dataset' };
+  const scopedLibrary = allowed ? { ...library, polarDatasets: candidates } : library;
+  const alphaCandidates = [...new Set(candidates.flatMap((dataset) => dataset.points.map((point) => point.angleOfAttackDeg)).filter(finite))].sort((a, b) => a - b);
+  const samples: { alpha: number; cl: number; cd: number; cm?: number; ids: string[]; provenance: DataProvenance[] }[] = [];
+  for (const alpha of alphaCandidates) {
+    const evaluation = evaluateAirfoilPolar(scopedLibrary, { airfoilId: query.airfoilId, angleOfAttackDeg: alpha, reynoldsNumber: query.reynoldsNumber, machNumber: query.machNumber });
+    if (evaluation.liftCoefficient === undefined || evaluation.dragCoefficient === undefined || evaluation.status === 'unsupported' || evaluation.status === 'invalid') continue;
+    if (evaluation.dragCoefficient < 0) { warnings.push(message('negative-drag', `Polar evaluation at alpha ${alpha} deg returned a negative profile drag coefficient.`)); continue; }
+    samples.push({ alpha, cl: evaluation.liftCoefficient, cd: evaluation.dragCoefficient, cm: evaluation.pitchingMomentCoefficient, ids: evaluation.supportingDatasetIds, provenance: evaluation.provenance });
+  }
+  if (samples.length < 2) return { status: 'unsupported', datasetIds: [], provenance: [], warnings: [...warnings, message('insufficient-inversion-support', 'At least two compatible polar samples are required for a CL inversion.')], reason: 'insufficient compatible polar samples' };
+  const direction = Math.sign(samples.at(-1)!.cl - samples[0].cl);
+  if (direction === 0 || samples.some((sample, index) => index > 0 && Math.sign(sample.cl - samples[index - 1].cl) !== direction)) {
+    return { status: 'unsupported', datasetIds: [], provenance: [], warnings: [...warnings, message('ambiguous-polar-branch', 'The compatible polar CL branch is flat or non-monotonic; unique inversion is rejected.')], reason: 'ambiguous or non-monotonic polar branch' };
+  }
+  const first = samples[0]; const last = samples.at(-1)!;
+  if ((query.liftCoefficient - first.cl) * direction < 0 || (query.liftCoefficient - last.cl) * direction > 0) return { status: 'unsupported', datasetIds: [], provenance: [], warnings: [...warnings, message('cl-out-of-range', `Sectional CL ${query.liftCoefficient} is outside the supported polar branch.`)], reason: 'sectional CL outside supported polar branch' };
+  const upperIndex = samples.findIndex((sample) => (direction > 0 ? sample.cl >= query.liftCoefficient : sample.cl <= query.liftCoefficient));
+  const upper = samples[Math.max(0, upperIndex)]; const lower = upperIndex > 0 ? samples[upperIndex - 1] : upper;
+  const fraction = Math.abs(upper.cl - lower.cl) <= 1e-12 ? 0 : (query.liftCoefficient - lower.cl) / (upper.cl - lower.cl);
+  const ids = [...new Set([...lower.ids, ...upper.ids])];
+  return {
+    status: 'supported', angleOfAttackDeg: lerp(lower.alpha, upper.alpha, fraction), liftCoefficient: query.liftCoefficient,
+    dragCoefficient: lerp(lower.cd, upper.cd, fraction), pitchingMomentCoefficient: lower.cm !== undefined && upper.cm !== undefined ? lerp(lower.cm, upper.cm, fraction) : undefined,
+    datasetIds: ids, provenance: [...lower.provenance, ...upper.provenance].filter((item, index, all) => all.findIndex((candidate) => JSON.stringify(candidate) === JSON.stringify(item)) === index),
+    alphaBounds: [lower.alpha, upper.alpha], warnings,
+  };
 }
 
 export function dynamicViscosityAir(temperatureK: number): number {

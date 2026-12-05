@@ -9,10 +9,15 @@ export type VlmWorkspaceRequest = {
   airfoilLibrary: AirfoilLibrary;
   configuration: AnalysisMeshConfiguration;
   densityKgM3: number;
+  altitudeM?: number;
   speedMps: number;
   betaDeg: number;
   alphaDeg: number[];
   reference: VlmReference;
+  sectionalPolar?: {
+    enabled: boolean;
+    datasetIds?: string[];
+  };
 };
 export type VlmWorkspaceResponse =
   | { id: number; type: 'stage'; message: string }

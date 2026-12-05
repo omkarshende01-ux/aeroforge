@@ -247,6 +247,14 @@ Additional automated checks cover circulation linearity, negative circulation, e
 
 - Biot-Savart analytical straight-filament integration and horseshoe superposition follow standard low-speed potential-flow/VLM formulation; see J. Katz and A. Plotkin, *Low-Speed Aerodynamics*, 2nd edition, Cambridge University Press, 2001.
 - Geometry axes, panel orientation, and bound-segment ordering are the independently verified M5.7 contracts in `GEOMETRY_BENCHMARKS.md`.
+# M7.6 one-way sectional polar coupling
+
+M7.6 is an optional post-processing layer. The VLM circulation, near-field Kutta-Joukowski forces and `CDi` are solved exactly as in M7.5. Each strip derives mesh area, local chord, span location, airfoil assignment, geometric twist/incidence, local sectional `CL`, ISA/Sutherland Reynolds number, Mach number and dynamic pressure. Sectional `CL` is inverted on a unique monotone attached-flow polar branch; the returned angle is an **inferred polar angle**, not the aircraft geometric angle or an induced effective angle. No induced velocity is added to the polar query, so induced drag is not double-counted.
+
+Profile drag is `dD_p = q C_D dS`, with the polar drag vector applied opposite the freestream projected into the local section plane. Strip contributions are summed into wing, horizontal-tail, vertical-tail and lifting-surface totals. `CDp` and `CD = CDi + CDp` are lifting-surface quantities, never total-aircraft drag. Imported 2-D pitching moments are not integrated.
+
+Only complete Reynolds/Mach metadata and compatible source/convention groups are eligible. Unknown Mach is not Mach zero. There is no extrapolation, synthetic fill, nonlinear viscous iteration, stall model, compressibility correction, wake relaxation or body drag. Mixed-airfoil stations, excessive sweep and crossflow are reported unsupported. Partial coverage is visible and unsupported strips do not contribute fabricated zero drag. Results and exports bind design, mesh and airfoil-library revisions, operating conditions, dataset IDs, provenance and warnings.
+
 # M7.4 interactive analysis workspace
 
 M7.5 refinement, planar wake checks, AVL comparisons, TM 1126 normal-force screening and Jones lift, moment and slope screening are recorded in [VLM_BENCHMARKS.md](VLM_BENCHMARKS.md). Separate AR 2/3 and AR 5 refinements pass the predeclared CL/CDi criterion with a limited final span increment; Jones moment sign is physically corroborated, while digitization uncertainty and chordwise moment sensitivity remain. These checks do not change the M7.3 production force model or establish a general aerodynamic operating envelope.

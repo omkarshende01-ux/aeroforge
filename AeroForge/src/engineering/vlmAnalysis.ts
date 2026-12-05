@@ -6,6 +6,9 @@ import { assembleInfluenceSystem, latticeEdgeStrengths } from './vortexLattice';
 import { finiteVortexSegmentInducedVelocity, semiInfiniteVortexFilamentInducedVelocity } from './vortexElements';
 import { solveLinearSystem } from './linearSystem';
 import { addVector3, crossVector3, dotVector3, isFiniteVector3, magnitudeVector3, normalizeVector3, scaleVector3, subtractVector3 } from './vector3';
+import type { SectionalPolarCouplingOptions } from './sectionalPolarCoupling';
+import { integrateSectionalProfileDrag } from './sectionalPolarCoupling';
+import type { AirfoilLibrary } from '../domain/airfoilData';
 
 const ZERO: VortexVector3 = [0, 0, 0];
 const limitations = [
@@ -42,11 +45,12 @@ export function isNonphysicalInducedDrag(inducedDragN: number, dynamicPressureAr
   return inducedDragN < -1e-10 * Math.max(dynamicPressureAreaN, 1);
 }
 
-export function isVlmResultStale(result: VlmResult, design: AircraftDesign, mesh?: AerodynamicMesh): boolean {
+export function isVlmResultStale(result: VlmResult, design: AircraftDesign, mesh?: AerodynamicMesh, library?: AirfoilLibrary): boolean {
   if (result.designSchemaVersion !== design.schemaVersion || result.designRevision !== design.revision) return true;
   if (!mesh) return false;
   const a = mesh.configuration; const b = result.meshConfiguration;
-  return mesh.modelVersion !== result.meshModelVersion || mesh.designSchemaVersion !== result.designSchemaVersion
+  const profileStale = Boolean(result.profileDrag && library && result.profileDrag.airfoilLibraryRevision !== library.revision);
+  return profileStale || mesh.modelVersion !== result.meshModelVersion || mesh.designSchemaVersion !== result.designSchemaVersion
     || mesh.designRevision !== result.designRevision || !mesh.validation.valid
     || a.modelVersion !== b.modelVersion || a.chordwisePanels !== b.chordwisePanels
     || a.spanwisePanelsPerSection !== b.spanwisePanelsPerSection || a.chordwiseSpacing !== b.chordwiseSpacing
@@ -56,7 +60,7 @@ export function isVlmResultStale(result: VlmResult, design: AircraftDesign, mesh
     || mesh.panels.some((panel) => !result.panelIds.includes(panel.id));
 }
 
-export function analyzeVlm(mesh: AerodynamicMesh, design: AircraftDesign, conditions: VlmOperatingConditions, reference: VlmReference): VlmResult {
+export function analyzeVlm(mesh: AerodynamicMesh, design: AircraftDesign, conditions: VlmOperatingConditions, reference: VlmReference, sectionalPolar?: SectionalPolarCouplingOptions, airfoilLibrary?: AirfoilLibrary): VlmResult {
   const started = performance.now(); const timingMs = { assembly: 0, factorization: 0, solution: 0, forceRecovery: 0, total: 0 };
   const result: VlmResult = { modelVersion: VLM_ANALYSIS_MODEL_VERSION, formulation: 'fixed-x-ring-near-field-kutta-joukowski', status: 'invalid', designSchemaVersion: 3, designRevision: mesh.designRevision, meshModelVersion: 1, meshConfiguration: structuredClone(mesh.configuration), conditions: structuredClone(conditions), reference: structuredClone(reference), panelIds: [], timingMs, warnings: [], limitations: [...limitations] };
   const finish = (status: VlmResult['status'], message?: string): VlmResult => { result.status = status; if (message) result.warnings.push(message); timingMs.total = performance.now() - started; return result; };
@@ -134,6 +138,14 @@ export function analyzeVlm(mesh: AerodynamicMesh, design: AircraftDesign, condit
   const coefficients = { CL: total.liftN / qS, CDi: total.inducedDragN / qS, CY: total.sideForceN / qS, Cl: total.momentNm[0] / (qS * reference.spanM), Cm: total.momentNm[1] / (qS * reference.meanChordM), Cn: total.momentNm[2] / (qS * reference.spanM) };
   if (!Object.values(coefficients).every(Number.isFinite)) return finish('failed', 'Aerodynamic coefficient calculation overflowed.');
   result.strips = strips; result.components = components; result.total = total; result.coefficients = coefficients;
+  if (sectionalPolar?.enabled) {
+    const profileDrag = integrateSectionalProfileDrag(mesh, design, airfoilLibrary ?? { modelVersion: 1, revision: 0, geometries: [], polarDatasets: [] }, result, sectionalPolar);
+    result.profileDrag = profileDrag;
+    result.coefficients = { ...coefficients, CDp: profileDrag.profileDragCoefficient, CD: coefficients.CDi + profileDrag.profileDragCoefficient };
+    if (profileDrag.coverage !== 'complete') result.warnings.push(`Sectional profile-drag coverage is ${profileDrag.coverage}; unsupported strips contribute no fabricated zero drag.`);
+    result.warnings.push(...profileDrag.warnings);
+    result.limitations.push(...profileDrag.limitations);
+  }
   timingMs.forceRecovery = performance.now() - recoveryStart;
   if (isNonphysicalInducedDrag(total.inducedDragN, qS)) result.warnings.push(`Nonphysical negative net near-field induced drag (${total.inducedDragN} N); no clamping was applied.`);
   return finish(result.warnings.length || solved.status === 'warning' ? 'warning' : 'success');
