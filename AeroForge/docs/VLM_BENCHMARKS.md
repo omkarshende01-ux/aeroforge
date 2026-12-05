@@ -1,5 +1,23 @@
 # M7.5 aerodynamic validation ledger — in progress
 
+## Additional AVL and parameter studies
+
+The official AVL 3.52 executable identified below was actually executed for five wing-only geometries at three joint chord/span resolutions (2×8, 4×16, 8×32): unswept rectangular AR 2, 5, 8 and 12, plus AR 5 with taper 0.5 and straight leading edge. All use a flat NACA 0012 mean surface, alpha 0.05 rad, beta 0, Mach 0, zero incidence/twist and a common `(0.5,0,0) m` moment point. Reference area, span and MAC are matched per geometry. The independently executed AVL input and raw output for each case, including strip output, and AeroForge comparisons are in [avl_matrix](validation/avl_matrix/); run `npx vite-node scripts/m7_5AvlMatrix.ts` after installing the official executable at the documented temporary location. Raw AVL output is rounded, so agreement within its printed precision is a comparison-resolution observation, not an independently specified universal accuracy tolerance. Both discretizations are refined simultaneously and their closely related potential-flow assumptions limit independence.
+
+| Case, 256 panels | AeroForge CL | AVL CL | AeroForge CDi | AVL CDind | AeroForge planar wake CDi | AVL CDff | AeroForge Cm | AVL Cm |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| AR 2 | 0.12667850 | 0.12668 | 0.00248009 | 0.0024801 | 0.00248319 | 0.0024832 | 0.00495154 | 0.00495 |
+| AR 5 | 0.20159277 | 0.20159 | 0.00253678 | 0.0025368 | 0.00253996 | 0.0025400 | 0.00267162 | 0.00267 |
+| AR 8 | 0.23340923 | 0.23341 | 0.00216244 | 0.0021624 | 0.00216514 | 0.0021651 | 0.00176139 | 0.00176 |
+| AR 12 | 0.25524072 | 0.25524 | 0.00176739 | 0.0017674 | 0.00176960 | 0.0017696 | 0.00118252 | 0.00118 |
+| AR 5 taper 0.5 | 0.20606004 | 0.20606 | 0.00263040 | 0.0026304 | 0.00262895 | 0.0026289 | 0.01689927 | 0.01690 |
+
+All 15 tested CL, near CDi, far CDi and Cm pairs agree within the printed resolution, a **limited code-to-code pass**, not experimental validation. It does not establish convergence: for example AR 2 CL changes 0.135245 → 0.129670 → 0.126679 as the joint mesh is refined. The conventional wing-and-tail case, lift-curve slopes, multiple angles, and a quantified strip-by-strip AVL comparison remain open.
+
+The compact one-variable study `npx vite-node scripts/m7_5Studies.ts` writes [numerical results](validation/m7_5_studies.json) and a [CL plot](validation/m7_5_studies.svg). Wing-only cases hold projected span 10 m and area 20 m² fixed at alpha 4°; taper changes root and tip chords and hence MAC, sweep is leading-edge sweep, dihedral uses projected span, and twist changes tip incidence. Each uses 32 panels, so these trends are not converged. Taper CL varies nonmonotonically (0.29741, 0.29983, 0.30017, 0.29486 for 1, 0.75, 0.5, 0.25); 0→30° sweep lowers CL 0.29741→0.27462; 0→10° dihedral lowers it 0.29741→0.29562; 0→−4° tip twist lowers it 0.29741→0.15848. Default-aircraft tail incidence −2/0/+2° gives CL 0.41887/0.45462/0.49033 and Cm −0.76172/−0.92981/−1.09772 about the origin. At beta ±4°, CY is ∓0.02209 and Cn is ∓0.01317; individual component loads and strips are retained in JSON. These are sign/trend observations, not validation of physical accuracy.
+
+The NASA NACA 1091, TM 1107 and TM 1126 original PDFs were downloaded to a temporary directory after the web reader failed to open them, but their figures and test conditions have not been inspected or independently checked. No experimental figures were digitized or verified; no experimental comparison is claimed. Resolve this gate by inspecting the original reports, checking geometry, Reynolds/Mach and coefficient axes directly, independently digitizing neutral-control attached-flow lift/moment figures with uncertainty, then running matched geometries and documenting discrepancies. M7.5 remains incomplete and the operating envelope is not established.
+
 ## Follow-up: extended span refinement and first AVL execution
 
 The earlier 64-strip 1.03% result remains recorded below and was not rounded into a pass. The same AR 5 geometry, uniform spacing, 4 chordwise panels and operating conditions were extended to the two additional mesh-contract-supported levels. Percent changes below divide by the preceding value:

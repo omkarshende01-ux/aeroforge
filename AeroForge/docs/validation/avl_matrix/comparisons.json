@@ -1,0 +1,2910 @@
+{
+  "avlVersion": "3.52",
+  "avlSHA256": "443520d255408491222a8df9060bd000f78da95a68845a2f6efdbc67e203f07a",
+  "cases": [
+    {
+      "name": "ar2",
+      "aspectRatio": 2,
+      "taper": 1,
+      "chordwise": 2,
+      "fullSpan": 8,
+      "panels": 16,
+      "geometry": {
+        "modelVersion": 2,
+        "symmetry": "symmetric",
+        "verticalPositionM": 0,
+        "stations": [
+          {
+            "id": "root",
+            "spanPositionM": 0,
+            "chordM": 2,
+            "leadingEdgeXM": 0,
+            "geometricTwistDeg": 0,
+            "airfoilId": "NACA 0012"
+          },
+          {
+            "id": "tip",
+            "spanPositionM": 2,
+            "chordM": 2,
+            "leadingEdgeXM": 0,
+            "geometricTwistDeg": 0,
+            "airfoilId": "NACA 0012"
+          }
+        ],
+        "sections": [
+          {
+            "id": "section",
+            "fromStationId": "root",
+            "toStationId": "tip",
+            "dihedralDeg": 0
+          }
+        ]
+      },
+      "reference": {
+        "areaM2": 8,
+        "spanM": 4,
+        "meanChordM": 2,
+        "momentPointM": [
+          0.5,
+          0,
+          0
+        ]
+      },
+      "configuration": {
+        "modelVersion": 1,
+        "surfaceIds": [
+          "wing"
+        ],
+        "chordwisePanels": 2,
+        "spanwisePanelsPerSection": 4,
+        "chordwiseSpacing": "uniform",
+        "spanwiseSpacing": "uniform",
+        "maximumPanelAspectRatio": 30
+      },
+      "alphaRad": 0.05,
+      "aeroforge": {
+        "CL": 0.1352447688034449,
+        "CDi": 0.0025911955098163104,
+        "CY": 0,
+        "Cl": -8.056040087982997e-19,
+        "Cm": 0.003656603268936587,
+        "Cn": -3.021015032993624e-19
+      },
+      "aeroforgeStrips": [
+        {
+          "start": -2,
+          "end": -1.5,
+          "gamma": 2.9152820743390064,
+          "liftPerSpan": 107.02124671473787
+        },
+        {
+          "start": -1.5,
+          "end": -1,
+          "gamma": 3.997687461999748,
+          "liftPerSpan": 146.77087931870057
+        },
+        {
+          "start": -1,
+          "end": -0.5,
+          "gamma": 4.5460953955230305,
+          "liftPerSpan": 166.91461601586317
+        },
+        {
+          "start": -0.5,
+          "end": 0,
+          "gamma": 4.785867466557144,
+          "liftPerSpan": 175.72268837389026
+        },
+        {
+          "start": 0,
+          "end": 0.5,
+          "gamma": 4.785867466557143,
+          "liftPerSpan": 175.7226883738902
+        },
+        {
+          "start": 0.5,
+          "end": 1,
+          "gamma": 4.5460953955230305,
+          "liftPerSpan": 166.91461601586317
+        },
+        {
+          "start": 1,
+          "end": 1.5,
+          "gamma": 3.9976874619997482,
+          "liftPerSpan": 146.7708793187006
+        },
+        {
+          "start": 1.5,
+          "end": 2,
+          "gamma": 2.915282074339006,
+          "liftPerSpan": 107.02124671473786
+        }
+      ],
+      "aeroforgeFarCDi": 0.002594437881589732,
+      "avl": {
+        "CL": 0.13524,
+        "CDi": 0.0025912,
+        "CDff": 0.0025944,
+        "Cm": 0.00366
+      },
+      "raw": "docs/validation/avl_matrix/ar2_c2_s8.txt",
+      "input": "docs/validation/avl_matrix/ar2_c2_s8.avl",
+      "warnings": []
+    },
+    {
+      "name": "ar2",
+      "aspectRatio": 2,
+      "taper": 1,
+      "chordwise": 4,
+      "fullSpan": 16,
+      "panels": 64,
+      "geometry": {
+        "modelVersion": 2,
+        "symmetry": "symmetric",
+        "verticalPositionM": 0,
+        "stations": [
+          {
+            "id": "root",
+            "spanPositionM": 0,
+            "chordM": 2,
+            "leadingEdgeXM": 0,
+            "geometricTwistDeg": 0,
+            "airfoilId": "NACA 0012"
+          },
+          {
+            "id": "tip",
+            "spanPositionM": 2,
+            "chordM": 2,
+            "leadingEdgeXM": 0,
+            "geometricTwistDeg": 0,
+            "airfoilId": "NACA 0012"
+          }
+        ],
+        "sections": [
+          {
+            "id": "section",
+            "fromStationId": "root",
+            "toStationId": "tip",
+            "dihedralDeg": 0
+          }
+        ]
+      },
+      "reference": {
+        "areaM2": 8,
+        "spanM": 4,
+        "meanChordM": 2,
+        "momentPointM": [
+          0.5,
+          0,
+          0
+        ]
+      },
+      "configuration": {
+        "modelVersion": 1,
+        "surfaceIds": [
+          "wing"
+        ],
+        "chordwisePanels": 4,
+        "spanwisePanelsPerSection": 8,
+        "chordwiseSpacing": "uniform",
+        "spanwiseSpacing": "uniform",
+        "maximumPanelAspectRatio": 30
+      },
+      "alphaRad": 0.05,
+      "aeroforge": {
+        "CL": 0.12967049389962815,
+        "CDi": 0.0025221978788843914,
+        "CY": 0,
+        "Cl": -1.2084060131974496e-18,
+        "Cm": 0.004688686764474989,
+        "Cn": 2.0140100219957492e-19
+      },
+      "aeroforgeStrips": [
+        {
+          "start": -2,
+          "end": -1.75,
+          "gamma": 2.1242953252410137,
+          "liftPerSpan": 77.97559662077362
+        },
+        {
+          "start": -1.75,
+          "end": -1.5,
+          "gamma": 3.0471584355230017,
+          "liftPerSpan": 111.86150805677127
+        },
+        {
+          "start": -1.5,
+          "end": -1.25,
+          "gamma": 3.6388760908287283,
+          "liftPerSpan": 133.59227319635085
+        },
+        {
+          "start": -1.25,
+          "end": -1,
+          "gamma": 4.0512458435032865,
+          "liftPerSpan": 148.73807226881772
+        },
+        {
+          "start": -1,
+          "end": -0.75,
+          "gamma": 4.3431123748788245,
+          "liftPerSpan": 159.45869686725771
+        },
+        {
+          "start": -0.75,
+          "end": -0.5,
+          "gamma": 4.544074904752261,
+          "liftPerSpan": 166.84067715752383
+        },
+        {
+          "start": -0.5,
+          "end": -0.25,
+          "gamma": 4.6706138015684555,
+          "liftPerSpan": 171.48900958852877
+        },
+        {
+          "start": -0.25,
+          "end": 0,
+          "gamma": 4.7318333813881015,
+          "liftPerSpan": 173.7379224386963
+        },
+        {
+          "start": 0,
+          "end": 0.25,
+          "gamma": 4.7318333813881,
+          "liftPerSpan": 173.73792243869624
+        },
+        {
+          "start": 0.25,
+          "end": 0.5,
+          "gamma": 4.670613801568459,
+          "liftPerSpan": 171.4890095885289
+        },
+        {
+          "start": 0.5,
+          "end": 0.75,
+          "gamma": 4.544074904752261,
+          "liftPerSpan": 166.84067715752383
+        },
+        {
+          "start": 0.75,
+          "end": 1,
+          "gamma": 4.343112374878825,
+          "liftPerSpan": 159.45869686725771
+        },
+        {
+          "start": 1,
+          "end": 1.25,
+          "gamma": 4.051245843503287,
+          "liftPerSpan": 148.73807226881777
+        },
+        {
+          "start": 1.25,
+          "end": 1.5,
+          "gamma": 3.6388760908287265,
+          "liftPerSpan": 133.5922731963508
+        },
+        {
+          "start": 1.5,
+          "end": 1.75,
+          "gamma": 3.0471584355230013,
+          "liftPerSpan": 111.86150805677124
+        },
+        {
+          "start": 1.75,
+          "end": 2,
+          "gamma": 2.1242953252410133,
+          "liftPerSpan": 77.9755966207736
+        }
+      ],
+      "aeroforgeFarCDi": 0.002525353913687054,
+      "avl": {
+        "CL": 0.12967,
+        "CDi": 0.0025222,
+        "CDff": 0.0025254,
+        "Cm": 0.00469
+      },
+      "raw": "docs/validation/avl_matrix/ar2_c4_s16.txt",
+      "input": "docs/validation/avl_matrix/ar2_c4_s16.avl",
+      "warnings": []
+    },
+    {
+      "name": "ar2",
+      "aspectRatio": 2,
+      "taper": 1,
+      "chordwise": 8,
+      "fullSpan": 32,
+      "panels": 256,
+      "geometry": {
+        "modelVersion": 2,
+        "symmetry": "symmetric",
+        "verticalPositionM": 0,
+        "stations": [
+          {
+            "id": "root",
+            "spanPositionM": 0,
+            "chordM": 2,
+            "leadingEdgeXM": 0,
+            "geometricTwistDeg": 0,
+            "airfoilId": "NACA 0012"
+          },
+          {
+            "id": "tip",
+            "spanPositionM": 2,
+            "chordM": 2,
+            "leadingEdgeXM": 0,
+            "geometricTwistDeg": 0,
+            "airfoilId": "NACA 0012"
+          }
+        ],
+        "sections": [
+          {
+            "id": "section",
+            "fromStationId": "root",
+            "toStationId": "tip",
+            "dihedralDeg": 0
+          }
+        ]
+      },
+      "reference": {
+        "areaM2": 8,
+        "spanM": 4,
+        "meanChordM": 2,
+        "momentPointM": [
+          0.5,
+          0,
+          0
+        ]
+      },
+      "configuration": {
+        "modelVersion": 1,
+        "surfaceIds": [
+          "wing"
+        ],
+        "chordwisePanels": 8,
+        "spanwisePanelsPerSection": 16,
+        "chordwiseSpacing": "uniform",
+        "spanwiseSpacing": "uniform",
+        "maximumPanelAspectRatio": 30
+      },
+      "alphaRad": 0.05,
+      "aeroforge": {
+        "CL": 0.12667850328949853,
+        "CDi": 0.002480087620044461,
+        "CY": -2.0140100219957492e-19,
+        "Cl": -1.8126090197961744e-17,
+        "Cm": 0.004951542613805698,
+        "Cn": -1.510507516496812e-19
+      },
+      "aeroforgeStrips": [
+        {
+          "start": -2,
+          "end": -1.875,
+          "gamma": 1.5239613468490791,
+          "liftPerSpan": 55.933743106433404
+        },
+        {
+          "start": -1.875,
+          "end": -1.75,
+          "gamma": 2.235228923109969,
+          "liftPerSpan": 82.04700295390246
+        },
+        {
+          "start": -1.75,
+          "end": -1.625,
+          "gamma": 2.731564241808604,
+          "liftPerSpan": 100.27218474287615
+        },
+        {
+          "start": -1.625,
+          "end": -1.5,
+          "gamma": 3.1149486839159795,
+          "liftPerSpan": 114.3510886827863
+        },
+        {
+          "start": -1.5,
+          "end": -1.375,
+          "gamma": 3.424490778560818,
+          "liftPerSpan": 125.7189840762581
+        },
+        {
+          "start": -1.375,
+          "end": -1.25,
+          "gamma": 3.6801626785341224,
+          "liftPerSpan": 135.10895068585677
+        },
+        {
+          "start": -1.25,
+          "end": -1.125,
+          "gamma": 3.893835526508027,
+          "liftPerSpan": 142.9567515730305
+        },
+        {
+          "start": -1.125,
+          "end": -1,
+          "gamma": 4.073253446816539,
+          "liftPerSpan": 149.546666093283
+        },
+        {
+          "start": -1,
+          "end": -0.875,
+          "gamma": 4.223785086655242,
+          "liftPerSpan": 155.07577562572646
+        },
+        {
+          "start": -0.875,
+          "end": -0.75,
+          "gamma": 4.349304946374974,
+          "liftPerSpan": 159.68631330714467
+        },
+        {
+          "start": -0.75,
+          "end": -0.625,
+          "gamma": 4.452680343840369,
+          "liftPerSpan": 163.48353920773107
+        },
+        {
+          "start": -0.625,
+          "end": -0.5,
+          "gamma": 4.536059545285782,
+          "liftPerSpan": 166.54631714655758
+        },
+        {
+          "start": -0.5,
+          "end": -0.375,
+          "gamma": 4.601050932679695,
+          "liftPerSpan": 168.93369173984055
+        },
+        {
+          "start": -0.375,
+          "end": -0.25,
+          "gamma": 4.648838128890865,
+          "liftPerSpan": 170.68911456507567
+        },
+        {
+          "start": -0.25,
+          "end": -0.125,
+          "gamma": 4.680254988614639,
+          "liftPerSpan": 171.84319703851557
+        },
+        {
+          "start": -0.125,
+          "end": 0,
+          "gamma": 4.695833734800067,
+          "liftPerSpan": 172.4154774817368
+        },
+        {
+          "start": 0,
+          "end": 0.125,
+          "gamma": 4.695833734800066,
+          "liftPerSpan": 172.41547748173676
+        },
+        {
+          "start": 0.125,
+          "end": 0.25,
+          "gamma": 4.680254988614642,
+          "liftPerSpan": 171.84319703851574
+        },
+        {
+          "start": 0.25,
+          "end": 0.375,
+          "gamma": 4.648838128890864,
+          "liftPerSpan": 170.68911456507564
+        },
+        {
+          "start": 0.375,
+          "end": 0.5,
+          "gamma": 4.601050932679694,
+          "liftPerSpan": 168.9336917398405
+        },
+        {
+          "start": 0.5,
+          "end": 0.625,
+          "gamma": 4.536059545285789,
+          "liftPerSpan": 166.54631714655784
+        },
+        {
+          "start": 0.625,
+          "end": 0.75,
+          "gamma": 4.45268034384037,
+          "liftPerSpan": 163.48353920773107
+        },
+        {
+          "start": 0.75,
+          "end": 0.875,
+          "gamma": 4.349304946374967,
+          "liftPerSpan": 159.6863133071444
+        },
+        {
+          "start": 0.875,
+          "end": 1,
+          "gamma": 4.22378508665523,
+          "liftPerSpan": 155.075775625726
+        },
+        {
+          "start": 1,
+          "end": 1.125,
+          "gamma": 4.07325344681653,
+          "liftPerSpan": 149.54666609328265
+        },
+        {
+          "start": 1.125,
+          "end": 1.25,
+          "gamma": 3.8938355265080267,
+          "liftPerSpan": 142.95675157303046
+        },
+        {
+          "start": 1.25,
+          "end": 1.375,
+          "gamma": 3.6801626785341144,
+          "liftPerSpan": 135.10895068585646
+        },
+        {
+          "start": 1.375,
+          "end": 1.5,
+          "gamma": 3.424490778560812,
+          "liftPerSpan": 125.7189840762579
+        },
+        {
+          "start": 1.5,
+          "end": 1.625,
+          "gamma": 3.114948683915972,
+          "liftPerSpan": 114.35108868278604
+        },
+        {
+          "start": 1.625,
+          "end": 1.75,
+          "gamma": 2.7315642418085995,
+          "liftPerSpan": 100.27218474287596
+        },
+        {
+          "start": 1.75,
+          "end": 1.875,
+          "gamma": 2.235228923109967,
+          "liftPerSpan": 82.0470029539024
+        },
+        {
+          "start": 1.875,
+          "end": 2,
+          "gamma": 1.52396134684908,
+          "liftPerSpan": 55.93374310643343
+        }
+      ],
+      "aeroforgeFarCDi": 0.0024831909621367033,
+      "avl": {
+        "CL": 0.12668,
+        "CDi": 0.0024801,
+        "CDff": 0.0024832,
+        "Cm": 0.00495
+      },
+      "raw": "docs/validation/avl_matrix/ar2_c8_s32.txt",
+      "input": "docs/validation/avl_matrix/ar2_c8_s32.avl",
+      "warnings": []
+    },
+    {
+      "name": "ar5",
+      "aspectRatio": 5,
+      "taper": 1,
+      "chordwise": 2,
+      "fullSpan": 8,
+      "panels": 16,
+      "geometry": {
+        "modelVersion": 2,
+        "symmetry": "symmetric",
+        "verticalPositionM": 0,
+        "stations": [
+          {
+            "id": "root",
+            "spanPositionM": 0,
+            "chordM": 2,
+            "leadingEdgeXM": 0,
+            "geometricTwistDeg": 0,
+            "airfoilId": "NACA 0012"
+          },
+          {
+            "id": "tip",
+            "spanPositionM": 5,
+            "chordM": 2,
+            "leadingEdgeXM": 0,
+            "geometricTwistDeg": 0,
+            "airfoilId": "NACA 0012"
+          }
+        ],
+        "sections": [
+          {
+            "id": "section",
+            "fromStationId": "root",
+            "toStationId": "tip",
+            "dihedralDeg": 0
+          }
+        ]
+      },
+      "reference": {
+        "areaM2": 20,
+        "spanM": 10,
+        "meanChordM": 2,
+        "momentPointM": [
+          0.5,
+          0,
+          0
+        ]
+      },
+      "configuration": {
+        "modelVersion": 1,
+        "surfaceIds": [
+          "wing"
+        ],
+        "chordwisePanels": 2,
+        "spanwisePanelsPerSection": 4,
+        "chordwiseSpacing": "uniform",
+        "spanwiseSpacing": "uniform",
+        "maximumPanelAspectRatio": 30
+      },
+      "alphaRad": 0.05,
+      "aeroforge": {
+        "CL": 0.2123270199087233,
+        "CDi": 0.002577322822939568,
+        "CY": 6.444832070386397e-19,
+        "Cl": 0,
+        "Cm": 0.0018331701129710716,
+        "Cn": 1.9334496211159192e-19
+      },
+      "aeroforgeStrips": [
+        {
+          "start": -5,
+          "end": -3.75,
+          "gamma": 4.945102313608688,
+          "liftPerSpan": 181.58308100144717
+        },
+        {
+          "start": -3.75,
+          "end": -2.5,
+          "gamma": 6.369232837757427,
+          "liftPerSpan": 233.9213751204113
+        },
+        {
+          "start": -2.5,
+          "end": -1.25,
+          "gamma": 6.971371603059427,
+          "liftPerSpan": 256.05942406386026
+        },
+        {
+          "start": -1.25,
+          "end": 0,
+          "gamma": 7.209012471072664,
+          "liftPerSpan": 264.79827761175085
+        },
+        {
+          "start": 0,
+          "end": 1.25,
+          "gamma": 7.209012471072668,
+          "liftPerSpan": 264.79827761175096
+        },
+        {
+          "start": 1.25,
+          "end": 2.5,
+          "gamma": 6.9713716030594295,
+          "liftPerSpan": 256.0594240638603
+        },
+        {
+          "start": 2.5,
+          "end": 3.75,
+          "gamma": 6.36923283775743,
+          "liftPerSpan": 233.92137512041137
+        },
+        {
+          "start": 3.75,
+          "end": 5,
+          "gamma": 4.945102313608687,
+          "liftPerSpan": 181.5830810014471
+        }
+      ],
+      "aeroforgeFarCDi": 0.002580547835772618,
+      "avl": {
+        "CL": 0.21233,
+        "CDi": 0.0025773,
+        "CDff": 0.0025805,
+        "Cm": 0.00183
+      },
+      "raw": "docs/validation/avl_matrix/ar5_c2_s8.txt",
+      "input": "docs/validation/avl_matrix/ar5_c2_s8.avl",
+      "warnings": []
+    },
+    {
+      "name": "ar5",
+      "aspectRatio": 5,
+      "taper": 1,
+      "chordwise": 4,
+      "fullSpan": 16,
+      "panels": 64,
+      "geometry": {
+        "modelVersion": 2,
+        "symmetry": "symmetric",
+        "verticalPositionM": 0,
+        "stations": [
+          {
+            "id": "root",
+            "spanPositionM": 0,
+            "chordM": 2,
+            "leadingEdgeXM": 0,
+            "geometricTwistDeg": 0,
+            "airfoilId": "NACA 0012"
+          },
+          {
+            "id": "tip",
+            "spanPositionM": 5,
+            "chordM": 2,
+            "leadingEdgeXM": 0,
+            "geometricTwistDeg": 0,
+            "airfoilId": "NACA 0012"
+          }
+        ],
+        "sections": [
+          {
+            "id": "section",
+            "fromStationId": "root",
+            "toStationId": "tip",
+            "dihedralDeg": 0
+          }
+        ]
+      },
+      "reference": {
+        "areaM2": 20,
+        "spanM": 10,
+        "meanChordM": 2,
+        "momentPointM": [
+          0.5,
+          0,
+          0
+        ]
+      },
+      "configuration": {
+        "modelVersion": 1,
+        "surfaceIds": [
+          "wing"
+        ],
+        "chordwisePanels": 4,
+        "spanwisePanelsPerSection": 8,
+        "chordwiseSpacing": "uniform",
+        "spanwiseSpacing": "uniform",
+        "maximumPanelAspectRatio": 30
+      },
+      "alphaRad": 0.05,
+      "aeroforge": {
+        "CL": 0.2054286077643863,
+        "CDi": 0.0025566381721280596,
+        "CY": 4.833624052789798e-19,
+        "Cl": -8.7649716157255e-18,
+        "Cm": 0.0024794588541931987,
+        "Cn": -3.2224160351931987e-20
+      },
+      "aeroforgeStrips": [
+        {
+          "start": -5,
+          "end": -4.375,
+          "gamma": 3.7346877621122054,
+          "liftPerSpan": 137.1173446296592
+        },
+        {
+          "start": -4.375,
+          "end": -3.75,
+          "gamma": 5.149370188812376,
+          "liftPerSpan": 189.08993682464725
+        },
+        {
+          "start": -3.75,
+          "end": -3.125,
+          "gamma": 5.949238231830578,
+          "liftPerSpan": 218.48424700091283
+        },
+        {
+          "start": -3.125,
+          "end": -2.5,
+          "gamma": 6.450369701880191,
+          "liftPerSpan": 236.90448335963083
+        },
+        {
+          "start": -2.5,
+          "end": -1.875,
+          "gamma": 6.776232498176835,
+          "liftPerSpan": 248.884434563973
+        },
+        {
+          "start": -1.875,
+          "end": -1.25,
+          "gamma": 6.9867474606248186,
+          "liftPerSpan": 256.62477621589073
+        },
+        {
+          "start": -1.25,
+          "end": -0.625,
+          "gamma": 7.113570377506426,
+          "liftPerSpan": 261.2882963508567
+        },
+        {
+          "start": -0.625,
+          "end": 0,
+          "gamma": 7.173354892548805,
+          "liftPerSpan": 263.48680153631636
+        },
+        {
+          "start": 0,
+          "end": 0.625,
+          "gamma": 7.1733548925488035,
+          "liftPerSpan": 263.4868015363163
+        },
+        {
+          "start": 0.625,
+          "end": 1.25,
+          "gamma": 7.113570377506427,
+          "liftPerSpan": 261.28829635085674
+        },
+        {
+          "start": 1.25,
+          "end": 1.875,
+          "gamma": 6.986747460624811,
+          "liftPerSpan": 256.6247762158904
+        },
+        {
+          "start": 1.875,
+          "end": 2.5,
+          "gamma": 6.77623249817684,
+          "liftPerSpan": 248.88443456397317
+        },
+        {
+          "start": 2.5,
+          "end": 3.125,
+          "gamma": 6.450369701880191,
+          "liftPerSpan": 236.9044833596309
+        },
+        {
+          "start": 3.125,
+          "end": 3.75,
+          "gamma": 5.949238231830574,
+          "liftPerSpan": 218.48424700091263
+        },
+        {
+          "start": 3.75,
+          "end": 4.375,
+          "gamma": 5.149370188812375,
+          "liftPerSpan": 189.08993682464725
+        },
+        {
+          "start": 4.375,
+          "end": 5,
+          "gamma": 3.734687762112204,
+          "liftPerSpan": 137.11734462965916
+        }
+      ],
+      "aeroforgeFarCDi": 0.0025598373021870438,
+      "avl": {
+        "CL": 0.20543,
+        "CDi": 0.0025566,
+        "CDff": 0.0025598,
+        "Cm": 0.00248
+      },
+      "raw": "docs/validation/avl_matrix/ar5_c4_s16.txt",
+      "input": "docs/validation/avl_matrix/ar5_c4_s16.avl",
+      "warnings": []
+    },
+    {
+      "name": "ar5",
+      "aspectRatio": 5,
+      "taper": 1,
+      "chordwise": 8,
+      "fullSpan": 32,
+      "panels": 256,
+      "geometry": {
+        "modelVersion": 2,
+        "symmetry": "symmetric",
+        "verticalPositionM": 0,
+        "stations": [
+          {
+            "id": "root",
+            "spanPositionM": 0,
+            "chordM": 2,
+            "leadingEdgeXM": 0,
+            "geometricTwistDeg": 0,
+            "airfoilId": "NACA 0012"
+          },
+          {
+            "id": "tip",
+            "spanPositionM": 5,
+            "chordM": 2,
+            "leadingEdgeXM": 0,
+            "geometricTwistDeg": 0,
+            "airfoilId": "NACA 0012"
+          }
+        ],
+        "sections": [
+          {
+            "id": "section",
+            "fromStationId": "root",
+            "toStationId": "tip",
+            "dihedralDeg": 0
+          }
+        ]
+      },
+      "reference": {
+        "areaM2": 20,
+        "spanM": 10,
+        "meanChordM": 2,
+        "momentPointM": [
+          0.5,
+          0,
+          0
+        ]
+      },
+      "configuration": {
+        "modelVersion": 1,
+        "surfaceIds": [
+          "wing"
+        ],
+        "chordwisePanels": 8,
+        "spanwisePanelsPerSection": 16,
+        "chordwiseSpacing": "uniform",
+        "spanwiseSpacing": "uniform",
+        "maximumPanelAspectRatio": 30
+      },
+      "alphaRad": 0.05,
+      "aeroforge": {
+        "CL": 0.20159277245401078,
+        "CDi": 0.002536781050813693,
+        "CY": -6.444832070386397e-19,
+        "Cl": -2.1654635756498295e-17,
+        "Cm": 0.002671621047657594,
+        "Cn": -2.900174431673879e-19
+      },
+      "aeroforgeStrips": [
+        {
+          "start": -5,
+          "end": -4.6875,
+          "gamma": 2.730385519555389,
+          "liftPerSpan": 100.2322027938263
+        },
+        {
+          "start": -4.6875,
+          "end": -4.375,
+          "gamma": 3.9191443452807,
+          "liftPerSpan": 143.89413334837712
+        },
+        {
+          "start": -4.375,
+          "end": -4.0625,
+          "gamma": 4.694039373448705,
+          "liftPerSpan": 172.3610308113568
+        },
+        {
+          "start": -4.0625,
+          "end": -3.75,
+          "gamma": 5.254492224479759,
+          "liftPerSpan": 192.9533268625426
+        },
+        {
+          "start": -3.75,
+          "end": -3.4375,
+          "gamma": 5.6798049754638456,
+          "liftPerSpan": 208.58244133815478
+        },
+        {
+          "start": -3.4375,
+          "end": -3.125,
+          "gamma": 6.011581145774697,
+          "liftPerSpan": 220.7758490539809
+        },
+        {
+          "start": -3.125,
+          "end": -2.8125,
+          "gamma": 6.274859307327887,
+          "liftPerSpan": 230.45289531443345
+        },
+        {
+          "start": -2.8125,
+          "end": -2.5,
+          "gamma": 6.485941805742732,
+          "liftPerSpan": 238.2121971975871
+        },
+        {
+          "start": -2.5,
+          "end": -2.1875,
+          "gamma": 6.6559791439125515,
+          "liftPerSpan": 244.46322957356833
+        },
+        {
+          "start": -2.1875,
+          "end": -1.875,
+          "gamma": 6.7928489637462,
+          "liftPerSpan": 249.4953034094595
+        },
+        {
+          "start": -1.875,
+          "end": -1.5625,
+          "gamma": 6.902233702758977,
+          "liftPerSpan": 253.51712682072844
+        },
+        {
+          "start": -1.5625,
+          "end": -1.25,
+          "gamma": 6.988277498431916,
+          "liftPerSpan": 256.68092033792254
+        },
+        {
+          "start": -1.25,
+          "end": -0.9375,
+          "gamma": 7.054003359745658,
+          "liftPerSpan": 259.09773173626854
+        },
+        {
+          "start": -0.9375,
+          "end": -0.625,
+          "gamma": 7.101584726010343,
+          "liftPerSpan": 260.8474055245657
+        },
+        {
+          "start": -0.625,
+          "end": -0.3125,
+          "gamma": 7.132523521085876,
+          "liftPerSpan": 261.9851198885162
+        },
+        {
+          "start": -0.3125,
+          "end": 0,
+          "gamma": 7.147764696787541,
+          "liftPerSpan": 262.5455920774638
+        },
+        {
+          "start": 0,
+          "end": 0.3125,
+          "gamma": 7.147764696787545,
+          "liftPerSpan": 262.545592077464
+        },
+        {
+          "start": 0.3125,
+          "end": 0.625,
+          "gamma": 7.132523521085856,
+          "liftPerSpan": 261.98511988851544
+        },
+        {
+          "start": 0.625,
+          "end": 0.9375,
+          "gamma": 7.101584726010317,
+          "liftPerSpan": 260.8474055245648
+        },
+        {
+          "start": 0.9375,
+          "end": 1.25,
+          "gamma": 7.054003359745638,
+          "liftPerSpan": 259.0977317362678
+        },
+        {
+          "start": 1.25,
+          "end": 1.5625,
+          "gamma": 6.988277498431912,
+          "liftPerSpan": 256.68092033792243
+        },
+        {
+          "start": 1.5625,
+          "end": 1.875,
+          "gamma": 6.902233702758976,
+          "liftPerSpan": 253.51712682072838
+        },
+        {
+          "start": 1.875,
+          "end": 2.1875,
+          "gamma": 6.792848963746204,
+          "liftPerSpan": 249.49530340945972
+        },
+        {
+          "start": 2.1875,
+          "end": 2.5,
+          "gamma": 6.655979143912542,
+          "liftPerSpan": 244.46322957356801
+        },
+        {
+          "start": 2.5,
+          "end": 2.8125,
+          "gamma": 6.48594180574272,
+          "liftPerSpan": 238.2121971975867
+        },
+        {
+          "start": 2.8125,
+          "end": 3.125,
+          "gamma": 6.274859307327881,
+          "liftPerSpan": 230.4528953144332
+        },
+        {
+          "start": 3.125,
+          "end": 3.4375,
+          "gamma": 6.011581145774684,
+          "liftPerSpan": 220.77584905398044
+        },
+        {
+          "start": 3.4375,
+          "end": 3.75,
+          "gamma": 5.679804975463837,
+          "liftPerSpan": 208.58244133815447
+        },
+        {
+          "start": 3.75,
+          "end": 4.0625,
+          "gamma": 5.254492224479755,
+          "liftPerSpan": 192.95332686254247
+        },
+        {
+          "start": 4.0625,
+          "end": 4.375,
+          "gamma": 4.694039373448703,
+          "liftPerSpan": 172.36103081135678
+        },
+        {
+          "start": 4.375,
+          "end": 4.6875,
+          "gamma": 3.9191443452806958,
+          "liftPerSpan": 143.894133348377
+        },
+        {
+          "start": 4.6875,
+          "end": 5,
+          "gamma": 2.7303855195553846,
+          "liftPerSpan": 100.23220279382613
+        }
+      ],
+      "aeroforgeFarCDi": 0.002539955333589097,
+      "avl": {
+        "CL": 0.20159,
+        "CDi": 0.0025368,
+        "CDff": 0.00254,
+        "Cm": 0.00267
+      },
+      "raw": "docs/validation/avl_matrix/ar5_c8_s32.txt",
+      "input": "docs/validation/avl_matrix/ar5_c8_s32.avl",
+      "warnings": []
+    },
+    {
+      "name": "ar8",
+      "aspectRatio": 8,
+      "taper": 1,
+      "chordwise": 2,
+      "fullSpan": 8,
+      "panels": 16,
+      "geometry": {
+        "modelVersion": 2,
+        "symmetry": "symmetric",
+        "verticalPositionM": 0,
+        "stations": [
+          {
+            "id": "root",
+            "spanPositionM": 0,
+            "chordM": 2,
+            "leadingEdgeXM": 0,
+            "geometricTwistDeg": 0,
+            "airfoilId": "NACA 0012"
+          },
+          {
+            "id": "tip",
+            "spanPositionM": 8,
+            "chordM": 2,
+            "leadingEdgeXM": 0,
+            "geometricTwistDeg": 0,
+            "airfoilId": "NACA 0012"
+          }
+        ],
+        "sections": [
+          {
+            "id": "section",
+            "fromStationId": "root",
+            "toStationId": "tip",
+            "dihedralDeg": 0
+          }
+        ]
+      },
+      "reference": {
+        "areaM2": 32,
+        "spanM": 16,
+        "meanChordM": 2,
+        "momentPointM": [
+          0.5,
+          0,
+          0
+        ]
+      },
+      "configuration": {
+        "modelVersion": 1,
+        "surfaceIds": [
+          "wing"
+        ],
+        "chordwisePanels": 2,
+        "spanwisePanelsPerSection": 4,
+        "chordwiseSpacing": "uniform",
+        "spanwiseSpacing": "uniform",
+        "maximumPanelAspectRatio": 30
+      },
+      "alphaRad": 0.05,
+      "aeroforge": {
+        "CL": 0.24389400861219715,
+        "CDi": 0.002154825291322314,
+        "CY": 1.0070050109978746e-19,
+        "Cl": -9.667248105579597e-18,
+        "Cm": 0.0010791760539130514,
+        "Cn": -4.0280200439914983e-19
+      },
+      "aeroforgeStrips": [
+        {
+          "start": -8,
+          "end": -6,
+          "gamma": 6.006332260610854,
+          "liftPerSpan": 220.5844428056565
+        },
+        {
+          "start": -6,
+          "end": -4,
+          "gamma": 7.364211307281976,
+          "liftPerSpan": 270.51113751708954
+        },
+        {
+          "start": -4,
+          "end": -2,
+          "gamma": 7.863119516260081,
+          "liftPerSpan": 288.8637977221681
+        },
+        {
+          "start": -2,
+          "end": 0,
+          "gamma": 8.046557685970166,
+          "liftPerSpan": 295.6131999348751
+        },
+        {
+          "start": 0,
+          "end": 2,
+          "gamma": 8.046557685970164,
+          "liftPerSpan": 295.613199934875
+        },
+        {
+          "start": 2,
+          "end": 4,
+          "gamma": 7.863119516260077,
+          "liftPerSpan": 288.86379772216793
+        },
+        {
+          "start": 4,
+          "end": 6,
+          "gamma": 7.364211307281972,
+          "liftPerSpan": 270.5111375170894
+        },
+        {
+          "start": 6,
+          "end": 8,
+          "gamma": 6.0063322606108525,
+          "liftPerSpan": 220.5844428056564
+        }
+      ],
+      "aeroforgeFarCDi": 0.0021575216315539796,
+      "avl": {
+        "CL": 0.24389,
+        "CDi": 0.0021548,
+        "CDff": 0.0021575,
+        "Cm": 0.00108
+      },
+      "raw": "docs/validation/avl_matrix/ar8_c2_s8.txt",
+      "input": "docs/validation/avl_matrix/ar8_c2_s8.avl",
+      "warnings": []
+    },
+    {
+      "name": "ar8",
+      "aspectRatio": 8,
+      "taper": 1,
+      "chordwise": 4,
+      "fullSpan": 16,
+      "panels": 64,
+      "geometry": {
+        "modelVersion": 2,
+        "symmetry": "symmetric",
+        "verticalPositionM": 0,
+        "stations": [
+          {
+            "id": "root",
+            "spanPositionM": 0,
+            "chordM": 2,
+            "leadingEdgeXM": 0,
+            "geometricTwistDeg": 0,
+            "airfoilId": "NACA 0012"
+          },
+          {
+            "id": "tip",
+            "spanPositionM": 8,
+            "chordM": 2,
+            "leadingEdgeXM": 0,
+            "geometricTwistDeg": 0,
+            "airfoilId": "NACA 0012"
+          }
+        ],
+        "sections": [
+          {
+            "id": "section",
+            "fromStationId": "root",
+            "toStationId": "tip",
+            "dihedralDeg": 0
+          }
+        ]
+      },
+      "reference": {
+        "areaM2": 32,
+        "spanM": 16,
+        "meanChordM": 2,
+        "momentPointM": [
+          0.5,
+          0,
+          0
+        ]
+      },
+      "configuration": {
+        "modelVersion": 1,
+        "surfaceIds": [
+          "wing"
+        ],
+        "chordwisePanels": 4,
+        "spanwisePanelsPerSection": 8,
+        "chordwiseSpacing": "uniform",
+        "spanwiseSpacing": "uniform",
+        "maximumPanelAspectRatio": 30
+      },
+      "alphaRad": 0.05,
+      "aeroforge": {
+        "CL": 0.2372985453901732,
+        "CDi": 0.0021678779503302753,
+        "CY": -1.0070050109978746e-19,
+        "Cl": -1.6112080175965993e-18,
+        "Cm": 0.0015822233751114603,
+        "Cn": -1.0070050109978746e-19
+      },
+      "aeroforgeStrips": [
+        {
+          "start": -8,
+          "end": -7,
+          "gamma": 4.693423716167318,
+          "liftPerSpan": 172.33917859201304
+        },
+        {
+          "start": -7,
+          "end": -6,
+          "gamma": 6.230289275317395,
+          "liftPerSpan": 228.81921717001492
+        },
+        {
+          "start": -6,
+          "end": -5,
+          "gamma": 7.002077487964034,
+          "liftPerSpan": 257.1941374880553
+        },
+        {
+          "start": -5,
+          "end": -4,
+          "gamma": 7.4452359931113445,
+          "liftPerSpan": 273.4917784178484
+        },
+        {
+          "start": -4,
+          "end": -3,
+          "gamma": 7.7159027654826575,
+          "liftPerSpan": 283.4479426163163
+        },
+        {
+          "start": -3,
+          "end": -2,
+          "gamma": 7.883212992745802,
+          "liftPerSpan": 289.603144904808
+        },
+        {
+          "start": -2,
+          "end": -1,
+          "gamma": 7.981088811183017,
+          "liftPerSpan": 293.2042513588485
+        },
+        {
+          "start": -1,
+          "end": 0,
+          "gamma": 8.026456087554193,
+          "liftPerSpan": 294.87351979342304
+        },
+        {
+          "start": 0,
+          "end": 1,
+          "gamma": 8.026456087554193,
+          "liftPerSpan": 294.873519793423
+        },
+        {
+          "start": 1,
+          "end": 2,
+          "gamma": 7.981088811183016,
+          "liftPerSpan": 293.20425135884847
+        },
+        {
+          "start": 2,
+          "end": 3,
+          "gamma": 7.883212992745805,
+          "liftPerSpan": 289.6031449048082
+        },
+        {
+          "start": 3,
+          "end": 4,
+          "gamma": 7.715902765482658,
+          "liftPerSpan": 283.4479426163163
+        },
+        {
+          "start": 4,
+          "end": 5,
+          "gamma": 7.445235993111349,
+          "liftPerSpan": 273.49177841784854
+        },
+        {
+          "start": 5,
+          "end": 6,
+          "gamma": 7.002077487964033,
+          "liftPerSpan": 257.19413748805516
+        },
+        {
+          "start": 6,
+          "end": 7,
+          "gamma": 6.230289275317398,
+          "liftPerSpan": 228.81921717001507
+        },
+        {
+          "start": 7,
+          "end": 8,
+          "gamma": 4.693423716167315,
+          "liftPerSpan": 172.33917859201296
+        }
+      ],
+      "aeroforgeFarCDi": 0.002170590623398654,
+      "avl": {
+        "CL": 0.2373,
+        "CDi": 0.0021679,
+        "CDff": 0.0021706,
+        "Cm": 0.00158
+      },
+      "raw": "docs/validation/avl_matrix/ar8_c4_s16.txt",
+      "input": "docs/validation/avl_matrix/ar8_c4_s16.avl",
+      "warnings": []
+    },
+    {
+      "name": "ar8",
+      "aspectRatio": 8,
+      "taper": 1,
+      "chordwise": 8,
+      "fullSpan": 32,
+      "panels": 256,
+      "geometry": {
+        "modelVersion": 2,
+        "symmetry": "symmetric",
+        "verticalPositionM": 0,
+        "stations": [
+          {
+            "id": "root",
+            "spanPositionM": 0,
+            "chordM": 2,
+            "leadingEdgeXM": 0,
+            "geometricTwistDeg": 0,
+            "airfoilId": "NACA 0012"
+          },
+          {
+            "id": "tip",
+            "spanPositionM": 8,
+            "chordM": 2,
+            "leadingEdgeXM": 0,
+            "geometricTwistDeg": 0,
+            "airfoilId": "NACA 0012"
+          }
+        ],
+        "sections": [
+          {
+            "id": "section",
+            "fromStationId": "root",
+            "toStationId": "tip",
+            "dihedralDeg": 0
+          }
+        ]
+      },
+      "reference": {
+        "areaM2": 32,
+        "spanM": 16,
+        "meanChordM": 2,
+        "momentPointM": [
+          0.5,
+          0,
+          0
+        ]
+      },
+      "configuration": {
+        "modelVersion": 1,
+        "surfaceIds": [
+          "wing"
+        ],
+        "chordwisePanels": 8,
+        "spanwisePanelsPerSection": 16,
+        "chordwiseSpacing": "uniform",
+        "spanwiseSpacing": "uniform",
+        "maximumPanelAspectRatio": 30
+      },
+      "alphaRad": 0.05,
+      "aeroforge": {
+        "CL": 0.23340922854050264,
+        "CDi": 0.002162438345510324,
+        "CY": 3.021015032993624e-19,
+        "Cl": -6.283711268626738e-17,
+        "Cm": 0.001761386669614166,
+        "Cn": -1.309106514297237e-18
+      },
+      "aeroforgeStrips": [
+        {
+          "start": -8,
+          "end": -7.5,
+          "gamma": 3.496814878753933,
+          "liftPerSpan": 128.3823719627385
+        },
+        {
+          "start": -7.5,
+          "end": -7,
+          "gamma": 4.907704189694398,
+          "liftPerSpan": 180.2148769425407
+        },
+        {
+          "start": -7,
+          "end": -6.5,
+          "gamma": 5.762466541613638,
+          "liftPerSpan": 211.6252408651193
+        },
+        {
+          "start": -6.5,
+          "end": -6,
+          "gamma": 6.341084279806682,
+          "liftPerSpan": 232.89286011977387
+        },
+        {
+          "start": -6,
+          "end": -5.5,
+          "gamma": 6.755644103296366,
+          "liftPerSpan": 248.13339957705773
+        },
+        {
+          "start": -5.5,
+          "end": -5,
+          "gamma": 7.063560661970179,
+          "liftPerSpan": 259.45530879005537
+        },
+        {
+          "start": -5,
+          "end": -4.5,
+          "gamma": 7.297971549515723,
+          "liftPerSpan": 268.0756912961028
+        },
+        {
+          "start": -4.5,
+          "end": -4,
+          "gamma": 7.479437091266713,
+          "liftPerSpan": 274.74982698961225
+        },
+        {
+          "start": -4,
+          "end": -3.5,
+          "gamma": 7.62136439365923,
+          "liftPerSpan": 279.97030427649526
+        },
+        {
+          "start": -3.5,
+          "end": -3,
+          "gamma": 7.732816201391701,
+          "liftPerSpan": 284.07014759893764
+        },
+        {
+          "start": -3,
+          "end": -2.5,
+          "gamma": 7.820077648987413,
+          "liftPerSpan": 287.28034632031756
+        },
+        {
+          "start": -2.5,
+          "end": -2,
+          "gamma": 7.8875785363207855,
+          "liftPerSpan": 289.76372321501907
+        },
+        {
+          "start": -2,
+          "end": -1.5,
+          "gamma": 7.93845820235301,
+          "liftPerSpan": 291.63568070177644
+        },
+        {
+          "start": -1.5,
+          "end": -1,
+          "gamma": 7.974920925624693,
+          "liftPerSpan": 292.9772552676595
+        },
+        {
+          "start": -1,
+          "end": -0.5,
+          "gamma": 7.998462097106943,
+          "liftPerSpan": 293.8434260615504
+        },
+        {
+          "start": -0.5,
+          "end": 0,
+          "gamma": 8.010010210431622,
+          "liftPerSpan": 294.2683314697121
+        },
+        {
+          "start": 0,
+          "end": 0.5,
+          "gamma": 8.010010210431618,
+          "liftPerSpan": 294.2683314697119
+        },
+        {
+          "start": 0.5,
+          "end": 1,
+          "gamma": 7.998462097106928,
+          "liftPerSpan": 293.84342606154985
+        },
+        {
+          "start": 1,
+          "end": 1.5,
+          "gamma": 7.9749209256246925,
+          "liftPerSpan": 292.97725526765953
+        },
+        {
+          "start": 1.5,
+          "end": 2,
+          "gamma": 7.938458202352993,
+          "liftPerSpan": 291.6356807017759
+        },
+        {
+          "start": 2,
+          "end": 2.5,
+          "gamma": 7.887578536320768,
+          "liftPerSpan": 289.76372321501844
+        },
+        {
+          "start": 2.5,
+          "end": 3,
+          "gamma": 7.820077648987408,
+          "liftPerSpan": 287.2803463203173
+        },
+        {
+          "start": 3,
+          "end": 3.5,
+          "gamma": 7.732816201391698,
+          "liftPerSpan": 284.07014759893747
+        },
+        {
+          "start": 3.5,
+          "end": 4,
+          "gamma": 7.621364393659223,
+          "liftPerSpan": 279.970304276495
+        },
+        {
+          "start": 4,
+          "end": 4.5,
+          "gamma": 7.479437091266699,
+          "liftPerSpan": 274.74982698961173
+        },
+        {
+          "start": 4.5,
+          "end": 5,
+          "gamma": 7.297971549515696,
+          "liftPerSpan": 268.0756912961018
+        },
+        {
+          "start": 5,
+          "end": 5.5,
+          "gamma": 7.0635606619701505,
+          "liftPerSpan": 259.45530879005435
+        },
+        {
+          "start": 5.5,
+          "end": 6,
+          "gamma": 6.755644103296335,
+          "liftPerSpan": 248.1333995770566
+        },
+        {
+          "start": 6,
+          "end": 6.5,
+          "gamma": 6.341084279806666,
+          "liftPerSpan": 232.89286011977327
+        },
+        {
+          "start": 6.5,
+          "end": 7,
+          "gamma": 5.762466541613622,
+          "liftPerSpan": 211.62524086511866
+        },
+        {
+          "start": 7,
+          "end": 7.5,
+          "gamma": 4.907704189694402,
+          "liftPerSpan": 180.21487694254085
+        },
+        {
+          "start": 7.5,
+          "end": 8,
+          "gamma": 3.496814878753931,
+          "liftPerSpan": 128.38237196273843
+        }
+      ],
+      "aeroforgeFarCDi": 0.002165144211982647,
+      "avl": {
+        "CL": 0.23341,
+        "CDi": 0.0021624,
+        "CDff": 0.0021651,
+        "Cm": 0.00176
+      },
+      "raw": "docs/validation/avl_matrix/ar8_c8_s32.txt",
+      "input": "docs/validation/avl_matrix/ar8_c8_s32.avl",
+      "warnings": []
+    },
+    {
+      "name": "ar12",
+      "aspectRatio": 12,
+      "taper": 1,
+      "chordwise": 2,
+      "fullSpan": 8,
+      "panels": 16,
+      "geometry": {
+        "modelVersion": 2,
+        "symmetry": "symmetric",
+        "verticalPositionM": 0,
+        "stations": [
+          {
+            "id": "root",
+            "spanPositionM": 0,
+            "chordM": 2,
+            "leadingEdgeXM": 0,
+            "geometricTwistDeg": 0,
+            "airfoilId": "NACA 0012"
+          },
+          {
+            "id": "tip",
+            "spanPositionM": 12,
+            "chordM": 2,
+            "leadingEdgeXM": 0,
+            "geometricTwistDeg": 0,
+            "airfoilId": "NACA 0012"
+          }
+        ],
+        "sections": [
+          {
+            "id": "section",
+            "fromStationId": "root",
+            "toStationId": "tip",
+            "dihedralDeg": 0
+          }
+        ]
+      },
+      "reference": {
+        "areaM2": 48,
+        "spanM": 24,
+        "meanChordM": 2,
+        "momentPointM": [
+          0.5,
+          0,
+          0
+        ]
+      },
+      "configuration": {
+        "modelVersion": 1,
+        "surfaceIds": [
+          "wing"
+        ],
+        "chordwisePanels": 2,
+        "spanwisePanelsPerSection": 4,
+        "chordwiseSpacing": "uniform",
+        "spanwiseSpacing": "uniform",
+        "maximumPanelAspectRatio": 30
+      },
+      "alphaRad": 0.05,
+      "aeroforge": {
+        "CL": 0.26476854105406744,
+        "CDi": 0.0017217114184906114,
+        "CY": 4.028020043991499e-19,
+        "Cl": -1.4321849045303108e-18,
+        "Cm": 0.000619186343209494,
+        "Cn": 1.7902311306628886e-19
+      },
+      "aeroforgeStrips": [
+        {
+          "start": -12,
+          "end": -9,
+          "gamma": 6.8380186031004175,
+          "liftPerSpan": 251.16111884448352
+        },
+        {
+          "start": -9,
+          "end": -6,
+          "gamma": 8.017857640148698,
+          "liftPerSpan": 294.5594776874215
+        },
+        {
+          "start": -6,
+          "end": -3,
+          "gamma": 8.397619131027664,
+          "liftPerSpan": 308.5351108240216
+        },
+        {
+          "start": -3,
+          "end": 0,
+          "gamma": 8.529068437896608,
+          "liftPerSpan": 313.3735586925104
+        },
+        {
+          "start": 0,
+          "end": 3,
+          "gamma": 8.529068437896607,
+          "liftPerSpan": 313.37355869251036
+        },
+        {
+          "start": 3,
+          "end": 6,
+          "gamma": 8.39761913102766,
+          "liftPerSpan": 308.53511082402144
+        },
+        {
+          "start": 6,
+          "end": 9,
+          "gamma": 8.0178576401487,
+          "liftPerSpan": 294.55947768742163
+        },
+        {
+          "start": 9,
+          "end": 12,
+          "gamma": 6.838018603100419,
+          "liftPerSpan": 251.16111884448358
+        }
+      ],
+      "aeroforgeFarCDi": 0.0017238658018569543,
+      "avl": {
+        "CL": 0.26477,
+        "CDi": 0.0017217,
+        "CDff": 0.0017239,
+        "Cm": 0.00062
+      },
+      "raw": "docs/validation/avl_matrix/ar12_c2_s8.txt",
+      "input": "docs/validation/avl_matrix/ar12_c2_s8.avl",
+      "warnings": []
+    },
+    {
+      "name": "ar12",
+      "aspectRatio": 12,
+      "taper": 1,
+      "chordwise": 4,
+      "fullSpan": 16,
+      "panels": 64,
+      "geometry": {
+        "modelVersion": 2,
+        "symmetry": "symmetric",
+        "verticalPositionM": 0,
+        "stations": [
+          {
+            "id": "root",
+            "spanPositionM": 0,
+            "chordM": 2,
+            "leadingEdgeXM": 0,
+            "geometricTwistDeg": 0,
+            "airfoilId": "NACA 0012"
+          },
+          {
+            "id": "tip",
+            "spanPositionM": 12,
+            "chordM": 2,
+            "leadingEdgeXM": 0,
+            "geometricTwistDeg": 0,
+            "airfoilId": "NACA 0012"
+          }
+        ],
+        "sections": [
+          {
+            "id": "section",
+            "fromStationId": "root",
+            "toStationId": "tip",
+            "dihedralDeg": 0
+          }
+        ]
+      },
+      "reference": {
+        "areaM2": 48,
+        "spanM": 24,
+        "meanChordM": 2,
+        "momentPointM": [
+          0.5,
+          0,
+          0
+        ]
+      },
+      "configuration": {
+        "modelVersion": 1,
+        "surfaceIds": [
+          "wing"
+        ],
+        "chordwisePanels": 4,
+        "spanwisePanelsPerSection": 8,
+        "chordwiseSpacing": "uniform",
+        "spanwiseSpacing": "uniform",
+        "maximumPanelAspectRatio": 30
+      },
+      "alphaRad": 0.05,
+      "aeroforge": {
+        "CL": 0.25896068879721357,
+        "CDi": 0.0017611646328539073,
+        "CY": -6.713366739985832e-20,
+        "Cl": -1.1457479236242487e-17,
+        "Cm": 0.0010071580596653022,
+        "Cn": -6.26580895732011e-19
+      },
+      "aeroforgeStrips": [
+        {
+          "start": -12,
+          "end": -10.5,
+          "gamma": 5.552414038049786,
+          "liftPerSpan": 203.90423573355835
+        },
+        {
+          "start": -10.5,
+          "end": -9,
+          "gamma": 7.067628743467211,
+          "liftPerSpan": 259.6070729804476
+        },
+        {
+          "start": -9,
+          "end": -7.5,
+          "gamma": 7.737902026243322,
+          "liftPerSpan": 284.2600597704574
+        },
+        {
+          "start": -7.5,
+          "end": -6,
+          "gamma": 8.091954594779365,
+          "liftPerSpan": 297.286416111726
+        },
+        {
+          "start": -6,
+          "end": -4.5,
+          "gamma": 8.296420833104692,
+          "liftPerSpan": 304.8106987549549
+        },
+        {
+          "start": -4.5,
+          "end": -3,
+          "gamma": 8.418167808766107,
+          "liftPerSpan": 309.2915301239016
+        },
+        {
+          "start": -3,
+          "end": -1.5,
+          "gamma": 8.487709807414054,
+          "liftPerSpan": 311.851195283677
+        },
+        {
+          "start": -1.5,
+          "end": 0,
+          "gamma": 8.519519064376755,
+          "liftPerSpan": 313.0220664327005
+        },
+        {
+          "start": 0,
+          "end": 1.5,
+          "gamma": 8.519519064376762,
+          "liftPerSpan": 313.0220664327007
+        },
+        {
+          "start": 1.5,
+          "end": 3,
+          "gamma": 8.487709807414051,
+          "liftPerSpan": 311.8511952836769
+        },
+        {
+          "start": 3,
+          "end": 4.5,
+          "gamma": 8.418167808766105,
+          "liftPerSpan": 309.2915301239015
+        },
+        {
+          "start": 4.5,
+          "end": 6,
+          "gamma": 8.296420833104689,
+          "liftPerSpan": 304.81069875495473
+        },
+        {
+          "start": 6,
+          "end": 7.5,
+          "gamma": 8.09195459477936,
+          "liftPerSpan": 297.28641611172577
+        },
+        {
+          "start": 7.5,
+          "end": 9,
+          "gamma": 7.737902026243316,
+          "liftPerSpan": 284.2600597704572
+        },
+        {
+          "start": 9,
+          "end": 10.5,
+          "gamma": 7.067628743467208,
+          "liftPerSpan": 259.60707298044747
+        },
+        {
+          "start": 10.5,
+          "end": 12,
+          "gamma": 5.552414038049789,
+          "liftPerSpan": 203.9042357335584
+        }
+      ],
+      "aeroforgeFarCDi": 0.0017633683841618533,
+      "avl": {
+        "CL": 0.25896,
+        "CDi": 0.0017612,
+        "CDff": 0.0017634,
+        "Cm": 0.00101
+      },
+      "raw": "docs/validation/avl_matrix/ar12_c4_s16.txt",
+      "input": "docs/validation/avl_matrix/ar12_c4_s16.avl",
+      "warnings": []
+    },
+    {
+      "name": "ar12",
+      "aspectRatio": 12,
+      "taper": 1,
+      "chordwise": 8,
+      "fullSpan": 32,
+      "panels": 256,
+      "geometry": {
+        "modelVersion": 2,
+        "symmetry": "symmetric",
+        "verticalPositionM": 0,
+        "stations": [
+          {
+            "id": "root",
+            "spanPositionM": 0,
+            "chordM": 2,
+            "leadingEdgeXM": 0,
+            "geometricTwistDeg": 0,
+            "airfoilId": "NACA 0012"
+          },
+          {
+            "id": "tip",
+            "spanPositionM": 12,
+            "chordM": 2,
+            "leadingEdgeXM": 0,
+            "geometricTwistDeg": 0,
+            "airfoilId": "NACA 0012"
+          }
+        ],
+        "sections": [
+          {
+            "id": "section",
+            "fromStationId": "root",
+            "toStationId": "tip",
+            "dihedralDeg": 0
+          }
+        ]
+      },
+      "reference": {
+        "areaM2": 48,
+        "spanM": 24,
+        "meanChordM": 2,
+        "momentPointM": [
+          0.5,
+          0,
+          0
+        ]
+      },
+      "configuration": {
+        "modelVersion": 1,
+        "surfaceIds": [
+          "wing"
+        ],
+        "chordwisePanels": 8,
+        "spanwisePanelsPerSection": 16,
+        "chordwiseSpacing": "uniform",
+        "spanwiseSpacing": "uniform",
+        "maximumPanelAspectRatio": 30
+      },
+      "alphaRad": 0.05,
+      "aeroforge": {
+        "CL": 0.2552407223151693,
+        "CDi": 0.0017673861106056608,
+        "CY": -1.3426733479971664e-19,
+        "Cl": -1.718621885436373e-17,
+        "Cm": 0.001182515859454915,
+        "Cn": -3.9161305983250684e-19
+      },
+      "aeroforgeStrips": [
+        {
+          "start": -12,
+          "end": -11.25,
+          "gamma": 4.238877474570151,
+          "liftPerSpan": 155.6420644283617
+        },
+        {
+          "start": -11.25,
+          "end": -10.5,
+          "gamma": 5.78339482044494,
+          "liftPerSpan": 212.3965790634289
+        },
+        {
+          "start": -10.5,
+          "end": -9.75,
+          "gamma": 6.63747633199595,
+          "liftPerSpan": 243.79179339650793
+        },
+        {
+          "start": -9.75,
+          "end": -9,
+          "gamma": 7.174048474444608,
+          "liftPerSpan": 263.5214560566237
+        },
+        {
+          "start": -9,
+          "end": -8.25,
+          "gamma": 7.536236955802967,
+          "liftPerSpan": 276.8421968859001
+        },
+        {
+          "start": -8.25,
+          "end": -7.5,
+          "gamma": 7.792687328295616,
+          "liftPerSpan": 286.2758140762403
+        },
+        {
+          "start": -7.5,
+          "end": -6.75,
+          "gamma": 7.980491258715804,
+          "liftPerSpan": 293.1852734610324
+        },
+        {
+          "start": -6.75,
+          "end": -6,
+          "gamma": 8.12134527647768,
+          "liftPerSpan": 298.36802113830856
+        },
+        {
+          "start": -6,
+          "end": -5.25,
+          "gamma": 8.228691345713413,
+          "liftPerSpan": 302.31821281655544
+        },
+        {
+          "start": -5.25,
+          "end": -4.5,
+          "gamma": 8.311222584520339,
+          "liftPerSpan": 305.3554829864913
+        },
+        {
+          "start": -4.5,
+          "end": -3.75,
+          "gamma": 8.374742321962627,
+          "liftPerSpan": 307.693244233019
+        },
+        {
+          "start": -3.75,
+          "end": -3,
+          "gamma": 8.423209688582862,
+          "liftPerSpan": 309.47710831256796
+        },
+        {
+          "start": -3,
+          "end": -2.25,
+          "gamma": 8.459354695427168,
+          "liftPerSpan": 310.8074916978192
+        },
+        {
+          "start": -2.25,
+          "end": -1.5,
+          "gamma": 8.485051839927415,
+          "liftPerSpan": 311.7533485361237
+        },
+        {
+          "start": -1.5,
+          "end": -0.75,
+          "gamma": 8.501550856129741,
+          "liftPerSpan": 312.3606536246892
+        },
+        {
+          "start": -0.75,
+          "end": 0,
+          "gamma": 8.509618108030232,
+          "liftPerSpan": 312.65760092591717
+        },
+        {
+          "start": 0,
+          "end": 0.75,
+          "gamma": 8.509618108030226,
+          "liftPerSpan": 312.65760092591694
+        },
+        {
+          "start": 0.75,
+          "end": 1.5,
+          "gamma": 8.501550856129748,
+          "liftPerSpan": 312.3606536246895
+        },
+        {
+          "start": 1.5,
+          "end": 2.25,
+          "gamma": 8.485051839927406,
+          "liftPerSpan": 311.75334853612327
+        },
+        {
+          "start": 2.25,
+          "end": 3,
+          "gamma": 8.459354695427153,
+          "liftPerSpan": 310.80749169781876
+        },
+        {
+          "start": 3,
+          "end": 3.75,
+          "gamma": 8.423209688582835,
+          "liftPerSpan": 309.47710831256705
+        },
+        {
+          "start": 3.75,
+          "end": 4.5,
+          "gamma": 8.374742321962605,
+          "liftPerSpan": 307.6932442330182
+        },
+        {
+          "start": 4.5,
+          "end": 5.25,
+          "gamma": 8.311222584520332,
+          "liftPerSpan": 305.35548298649104
+        },
+        {
+          "start": 5.25,
+          "end": 6,
+          "gamma": 8.228691345713404,
+          "liftPerSpan": 302.31821281655516
+        },
+        {
+          "start": 6,
+          "end": 6.75,
+          "gamma": 8.121345276477673,
+          "liftPerSpan": 298.3680211383083
+        },
+        {
+          "start": 6.75,
+          "end": 7.5,
+          "gamma": 7.980491258715785,
+          "liftPerSpan": 293.1852734610317
+        },
+        {
+          "start": 7.5,
+          "end": 8.25,
+          "gamma": 7.792687328295604,
+          "liftPerSpan": 286.2758140762399
+        },
+        {
+          "start": 8.25,
+          "end": 9,
+          "gamma": 7.536236955802969,
+          "liftPerSpan": 276.84219688590014
+        },
+        {
+          "start": 9,
+          "end": 9.75,
+          "gamma": 7.174048474444613,
+          "liftPerSpan": 263.52145605662395
+        },
+        {
+          "start": 9.75,
+          "end": 10.5,
+          "gamma": 6.637476331995956,
+          "liftPerSpan": 243.79179339650827
+        },
+        {
+          "start": 10.5,
+          "end": 11.25,
+          "gamma": 5.783394820444947,
+          "liftPerSpan": 212.39657906342913
+        },
+        {
+          "start": 11.25,
+          "end": 12,
+          "gamma": 4.238877474570164,
+          "liftPerSpan": 155.6420644283622
+        }
+      ],
+      "aeroforgeFarCDi": 0.0017695976468699278,
+      "avl": {
+        "CL": 0.25524,
+        "CDi": 0.0017674,
+        "CDff": 0.0017696,
+        "Cm": 0.00118
+      },
+      "raw": "docs/validation/avl_matrix/ar12_c8_s32.txt",
+      "input": "docs/validation/avl_matrix/ar12_c8_s32.avl",
+      "warnings": []
+    },
+    {
+      "name": "taper05",
+      "aspectRatio": 5,
+      "taper": 0.5,
+      "chordwise": 2,
+      "fullSpan": 8,
+      "panels": 16,
+      "geometry": {
+        "modelVersion": 2,
+        "symmetry": "symmetric",
+        "verticalPositionM": 0,
+        "stations": [
+          {
+            "id": "root",
+            "spanPositionM": 0,
+            "chordM": 2,
+            "leadingEdgeXM": 0,
+            "geometricTwistDeg": 0,
+            "airfoilId": "NACA 0012"
+          },
+          {
+            "id": "tip",
+            "spanPositionM": 3.75,
+            "chordM": 1,
+            "leadingEdgeXM": 0,
+            "geometricTwistDeg": 0,
+            "airfoilId": "NACA 0012"
+          }
+        ],
+        "sections": [
+          {
+            "id": "section",
+            "fromStationId": "root",
+            "toStationId": "tip",
+            "dihedralDeg": 0
+          }
+        ]
+      },
+      "reference": {
+        "areaM2": 11.25,
+        "spanM": 7.5,
+        "meanChordM": 1.5555555555555556,
+        "momentPointM": [
+          0.5,
+          0,
+          0
+        ]
+      },
+      "configuration": {
+        "modelVersion": 1,
+        "surfaceIds": [
+          "wing"
+        ],
+        "chordwisePanels": 2,
+        "spanwisePanelsPerSection": 4,
+        "chordwiseSpacing": "uniform",
+        "spanwiseSpacing": "uniform",
+        "maximumPanelAspectRatio": 30
+      },
+      "alphaRad": 0.05,
+      "aeroforge": {
+        "CL": 0.2150487045196531,
+        "CDi": 0.0026376598081366558,
+        "CY": 7.160924522651553e-20,
+        "Cl": -7.33278671119519e-18,
+        "Cm": 0.017232016860015964,
+        "Cn": -7.638319490828323e-20
+      },
+      "aeroforgeStrips": [
+        {
+          "start": -3.75,
+          "end": -2.8125,
+          "gamma": 3.3528787033029688,
+          "liftPerSpan": 123.13496371590021
+        },
+        {
+          "start": -2.8125,
+          "end": -1.875,
+          "gamma": 4.624407097326324,
+          "liftPerSpan": 169.8492193905526
+        },
+        {
+          "start": -1.875,
+          "end": -0.9375,
+          "gamma": 5.44218602179556,
+          "liftPerSpan": 199.88299320373326
+        },
+        {
+          "start": -0.9375,
+          "end": 0,
+          "gamma": 5.94679095460606,
+          "liftPerSpan": 218.40641388856656
+        },
+        {
+          "start": 0,
+          "end": 0.9375,
+          "gamma": 5.946790954606059,
+          "liftPerSpan": 218.40641388856653
+        },
+        {
+          "start": 0.9375,
+          "end": 1.875,
+          "gamma": 5.4421860217955595,
+          "liftPerSpan": 199.88299320373324
+        },
+        {
+          "start": 1.875,
+          "end": 2.8125,
+          "gamma": 4.624407097326324,
+          "liftPerSpan": 169.84921939055258
+        },
+        {
+          "start": 2.8125,
+          "end": 3.75,
+          "gamma": 3.3528787033029683,
+          "liftPerSpan": 123.13496371590021
+        }
+      ],
+      "aeroforgeFarCDi": 0.002624108445707814,
+      "avl": {
+        "CL": 0.21505,
+        "CDi": 0.0026377,
+        "CDff": 0.0026241,
+        "Cm": 0.01723
+      },
+      "raw": "docs/validation/avl_matrix/taper05_c2_s8.txt",
+      "input": "docs/validation/avl_matrix/taper05_c2_s8.avl",
+      "warnings": [
+        "Force recovery near-singular: target wing:bound:0:0, source wing:bound:1:0: Evaluation is within 1.111e-16 m of the ideal filament; velocity is finite but sensitive to position.",
+        "Force recovery extreme-scale-ratio: target wing:bound:0:0, source wing:bound:1:0: Geometry/evaluation scale ratio 1.267e+16 may amplify IEEE-754 roundoff."
+      ]
+    },
+    {
+      "name": "taper05",
+      "aspectRatio": 5,
+      "taper": 0.5,
+      "chordwise": 4,
+      "fullSpan": 16,
+      "panels": 64,
+      "geometry": {
+        "modelVersion": 2,
+        "symmetry": "symmetric",
+        "verticalPositionM": 0,
+        "stations": [
+          {
+            "id": "root",
+            "spanPositionM": 0,
+            "chordM": 2,
+            "leadingEdgeXM": 0,
+            "geometricTwistDeg": 0,
+            "airfoilId": "NACA 0012"
+          },
+          {
+            "id": "tip",
+            "spanPositionM": 3.75,
+            "chordM": 1,
+            "leadingEdgeXM": 0,
+            "geometricTwistDeg": 0,
+            "airfoilId": "NACA 0012"
+          }
+        ],
+        "sections": [
+          {
+            "id": "section",
+            "fromStationId": "root",
+            "toStationId": "tip",
+            "dihedralDeg": 0
+          }
+        ]
+      },
+      "reference": {
+        "areaM2": 11.25,
+        "spanM": 7.5,
+        "meanChordM": 1.5555555555555556,
+        "momentPointM": [
+          0.5,
+          0,
+          0
+        ]
+      },
+      "configuration": {
+        "modelVersion": 1,
+        "surfaceIds": [
+          "wing"
+        ],
+        "chordwisePanels": 4,
+        "spanwisePanelsPerSection": 8,
+        "chordwiseSpacing": "uniform",
+        "spanwiseSpacing": "uniform",
+        "maximumPanelAspectRatio": 30
+      },
+      "alphaRad": 0.05,
+      "aeroforge": {
+        "CL": 0.20933133410259294,
+        "CDi": 0.002638757379316831,
+        "CY": 1.4321849045303106e-19,
+        "Cl": 1.3443442303857848e-17,
+        "Cm": 0.01711343922994589,
+        "Cn": 2.1005378599777888e-19
+      },
+      "aeroforgeStrips": [
+        {
+          "start": -3.75,
+          "end": -3.28125,
+          "gamma": 2.534524859402313,
+          "liftPerSpan": 93.06730459303078
+        },
+        {
+          "start": -3.28125,
+          "end": -2.8125,
+          "gamma": 3.5685801120324574,
+          "liftPerSpan": 131.05838524915234
+        },
+        {
+          "start": -2.8125,
+          "end": -2.34375,
+          "gamma": 4.256661020119807,
+          "liftPerSpan": 156.3378310851464
+        },
+        {
+          "start": -2.34375,
+          "end": -1.875,
+          "gamma": 4.7843327899981976,
+          "liftPerSpan": 175.72136009838317
+        },
+        {
+          "start": -1.875,
+          "end": -1.40625,
+          "gamma": 5.209770825212812,
+          "liftPerSpan": 191.3465516398959
+        },
+        {
+          "start": -1.40625,
+          "end": -0.9375,
+          "gamma": 5.5526249079432,
+          "liftPerSpan": 203.9358704175683
+        },
+        {
+          "start": -0.9375,
+          "end": -0.46875,
+          "gamma": 5.814649021518788,
+          "liftPerSpan": 213.55443655604574
+        },
+        {
+          "start": -0.46875,
+          "end": 0,
+          "gamma": 5.982265229144061,
+          "liftPerSpan": 219.70503544942937
+        },
+        {
+          "start": 0,
+          "end": 0.46875,
+          "gamma": 5.982265229144057,
+          "liftPerSpan": 219.7050354494292
+        },
+        {
+          "start": 0.46875,
+          "end": 0.9375,
+          "gamma": 5.814649021518787,
+          "liftPerSpan": 213.5544365560457
+        },
+        {
+          "start": 0.9375,
+          "end": 1.40625,
+          "gamma": 5.552624907943203,
+          "liftPerSpan": 203.9358704175684
+        },
+        {
+          "start": 1.40625,
+          "end": 1.875,
+          "gamma": 5.209770825212815,
+          "liftPerSpan": 191.346551639896
+        },
+        {
+          "start": 1.875,
+          "end": 2.34375,
+          "gamma": 4.7843327899982,
+          "liftPerSpan": 175.72136009838323
+        },
+        {
+          "start": 2.34375,
+          "end": 2.8125,
+          "gamma": 4.25666102011981,
+          "liftPerSpan": 156.33783108514652
+        },
+        {
+          "start": 2.8125,
+          "end": 3.28125,
+          "gamma": 3.5685801120324596,
+          "liftPerSpan": 131.05838524915242
+        },
+        {
+          "start": 3.28125,
+          "end": 3.75,
+          "gamma": 2.534524859402313,
+          "liftPerSpan": 93.06730459303078
+        }
+      ],
+      "aeroforgeFarCDi": 0.002633085813525864,
+      "avl": {
+        "CL": 0.20933,
+        "CDi": 0.0026388,
+        "CDff": 0.0026331,
+        "Cm": 0.01711
+      },
+      "raw": "docs/validation/avl_matrix/taper05_c4_s16.txt",
+      "input": "docs/validation/avl_matrix/taper05_c4_s16.avl",
+      "warnings": [
+        "Force recovery near-singular: target wing:bound:0:0, source wing:bound:1:0: Evaluation is within 1.110e-16 m of the ideal filament; velocity is finite but sensitive to position.",
+        "Force recovery extreme-scale-ratio: target wing:bound:0:0, source wing:bound:1:0: Geometry/evaluation scale ratio 6.333e+15 may amplify IEEE-754 roundoff."
+      ]
+    },
+    {
+      "name": "taper05",
+      "aspectRatio": 5,
+      "taper": 0.5,
+      "chordwise": 8,
+      "fullSpan": 32,
+      "panels": 256,
+      "geometry": {
+        "modelVersion": 2,
+        "symmetry": "symmetric",
+        "verticalPositionM": 0,
+        "stations": [
+          {
+            "id": "root",
+            "spanPositionM": 0,
+            "chordM": 2,
+            "leadingEdgeXM": 0,
+            "geometricTwistDeg": 0,
+            "airfoilId": "NACA 0012"
+          },
+          {
+            "id": "tip",
+            "spanPositionM": 3.75,
+            "chordM": 1,
+            "leadingEdgeXM": 0,
+            "geometricTwistDeg": 0,
+            "airfoilId": "NACA 0012"
+          }
+        ],
+        "sections": [
+          {
+            "id": "section",
+            "fromStationId": "root",
+            "toStationId": "tip",
+            "dihedralDeg": 0
+          }
+        ]
+      },
+      "reference": {
+        "areaM2": 11.25,
+        "spanM": 7.5,
+        "meanChordM": 1.5555555555555556,
+        "momentPointM": [
+          0.5,
+          0,
+          0
+        ]
+      },
+      "configuration": {
+        "modelVersion": 1,
+        "surfaceIds": [
+          "wing"
+        ],
+        "chordwisePanels": 8,
+        "spanwisePanelsPerSection": 16,
+        "chordwiseSpacing": "uniform",
+        "spanwiseSpacing": "uniform",
+        "maximumPanelAspectRatio": 30
+      },
+      "alphaRad": 0.05,
+      "aeroforge": {
+        "CL": 0.2060600376534576,
+        "CDi": 0.002630395543644804,
+        "CY": -2.864369809060621e-19,
+        "Cl": -2.0928995404869604e-17,
+        "Cm": 0.016899268299355657,
+        "Cn": 8.593109427181863e-20
+      },
+      "aeroforgeStrips": [
+        {
+          "start": -3.75,
+          "end": -3.515625,
+          "gamma": 1.8600624045727447,
+          "liftPerSpan": 68.29160034594977
+        },
+        {
+          "start": -3.515625,
+          "end": -3.28125,
+          "gamma": 2.6820277241570247,
+          "liftPerSpan": 98.48624296027575
+        },
+        {
+          "start": -3.28125,
+          "end": -3.046875,
+          "gamma": 3.2430265050767675,
+          "liftPerSpan": 119.09665345429993
+        },
+        {
+          "start": -3.046875,
+          "end": -2.8125,
+          "gamma": 3.677927874341008,
+          "liftPerSpan": 135.0748346035139
+        },
+        {
+          "start": -2.8125,
+          "end": -2.578125,
+          "gamma": 4.037524396656455,
+          "liftPerSpan": 148.28605418947637
+        },
+        {
+          "start": -2.578125,
+          "end": -2.34375,
+          "gamma": 4.346402271863149,
+          "liftPerSpan": 159.63333748586768
+        },
+        {
+          "start": -2.34375,
+          "end": -2.109375,
+          "gamma": 4.617998656374613,
+          "liftPerSpan": 169.61029908816818
+        },
+        {
+          "start": -2.109375,
+          "end": -1.875,
+          "gamma": 4.860142419523986,
+          "liftPerSpan": 178.5045856670307
+        },
+        {
+          "start": -1.875,
+          "end": -1.640625,
+          "gamma": 5.07750502576933,
+          "liftPerSpan": 186.48787433237834
+        },
+        {
+          "start": -1.640625,
+          "end": -1.40625,
+          "gamma": 5.2728083651482915,
+          "liftPerSpan": 193.66023073131774
+        },
+        {
+          "start": -1.40625,
+          "end": -1.171875,
+          "gamma": 5.4474530797129725,
+          "liftPerSpan": 200.07318896852863
+        },
+        {
+          "start": -1.171875,
+          "end": -0.9375,
+          "gamma": 5.601837050516347,
+          "liftPerSpan": 205.74145459533327
+        },
+        {
+          "start": -0.9375,
+          "end": -0.703125,
+          "gamma": 5.73547052756411,
+          "liftPerSpan": 210.64714066415334
+        },
+        {
+          "start": -0.703125,
+          "end": -0.46875,
+          "gamma": 5.846892839844313,
+          "liftPerSpan": 214.7367175234839
+        },
+        {
+          "start": -0.46875,
+          "end": -0.234375,
+          "gamma": 5.93323943951112,
+          "liftPerSpan": 217.90511709732033
+        },
+        {
+          "start": -0.234375,
+          "end": 0,
+          "gamma": 5.988681589827165,
+          "liftPerSpan": 219.93896644814686
+        },
+        {
+          "start": 0,
+          "end": 0.234375,
+          "gamma": 5.9886815898271655,
+          "liftPerSpan": 219.9389664481469
+        },
+        {
+          "start": 0.234375,
+          "end": 0.46875,
+          "gamma": 5.933239439511133,
+          "liftPerSpan": 217.90511709732075
+        },
+        {
+          "start": 0.46875,
+          "end": 0.703125,
+          "gamma": 5.846892839844308,
+          "liftPerSpan": 214.73671752348372
+        },
+        {
+          "start": 0.703125,
+          "end": 0.9375,
+          "gamma": 5.735470527564102,
+          "liftPerSpan": 210.64714066415303
+        },
+        {
+          "start": 0.9375,
+          "end": 1.171875,
+          "gamma": 5.601837050516353,
+          "liftPerSpan": 205.7414545953334
+        },
+        {
+          "start": 1.171875,
+          "end": 1.40625,
+          "gamma": 5.447453079712959,
+          "liftPerSpan": 200.07318896852814
+        },
+        {
+          "start": 1.40625,
+          "end": 1.640625,
+          "gamma": 5.2728083651482835,
+          "liftPerSpan": 193.6602307313174
+        },
+        {
+          "start": 1.640625,
+          "end": 1.875,
+          "gamma": 5.077505025769328,
+          "liftPerSpan": 186.48787433237828
+        },
+        {
+          "start": 1.875,
+          "end": 2.109375,
+          "gamma": 4.860142419523982,
+          "liftPerSpan": 178.50458566703057
+        },
+        {
+          "start": 2.109375,
+          "end": 2.34375,
+          "gamma": 4.6179986563746045,
+          "liftPerSpan": 169.61029908816786
+        },
+        {
+          "start": 2.34375,
+          "end": 2.578125,
+          "gamma": 4.346402271863143,
+          "liftPerSpan": 159.63333748586743
+        },
+        {
+          "start": 2.578125,
+          "end": 2.8125,
+          "gamma": 4.037524396656452,
+          "liftPerSpan": 148.28605418947626
+        },
+        {
+          "start": 2.8125,
+          "end": 3.046875,
+          "gamma": 3.6779278743410067,
+          "liftPerSpan": 135.07483460351384
+        },
+        {
+          "start": 3.046875,
+          "end": 3.28125,
+          "gamma": 3.2430265050767693,
+          "liftPerSpan": 119.09665345430001
+        },
+        {
+          "start": 3.28125,
+          "end": 3.515625,
+          "gamma": 2.6820277241570225,
+          "liftPerSpan": 98.48624296027567
+        },
+        {
+          "start": 3.515625,
+          "end": 3.75,
+          "gamma": 1.8600624045727436,
+          "liftPerSpan": 68.29160034594973
+        }
+      ],
+      "aeroforgeFarCDi": 0.0026289499737651204,
+      "avl": {
+        "CL": 0.20606,
+        "CDi": 0.0026304,
+        "CDff": 0.0026289,
+        "Cm": 0.0169
+      },
+      "raw": "docs/validation/avl_matrix/taper05_c8_s32.txt",
+      "input": "docs/validation/avl_matrix/taper05_c8_s32.avl",
+      "warnings": [
+        "Force recovery near-singular: target wing:bound:0:0, source wing:bound:1:0: Evaluation is within 1.388e-17 m of the ideal filament; velocity is finite but sensitive to position.",
+        "Force recovery extreme-scale-ratio: target wing:bound:0:0, source wing:bound:1:0: Geometry/evaluation scale ratio 2.533e+16 may amplify IEEE-754 roundoff."
+      ]
+    }
+  ]
+}
