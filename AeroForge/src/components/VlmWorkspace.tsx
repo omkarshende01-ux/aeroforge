@@ -62,7 +62,7 @@ export function VlmWorkspace({ active }: { active: boolean }) {
   return <div className="mesh-workspace vlm-workspace">
     <div className="mesh-viewport"><WorkspaceErrorBoundary workspaceName="3D visualization"><Viewport analysisMesh={visibleMesh} showAnalysisEdges={showMesh} showPanelNormals={showNormals} showCollocationPoints={showCollocation} showBoundVortices={showVortices} analysisOverlay={current && result ? <VlmOverlay mesh={current.mesh} result={result} options={{ mode, surface, wake: showWake, forces: showForces, fixedRange, onSelect: setSelected }} /> : undefined} /></WorkspaceErrorBoundary></div>
     <section className="mesh-panel vlm-panel">
-      <div className="mesh-heading"><div><small>WORK IN PROGRESS · FIXED +X WAKE · NEUTRAL CONTROLS</small><h2>Vortex lattice analysis</h2><p>Workspace verification is incomplete. Inviscid attached-flow predictions remain preliminary; induced drag is not total drag.</p></div></div>
+      <div className="mesh-heading"><div><small>PRELIMINARY · FIXED +X WAKE · NEUTRAL CONTROLS</small><h2>Vortex lattice analysis</h2><p>Inviscid attached-flow predictions await comprehensive M7.5 validation; induced drag is not total drag.</p></div></div>
       <div className="vlm-controls">
         {input('Airspeed (m/s)', speed, setSpeed)}{input('Angle of attack (deg)', alpha, setAlpha)}{input('Sideslip (deg)', beta, setBeta)}{input('Altitude (m)', altitude, setAltitude)}
         <label><input type="checkbox" checked={densityOverride} onChange={(e) => setDensityOverride(e.target.checked)} /> Override ISA density</label>{input('Density (kg/m³)', density, setDensityInput, !densityOverride)}

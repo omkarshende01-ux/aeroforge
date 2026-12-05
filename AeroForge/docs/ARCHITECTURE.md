@@ -1,5 +1,9 @@
 # Proposed architecture
 
+## M7.4 analysis workspace boundary
+
+The VLM workspace snapshots the design, airfoil library, mesh settings, conditions and references into typed worker requests. The worker generates the mesh and invokes the unchanged numerical solver; a generation-guarded client terminates it on cancellation, navigation or disposal. Presentation, plots and export serializers consume returned numerical results and cannot modify the solver. Input changes mark retained results stale and disable export. Visualization errors are isolated from the numerical dashboard; see `VLM_METHOD.md` for details and limitations.
+
 ## M7.3 circulation and load boundary
 
 Pure `engineering/linearSystem.ts` owns copied dense LU factorization with partial pivoting and residual diagnostics. Pure `engineering/vlmAnalysis.ts` consumes the M7.2 influence system, reconstructs signed physical edge strengths, recovers midpoint Kutta–Joukowski forces, and produces model-v1 panel/strip/component results with fixed-wake limitations. `domain/linearSystem.ts` and `domain/vlmAnalysis.ts` define typed results; neither solver nor analysis depends on UI, state or rendering. Reference dimensions and moment point are explicit caller inputs, not inferred display settings. No structural coupling, contour UI, or total-drag substitution is performed.

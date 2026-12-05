@@ -1,5 +1,9 @@
 # Engineering model specification (preliminary)
 
+## M7.4 presentation boundary
+
+The workspace displays the existing M7.3 results without changing their equations. Ring circulation is distinct from physical shared-edge strength; strip lift is repeated chordwise only for visualization. Induced drag is not total drag. Sequential angle sweeps use a fixed aircraft-axis wake and do not predict stall or separation. Numerical warnings and pivot proxies remain visible; comprehensive aerodynamic validation remains open.
+
 ## M7.3 circulation and inviscid loads
 
 - Solve the unmodified M7.2 `A Gamma=b` with dense double-precision LU, partial pivoting and scale-aware singular-pivot rejection. Record the residual vector, normalized residual, backward error, pivot-growth and minimum-pivot conditioning proxy; do not interpret a small residual as proof of a well-conditioned or accurate solution.
