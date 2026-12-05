@@ -2,7 +2,9 @@
 
 ## M7.5 verification in progress - 2026-12-04
 
-Jones NACA RM L52G18 now provides a second independent experimental publication: AR 2 and AR 3 small-angle lift-slope comparisons pass the predeclared provisional screening threshold on three meshes; AR 1 is applicability-only. This is a derivative comparison, not a direct finite-angle lift/moment measurement. The original direct lift/moment experimental comparison gate and slope convergence remain unresolved, so M7.5 remains incomplete. See [VLM_BENCHMARKS.md](docs/VLM_BENCHMARKS.md).
+Jones finite-angle AR 2/3 lift and quarter-chord moment comparisons now pass predeclared provisional screening at three mesh levels, with approximate owner digitization independently reviewed against supplied figures. Lift-marker overlap and the assumed experimental moment-sign mapping limit that result; the final AR 2/3 CL refinement changes remain above 2%, so the original 1% refinement criterion is not established for these cases. M7.5 remains incomplete pending resolution of convergence and reference ambiguity; see [VLM_BENCHMARKS.md](docs/VLM_BENCHMARKS.md).
+
+Jones NACA RM L52G18 provides a second independent experimental publication: AR 2 and AR 3 small-angle lift-slope comparisons pass the predeclared provisional screening threshold on three meshes; AR 1 is applicability-only. The subsequent finite-angle screening and its limitations are recorded above; slope convergence remains unresolved.
 
 TM 1126 owner-checked normal-force values for two geometries from one publication have been compared at three mesh levels; both lower-angle cases pass a predeclared provisional screening bound, while high-angle cases are applicability checks only. AVL wing-tail and AR 5 slope/strip comparisons were added. Jones slope evidence was added later as noted above; direct lift/moment and broader validation remain open.
 

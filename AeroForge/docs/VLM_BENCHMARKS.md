@@ -1,5 +1,28 @@
 # M7.5 aerodynamic validation ledger — in progress
 
+## Jones finite-angle screening criteria (declared before calculations)
+
+For each owner-supplied digitized AR 2/3 point, screen `|CL_model−CL_digitized| ≤ 0.15|CL_digitized| + 0.025 + 0.057×0.3` and `|Cm_model−Cm_digitized| ≤ 0.015`. The 15% lift term retains the previous provisional experimental screening policy, 0.025 is the stated graphical CL allowance, and 0.057/degree is the largest reported experimental local slope used to allow for ±0.3° reading uncertainty. The absolute moment limit is twice the stated ±0.0075 graphical allowance and is a provisional comparison threshold, not a measurement uncertainty or proof of accurate pitching moment. Criteria were set before running these cases; they do not replace or loosen existing slope and mesh criteria. Report all three mesh levels and any failures. The moment datum is quarter chord; positive `Cm` is nose-up in the AeroForge +y convention.
+
+### Finite-angle results and acceptance disposition
+
+The owner supplied the approximate readings and six source points. Independent visual review of the supplied full figures and enlarged pixel grids confirms the rightmost left-pointing triangles represent Re=3 million and the selected values are consistent with the approximate local-grid readings. The smooth and flagged rough lift symbols overlap: individual smooth marker centers cannot be independently isolated with confidence, so the figures support the supplied broad ±0.025 CL reading allowance rather than precise isolated points. No corrections were justified. The assumed conventional experimental positive-nose-up moment interpretation is consistent with AeroForge's verified positive +y moment, but an explicit source sign statement was not located in the inspected figure; treat that sign mapping as an assumption, not an independently proved fact. Reference quarter chord is x=c/4. Each model uses the six stated input angles, symmetric wing only, 50 m/s and rho 1.225 kg/m³. Experimental Reynolds 3 million and Mach 0.08/0.07 cannot be reproduced physically by an incompressible inviscid model merely by choosing this speed.
+
+| AR | α deg | Experimental CL / Cm | Model CL / Cm (256 panels) | Absolute CL error | Relative CL error | Absolute Cm error | Screening |
+|---:|---:|---|---|---:|---:|---:|---|
+| 2 | 2.1 | 0.090 / 0.0050 | 0.09292 / 0.00363 | 0.00292 | 3.24% | 0.00137 | pass |
+| 2 | 4.3 | 0.190 / 0.0110 | 0.18981 / 0.00742 | 0.00019 | 0.10% | 0.00358 | pass |
+| 2 | 6.4 | 0.290 / 0.0160 | 0.28143 / 0.01099 | 0.00857 | 2.95% | 0.00501 | pass |
+| 3 | 2.1 | 0.110 / 0.0090 | 0.11788 / 0.00288 | 0.00788 | 7.16% | 0.00612 | pass |
+| 3 | 4.2 | 0.230 / 0.0120 | 0.23528 / 0.00574 | 0.00528 | 2.30% | 0.00626 | pass |
+| 3 | 6.3 | 0.350 / 0.0140 | 0.35174 / 0.00857 | 0.00174 | 0.50% | 0.00543 | pass |
+
+All 18 model cases pass the predeclared provisional CL and absolute Cm bounds, conditional on the uncertain digitization and sign convention. For example, at the highest stated angle AR 2 CL changes `0.30049 → 0.28809 → 0.28143` and Cm `0.00811 → 0.01041 → 0.01099`; AR 3 CL changes `0.37343 → 0.35935 → 0.35174` and Cm `0.00622 → 0.00807 → 0.00857` across 16/64/256 panels. The last CL changes exceed 2%, so the existing 1% successive-refinement criterion is not established for these cases. A pass against a broad provisional comparison threshold is not proof of precise moment accuracy. The stated ±0.3° / ±0.025 CL / ±0.0075 Cm are graph-reading allowances, not complete experimental uncertainty. Finite thickness, support interference without tare, tunnel corrections, viscosity, and fixed-x wake remain unmatched.
+
+Reproduce using `npx vite-node scripts/m7_5JonesFinite.ts`; [numerical results](validation/m7_5_jones_finite.json) retain actual mesh, inputs and diagnostics, and [reference/model plots](validation/m7_5_jones_finite.svg) show the six points. The [owner-provided reference CSV](../../reference_data/jones/Jones_L52G18_digitized_subset.csv) and associated images remain unmodified outside the AeroForge subdirectory. Source: [NACA RM L52G18](https://ntrs.nasa.gov/citations/19930087204), Figures 2(b)–(c), printed pages 10–11.
+
+Acceptance ledger: analytical element and force checks **pass**; AR 5 spanwise numerical criterion **passes with limited final refinement ratio**; AVL code comparisons **limited pass**, not physical validation; TM 1126 and Jones slopes **pass provisional screening**; Jones finite-angle data **pass conditional screening** with overlapping marks and assumed moment-sign mapping; Jones AR 2/3 mesh convergence **not established**. Consequently M7.5 remains incomplete and no general operating envelope or M7.6 readiness is claimed until mesh convergence and the experimental sign/digitization ambiguity are resolved. No production equations were modified.
+
 ## Jones RM L52G18 slope criterion (declared before calculation)
 
 For AR 2 and 3, the primary small-angle lift-curve-slope screening bound is 15% of the measured slope plus the reported half-last-digit rounding interval, `0.0005 per degree` (0.0286479 per radian). This parallels the previously declared TM 1126 preliminary screening criterion; it is not a measured uncertainty, certification tolerance or universal physical-accuracy claim. AR 1 is a low-aspect-ratio applicability check, not a screening pass. Three or more mesh levels are required, and all results including failures will remain visible. A derivative measurement is not an independently measured finite-angle force coefficient.
@@ -14,7 +37,7 @@ Jones, NACA RM L52G18 (1952), [NASA original](https://ntrs.nasa.gov/citations/19
 | 2 | 2.52101 | 2.40642 | 2.70707 / 2.59552 / 2.53564 | 0.01463 | 0.58% | pass provisional slope screening |
 | 3 | 3.26586 | 3.09397 | 3.41458 / 3.28609 / 3.21660 | 0.04926 | 1.51% | pass provisional slope screening |
 
-Each AR 2 and AR 3 mesh passes the predeclared bound, but the final joint-refinement changes are approximately 2.3% and 2.1% respectively, so slope convergence is not established. AR 1 is not promoted to a validated operating range. Together with TM 1126, this is evidence from two independent experimental publications, but the original M7.5 requirement also called for independently checked *lift and moment measurements*. The Jones table supplies a lift derivative, not direct finite-angle CL or pitching moment; TM 1126 comparison supplies pressure-integrated normal force but no measured moment. No Figure 2(b)/(c) curves have been reliably digitized or independently checked. Therefore the direct lift/moment experimental gate remains **inconclusive**, not complete. Obtain and independently digitize the smooth Re=3 million curves from printed pp. 10–11 with explicit uncertainty and match reference axes before reassessing. No general operating envelope is established; only the stated cases have preliminary screening evidence.
+Each AR 2 and AR 3 mesh passes the predeclared bound, but the final joint-refinement changes are approximately 2.3% and 2.1% respectively, so slope convergence is not established. AR 1 is not promoted to a validated operating range. Together with TM 1126, this is evidence from two independent experimental publications. The Jones table supplies a lift derivative, not direct finite-angle CL or pitching moment; the subsequent conditional finite-angle screening is recorded above. No general operating envelope is established; only the stated cases have preliminary screening evidence.
 
 ## TM 1126 experimental normal-force comparison
 
@@ -29,7 +52,7 @@ Quarter-chord sweep conversion uses `tan(Λ_LE)=tan(Λ_c/4)+(c_root−c_tip)/(4 
 | 9 | 5.8° | 0.39 | 0.39465 / 0.38456 / 0.37879 | 0.37984 | 0.01121 | 2.87% | pass provisional screening |
 | 9 | 11.6° | 0.74 | 0.77318 / 0.75342 / 0.74210 | 0.75048 | 0.00210 | 0.28% | applicability only |
 
-At 256 panels the lower-angle maximum absolute boundary residuals are `1.95e-13` and `1.28e-13 m/s`, with backward errors `9.37e-16` and `6.61e-16`. The progression is not evidence of a fully converged solution. Finite thickness, rounded tips, viscosity, tunnel corrections, approximate Reynolds number and fixed-x wake differ from the thin inviscid simulation. Jones provides a second publication's slope evidence above, but the direct lift/moment gate remains open; the 15% screening bound is not a measurement uncertainty.
+At 256 panels the lower-angle maximum absolute boundary residuals are `1.95e-13` and `1.28e-13 m/s`, with backward errors `9.37e-16` and `6.61e-16`. The progression is not evidence of a fully converged solution. Finite thickness, rounded tips, viscosity, tunnel corrections, approximate Reynolds number and fixed-x wake differ from the thin inviscid simulation. Jones provides a second publication's conditional finite-angle screening above; the 15% screening bound is not a measurement uncertainty.
 
 ## Additional AVL slopes and strip-load comparison
 
