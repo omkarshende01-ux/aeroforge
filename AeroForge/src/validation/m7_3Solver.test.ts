@@ -123,6 +123,8 @@ describe('M7.3 aerodynamic force recovery', () => {
     const b = analyzeVlm(onePanel(), design, conditions, { ...reference, momentPointM: r2 });
     const expectedMoment = addVector3(a.total!.momentNm, crossVector3(subtractVector3(r1, r2), a.total!.forceN));
     expectedMoment.forEach((value, index) => expect(b.total!.momentNm[index]).toBeCloseTo(value, 12));
+    expect(a.coefficients!.Cm).toBeCloseTo(a.total!.momentNm[1] / (a.dynamicPressurePa! * reference.areaM2 * reference.meanChordM), 12);
+    expect(b.coefficients!.Cm).toBeCloseTo(expectedMoment[1] / (b.dynamicPressurePa! * reference.areaM2 * reference.meanChordM), 12);
   });
 
   it('gives conventional fin side-force sign under positive sideslip', () => {

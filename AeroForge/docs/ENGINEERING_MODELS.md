@@ -4,7 +4,7 @@
 
 The workspace displays the existing M7.3 results without changing their equations. Ring circulation is distinct from physical shared-edge strength; strip lift is repeated chordwise only for visualization. Induced drag is not total drag. Sequential angle sweeps use a fixed aircraft-axis wake and do not predict stall or separation. Numerical warnings and pivot proxies remain visible; comprehensive aerodynamic validation remains open.
 
-An initial independent planar far-wake quadrature is confined to M7.5 verification and does not replace production near-field drag; the spanwise lift convergence criterion is not yet met. See `VLM_BENCHMARKS.md`.
+The independent planar far-wake quadrature is confined to M7.5 verification and does not replace production near-field drag. The declared CL/CDi convergence checks pass for the documented cases with a limited final span increment; moment sensitivity and physical limitations remain. See `VLM_BENCHMARKS.md`.
 
 ## M7.3 circulation and inviscid loads
 

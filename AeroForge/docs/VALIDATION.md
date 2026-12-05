@@ -30,7 +30,7 @@ The portfolio MVP requires V2 for its primary reference workflow and at least V1
 | Structures | Elliptical-load root shear/moment compared with analytical values | V1/V2 | Constant EI; no self-weight/torsion/buckling/material library/load-transfer evidence |
 | Build quality | Typecheck, 200 tests across 29 files, production build, M5.7 independent geometry audit, and M7.3 circulation/load audit complete successfully on Windows | V1/V2 geometry and bounded analytical checks | Existing Vite main-chunk warning remains; CI/clean-clone evidence is still planned |
 
-The current suite contains 208 tests across 31 test files. Detailed M4.5 evidence and source links are recorded in `BENCHMARKS.md`; the independently reproducible M5.7 geometry ledger is in `GEOMETRY_BENCHMARKS.md`; M7.1–M7.4 formulation and results are in `VLM_METHOD.md`. Partial M7.5 findings and open gates are in `VLM_BENCHMARKS.md`. This count is inventory, not proof of completeness. Each release must reproduce tests and build from a clean checkout and record tool versions and environment.
+The current suite contains 209 tests across 32 test files. Detailed M4.5 evidence and source links are recorded in `BENCHMARKS.md`; the independently reproducible M5.7 geometry ledger is in `GEOMETRY_BENCHMARKS.md`; M7.1–M7.4 formulation and results are in `VLM_METHOD.md`. M7.5 evidence and scope limits are in `VLM_BENCHMARKS.md`. This count is inventory, not proof of completeness. Each release must reproduce tests and build from a clean checkout and record tool versions and environment.
 
 ## Validation process
 
@@ -119,9 +119,9 @@ The current suite contains 208 tests across 31 test files. Detailed M4.5 evidenc
 
 ### 3. Airfoil analysis and VLM
 
-- M7.5 includes Jones NACA RM L52G18 lift-slope and owner-digitized finite-angle lift/moment screening at AR 2 and 3. Together with TM 1126 this uses two independent experimental publications. Finite-angle readings have overlapping symbols, moment-sign mapping is assumed, and the tested AR 2/3 meshes do not establish convergence. See `VLM_BENCHMARKS.md`.
+- M7.5 includes Jones NACA RM L52G18 lift-slope and owner-digitized finite-angle lift/moment screening at AR 2 and 3. Together with TM 1126 this uses two independent experimental publications. Source-supported moment-sign mapping and separate-direction CL/CDi convergence are documented; overlapping symbols, the limited final span refinement and moment sensitivity remain limitations. See `VLM_BENCHMARKS.md`.
 
-- M7.5 interim evidence includes TM 1126 owner-checked normal-force values for two geometries from one experimental publication, AVL wing-tail and lift-slope comparisons, and an AR 5 strip-load comparison. A second independent experimental publication and broader applicability evidence remain required; see `VLM_BENCHMARKS.md`.
+- M7.5 evidence includes TM 1126 owner-checked normal-force values for two geometries from one experimental publication, Jones slope and finite-angle values from a second publication, AVL wing-tail and lift-slope comparisons, and an AR 5 strip-load comparison. Broader applicability beyond the documented cases remains unvalidated; see `VLM_BENCHMARKS.md`.
 
 - M6.1 uses synthetic project-authored fixtures with declared non-experimental provenance to verify Selig, Lednicer, and coordinate CSV parsing; leading/trailing-edge identification; normalization; ordering; consecutive duplicate handling; and rejection of malformed, degenerate, crossing, nonfinite, or duplicated geometry.
 - CSV and XFOIL polar fixtures verify exact tabulated recovery, missing coefficient preservation, convergence and transition metadata, multiple Reynolds groups, negative-drag/invalid-condition rejection, duplicate operating points, explicit moment reference/sign, raw-source retention, and source classification.

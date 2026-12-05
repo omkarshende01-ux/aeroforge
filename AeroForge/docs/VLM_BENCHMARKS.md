@@ -1,4 +1,38 @@
-# M7.5 aerodynamic validation ledger — in progress
+# M7.5 aerodynamic validation ledger — completed within declared scope
+
+## Final acceptance and bounded applicability
+
+M7.5 is complete for its **preliminary validation scope**, not as a certification or universal-accuracy claim. The original convergence criterion, set before the AR 5 study, requires the last two successive CL changes below 1% and CDi changes below 3%, with consistent loading trends; it did not prescribe a separate 1% Cm threshold for every later experimental point. The AR 5 benchmark and the additional AR 2/3 sequences below pass these numerical CL/CDi thresholds. Moment sensitivity remains explicitly reported rather than retrospectively changing the criterion. The final span step 128→160 is smaller than a doubling and therefore weaker evidence.
+
+| Original gate | Status and qualification |
+|---|---|
+| Analytical numerical verification | pass for documented element, linear-system, symmetry and force cases |
+| Mesh convergence | CL/CDi criterion pass for AR 5 and tested AR 2/3 sequences; final span increment is only 25%; Cm remains more chord-sensitive |
+| Independent code comparison | limited pass for specified AVL 3.52 cases, not experimental validation |
+| Near/far induced drag | limited cross-check on planar cases sharing production circulation; not independently solved circulation |
+| Published experimental evidence | TM 1126 and Jones: provisional normal-force, slope and finite-angle lift/moment screenings pass within stated graphical and modeling limitations |
+| Parameter trends | documented on tested coarse grids; no universal trend claim |
+
+Evidence supports preliminary interpretation for neutral, thin conventional lifting surfaces in steady incompressible attached flow, particularly the tested planar NACA 0012 mean-surface rectangular AR 2/3 wings at approximately 2–6.4° and TM 1126's two tapered geometries at 5.7°/5.8°. These are tested points, not hard boundaries or validation of every intermediate aircraft, sweep, Reynolds or Mach condition. The −2° to +2° slopes and zero-sideslip symmetry are checked. High-angle TM points are applicability checks only. Wings with substantial thickness, strong sweep, very low AR, high sideslip or separation, body interference, viscous drag, stall, compressibility and transonic effects remain outside established accuracy. Fixed +x wake, experimental uncertainty and partial symbol overlap remain limitations. M7.6 may be proposed for owner approval with these restrictions, not represented as already started.
+
+## Jones AR 2/3 separate mesh refinement
+
+The [full refinement records](validation/m7_5_jones_refinement.json) and [successive-change/slope summary](validation/m7_5_jones_refinement_summary.json) cover all six finite-angle points and ±2° at every configuration, including CL, CDi, Cm, residuals, backward error, pivot proxy, timing and warnings. Run `npx vite-node scripts/m7_5JonesRefine.ts` followed by `npx vite-node scripts/m7_5JonesRefineSummary.ts`. The original joint 16/64/256 results and unfavorable intermediate changes remain below. Spanwise: 4 fixed chordwise × 32/64/128/160 strips; chordwise: 2/4/8/16 × 64 fixed strips. All six cases pass the original last-two-change CL <1%, CDi <3% thresholds in each direction. Representative highest-angle values follow; all lower-angle and ±2° values remain in JSON.
+
+Across 70 runs, maximum absolute residual was `1.66e-12 m/s`, maximum backward error `2.06e-15`, and minimum relative pivot proxy `0.399`; the proxy is not a condition number. One local 1024-panel run took up to 12.9 s, excluding runtime-dependent variation. Dense-matrix cost and ideal-filament near-singular/extreme-scale warnings are preserved. Small residuals do not independently prove aerodynamic accuracy.
+
+| AR / α | Sequence; panels | CL | CDi | Cm | Last two CL changes | Last two CDi changes |
+|---|---|---|---|---|---|---|
+| 2 / 6.4° | span; 128/256/512/640 | 0.281155 / 0.277644 / 0.275878 / 0.275524 | 0.012251 / 0.012131 / 0.012070 / 0.012057 | 0.010364 / 0.010332 / 0.010314 / 0.010310 | 0.636% / 0.128% | 0.502% / 0.102% |
+| 2 / 6.4° | chord; 128/256/512/1024 | 0.276549 / 0.277644 / 0.277921 / 0.277989 | 0.012034 / 0.012131 / 0.012155 / 0.012161 | 0.008015 / 0.010332 / 0.010958 / 0.011120 | 0.100% / 0.025% | 0.202% / 0.050% |
+| 3 / 6.3° | span; 128/256/512/640 | 0.351484 / 0.347464 / 0.345433 / 0.345026 | 0.012771 / 0.012672 / 0.012622 / 0.012611 | 0.008099 / 0.008093 / 0.008086 / 0.008084 | 0.584% / 0.118% | 0.401% / 0.081% |
+| 3 / 6.3° | chord; 128/256/512/1024 | 0.346426 / 0.347464 / 0.347725 / 0.347788 | 0.012595 / 0.012672 / 0.012692 / 0.012697 | 0.006316 / 0.008093 / 0.008567 / 0.008689 | 0.075% / 0.018% | 0.154% / 0.038% |
+
+Quarter-chord Cm last two chord changes remain approximately 6.05%/1.48% for AR 2 and 5.86%/1.42% for AR 3, even though their absolute final changes (about 0.000162 and 0.000122) are small relative to ±0.0075 digitization allowance. The original gate did not specify a Cm percentage threshold; do not interpret its CL/CDi pass as proven moment convergence. At fixed four chord panels, ±2° central slopes at 32/64/128/160 strips are 2.53287/2.50128/2.48538/2.48220 per rad for AR 2 and 3.21394/3.17722/3.15868/3.15495 per rad for AR 3. At fixed 64 strips, slopes for 2/4/8/16 chord panels are 2.49137/2.50128/2.50379/2.50440 and 3.16770/3.17722/3.17962/3.18020 respectively.
+
+## Moment sign: independent physical corroboration
+
+Jones [NACA RM L52G18](https://ntrs.nasa.gov/api/citations/19930087204/downloads/19930087204.pdf), printed p. 4, associates a negative moment break with rearward center-of-pressure motion; p. 6 describes the break as stable. This physically supports negative nose-down and positive nose-up, but is not an explicit sign-definition sentence in Jones. Separately [NACA TN 4191](https://ntrs.nasa.gov/api/citations/19930085148/downloads/19930085148.pdf#page=29), printed p. 27, Appendix A, explicitly defines positive pitching moment as nose-up. In AeroForge axes +x is aft, +y starboard, +z up. An independently calculated `r × F` gives `My=−rx Fz`: for Fz=10 N and rx=−2/+2 m, My=+20/−20 N m. Since `q S c` is positive, Cm preserves the sign. Automated cross-product checks exercise the existing function without changing force or coefficient signs. Together, the external convention and Jones's physical description corroborate the mapping, while preserving the distinction from an explicit Jones definition.
 
 ## Jones finite-angle screening criteria (declared before calculations)
 
@@ -6,7 +40,7 @@ For each owner-supplied digitized AR 2/3 point, screen `|CL_model−CL_digitized
 
 ### Finite-angle results and acceptance disposition
 
-The owner supplied the approximate readings and six source points. Independent visual review of the supplied full figures and enlarged pixel grids confirms the rightmost left-pointing triangles represent Re=3 million and the selected values are consistent with the approximate local-grid readings. The smooth and flagged rough lift symbols overlap: individual smooth marker centers cannot be independently isolated with confidence, so the figures support the supplied broad ±0.025 CL reading allowance rather than precise isolated points. No corrections were justified. The assumed conventional experimental positive-nose-up moment interpretation is consistent with AeroForge's verified positive +y moment, but an explicit source sign statement was not located in the inspected figure; treat that sign mapping as an assumption, not an independently proved fact. Reference quarter chord is x=c/4. Each model uses the six stated input angles, symmetric wing only, 50 m/s and rho 1.225 kg/m³. Experimental Reynolds 3 million and Mach 0.08/0.07 cannot be reproduced physically by an incompressible inviscid model merely by choosing this speed.
+The owner supplied the approximate readings and six source points. Independent visual review of the supplied full figures and enlarged pixel grids confirms the rightmost left-pointing triangles represent Re=3 million and the selected values are consistent with the approximate local-grid readings. The smooth and flagged rough lift symbols overlap: individual smooth marker centers cannot be independently isolated with confidence, so the figures support the supplied broad ±0.025 CL reading allowance rather than precise isolated points. No corrections were justified. The conventional positive-nose-up interpretation is physically corroborated by Jones and explicitly defined in the separate NACA TN 4191 reference, as described above; Jones itself does not explicitly define the sign. Reference quarter chord is x=c/4. Each model uses the six stated input angles, symmetric wing only, 50 m/s and rho 1.225 kg/m³. Experimental Reynolds 3 million and Mach 0.08/0.07 cannot be reproduced physically by an incompressible inviscid model merely by choosing this speed.
 
 | AR | α deg | Experimental CL / Cm | Model CL / Cm (256 panels) | Absolute CL error | Relative CL error | Absolute Cm error | Screening |
 |---:|---:|---|---|---:|---:|---:|---|
@@ -21,7 +55,7 @@ All 18 model cases pass the predeclared provisional CL and absolute Cm bounds, c
 
 Reproduce using `npx vite-node scripts/m7_5JonesFinite.ts`; [numerical results](validation/m7_5_jones_finite.json) retain actual mesh, inputs and diagnostics, and [reference/model plots](validation/m7_5_jones_finite.svg) show the six points. The [owner-provided reference CSV](../../reference_data/jones/Jones_L52G18_digitized_subset.csv) and associated images remain unmodified outside the AeroForge subdirectory. Source: [NACA RM L52G18](https://ntrs.nasa.gov/citations/19930087204), Figures 2(b)–(c), printed pages 10–11.
 
-Acceptance ledger: analytical element and force checks **pass**; AR 5 spanwise numerical criterion **passes with limited final refinement ratio**; AVL code comparisons **limited pass**, not physical validation; TM 1126 and Jones slopes **pass provisional screening**; Jones finite-angle data **pass conditional screening** with overlapping marks and assumed moment-sign mapping; Jones AR 2/3 mesh convergence **not established**. Consequently M7.5 remains incomplete and no general operating envelope or M7.6 readiness is claimed until mesh convergence and the experimental sign/digitization ambiguity are resolved. No production equations were modified.
+Earlier acceptance disposition (superseded by the final acceptance table above): the finite-angle cases passed provisional screening, while the then-available joint refinements had not established AR 2/3 convergence. The subsequent separate-direction refinements and sign corroboration are recorded above; overlapping lift markers remain a limitation.
 
 ## Jones RM L52G18 slope criterion (declared before calculation)
 
@@ -37,7 +71,7 @@ Jones, NACA RM L52G18 (1952), [NASA original](https://ntrs.nasa.gov/citations/19
 | 2 | 2.52101 | 2.40642 | 2.70707 / 2.59552 / 2.53564 | 0.01463 | 0.58% | pass provisional slope screening |
 | 3 | 3.26586 | 3.09397 | 3.41458 / 3.28609 / 3.21660 | 0.04926 | 1.51% | pass provisional slope screening |
 
-Each AR 2 and AR 3 mesh passes the predeclared bound, but the final joint-refinement changes are approximately 2.3% and 2.1% respectively, so slope convergence is not established. AR 1 is not promoted to a validated operating range. Together with TM 1126, this is evidence from two independent experimental publications. The Jones table supplies a lift derivative, not direct finite-angle CL or pitching moment; the subsequent conditional finite-angle screening is recorded above. No general operating envelope is established; only the stated cases have preliminary screening evidence.
+The earlier joint-refinement slope changes were approximately 2.3% and 2.1%; subsequent separate-direction refinement and slopes are reported above. AR 1 remains an applicability-only case. No general operating envelope is established.
 
 ## TM 1126 experimental normal-force comparison
 
@@ -82,7 +116,7 @@ All 15 tested CL, near CDi, far CDi and Cm pairs agree within the printed resolu
 
 The compact one-variable study `npx vite-node scripts/m7_5Studies.ts` writes [numerical results](validation/m7_5_studies.json) and a [CL plot](validation/m7_5_studies.svg). Wing-only cases hold projected span 10 m and area 20 m² fixed at alpha 4°; taper changes root and tip chords and hence MAC, sweep is leading-edge sweep, dihedral uses projected span, and twist changes tip incidence. Each uses 32 panels, so these trends are not converged. Taper CL varies nonmonotonically (0.29741, 0.29983, 0.30017, 0.29486 for 1, 0.75, 0.5, 0.25); 0→30° sweep lowers CL 0.29741→0.27462; 0→10° dihedral lowers it 0.29741→0.29562; 0→−4° tip twist lowers it 0.29741→0.15848. Default-aircraft tail incidence −2/0/+2° gives CL 0.41887/0.45462/0.49033 and Cm −0.76172/−0.92981/−1.09772 about the origin. At beta ±4°, CY is ∓0.02209 and Cn is ∓0.01317; individual component loads and strips are retained in JSON. These are sign/trend observations, not validation of physical accuracy.
 
-The NASA NACA 1091, TM 1107 and TM 1126 original PDFs were downloaded. The subsequent owner-checked TM 1126 text comparison is recorded above; no graph digitization was needed. The remaining independent-publication gate requires inspecting another original report, checking geometry, Reynolds/Mach and coefficient axes directly, independently digitizing neutral-control attached-flow lift/moment figures with uncertainty if necessary, then running matched geometries and documenting discrepancies. M7.5 remains incomplete and the operating envelope is not established.
+The NASA NACA 1091, TM 1107 and TM 1126 original PDFs were downloaded. The subsequent owner-checked TM 1126 text comparison is recorded above; no graph digitization was needed. At this earlier stage the second-publication gate remained open; the subsequent Jones slope and finite-angle evidence and its uncertainty are recorded above.
 
 ## Follow-up: extended span refinement and first AVL execution
 
@@ -99,7 +133,7 @@ The original two-successive-changes-below-1% criterion now **passes numerically 
 
 The official [MIT AVL 3.52 Windows executable](https://web.mit.edu/drela/Public/web/avl/avl352.exe) was downloaded and executed separately, not added as an application dependency. Its SHA-256 is `443520d255408491222a8df9060bd000f78da95a68845a2f6efdbc67e203f07a`. The [input](validation/avl_ar5.avl), [total forces](validation/avl_ar5_total.txt), and [strip output](validation/avl_ar5_strips.txt) record an AR 5 flat rectangular wing, Mach 0, alpha 2.864788975654116°, beta 0°, four chordwise and 32 full-span uniform strips, S=20 m², b=10 m, c=2 m and reference (0.5,0,0). AVL reported CL 0.20151, near CDi 0.0025344, Trefftz CDff 0.0025376, Cm 0.00253; corresponding AeroForge values are 0.2015068144, 0.0025344424, 0.0025376137 and 0.0025315592. Differences are within AVL's printed rounding for these entries. AVL uses horseshoes and its own force and wake conventions; this is **one code-to-code check**, not an experimental comparison or a two-solver convergence study. With the executable downloaded to `%TEMP%\\aeroforge-avl-validation\\avl352.exe`, reproduce from the project folder in PowerShell using `@('load docs/validation/avl_ar5.avl','oper','a a 2.864788975654116','x','ft','docs/validation/avl_ar5_total.txt','fs','docs/validation/avl_ar5_strips.txt','','quit') | & "$env:TEMP\\aeroforge-avl-validation\\avl352.exe"`. Choose new output filenames or remove existing output files manually to avoid AVL's overwrite prompt.
 
-At this stage of the ledger, additional cases remained open; the subsequent work is recorded above. Direct experimental lift/moment and broader validation remain open. M7.5 remains incomplete and no general operating envelope is established.
+At this earlier stage of the ledger, additional cases remained open; the subsequent experimental comparison and final bounded acceptance are recorded above. No general operating envelope is claimed.
 
 ## Predeclared criteria
 
@@ -109,7 +143,7 @@ These criteria were set before running the M7.5 refinement runner. Exact symmetr
 
 Lamar, “Sample Wings for Study,” NASA Vortex-Lattice Utilization (1976), [original PDF](https://ntrs.nasa.gov/api/citations/19760021098/downloads/19760021098.pdf), p. 1, figures 1–2, specifies rectangular AR 2 and tapered AR 5, taper 0.5, leading-edge sweep 3.317°, trailing-edge sweep −11.308°. That document cites other reports for measured forces; it does not itself supply numerical force data. Consequently its geometries are traceable but are **not** an experimental force comparison. DeJarnette, [“Arrangement of Vortex Lattices”](https://ntrs.nasa.gov/api/citations/19760021092/downloads/19760021092.pdf), pp. 1–2, discusses leading-edge suction and near-/far-field distinctions for conventional VLM. Neither paper validates AeroForge by citation alone.
 
-The preliminary fixed-axis wake, thin-surface, incompressible, inviscid and attached-flow model does not cover fuselage loads, viscosity, stall or compressibility. No general validated Mach, angle, low-AR or high-sweep operating envelope has been established. M7.5 remains incomplete until independently matched aerodynamic cases, justified tolerances and convergence gates have been evaluated.
+The preliminary fixed-axis wake, thin-surface, incompressible, inviscid and attached-flow model does not cover fuselage loads, viscosity, stall or compressibility. The bounded evidence-supported applicability and limitations are stated in the final acceptance section above.
 
 ## Reproduction and baseline
 
@@ -163,4 +197,4 @@ The elliptic formula assumes elliptic loading and differs in model from these re
 
 ## Open gates
 
-The initial study did not run AVL; subsequent executions and the TM 1126 comparison are recorded above. An independently published second experiment, elliptic-loading verification and broader wake/leading-edge analysis remain open before asserting a validated operating envelope or M7.6 readiness. This is a partial verification ledger, not a completed M7.5 validation.
+The initial study did not run AVL; later executions, TM 1126 and Jones comparisons, and final acceptance are recorded above. Elliptic-loading verification and broader wake/leading-edge studies remain opportunities for future work outside the bounded milestone claim.

@@ -1,0 +1,3380 @@
+{
+  "method": "neutral NACA 0012 mean surface; uniform spacing; V=50 m/s, rho=1.225 kg/m³; fixed +x wake; quarter-chord reference",
+  "rows": [
+    {
+      "ar": 2,
+      "alphaDeg": -2,
+      "panels": 128,
+      "chordwise": 4,
+      "fullSpan": 32,
+      "configuration": {
+        "modelVersion": 1,
+        "surfaceIds": [
+          "wing"
+        ],
+        "chordwisePanels": 4,
+        "spanwisePanelsPerSection": 16,
+        "chordwiseSpacing": "uniform",
+        "spanwiseSpacing": "uniform",
+        "maximumPanelAspectRatio": 30
+      },
+      "reference": {
+        "areaM2": 0.129032,
+        "spanM": 0.508,
+        "meanChordM": 0.254,
+        "momentPointM": [
+          0.0635,
+          0,
+          0
+        ]
+      },
+      "coefficients": {
+        "CL": -0.08841394392603696,
+        "CDi": 0.0012076451381125895,
+        "CY": 4.214324399674903e-19,
+        "Cl": 1.7836215471065043e-17,
+        "Cm": -0.003263337036559379,
+        "Cn": 6.913261810490327e-20
+      },
+      "residual": 3.907985046680551e-14,
+      "backwardError": 6.75909531852099e-16,
+      "pivotProxy": 0.42270415567896474,
+      "timingMs": {
+        "assembly": 85.95429999999988,
+        "factorization": 6.700800000000072,
+        "solution": 0.7393999999999323,
+        "forceRecovery": 137.53729999999973,
+        "total": 235.01199999999994
+      },
+      "warnings": []
+    },
+    {
+      "ar": 2,
+      "alphaDeg": 2,
+      "panels": 128,
+      "chordwise": 4,
+      "fullSpan": 32,
+      "configuration": {
+        "modelVersion": 1,
+        "surfaceIds": [
+          "wing"
+        ],
+        "chordwisePanels": 4,
+        "spanwisePanelsPerSection": 16,
+        "chordwiseSpacing": "uniform",
+        "spanwiseSpacing": "uniform",
+        "maximumPanelAspectRatio": 30
+      },
+      "reference": {
+        "areaM2": 0.129032,
+        "spanM": 0.508,
+        "meanChordM": 0.254,
+        "momentPointM": [
+          0.0635,
+          0,
+          0
+        ]
+      },
+      "coefficients": {
+        "CL": 0.08841394392603696,
+        "CDi": 0.0012076451381125895,
+        "CY": 4.214324399674903e-19,
+        "Cl": -1.7836215471065043e-17,
+        "Cm": 0.003263337036559379,
+        "Cn": 6.913261810490327e-20
+      },
+      "residual": 3.907985046680551e-14,
+      "backwardError": 6.75909531852099e-16,
+      "pivotProxy": 0.42270415567896474,
+      "timingMs": {
+        "assembly": 71.79799999999977,
+        "factorization": 3.8942000000001826,
+        "solution": 1.2880999999997584,
+        "forceRecovery": 122.06439999999975,
+        "total": 204.20470000000023
+      },
+      "warnings": []
+    },
+    {
+      "ar": 2,
+      "alphaDeg": 2.1,
+      "panels": 128,
+      "chordwise": 4,
+      "fullSpan": 32,
+      "configuration": {
+        "modelVersion": 1,
+        "surfaceIds": [
+          "wing"
+        ],
+        "chordwisePanels": 4,
+        "spanwisePanelsPerSection": 16,
+        "chordwiseSpacing": "uniform",
+        "spanwiseSpacing": "uniform",
+        "maximumPanelAspectRatio": 30
+      },
+      "reference": {
+        "areaM2": 0.129032,
+        "spanM": 0.508,
+        "meanChordM": 0.254,
+        "momentPointM": [
+          0.0635,
+          0,
+          0
+        ]
+      },
+      "coefficients": {
+        "CL": 0.0928281719522473,
+        "CDi": 0.0013312901597973405,
+        "CY": -7.023873999458172e-19,
+        "Cl": -2.156937684872982e-17,
+        "Cm": 0.0034262185048819812,
+        "Cn": -1.3826523620980654e-19
+      },
+      "residual": 4.3298697960381105e-14,
+      "backwardError": 7.132310741837078e-16,
+      "pivotProxy": 0.42270415567896474,
+      "timingMs": {
+        "assembly": 60.45420000000013,
+        "factorization": 3.9007000000001426,
+        "solution": 0.0785000000000764,
+        "forceRecovery": 96.3738000000003,
+        "total": 162.09810000000016
+      },
+      "warnings": []
+    },
+    {
+      "ar": 2,
+      "alphaDeg": 4.3,
+      "panels": 128,
+      "chordwise": 4,
+      "fullSpan": 32,
+      "configuration": {
+        "modelVersion": 1,
+        "surfaceIds": [
+          "wing"
+        ],
+        "chordwisePanels": 4,
+        "spanwisePanelsPerSection": 16,
+        "chordwiseSpacing": "uniform",
+        "spanwiseSpacing": "uniform",
+        "maximumPanelAspectRatio": 30
+      },
+      "reference": {
+        "areaM2": 0.129032,
+        "spanM": 0.508,
+        "meanChordM": 0.254,
+        "momentPointM": [
+          0.0635,
+          0,
+          0
+        ]
+      },
+      "coefficients": {
+        "CL": 0.18962256597147933,
+        "CDi": 0.00556182819065343,
+        "CY": -1.6857297598699606e-18,
+        "Cl": -2.834437342301033e-17,
+        "Cm": 0.006995540318228612,
+        "Cn": -2.76530472419613e-19
+      },
+      "residual": 8.970602038971265e-14,
+      "backwardError": 7.221682163391552e-16,
+      "pivotProxy": 0.42270415567896474,
+      "timingMs": {
+        "assembly": 54.555799999999635,
+        "factorization": 1.474999999999909,
+        "solution": 0.03780000000006112,
+        "forceRecovery": 106.76880000000028,
+        "total": 163.5059000000001
+      },
+      "warnings": []
+    },
+    {
+      "ar": 2,
+      "alphaDeg": 6.4,
+      "panels": 128,
+      "chordwise": 4,
+      "fullSpan": 32,
+      "configuration": {
+        "modelVersion": 1,
+        "surfaceIds": [
+          "wing"
+        ],
+        "chordwisePanels": 4,
+        "spanwisePanelsPerSection": 16,
+        "chordwiseSpacing": "uniform",
+        "spanwiseSpacing": "uniform",
+        "maximumPanelAspectRatio": 30
+      },
+      "reference": {
+        "areaM2": 0.129032,
+        "spanM": 0.508,
+        "meanChordM": 0.254,
+        "momentPointM": [
+          0.0635,
+          0,
+          0
+        ]
+      },
+      "coefficients": {
+        "CL": 0.28115455325203276,
+        "CDi": 0.012250626666894275,
+        "CY": 2.247639679826615e-18,
+        "Cl": -5.558262495634222e-17,
+        "Cm": 0.010364449044940145,
+        "Cn": 0
+      },
+      "residual": 1.2523315717771766e-13,
+      "backwardError": 6.78141511877672e-16,
+      "pivotProxy": 0.42270415567896474,
+      "timingMs": {
+        "assembly": 55.54300000000012,
+        "factorization": 1.5900000000001455,
+        "solution": 0.02930000000014843,
+        "forceRecovery": 118.79359999999997,
+        "total": 176.89719999999988
+      },
+      "warnings": []
+    },
+    {
+      "ar": 2,
+      "alphaDeg": -2,
+      "panels": 256,
+      "chordwise": 4,
+      "fullSpan": 64,
+      "configuration": {
+        "modelVersion": 1,
+        "surfaceIds": [
+          "wing"
+        ],
+        "chordwisePanels": 4,
+        "spanwisePanelsPerSection": 32,
+        "chordwiseSpacing": "uniform",
+        "spanwiseSpacing": "uniform",
+        "maximumPanelAspectRatio": 30
+      },
+      "reference": {
+        "areaM2": 0.129032,
+        "spanM": 0.508,
+        "meanChordM": 0.254,
+        "momentPointM": [
+          0.0635,
+          0,
+          0
+        ]
+      },
+      "coefficients": {
+        "CL": -0.0873110728608038,
+        "CDi": 0.0011958065109044244,
+        "CY": -9.83342359924144e-19,
+        "Cl": -3.975125541031938e-18,
+        "Cm": -0.0032532433780901576,
+        "Cn": -2.938136269458389e-19
+      },
+      "residual": 1.0902390101819037e-13,
+      "backwardError": 9.727079182120735e-16,
+      "pivotProxy": 0.41067628321001826,
+      "timingMs": {
+        "assembly": 222.20250000000033,
+        "factorization": 13.927099999999882,
+        "solution": 0.12969999999995707,
+        "forceRecovery": 474.0942,
+        "total": 712.5484000000001
+      },
+      "warnings": []
+    },
+    {
+      "ar": 2,
+      "alphaDeg": 2,
+      "panels": 256,
+      "chordwise": 4,
+      "fullSpan": 64,
+      "configuration": {
+        "modelVersion": 1,
+        "surfaceIds": [
+          "wing"
+        ],
+        "chordwisePanels": 4,
+        "spanwisePanelsPerSection": 32,
+        "chordwiseSpacing": "uniform",
+        "spanwiseSpacing": "uniform",
+        "maximumPanelAspectRatio": 30
+      },
+      "reference": {
+        "areaM2": 0.129032,
+        "spanM": 0.508,
+        "meanChordM": 0.254,
+        "momentPointM": [
+          0.0635,
+          0,
+          0
+        ]
+      },
+      "coefficients": {
+        "CL": 0.0873110728608038,
+        "CDi": 0.0011958065109044244,
+        "CY": -9.83342359924144e-19,
+        "Cl": 3.975125541031938e-18,
+        "Cm": 0.0032532433780901576,
+        "Cn": -2.938136269458389e-19
+      },
+      "residual": 1.0902390101819037e-13,
+      "backwardError": 9.727079182120735e-16,
+      "pivotProxy": 0.41067628321001826,
+      "timingMs": {
+        "assembly": 219.28020000000015,
+        "factorization": 13.904899999999998,
+        "solution": 0.18840000000000146,
+        "forceRecovery": 508.1461000000004,
+        "total": 744.4877000000001
+      },
+      "warnings": []
+    },
+    {
+      "ar": 2,
+      "alphaDeg": 2.1,
+      "panels": 256,
+      "chordwise": 4,
+      "fullSpan": 64,
+      "configuration": {
+        "modelVersion": 1,
+        "surfaceIds": [
+          "wing"
+        ],
+        "chordwisePanels": 4,
+        "spanwisePanelsPerSection": 32,
+        "chordwiseSpacing": "uniform",
+        "spanwiseSpacing": "uniform",
+        "maximumPanelAspectRatio": 30
+      },
+      "reference": {
+        "areaM2": 0.129032,
+        "spanM": 0.508,
+        "meanChordM": 0.254,
+        "momentPointM": [
+          0.0635,
+          0,
+          0
+        ]
+      },
+      "coefficients": {
+        "CL": 0.09167022591306874,
+        "CDi": 0.0013182394320542744,
+        "CY": 1.1238198399133074e-18,
+        "Cl": 1.0300760097630587e-17,
+        "Cm": 0.0034156210461942734,
+        "Cn": 4.147957086294196e-19
+      },
+      "residual": 9.43689570931383e-14,
+      "backwardError": 8.018804601302135e-16,
+      "pivotProxy": 0.41067628321001826,
+      "timingMs": {
+        "assembly": 241.83170000000064,
+        "factorization": 13.95430000000033,
+        "solution": 0.12269999999989523,
+        "forceRecovery": 487.28719999999976,
+        "total": 744.8007000000007
+      },
+      "warnings": []
+    },
+    {
+      "ar": 2,
+      "alphaDeg": 4.3,
+      "panels": 256,
+      "chordwise": 4,
+      "fullSpan": 64,
+      "configuration": {
+        "modelVersion": 1,
+        "surfaceIds": [
+          "wing"
+        ],
+        "chordwisePanels": 4,
+        "spanwisePanelsPerSection": 32,
+        "chordwiseSpacing": "uniform",
+        "spanwiseSpacing": "uniform",
+        "maximumPanelAspectRatio": 30
+      },
+      "reference": {
+        "areaM2": 0.129032,
+        "spanM": 0.508,
+        "meanChordM": 0.254,
+        "momentPointM": [
+          0.0635,
+          0,
+          0
+        ]
+      },
+      "coefficients": {
+        "CL": 0.18725634871089503,
+        "CDi": 0.005507305211620093,
+        "CY": 0,
+        "Cl": 1.4586982420134586e-17,
+        "Cm": 0.00697390277543466,
+        "Cn": -1.106121889678452e-18
+      },
+      "residual": 2.2026824808563106e-13,
+      "backwardError": 9.14731707804188e-16,
+      "pivotProxy": 0.41067628321001826,
+      "timingMs": {
+        "assembly": 240.5586999999996,
+        "factorization": 14.165100000000166,
+        "solution": 0.12250000000040018,
+        "forceRecovery": 479.64930000000004,
+        "total": 736.1256000000003
+      },
+      "warnings": []
+    },
+    {
+      "ar": 2,
+      "alphaDeg": 6.4,
+      "panels": 256,
+      "chordwise": 4,
+      "fullSpan": 64,
+      "configuration": {
+        "modelVersion": 1,
+        "surfaceIds": [
+          "wing"
+        ],
+        "chordwisePanels": 4,
+        "spanwisePanelsPerSection": 32,
+        "chordwiseSpacing": "uniform",
+        "spanwiseSpacing": "uniform",
+        "maximumPanelAspectRatio": 30
+      },
+      "reference": {
+        "areaM2": 0.129032,
+        "spanM": 0.508,
+        "meanChordM": 0.254,
+        "momentPointM": [
+          0.0635,
+          0,
+          0
+        ]
+      },
+      "coefficients": {
+        "CL": 0.2776441352000142,
+        "CDi": 0.012130532942671244,
+        "CY": -8.99055871930646e-18,
+        "Cl": 8.710709881217812e-18,
+        "Cm": 0.010332391305359812,
+        "Cn": -5.530609448392261e-19
+      },
+      "residual": 3.730349362740526e-13,
+      "backwardError": 1.0420188222298833e-15,
+      "pivotProxy": 0.41067628321001826,
+      "timingMs": {
+        "assembly": 235.16039999999975,
+        "factorization": 15.02100000000064,
+        "solution": 0.8240999999998166,
+        "forceRecovery": 466.33660000000054,
+        "total": 719.4478000000008
+      },
+      "warnings": []
+    },
+    {
+      "ar": 2,
+      "alphaDeg": -2,
+      "panels": 512,
+      "chordwise": 4,
+      "fullSpan": 128,
+      "configuration": {
+        "modelVersion": 1,
+        "surfaceIds": [
+          "wing"
+        ],
+        "chordwisePanels": 4,
+        "spanwisePanelsPerSection": 64,
+        "chordwiseSpacing": "uniform",
+        "spanwiseSpacing": "uniform",
+        "maximumPanelAspectRatio": 30
+      },
+      "reference": {
+        "areaM2": 0.129032,
+        "spanM": 0.508,
+        "meanChordM": 0.254,
+        "momentPointM": [
+          0.0635,
+          0,
+          0
+        ]
+      },
+      "coefficients": {
+        "CL": -0.08675621059772455,
+        "CDi": 0.0011897991857750605,
+        "CY": -1.6857297598699612e-18,
+        "Cl": 2.8603620740903727e-18,
+        "Cm": -0.003247319102106289,
+        "Cn": -3.8022939957696797e-19
+      },
+      "residual": 2.808864252301646e-13,
+      "backwardError": 1.2660764438318407e-15,
+      "pivotProxy": 0.4024043016087371,
+      "timingMs": {
+        "assembly": 961.1951999999992,
+        "factorization": 117.4979000000003,
+        "solution": 0.9347000000007029,
+        "forceRecovery": 3790.312999999999,
+        "total": 4876.3321
+      },
+      "warnings": []
+    },
+    {
+      "ar": 2,
+      "alphaDeg": 2,
+      "panels": 512,
+      "chordwise": 4,
+      "fullSpan": 128,
+      "configuration": {
+        "modelVersion": 1,
+        "surfaceIds": [
+          "wing"
+        ],
+        "chordwisePanels": 4,
+        "spanwisePanelsPerSection": 64,
+        "chordwiseSpacing": "uniform",
+        "spanwiseSpacing": "uniform",
+        "maximumPanelAspectRatio": 30
+      },
+      "reference": {
+        "areaM2": 0.129032,
+        "spanM": 0.508,
+        "meanChordM": 0.254,
+        "momentPointM": [
+          0.0635,
+          0,
+          0
+        ]
+      },
+      "coefficients": {
+        "CL": 0.08675621059772455,
+        "CDi": 0.0011897991857750605,
+        "CY": -1.6857297598699612e-18,
+        "Cl": -2.8603620740903727e-18,
+        "Cm": 0.003247319102106289,
+        "Cn": -3.8022939957696797e-19
+      },
+      "residual": 2.808864252301646e-13,
+      "backwardError": 1.2660764438318407e-15,
+      "pivotProxy": 0.4024043016087371,
+      "timingMs": {
+        "assembly": 1418.4357,
+        "factorization": 141.80559999999969,
+        "solution": 0.5509000000001834,
+        "forceRecovery": 3165.5966000000008,
+        "total": 4734.355800000001
+      },
+      "warnings": []
+    },
+    {
+      "ar": 2,
+      "alphaDeg": 2.1,
+      "panels": 512,
+      "chordwise": 4,
+      "fullSpan": 128,
+      "configuration": {
+        "modelVersion": 1,
+        "surfaceIds": [
+          "wing"
+        ],
+        "chordwisePanels": 4,
+        "spanwisePanelsPerSection": 64,
+        "chordwiseSpacing": "uniform",
+        "spanwiseSpacing": "uniform",
+        "maximumPanelAspectRatio": 30
+      },
+      "reference": {
+        "areaM2": 0.129032,
+        "spanM": 0.508,
+        "meanChordM": 0.254,
+        "momentPointM": [
+          0.0635,
+          0,
+          0
+        ]
+      },
+      "coefficients": {
+        "CL": 0.09108765523201785,
+        "CDi": 0.0013116170455774623,
+        "CY": -1.4047747998916343e-18,
+        "Cl": 1.1406881987309038e-17,
+        "Cm": 0.003409401074497614,
+        "Cn": -4.147957086294196e-19
+      },
+      "residual": 3.388400671155978e-13,
+      "backwardError": 1.454600318774436e-15,
+      "pivotProxy": 0.4024043016087371,
+      "timingMs": {
+        "assembly": 944.1746000000003,
+        "factorization": 130.22270000000208,
+        "solution": 0.43079999999827123,
+        "forceRecovery": 3178.9622000000018,
+        "total": 4259.947100000001
+      },
+      "warnings": []
+    },
+    {
+      "ar": 2,
+      "alphaDeg": 4.3,
+      "panels": 512,
+      "chordwise": 4,
+      "fullSpan": 128,
+      "configuration": {
+        "modelVersion": 1,
+        "surfaceIds": [
+          "wing"
+        ],
+        "chordwisePanels": 4,
+        "spanwisePanelsPerSection": 64,
+        "chordwiseSpacing": "uniform",
+        "spanwiseSpacing": "uniform",
+        "maximumPanelAspectRatio": 30
+      },
+      "reference": {
+        "areaM2": 0.129032,
+        "spanM": 0.508,
+        "meanChordM": 0.254,
+        "momentPointM": [
+          0.0635,
+          0,
+          0
+        ]
+      },
+      "coefficients": {
+        "CL": 0.18606590190377498,
+        "CDi": 0.005479638383674981,
+        "CY": -1.6857297598699606e-18,
+        "Cl": 1.151058091446639e-17,
+        "Cm": 0.006961203041684403,
+        "Cn": -1.382652362098065e-19
+      },
+      "residual": 7.536193891155563e-13,
+      "backwardError": 1.5811109386526005e-15,
+      "pivotProxy": 0.4024043016087371,
+      "timingMs": {
+        "assembly": 992.7542999999969,
+        "factorization": 132.9447,
+        "solution": 0.5707000000002154,
+        "forceRecovery": 2754.6659999999974,
+        "total": 3886.420900000001
+      },
+      "warnings": []
+    },
+    {
+      "ar": 2,
+      "alphaDeg": 6.4,
+      "panels": 512,
+      "chordwise": 4,
+      "fullSpan": 128,
+      "configuration": {
+        "modelVersion": 1,
+        "surfaceIds": [
+          "wing"
+        ],
+        "chordwisePanels": 4,
+        "spanwisePanelsPerSection": 64,
+        "chordwiseSpacing": "uniform",
+        "spanwiseSpacing": "uniform",
+        "maximumPanelAspectRatio": 30
+      },
+      "reference": {
+        "areaM2": 0.129032,
+        "spanM": 0.508,
+        "meanChordM": 0.254,
+        "momentPointM": [
+          0.0635,
+          0,
+          0
+        ]
+      },
+      "coefficients": {
+        "CL": 0.27587807153085825,
+        "CDi": 0.012069593271650398,
+        "CY": 1.798111743861292e-17,
+        "Cl": 1.842384272495672e-17,
+        "Cm": 0.010313575640328868,
+        "Cn": -8.295914172588392e-19
+      },
+      "residual": 1.20525811553307e-12,
+      "backwardError": 1.7008834876530608e-15,
+      "pivotProxy": 0.4024043016087371,
+      "timingMs": {
+        "assembly": 986.3447000000015,
+        "factorization": 125.40889999999854,
+        "solution": 2.060399999998481,
+        "forceRecovery": 2971.2093999999997,
+        "total": 4090.7016000000003
+      },
+      "warnings": []
+    },
+    {
+      "ar": 2,
+      "alphaDeg": -2,
+      "panels": 640,
+      "chordwise": 4,
+      "fullSpan": 160,
+      "configuration": {
+        "modelVersion": 1,
+        "surfaceIds": [
+          "wing"
+        ],
+        "chordwisePanels": 4,
+        "spanwisePanelsPerSection": 80,
+        "chordwiseSpacing": "uniform",
+        "spanwiseSpacing": "uniform",
+        "maximumPanelAspectRatio": 30
+      },
+      "reference": {
+        "areaM2": 0.129032,
+        "spanM": 0.508,
+        "meanChordM": 0.254,
+        "momentPointM": [
+          0.0635,
+          0,
+          0
+        ]
+      },
+      "coefficients": {
+        "CL": -0.08664496571726206,
+        "CDi": 0.001188590711288069,
+        "CY": -4.214324399674903e-19,
+        "Cl": 7.077451778489472e-18,
+        "Cm": -0.0032460646707526434,
+        "Cn": 1.036989271573549e-19
+      },
+      "residual": 4.847233725513433e-13,
+      "backwardError": 1.7507334875918896e-15,
+      "pivotProxy": 0.4005748188451326,
+      "timingMs": {
+        "assembly": 1752.5382000000027,
+        "factorization": 232.54420000000027,
+        "solution": 1.2320999999974447,
+        "forceRecovery": 5430.713399999997,
+        "total": 7430.521799999999
+      },
+      "warnings": [
+        "dense-matrix-cost: A 640-panel dense system requires 3276800 matrix bytes and quadratic work.",
+        "Force recovery near-singular: target wing:bound:0:0, source wing:bound:1:0: Evaluation is within 4.337e-19 m of the ideal filament; velocity is finite but sensitive to position.",
+        "Force recovery extreme-scale-ratio: target wing:bound:0:0, source wing:bound:1:0: Geometry/evaluation scale ratio 1.098e+16 may amplify IEEE-754 roundoff."
+      ]
+    },
+    {
+      "ar": 2,
+      "alphaDeg": 2,
+      "panels": 640,
+      "chordwise": 4,
+      "fullSpan": 160,
+      "configuration": {
+        "modelVersion": 1,
+        "surfaceIds": [
+          "wing"
+        ],
+        "chordwisePanels": 4,
+        "spanwisePanelsPerSection": 80,
+        "chordwiseSpacing": "uniform",
+        "spanwiseSpacing": "uniform",
+        "maximumPanelAspectRatio": 30
+      },
+      "reference": {
+        "areaM2": 0.129032,
+        "spanM": 0.508,
+        "meanChordM": 0.254,
+        "momentPointM": [
+          0.0635,
+          0,
+          0
+        ]
+      },
+      "coefficients": {
+        "CL": 0.08664496571726206,
+        "CDi": 0.001188590711288069,
+        "CY": -4.214324399674903e-19,
+        "Cl": -7.077451778489472e-18,
+        "Cm": 0.0032460646707526434,
+        "Cn": 1.036989271573549e-19
+      },
+      "residual": 4.847233725513433e-13,
+      "backwardError": 1.7507334875918896e-15,
+      "pivotProxy": 0.4005748188451326,
+      "timingMs": {
+        "assembly": 1482.1143999999986,
+        "factorization": 223.23219999999856,
+        "solution": 0.7223000000012689,
+        "forceRecovery": 4846.5014999999985,
+        "total": 6560.709999999999
+      },
+      "warnings": [
+        "dense-matrix-cost: A 640-panel dense system requires 3276800 matrix bytes and quadratic work.",
+        "Force recovery near-singular: target wing:bound:0:0, source wing:bound:1:0: Evaluation is within 4.337e-19 m of the ideal filament; velocity is finite but sensitive to position.",
+        "Force recovery extreme-scale-ratio: target wing:bound:0:0, source wing:bound:1:0: Geometry/evaluation scale ratio 1.098e+16 may amplify IEEE-754 roundoff."
+      ]
+    },
+    {
+      "ar": 2,
+      "alphaDeg": 2.1,
+      "panels": 640,
+      "chordwise": 4,
+      "fullSpan": 160,
+      "configuration": {
+        "modelVersion": 1,
+        "surfaceIds": [
+          "wing"
+        ],
+        "chordwisePanels": 4,
+        "spanwisePanelsPerSection": 80,
+        "chordwiseSpacing": "uniform",
+        "spanwiseSpacing": "uniform",
+        "maximumPanelAspectRatio": 30
+      },
+      "reference": {
+        "areaM2": 0.129032,
+        "spanM": 0.508,
+        "meanChordM": 0.254,
+        "momentPointM": [
+          0.0635,
+          0,
+          0
+        ]
+      },
+      "coefficients": {
+        "CL": 0.09097085507885515,
+        "CDi": 0.0013102848411557155,
+        "CY": 1.4047747998916343e-19,
+        "Cl": -5.945405157021681e-18,
+        "Cm": 0.003408084031278076,
+        "Cn": -4.147957086294196e-19
+      },
+      "residual": 4.3209880118411093e-13,
+      "backwardError": 1.486376672829436e-15,
+      "pivotProxy": 0.4005748188451326,
+      "timingMs": {
+        "assembly": 1337.8271999999997,
+        "factorization": 232.93089999999938,
+        "solution": 1.2373000000006869,
+        "forceRecovery": 4775.306599999996,
+        "total": 6356.7183
+      },
+      "warnings": [
+        "dense-matrix-cost: A 640-panel dense system requires 3276800 matrix bytes and quadratic work.",
+        "Force recovery near-singular: target wing:bound:0:0, source wing:bound:1:0: Evaluation is within 4.337e-19 m of the ideal filament; velocity is finite but sensitive to position.",
+        "Force recovery extreme-scale-ratio: target wing:bound:0:0, source wing:bound:1:0: Geometry/evaluation scale ratio 1.098e+16 may amplify IEEE-754 roundoff."
+      ]
+    },
+    {
+      "ar": 2,
+      "alphaDeg": 4.3,
+      "panels": 640,
+      "chordwise": 4,
+      "fullSpan": 160,
+      "configuration": {
+        "modelVersion": 1,
+        "surfaceIds": [
+          "wing"
+        ],
+        "chordwisePanels": 4,
+        "spanwisePanelsPerSection": 80,
+        "chordwiseSpacing": "uniform",
+        "spanwiseSpacing": "uniform",
+        "maximumPanelAspectRatio": 30
+      },
+      "reference": {
+        "areaM2": 0.129032,
+        "spanM": 0.508,
+        "meanChordM": 0.254,
+        "momentPointM": [
+          0.0635,
+          0,
+          0
+        ]
+      },
+      "coefficients": {
+        "CL": 0.18582722915473462,
+        "CDi": 0.005474072735905365,
+        "CY": -5.619099199566536e-19,
+        "Cl": 1.579680323697039e-17,
+        "Cm": 0.006958513946132036,
+        "Cn": 0
+      },
+      "residual": 9.130474154517287e-13,
+      "backwardError": 1.5349721897685989e-15,
+      "pivotProxy": 0.4005748188451326,
+      "timingMs": {
+        "assembly": 1372.4953999999998,
+        "factorization": 257.2881999999954,
+        "solution": 1.4213000000017928,
+        "forceRecovery": 4725.758700000006,
+        "total": 6367.003499999999
+      },
+      "warnings": [
+        "dense-matrix-cost: A 640-panel dense system requires 3276800 matrix bytes and quadratic work.",
+        "Force recovery near-singular: target wing:bound:0:0, source wing:bound:1:0: Evaluation is within 4.337e-19 m of the ideal filament; velocity is finite but sensitive to position.",
+        "Force recovery extreme-scale-ratio: target wing:bound:0:0, source wing:bound:1:0: Geometry/evaluation scale ratio 1.098e+16 may amplify IEEE-754 roundoff."
+      ]
+    },
+    {
+      "ar": 2,
+      "alphaDeg": 6.4,
+      "panels": 640,
+      "chordwise": 4,
+      "fullSpan": 160,
+      "configuration": {
+        "modelVersion": 1,
+        "surfaceIds": [
+          "wing"
+        ],
+        "chordwisePanels": 4,
+        "spanwisePanelsPerSection": 80,
+        "chordwiseSpacing": "uniform",
+        "spanwiseSpacing": "uniform",
+        "maximumPanelAspectRatio": 30
+      },
+      "reference": {
+        "areaM2": 0.129032,
+        "spanM": 0.508,
+        "meanChordM": 0.254,
+        "momentPointM": [
+          0.0635,
+          0,
+          0
+        ]
+      },
+      "coefficients": {
+        "CL": 0.27552399585690907,
+        "CDi": 0.01205733423188005,
+        "CY": -1.0114378559219768e-17,
+        "Cl": 1.928800045126801e-17,
+        "Cm": 0.01030959153151638,
+        "Cn": -2.4887742517765175e-18
+      },
+      "residual": 1.659117287999834e-12,
+      "backwardError": 1.8761540249532205e-15,
+      "pivotProxy": 0.4005748188451326,
+      "timingMs": {
+        "assembly": 1379.1109999999971,
+        "factorization": 230.58830000000307,
+        "solution": 1.7978999999977532,
+        "forceRecovery": 4776.7688999999955,
+        "total": 6397.7634000000035
+      },
+      "warnings": [
+        "dense-matrix-cost: A 640-panel dense system requires 3276800 matrix bytes and quadratic work.",
+        "Force recovery near-singular: target wing:bound:0:0, source wing:bound:1:0: Evaluation is within 4.337e-19 m of the ideal filament; velocity is finite but sensitive to position.",
+        "Force recovery extreme-scale-ratio: target wing:bound:0:0, source wing:bound:1:0: Geometry/evaluation scale ratio 1.098e+16 may amplify IEEE-754 roundoff."
+      ]
+    },
+    {
+      "ar": 2,
+      "alphaDeg": -2,
+      "panels": 128,
+      "chordwise": 2,
+      "fullSpan": 64,
+      "configuration": {
+        "modelVersion": 1,
+        "surfaceIds": [
+          "wing"
+        ],
+        "chordwisePanels": 2,
+        "spanwisePanelsPerSection": 32,
+        "chordwiseSpacing": "uniform",
+        "spanwiseSpacing": "uniform",
+        "maximumPanelAspectRatio": 30
+      },
+      "reference": {
+        "areaM2": 0.129032,
+        "spanM": 0.508,
+        "meanChordM": 0.254,
+        "momentPointM": [
+          0.0635,
+          0,
+          0
+        ]
+      },
+      "coefficients": {
+        "CL": -0.08696526901655194,
+        "CDi": 0.0011863103426404168,
+        "CY": -5.619099199566537e-19,
+        "Cl": 2.834437342301034e-18,
+        "Cm": -0.0025236225534438403,
+        "Cn": 1.5554839073603234e-19
+      },
+      "residual": 7.30526750203353e-14,
+      "backwardError": 6.5799869919413e-16,
+      "pivotProxy": 0.40508221133653693,
+      "timingMs": {
+        "assembly": 58.952299999997194,
+        "factorization": 1.501799999998184,
+        "solution": 0.027399999999033753,
+        "forceRecovery": 168.27590000000055,
+        "total": 229.43190000000322
+      },
+      "warnings": []
+    },
+    {
+      "ar": 2,
+      "alphaDeg": 2,
+      "panels": 128,
+      "chordwise": 2,
+      "fullSpan": 64,
+      "configuration": {
+        "modelVersion": 1,
+        "surfaceIds": [
+          "wing"
+        ],
+        "chordwisePanels": 2,
+        "spanwisePanelsPerSection": 32,
+        "chordwiseSpacing": "uniform",
+        "spanwiseSpacing": "uniform",
+        "maximumPanelAspectRatio": 30
+      },
+      "reference": {
+        "areaM2": 0.129032,
+        "spanM": 0.508,
+        "meanChordM": 0.254,
+        "momentPointM": [
+          0.0635,
+          0,
+          0
+        ]
+      },
+      "coefficients": {
+        "CL": 0.08696526901655194,
+        "CDi": 0.0011863103426404168,
+        "CY": -5.619099199566537e-19,
+        "Cl": -2.834437342301034e-18,
+        "Cm": 0.0025236225534438403,
+        "Cn": 1.5554839073603234e-19
+      },
+      "residual": 7.30526750203353e-14,
+      "backwardError": 6.5799869919413e-16,
+      "pivotProxy": 0.40508221133653693,
+      "timingMs": {
+        "assembly": 77.01430000000255,
+        "factorization": 2.3834999999962747,
+        "solution": 0.0522999999957392,
+        "forceRecovery": 136.56349999999657,
+        "total": 216.96860000000015
+      },
+      "warnings": []
+    },
+    {
+      "ar": 2,
+      "alphaDeg": 2.1,
+      "panels": 128,
+      "chordwise": 2,
+      "fullSpan": 64,
+      "configuration": {
+        "modelVersion": 1,
+        "surfaceIds": [
+          "wing"
+        ],
+        "chordwisePanels": 2,
+        "spanwisePanelsPerSection": 32,
+        "chordwiseSpacing": "uniform",
+        "spanwiseSpacing": "uniform",
+        "maximumPanelAspectRatio": 30
+      },
+      "reference": {
+        "areaM2": 0.129032,
+        "spanM": 0.508,
+        "meanChordM": 0.254,
+        "momentPointM": [
+          0.0635,
+          0,
+          0
+        ]
+      },
+      "coefficients": {
+        "CL": 0.09130717510834174,
+        "CDi": 0.00130777099644627,
+        "CY": -8.428648799349806e-19,
+        "Cl": -9.678566534686458e-19,
+        "Cm": 0.0026495829867034058,
+        "Cn": -1.7283154526225818e-19
+      },
+      "residual": 6.750155989720952e-14,
+      "backwardError": 5.790585286338591e-16,
+      "pivotProxy": 0.40508221133653693,
+      "timingMs": {
+        "assembly": 60.38140000000567,
+        "factorization": 1.763699999995879,
+        "solution": 0.038199999995413236,
+        "forceRecovery": 150.11939999999595,
+        "total": 213.0498000000007
+      },
+      "warnings": []
+    },
+    {
+      "ar": 2,
+      "alphaDeg": 4.3,
+      "panels": 128,
+      "chordwise": 2,
+      "fullSpan": 64,
+      "configuration": {
+        "modelVersion": 1,
+        "surfaceIds": [
+          "wing"
+        ],
+        "chordwisePanels": 2,
+        "spanwisePanelsPerSection": 32,
+        "chordwiseSpacing": "uniform",
+        "spanwiseSpacing": "uniform",
+        "maximumPanelAspectRatio": 30
+      },
+      "reference": {
+        "areaM2": 0.129032,
+        "spanM": 0.508,
+        "meanChordM": 0.254,
+        "momentPointM": [
+          0.0635,
+          0,
+          0
+        ]
+      },
+      "coefficients": {
+        "CL": 0.18651599329770696,
+        "CDi": 0.005463570463152105,
+        "CY": -2.2476396798266145e-18,
+        "Cl": -8.226781554483486e-18,
+        "Cm": 0.005409831446408167,
+        "Cn": -9.678566534686454e-19
+      },
+      "residual": 1.0524914273446484e-13,
+      "backwardError": 4.4125392453156405e-16,
+      "pivotProxy": 0.40508221133653693,
+      "timingMs": {
+        "assembly": 81.13509999999951,
+        "factorization": 1.513599999998405,
+        "solution": 0.027999999998428393,
+        "forceRecovery": 128.23390000000654,
+        "total": 211.53340000000026
+      },
+      "warnings": []
+    },
+    {
+      "ar": 2,
+      "alphaDeg": 6.4,
+      "panels": 128,
+      "chordwise": 2,
+      "fullSpan": 64,
+      "configuration": {
+        "modelVersion": 1,
+        "surfaceIds": [
+          "wing"
+        ],
+        "chordwisePanels": 2,
+        "spanwisePanelsPerSection": 32,
+        "chordwiseSpacing": "uniform",
+        "spanwiseSpacing": "uniform",
+        "maximumPanelAspectRatio": 30
+      },
+      "reference": {
+        "areaM2": 0.129032,
+        "spanM": 0.508,
+        "meanChordM": 0.254,
+        "momentPointM": [
+          0.0635,
+          0,
+          0
+        ]
+      },
+      "coefficients": {
+        "CL": 0.2765493844308974,
+        "CDi": 0.01203420165420169,
+        "CY": -2.247639679826615e-18,
+        "Cl": -1.2582136495092395e-17,
+        "Cm": 0.008015095306063567,
+        "Cn": 5.530609448392261e-19
+      },
+      "residual": 2.1760371282653068e-13,
+      "backwardError": 6.136497134805546e-16,
+      "pivotProxy": 0.40508221133653693,
+      "timingMs": {
+        "assembly": 58.04309999999532,
+        "factorization": 1.5636000000013155,
+        "solution": 0.07419999999547144,
+        "forceRecovery": 140.2375000000029,
+        "total": 201.0089999999982
+      },
+      "warnings": []
+    },
+    {
+      "ar": 2,
+      "alphaDeg": -2,
+      "panels": 512,
+      "chordwise": 8,
+      "fullSpan": 64,
+      "configuration": {
+        "modelVersion": 1,
+        "surfaceIds": [
+          "wing"
+        ],
+        "chordwisePanels": 8,
+        "spanwisePanelsPerSection": 32,
+        "chordwiseSpacing": "uniform",
+        "spanwiseSpacing": "uniform",
+        "maximumPanelAspectRatio": 30
+      },
+      "reference": {
+        "areaM2": 0.129032,
+        "spanM": 0.508,
+        "meanChordM": 0.254,
+        "momentPointM": [
+          0.0635,
+          0,
+          0
+        ]
+      },
+      "coefficients": {
+        "CL": -0.08739860734450661,
+        "CDi": 0.0011982219884153133,
+        "CY": 7.023873999458172e-19,
+        "Cl": -5.461476830287358e-18,
+        "Cm": -0.0034500747641312444,
+        "Cn": -6.913261810490327e-20
+      },
+      "residual": 1.4588330543574557e-13,
+      "backwardError": 1.2700857003158474e-15,
+      "pivotProxy": 0.4170172099132387,
+      "timingMs": {
+        "assembly": 833.488099999995,
+        "factorization": 125.13590000000113,
+        "solution": 0.43559999999706633,
+        "forceRecovery": 1873.9495000000024,
+        "total": 2840.832500000004
+      },
+      "warnings": [
+        "Force recovery near-singular: target wing:connector:1:0, source wing:connector:1:3: Evaluation is within 2.776e-17 m of the ideal filament; velocity is finite but sensitive to position.",
+        "Force recovery extreme-scale-ratio: target wing:connector:1:0, source wing:connector:1:3: Geometry/evaluation scale ratio 4.004e+15 may amplify IEEE-754 roundoff."
+      ]
+    },
+    {
+      "ar": 2,
+      "alphaDeg": 2,
+      "panels": 512,
+      "chordwise": 8,
+      "fullSpan": 64,
+      "configuration": {
+        "modelVersion": 1,
+        "surfaceIds": [
+          "wing"
+        ],
+        "chordwisePanels": 8,
+        "spanwisePanelsPerSection": 32,
+        "chordwiseSpacing": "uniform",
+        "spanwiseSpacing": "uniform",
+        "maximumPanelAspectRatio": 30
+      },
+      "reference": {
+        "areaM2": 0.129032,
+        "spanM": 0.508,
+        "meanChordM": 0.254,
+        "momentPointM": [
+          0.0635,
+          0,
+          0
+        ]
+      },
+      "coefficients": {
+        "CL": 0.08739860734450661,
+        "CDi": 0.0011982219884153133,
+        "CY": 7.023873999458172e-19,
+        "Cl": 5.461476830287358e-18,
+        "Cm": 0.0034500747641312444,
+        "Cn": -6.913261810490327e-20
+      },
+      "residual": 1.4588330543574557e-13,
+      "backwardError": 1.2700857003158474e-15,
+      "pivotProxy": 0.4170172099132387,
+      "timingMs": {
+        "assembly": 915.0630999999994,
+        "factorization": 137.77640000000247,
+        "solution": 0.46699999998963904,
+        "forceRecovery": 2041.3424999999988,
+        "total": 3104.5708000000013
+      },
+      "warnings": [
+        "Force recovery near-singular: target wing:connector:1:0, source wing:connector:1:3: Evaluation is within 2.776e-17 m of the ideal filament; velocity is finite but sensitive to position.",
+        "Force recovery extreme-scale-ratio: target wing:connector:1:0, source wing:connector:1:3: Geometry/evaluation scale ratio 4.004e+15 may amplify IEEE-754 roundoff."
+      ]
+    },
+    {
+      "ar": 2,
+      "alphaDeg": 2.1,
+      "panels": 512,
+      "chordwise": 8,
+      "fullSpan": 64,
+      "configuration": {
+        "modelVersion": 1,
+        "surfaceIds": [
+          "wing"
+        ],
+        "chordwisePanels": 8,
+        "spanwisePanelsPerSection": 32,
+        "chordwiseSpacing": "uniform",
+        "spanwiseSpacing": "uniform",
+        "maximumPanelAspectRatio": 30
+      },
+      "reference": {
+        "areaM2": 0.129032,
+        "spanM": 0.508,
+        "meanChordM": 0.254,
+        "momentPointM": [
+          0.0635,
+          0,
+          0
+        ]
+      },
+      "coefficients": {
+        "CL": 0.09176212613368295,
+        "CDi": 0.0013209022187785993,
+        "CY": -2.8095495997832685e-19,
+        "Cl": -2.4887742517765175e-18,
+        "Cm": 0.0036222767883502664,
+        "Cn": 1.3826523620980654e-19
+      },
+      "residual": 1.9340085088970227e-13,
+      "backwardError": 1.6036351007364473e-15,
+      "pivotProxy": 0.4170172099132387,
+      "timingMs": {
+        "assembly": 906.6410000000033,
+        "factorization": 134.6024000000034,
+        "solution": 1.3279999999940628,
+        "forceRecovery": 1930.2486999999965,
+        "total": 2979.3631000000023
+      },
+      "warnings": [
+        "Force recovery near-singular: target wing:connector:1:0, source wing:connector:1:3: Evaluation is within 2.776e-17 m of the ideal filament; velocity is finite but sensitive to position.",
+        "Force recovery extreme-scale-ratio: target wing:connector:1:0, source wing:connector:1:3: Geometry/evaluation scale ratio 4.004e+15 may amplify IEEE-754 roundoff."
+      ]
+    },
+    {
+      "ar": 2,
+      "alphaDeg": 4.3,
+      "panels": 512,
+      "chordwise": 8,
+      "fullSpan": 64,
+      "configuration": {
+        "modelVersion": 1,
+        "surfaceIds": [
+          "wing"
+        ],
+        "chordwisePanels": 8,
+        "spanwisePanelsPerSection": 32,
+        "chordwiseSpacing": "uniform",
+        "spanwiseSpacing": "uniform",
+        "maximumPanelAspectRatio": 30
+      },
+      "reference": {
+        "areaM2": 0.129032,
+        "spanM": 0.508,
+        "meanChordM": 0.254,
+        "momentPointM": [
+          0.0635,
+          0,
+          0
+        ]
+      },
+      "coefficients": {
+        "CL": 0.18744375418432574,
+        "CDi": 0.005518429730313519,
+        "CY": -5.619099199566536e-19,
+        "Cl": 6.152803011336389e-18,
+        "Cm": 0.007395845676678692,
+        "Cn": -1.659182834517678e-18
+      },
+      "residual": 3.801403636316536e-13,
+      "backwardError": 1.540467426327031e-15,
+      "pivotProxy": 0.4170172099132387,
+      "timingMs": {
+        "assembly": 801.5244000000093,
+        "factorization": 117.11669999999867,
+        "solution": 0.4716000000044005,
+        "forceRecovery": 1662.6056000000099,
+        "total": 2587.6062999999995
+      },
+      "warnings": [
+        "Force recovery near-singular: target wing:connector:1:0, source wing:connector:1:3: Evaluation is within 2.776e-17 m of the ideal filament; velocity is finite but sensitive to position.",
+        "Force recovery extreme-scale-ratio: target wing:connector:1:0, source wing:connector:1:3: Geometry/evaluation scale ratio 4.004e+15 may amplify IEEE-754 roundoff."
+      ]
+    },
+    {
+      "ar": 2,
+      "alphaDeg": 6.4,
+      "panels": 512,
+      "chordwise": 8,
+      "fullSpan": 64,
+      "configuration": {
+        "modelVersion": 1,
+        "surfaceIds": [
+          "wing"
+        ],
+        "chordwisePanels": 8,
+        "spanwisePanelsPerSection": 32,
+        "chordwiseSpacing": "uniform",
+        "spanwiseSpacing": "uniform",
+        "maximumPanelAspectRatio": 30
+      },
+      "reference": {
+        "areaM2": 0.129032,
+        "spanM": 0.508,
+        "meanChordM": 0.254,
+        "momentPointM": [
+          0.0635,
+          0,
+          0
+        ]
+      },
+      "coefficients": {
+        "CL": 0.27792124113568684,
+        "CDi": 0.012155036095355988,
+        "CY": -1.2362018239046383e-17,
+        "Cl": 5.392344212182455e-18,
+        "Cm": 0.010957533253069456,
+        "Cn": -3.871426613874583e-18
+      },
+      "residual": 6.883382752675971e-13,
+      "backwardError": 1.876267144499871e-15,
+      "pivotProxy": 0.4170172099132387,
+      "timingMs": {
+        "assembly": 767.7188000000024,
+        "factorization": 115.29909999998927,
+        "solution": 0.9716000000044005,
+        "forceRecovery": 1869.5187999999907,
+        "total": 2759.6169999999984
+      },
+      "warnings": [
+        "Force recovery near-singular: target wing:connector:1:0, source wing:connector:1:3: Evaluation is within 2.776e-17 m of the ideal filament; velocity is finite but sensitive to position.",
+        "Force recovery extreme-scale-ratio: target wing:connector:1:0, source wing:connector:1:3: Geometry/evaluation scale ratio 4.004e+15 may amplify IEEE-754 roundoff."
+      ]
+    },
+    {
+      "ar": 2,
+      "alphaDeg": -2,
+      "panels": 1024,
+      "chordwise": 16,
+      "fullSpan": 64,
+      "configuration": {
+        "modelVersion": 1,
+        "surfaceIds": [
+          "wing"
+        ],
+        "chordwisePanels": 16,
+        "spanwisePanelsPerSection": 32,
+        "chordwiseSpacing": "uniform",
+        "spanwiseSpacing": "uniform",
+        "maximumPanelAspectRatio": 30
+      },
+      "reference": {
+        "areaM2": 0.129032,
+        "spanM": 0.508,
+        "meanChordM": 0.254,
+        "momentPointM": [
+          0.0635,
+          0,
+          0
+        ]
+      },
+      "coefficients": {
+        "CL": -0.08742012958882726,
+        "CDi": 0.0011988172662877057,
+        "CY": 8.428648799349806e-19,
+        "Cl": 2.2157004102621496e-17,
+        "Cm": -0.0035010759065658746,
+        "Cn": 2.938136269458389e-19
+      },
+      "residual": 2.509104035652854e-13,
+      "backwardError": 2.0137283652296327e-15,
+      "pivotProxy": 0.4145809600106159,
+      "timingMs": {
+        "assembly": 3276.632700000002,
+        "factorization": 924.417300000001,
+        "solution": 2.1482000000105472,
+        "forceRecovery": 8303.781900000002,
+        "total": 12528.4951
+      },
+      "warnings": [
+        "dense-matrix-cost: A 1024-panel dense system requires 8388608 matrix bytes and quadratic work.",
+        "Force recovery near-singular: target wing:connector:1:0, source wing:connector:1:3: Evaluation is within 1.388e-17 m of the ideal filament; velocity is finite but sensitive to position.",
+        "Force recovery extreme-scale-ratio: target wing:connector:1:0, source wing:connector:1:3: Geometry/evaluation scale ratio 4.004e+15 may amplify IEEE-754 roundoff."
+      ]
+    },
+    {
+      "ar": 2,
+      "alphaDeg": 2,
+      "panels": 1024,
+      "chordwise": 16,
+      "fullSpan": 64,
+      "configuration": {
+        "modelVersion": 1,
+        "surfaceIds": [
+          "wing"
+        ],
+        "chordwisePanels": 16,
+        "spanwisePanelsPerSection": 32,
+        "chordwiseSpacing": "uniform",
+        "spanwiseSpacing": "uniform",
+        "maximumPanelAspectRatio": 30
+      },
+      "reference": {
+        "areaM2": 0.129032,
+        "spanM": 0.508,
+        "meanChordM": 0.254,
+        "momentPointM": [
+          0.0635,
+          0,
+          0
+        ]
+      },
+      "coefficients": {
+        "CL": 0.08742012958882726,
+        "CDi": 0.0011988172662877057,
+        "CY": 8.428648799349806e-19,
+        "Cl": -2.2157004102621496e-17,
+        "Cm": 0.0035010759065658746,
+        "Cn": 2.938136269458389e-19
+      },
+      "residual": 2.509104035652854e-13,
+      "backwardError": 2.0137283652296327e-15,
+      "pivotProxy": 0.4145809600106159,
+      "timingMs": {
+        "assembly": 3275.412200000006,
+        "factorization": 951.8703999999998,
+        "solution": 2.8440000000118744,
+        "forceRecovery": 7651.364199999996,
+        "total": 11903.450800000006
+      },
+      "warnings": [
+        "dense-matrix-cost: A 1024-panel dense system requires 8388608 matrix bytes and quadratic work.",
+        "Force recovery near-singular: target wing:connector:1:0, source wing:connector:1:3: Evaluation is within 1.388e-17 m of the ideal filament; velocity is finite but sensitive to position.",
+        "Force recovery extreme-scale-ratio: target wing:connector:1:0, source wing:connector:1:3: Geometry/evaluation scale ratio 4.004e+15 may amplify IEEE-754 roundoff."
+      ]
+    },
+    {
+      "ar": 2,
+      "alphaDeg": 2.1,
+      "panels": 1024,
+      "chordwise": 16,
+      "fullSpan": 64,
+      "configuration": {
+        "modelVersion": 1,
+        "surfaceIds": [
+          "wing"
+        ],
+        "chordwisePanels": 16,
+        "spanwisePanelsPerSection": 32,
+        "chordwiseSpacing": "uniform",
+        "spanwiseSpacing": "uniform",
+        "maximumPanelAspectRatio": 30
+      },
+      "reference": {
+        "areaM2": 0.129032,
+        "spanM": 0.508,
+        "meanChordM": 0.254,
+        "momentPointM": [
+          0.0635,
+          0,
+          0
+        ]
+      },
+      "coefficients": {
+        "CL": 0.09178472178357493,
+        "CDi": 0.0013215584443111283,
+        "CY": 1.4047747998916343e-19,
+        "Cl": -1.711032298096356e-17,
+        "Cm": 0.0036758235277835863,
+        "Cn": 2.073978543147098e-19
+      },
+      "residual": 2.3425705819590803e-13,
+      "backwardError": 1.790583777319384e-15,
+      "pivotProxy": 0.4145809600106159,
+      "timingMs": {
+        "assembly": 3576.5467999999964,
+        "factorization": 948.4465000000055,
+        "solution": 1.6093999999866355,
+        "forceRecovery": 7501.210699999996,
+        "total": 12053.525200000004
+      },
+      "warnings": [
+        "dense-matrix-cost: A 1024-panel dense system requires 8388608 matrix bytes and quadratic work.",
+        "Force recovery near-singular: target wing:connector:1:0, source wing:connector:1:3: Evaluation is within 1.388e-17 m of the ideal filament; velocity is finite but sensitive to position.",
+        "Force recovery extreme-scale-ratio: target wing:connector:1:0, source wing:connector:1:3: Geometry/evaluation scale ratio 4.004e+15 may amplify IEEE-754 roundoff."
+      ]
+    },
+    {
+      "ar": 2,
+      "alphaDeg": 4.3,
+      "panels": 1024,
+      "chordwise": 16,
+      "fullSpan": 64,
+      "configuration": {
+        "modelVersion": 1,
+        "surfaceIds": [
+          "wing"
+        ],
+        "chordwisePanels": 16,
+        "spanwisePanelsPerSection": 32,
+        "chordwiseSpacing": "uniform",
+        "spanwiseSpacing": "uniform",
+        "maximumPanelAspectRatio": 30
+      },
+      "reference": {
+        "areaM2": 0.129032,
+        "spanM": 0.508,
+        "meanChordM": 0.254,
+        "momentPointM": [
+          0.0635,
+          0,
+          0
+        ]
+      },
+      "coefficients": {
+        "CL": 0.18748983149505744,
+        "CDi": 0.005521171291677424,
+        "CY": 0,
+        "Cl": -3.069488243857704e-17,
+        "Cm": 0.007505175649090402,
+        "Cn": 6.913261810490325e-19
+      },
+      "residual": 4.902744876744691e-13,
+      "backwardError": 1.8314818341151608e-15,
+      "pivotProxy": 0.4145809600106159,
+      "timingMs": {
+        "assembly": 3562.891199999998,
+        "factorization": 1089.6968000000052,
+        "solution": 2.459099999992759,
+        "forceRecovery": 7137.440799999997,
+        "total": 11815.664399999994
+      },
+      "warnings": [
+        "dense-matrix-cost: A 1024-panel dense system requires 8388608 matrix bytes and quadratic work.",
+        "Force recovery near-singular: target wing:connector:1:0, source wing:connector:1:3: Evaluation is within 1.388e-17 m of the ideal filament; velocity is finite but sensitive to position.",
+        "Force recovery extreme-scale-ratio: target wing:connector:1:0, source wing:connector:1:3: Geometry/evaluation scale ratio 4.004e+15 may amplify IEEE-754 roundoff."
+      ]
+    },
+    {
+      "ar": 2,
+      "alphaDeg": 6.4,
+      "panels": 1024,
+      "chordwise": 16,
+      "fullSpan": 64,
+      "configuration": {
+        "modelVersion": 1,
+        "surfaceIds": [
+          "wing"
+        ],
+        "chordwisePanels": 16,
+        "spanwisePanelsPerSection": 32,
+        "chordwiseSpacing": "uniform",
+        "spanwiseSpacing": "uniform",
+        "maximumPanelAspectRatio": 30
+      },
+      "reference": {
+        "areaM2": 0.129032,
+        "spanM": 0.508,
+        "meanChordM": 0.254,
+        "momentPointM": [
+          0.0635,
+          0,
+          0
+        ]
+      },
+      "coefficients": {
+        "CL": 0.2779893722009908,
+        "CDi": 0.01216107472934508,
+        "CY": 1.1238198399133074e-18,
+        "Cl": -4.3622682024193964e-17,
+        "Cm": 0.01111951429764904,
+        "Cn": 1.9357133069372917e-18
+      },
+      "residual": 8.180123245438153e-13,
+      "backwardError": 2.0554522329140702e-15,
+      "pivotProxy": 0.4145809600106159,
+      "timingMs": {
+        "assembly": 3153.2301000000007,
+        "factorization": 897.7577000000019,
+        "solution": 2.0681000000040513,
+        "forceRecovery": 6544.945900000006,
+        "total": 10621.69140000001
+      },
+      "warnings": [
+        "dense-matrix-cost: A 1024-panel dense system requires 8388608 matrix bytes and quadratic work.",
+        "Force recovery near-singular: target wing:connector:1:0, source wing:connector:1:3: Evaluation is within 1.388e-17 m of the ideal filament; velocity is finite but sensitive to position.",
+        "Force recovery extreme-scale-ratio: target wing:connector:1:0, source wing:connector:1:3: Geometry/evaluation scale ratio 4.004e+15 may amplify IEEE-754 roundoff."
+      ]
+    },
+    {
+      "ar": 3,
+      "alphaDeg": -2,
+      "panels": 128,
+      "chordwise": 4,
+      "fullSpan": 32,
+      "configuration": {
+        "modelVersion": 1,
+        "surfaceIds": [
+          "wing"
+        ],
+        "chordwisePanels": 4,
+        "spanwisePanelsPerSection": 16,
+        "chordwiseSpacing": "uniform",
+        "spanwiseSpacing": "uniform",
+        "maximumPanelAspectRatio": 30
+      },
+      "reference": {
+        "areaM2": 0.08602133333333334,
+        "spanM": 0.508,
+        "meanChordM": 0.16933333333333334,
+        "momentPointM": [
+          0.042333333333333334,
+          0,
+          0
+        ]
+      },
+      "coefficients": {
+        "CL": -0.11218779092639301,
+        "CDi": 0.0012988113160012174,
+        "CY": 0,
+        "Cl": 1.6591828345176782e-17,
+        "Cm": -0.0025898691075142886,
+        "Cn": -1.5554839073603232e-19
+      },
+      "residual": 3.2862601528904634e-14,
+      "backwardError": 6.58327731678091e-16,
+      "pivotProxy": 0.42633668172182904,
+      "timingMs": {
+        "assembly": 67.50979999999981,
+        "factorization": 1.867099999974016,
+        "solution": 0.030400000017834827,
+        "forceRecovery": 99.81080000000657,
+        "total": 170.3882000000158
+      },
+      "warnings": []
+    },
+    {
+      "ar": 3,
+      "alphaDeg": 2,
+      "panels": 128,
+      "chordwise": 4,
+      "fullSpan": 32,
+      "configuration": {
+        "modelVersion": 1,
+        "surfaceIds": [
+          "wing"
+        ],
+        "chordwisePanels": 4,
+        "spanwisePanelsPerSection": 16,
+        "chordwiseSpacing": "uniform",
+        "spanwiseSpacing": "uniform",
+        "maximumPanelAspectRatio": 30
+      },
+      "reference": {
+        "areaM2": 0.08602133333333334,
+        "spanM": 0.508,
+        "meanChordM": 0.16933333333333334,
+        "momentPointM": [
+          0.042333333333333334,
+          0,
+          0
+        ]
+      },
+      "coefficients": {
+        "CL": 0.11218779092639301,
+        "CDi": 0.0012988113160012174,
+        "CY": 0,
+        "Cl": -1.6591828345176782e-17,
+        "Cm": 0.0025898691075142886,
+        "Cn": -1.5554839073603232e-19
+      },
+      "residual": 3.2862601528904634e-14,
+      "backwardError": 6.58327731678091e-16,
+      "pivotProxy": 0.42633668172182904,
+      "timingMs": {
+        "assembly": 108.18619999999646,
+        "factorization": 1.4602000000013504,
+        "solution": 0.027200000011362135,
+        "forceRecovery": 117.20470000000205,
+        "total": 227.49549999999
+      },
+      "warnings": []
+    },
+    {
+      "ar": 3,
+      "alphaDeg": 2.1,
+      "panels": 128,
+      "chordwise": 4,
+      "fullSpan": 32,
+      "configuration": {
+        "modelVersion": 1,
+        "surfaceIds": [
+          "wing"
+        ],
+        "chordwisePanels": 4,
+        "spanwisePanelsPerSection": 16,
+        "chordwiseSpacing": "uniform",
+        "spanwiseSpacing": "uniform",
+        "maximumPanelAspectRatio": 30
+      },
+      "reference": {
+        "areaM2": 0.08602133333333334,
+        "spanM": 0.508,
+        "meanChordM": 0.16933333333333334,
+        "momentPointM": [
+          0.042333333333333334,
+          0,
+          0
+        ]
+      },
+      "coefficients": {
+        "CL": 0.11778984918168486,
+        "CDi": 0.0014317904075101314,
+        "CY": -1.0535810999187256e-19,
+        "Cl": -1.0058795934263424e-17,
+        "Cm": 0.0027191360751211762,
+        "Cn": 6.48118294733468e-20
+      },
+      "residual": 3.219646771412954e-14,
+      "backwardError": 6.142825500772055e-16,
+      "pivotProxy": 0.42633668172182904,
+      "timingMs": {
+        "assembly": 46.61469999997644,
+        "factorization": 1.7818999999726657,
+        "solution": 0.02809999999590218,
+        "forceRecovery": 94.67360000000917,
+        "total": 143.66209999998682
+      },
+      "warnings": []
+    },
+    {
+      "ar": 3,
+      "alphaDeg": 4.2,
+      "panels": 128,
+      "chordwise": 4,
+      "fullSpan": 32,
+      "configuration": {
+        "modelVersion": 1,
+        "surfaceIds": [
+          "wing"
+        ],
+        "chordwisePanels": 4,
+        "spanwisePanelsPerSection": 16,
+        "chordwiseSpacing": "uniform",
+        "spanwiseSpacing": "uniform",
+        "maximumPanelAspectRatio": 30
+      },
+      "reference": {
+        "areaM2": 0.08602133333333334,
+        "spanM": 0.508,
+        "meanChordM": 0.16933333333333334,
+        "momentPointM": [
+          0.042333333333333334,
+          0,
+          0
+        ]
+      },
+      "coefficients": {
+        "CL": 0.23510724850433704,
+        "CDi": 0.005707945139250244,
+        "CY": -2.950027079772433e-18,
+        "Cl": -2.0739785431470986e-17,
+        "Cm": 0.0054236675465232816,
+        "Cn": -7.258924901014844e-19
+      },
+      "residual": 5.728750807065808e-14,
+      "backwardError": 5.468669272302958e-16,
+      "pivotProxy": 0.42633668172182904,
+      "timingMs": {
+        "assembly": 65.84520000001066,
+        "factorization": 1.981900000013411,
+        "solution": 0.055099999997764826,
+        "forceRecovery": 130.9617000000144,
+        "total": 199.67459999999846
+      },
+      "warnings": []
+    },
+    {
+      "ar": 3,
+      "alphaDeg": 6.3,
+      "panels": 128,
+      "chordwise": 4,
+      "fullSpan": 32,
+      "configuration": {
+        "modelVersion": 1,
+        "surfaceIds": [
+          "wing"
+        ],
+        "chordwisePanels": 4,
+        "spanwisePanelsPerSection": 16,
+        "chordwiseSpacing": "uniform",
+        "spanwiseSpacing": "uniform",
+        "maximumPanelAspectRatio": 30
+      },
+      "reference": {
+        "areaM2": 0.08602133333333334,
+        "spanM": 0.508,
+        "meanChordM": 0.16933333333333334,
+        "momentPointM": [
+          0.042333333333333334,
+          0,
+          0
+        ]
+      },
+      "coefficients": {
+        "CL": 0.3514841780444422,
+        "CDi": 0.012771049404601607,
+        "CY": -8.428648799349805e-19,
+        "Cl": -4.936068932690092e-17,
+        "Cm": 0.008099068252479063,
+        "Cn": -3.1109678147206464e-19
+      },
+      "residual": 1.0125233984581428e-13,
+      "backwardError": 6.45092510155007e-16,
+      "pivotProxy": 0.42633668172182904,
+      "timingMs": {
+        "assembly": 73.21749999999884,
+        "factorization": 2.303799999994226,
+        "solution": 0.052900000009685755,
+        "forceRecovery": 119.61129999998957,
+        "total": 196.71779999998398
+      },
+      "warnings": []
+    },
+    {
+      "ar": 3,
+      "alphaDeg": -2,
+      "panels": 256,
+      "chordwise": 4,
+      "fullSpan": 64,
+      "configuration": {
+        "modelVersion": 1,
+        "surfaceIds": [
+          "wing"
+        ],
+        "chordwisePanels": 4,
+        "spanwisePanelsPerSection": 32,
+        "chordwiseSpacing": "uniform",
+        "spanwiseSpacing": "uniform",
+        "maximumPanelAspectRatio": 30
+      },
+      "reference": {
+        "areaM2": 0.08602133333333334,
+        "spanM": 0.508,
+        "meanChordM": 0.16933333333333334,
+        "momentPointM": [
+          0.042333333333333334,
+          0,
+          0
+        ]
+      },
+      "coefficients": {
+        "CL": -0.11090606918407239,
+        "CDi": 0.0012887700758068964,
+        "CY": 1.791087869861834e-18,
+        "Cl": -3.3702151326140336e-17,
+        "Cm": -0.002588004350677878,
+        "Cn": 3.499838791560727e-19
+      },
+      "residual": 9.836575998178887e-14,
+      "backwardError": 1.0421315493869972e-15,
+      "pivotProxy": 0.416184133601201,
+      "timingMs": {
+        "assembly": 185.75460000001476,
+        "factorization": 14.22599999999511,
+        "solution": 0.2380000000121072,
+        "forceRecovery": 449.78760000001057,
+        "total": 652.2281999999832
+      },
+      "warnings": []
+    },
+    {
+      "ar": 3,
+      "alphaDeg": 2,
+      "panels": 256,
+      "chordwise": 4,
+      "fullSpan": 64,
+      "configuration": {
+        "modelVersion": 1,
+        "surfaceIds": [
+          "wing"
+        ],
+        "chordwisePanels": 4,
+        "spanwisePanelsPerSection": 32,
+        "chordwiseSpacing": "uniform",
+        "spanwiseSpacing": "uniform",
+        "maximumPanelAspectRatio": 30
+      },
+      "reference": {
+        "areaM2": 0.08602133333333334,
+        "spanM": 0.508,
+        "meanChordM": 0.16933333333333334,
+        "momentPointM": [
+          0.042333333333333334,
+          0,
+          0
+        ]
+      },
+      "coefficients": {
+        "CL": 0.11090606918407239,
+        "CDi": 0.0012887700758068964,
+        "CY": 1.791087869861834e-18,
+        "Cl": 3.3702151326140336e-17,
+        "Cm": 0.002588004350677878,
+        "Cn": 3.499838791560727e-19
+      },
+      "residual": 9.836575998178887e-14,
+      "backwardError": 1.0421315493869972e-15,
+      "pivotProxy": 0.416184133601201,
+      "timingMs": {
+        "assembly": 202.05179999998654,
+        "factorization": 12.778099999995902,
+        "solution": 0.10910000000149012,
+        "forceRecovery": 411.64239999998244,
+        "total": 628.5246999999799
+      },
+      "warnings": []
+    },
+    {
+      "ar": 3,
+      "alphaDeg": 2.1,
+      "panels": 256,
+      "chordwise": 4,
+      "fullSpan": 64,
+      "configuration": {
+        "modelVersion": 1,
+        "surfaceIds": [
+          "wing"
+        ],
+        "chordwisePanels": 4,
+        "spanwisePanelsPerSection": 32,
+        "chordwiseSpacing": "uniform",
+        "spanwiseSpacing": "uniform",
+        "maximumPanelAspectRatio": 30
+      },
+      "reference": {
+        "areaM2": 0.08602133333333334,
+        "spanM": 0.508,
+        "meanChordM": 0.16933333333333334,
+        "momentPointM": [
+          0.042333333333333334,
+          0,
+          0
+        ]
+      },
+      "coefficients": {
+        "CL": 0.1164441070888318,
+        "CDi": 0.001420721092658456,
+        "CY": 1.0535810999187256e-19,
+        "Cl": 3.0280086729947627e-17,
+        "Cm": 0.0027171782435186386,
+        "Cn": -6.48118294733468e-20
+      },
+      "residual": 7.704947790898586e-14,
+      "backwardError": 7.77442063121257e-16,
+      "pivotProxy": 0.416184133601201,
+      "timingMs": {
+        "assembly": 225.222700000013,
+        "factorization": 13.561599999986356,
+        "solution": 0.126700000022538,
+        "forceRecovery": 381.60559999998077,
+        "total": 622.2440999999817
+      },
+      "warnings": []
+    },
+    {
+      "ar": 3,
+      "alphaDeg": 4.2,
+      "panels": 256,
+      "chordwise": 4,
+      "fullSpan": 64,
+      "configuration": {
+        "modelVersion": 1,
+        "surfaceIds": [
+          "wing"
+        ],
+        "chordwisePanels": 4,
+        "spanwisePanelsPerSection": 32,
+        "chordwiseSpacing": "uniform",
+        "spanwiseSpacing": "uniform",
+        "maximumPanelAspectRatio": 30
+      },
+      "reference": {
+        "areaM2": 0.08602133333333334,
+        "spanM": 0.508,
+        "meanChordM": 0.16933333333333334,
+        "momentPointM": [
+          0.042333333333333334,
+          0,
+          0
+        ]
+      },
+      "coefficients": {
+        "CL": 0.23242000130343377,
+        "CDi": 0.005663816444455919,
+        "CY": 2.950027079772433e-18,
+        "Cl": 4.8531097909642103e-17,
+        "Cm": 0.005419762398920891,
+        "Cn": 7.258924901014844e-19
+      },
+      "residual": 1.5853984791647235e-13,
+      "backwardError": 8.003842765878317e-16,
+      "pivotProxy": 0.416184133601201,
+      "timingMs": {
+        "assembly": 284.56200000000536,
+        "factorization": 17.472500000003492,
+        "solution": 0.27920000001904555,
+        "forceRecovery": 363.5583999999799,
+        "total": 667.8268000000098
+      },
+      "warnings": []
+    },
+    {
+      "ar": 3,
+      "alphaDeg": 6.3,
+      "panels": 256,
+      "chordwise": 4,
+      "fullSpan": 64,
+      "configuration": {
+        "modelVersion": 1,
+        "surfaceIds": [
+          "wing"
+        ],
+        "chordwisePanels": 4,
+        "spanwisePanelsPerSection": 32,
+        "chordwiseSpacing": "uniform",
+        "spanwiseSpacing": "uniform",
+        "maximumPanelAspectRatio": 30
+      },
+      "reference": {
+        "areaM2": 0.08602133333333334,
+        "spanM": 0.508,
+        "meanChordM": 0.16933333333333334,
+        "momentPointM": [
+          0.042333333333333334,
+          0,
+          0
+        ]
+      },
+      "coefficients": {
+        "CL": 0.3474638646718093,
+        "CDi": 0.012672315144262748,
+        "CY": 1.685729759869961e-18,
+        "Cl": 5.858989384390551e-17,
+        "Cm": 0.008093236763602527,
+        "Cn": 2.385075324619162e-18
+      },
+      "residual": 2.3447910280083306e-13,
+      "backwardError": 7.900588790672359e-16,
+      "pivotProxy": 0.416184133601201,
+      "timingMs": {
+        "assembly": 237.40890000000945,
+        "factorization": 17.829899999982445,
+        "solution": 0.17449999999371357,
+        "forceRecovery": 444.7808999999834,
+        "total": 702.2299000000057
+      },
+      "warnings": []
+    },
+    {
+      "ar": 3,
+      "alphaDeg": -2,
+      "panels": 512,
+      "chordwise": 4,
+      "fullSpan": 128,
+      "configuration": {
+        "modelVersion": 1,
+        "surfaceIds": [
+          "wing"
+        ],
+        "chordwisePanels": 4,
+        "spanwisePanelsPerSection": 64,
+        "chordwiseSpacing": "uniform",
+        "spanwiseSpacing": "uniform",
+        "maximumPanelAspectRatio": 30
+      },
+      "reference": {
+        "areaM2": 0.08602133333333334,
+        "spanM": 0.508,
+        "meanChordM": 0.16933333333333334,
+        "momentPointM": [
+          0.042333333333333334,
+          0,
+          0
+        ]
+      },
+      "coefficients": {
+        "CL": -0.11025867775020298,
+        "CDi": 0.0012836069171706225,
+        "CY": 6.321486599512354e-19,
+        "Cl": 3.9600027808214895e-17,
+        "Cm": -0.0025857418831666027,
+        "Cn": 1.296236589466936e-20
+      },
+      "residual": 3.61710661422876e-13,
+      "backwardError": 1.9489576298580927e-15,
+      "pivotProxy": 0.40610706259238905,
+      "timingMs": {
+        "assembly": 804.9113999999827,
+        "factorization": 110.26939999999013,
+        "solution": 0.4320000000006985,
+        "forceRecovery": 2105.4042999999947,
+        "total": 3026.549800000008
+      },
+      "warnings": []
+    },
+    {
+      "ar": 3,
+      "alphaDeg": 2,
+      "panels": 512,
+      "chordwise": 4,
+      "fullSpan": 128,
+      "configuration": {
+        "modelVersion": 1,
+        "surfaceIds": [
+          "wing"
+        ],
+        "chordwisePanels": 4,
+        "spanwisePanelsPerSection": 64,
+        "chordwiseSpacing": "uniform",
+        "spanwiseSpacing": "uniform",
+        "maximumPanelAspectRatio": 30
+      },
+      "reference": {
+        "areaM2": 0.08602133333333334,
+        "spanM": 0.508,
+        "meanChordM": 0.16933333333333334,
+        "momentPointM": [
+          0.042333333333333334,
+          0,
+          0
+        ]
+      },
+      "coefficients": {
+        "CL": 0.11025867775020298,
+        "CDi": 0.0012836069171706225,
+        "CY": 6.321486599512354e-19,
+        "Cl": -3.9600027808214895e-17,
+        "Cm": 0.0025857418831666027,
+        "Cn": 1.296236589466936e-20
+      },
+      "residual": 3.61710661422876e-13,
+      "backwardError": 1.9489576298580927e-15,
+      "pivotProxy": 0.40610706259238905,
+      "timingMs": {
+        "assembly": 1042.0360000000219,
+        "factorization": 116.65780000001541,
+        "solution": 1.3018999999912921,
+        "forceRecovery": 1935.3252999999968,
+        "total": 3101.741399999999
+      },
+      "warnings": []
+    },
+    {
+      "ar": 3,
+      "alphaDeg": 2.1,
+      "panels": 512,
+      "chordwise": 4,
+      "fullSpan": 128,
+      "configuration": {
+        "modelVersion": 1,
+        "surfaceIds": [
+          "wing"
+        ],
+        "chordwisePanels": 4,
+        "spanwisePanelsPerSection": 64,
+        "chordwiseSpacing": "uniform",
+        "spanwiseSpacing": "uniform",
+        "maximumPanelAspectRatio": 30
+      },
+      "reference": {
+        "areaM2": 0.08602133333333334,
+        "spanM": 0.508,
+        "meanChordM": 0.16933333333333334,
+        "momentPointM": [
+          0.042333333333333334,
+          0,
+          0
+        ]
+      },
+      "coefficients": {
+        "CL": 0.11576437962976378,
+        "CDi": 0.0014150293028528137,
+        "CY": -2.1071621998374513e-19,
+        "Cl": -5.370308190161516e-17,
+        "Cm": 0.0027148028504878005,
+        "Cn": 1.685107566307017e-19
+      },
+      "residual": 3.1796787425264483e-13,
+      "backwardError": 1.631714125359174e-15,
+      "pivotProxy": 0.40610706259238905,
+      "timingMs": {
+        "assembly": 759.4628999999841,
+        "factorization": 119.79130000001169,
+        "solution": 1.207300000009127,
+        "forceRecovery": 1900.1690999999992,
+        "total": 2786.620500000019
+      },
+      "warnings": []
+    },
+    {
+      "ar": 3,
+      "alphaDeg": 4.2,
+      "panels": 512,
+      "chordwise": 4,
+      "fullSpan": 128,
+      "configuration": {
+        "modelVersion": 1,
+        "surfaceIds": [
+          "wing"
+        ],
+        "chordwisePanels": 4,
+        "spanwisePanelsPerSection": 64,
+        "chordwiseSpacing": "uniform",
+        "spanwiseSpacing": "uniform",
+        "maximumPanelAspectRatio": 30
+      },
+      "reference": {
+        "areaM2": 0.08602133333333334,
+        "spanM": 0.508,
+        "meanChordM": 0.16933333333333334,
+        "momentPointM": [
+          0.042333333333333334,
+          0,
+          0
+        ]
+      },
+      "coefficients": {
+        "CL": 0.23106270857294461,
+        "CDi": 0.005641125676460593,
+        "CY": 5.0571892796098854e-18,
+        "Cl": -1.2576087391008217e-16,
+        "Cm": 0.005415024371203435,
+        "Cn": -6.74043026522807e-19
+      },
+      "residual": 6.195044477408373e-13,
+      "backwardError": 1.590622185775359e-15,
+      "pivotProxy": 0.40610706259238905,
+      "timingMs": {
+        "assembly": 899.7165000000095,
+        "factorization": 107.03130000000237,
+        "solution": 0.6441999999806285,
+        "forceRecovery": 1974.908000000025,
+        "total": 2987.814400000003
+      },
+      "warnings": []
+    },
+    {
+      "ar": 3,
+      "alphaDeg": 6.3,
+      "panels": 512,
+      "chordwise": 4,
+      "fullSpan": 128,
+      "configuration": {
+        "modelVersion": 1,
+        "surfaceIds": [
+          "wing"
+        ],
+        "chordwisePanels": 4,
+        "spanwisePanelsPerSection": 64,
+        "chordwiseSpacing": "uniform",
+        "spanwiseSpacing": "uniform",
+        "maximumPanelAspectRatio": 30
+      },
+      "reference": {
+        "areaM2": 0.08602133333333334,
+        "spanM": 0.508,
+        "meanChordM": 0.16933333333333334,
+        "momentPointM": [
+          0.042333333333333334,
+          0,
+          0
+        ]
+      },
+      "coefficients": {
+        "CL": 0.3454333130533381,
+        "CDi": 0.012621546450446091,
+        "CY": 4.214324399674903e-18,
+        "Cl": -1.3574189564897754e-16,
+        "Cm": 0.00808616154936108,
+        "Cn": 4.1479570862941954e-19
+      },
+      "residual": 9.636735853746359e-13,
+      "backwardError": 1.6513828320098297e-15,
+      "pivotProxy": 0.40610706259238905,
+      "timingMs": {
+        "assembly": 879.9623999999894,
+        "factorization": 109.34489999999641,
+        "solution": 0.4290999999793712,
+        "forceRecovery": 1939.8248000000021,
+        "total": 2935.4317000000156
+      },
+      "warnings": []
+    },
+    {
+      "ar": 3,
+      "alphaDeg": -2,
+      "panels": 640,
+      "chordwise": 4,
+      "fullSpan": 160,
+      "configuration": {
+        "modelVersion": 1,
+        "surfaceIds": [
+          "wing"
+        ],
+        "chordwisePanels": 4,
+        "spanwisePanelsPerSection": 80,
+        "chordwiseSpacing": "uniform",
+        "spanwiseSpacing": "uniform",
+        "maximumPanelAspectRatio": 30
+      },
+      "reference": {
+        "areaM2": 0.08602133333333334,
+        "spanM": 0.508,
+        "meanChordM": 0.16933333333333334,
+        "momentPointM": [
+          0.042333333333333334,
+          0,
+          0
+        ]
+      },
+      "coefficients": {
+        "CL": -0.1101286818622014,
+        "CDi": 0.0012825629695485219,
+        "CY": 1.2642973199024708e-18,
+        "Cl": -3.6942742799807673e-17,
+        "Cm": -0.0025851855138466734,
+        "Cn": 8.036666854695003e-19
+      },
+      "residual": 3.368416656712725e-13,
+      "backwardError": 1.4554782899958526e-15,
+      "pivotProxy": 0.40368515618733086,
+      "timingMs": {
+        "assembly": 1307.9198000000033,
+        "factorization": 219.34429999999702,
+        "solution": 2.4091999999945983,
+        "forceRecovery": 3697.6907000000065,
+        "total": 5239.462099999975
+      },
+      "warnings": [
+        "dense-matrix-cost: A 640-panel dense system requires 3276800 matrix bytes and quadratic work.",
+        "Force recovery near-singular: target wing:bound:0:0, source wing:bound:1:0: Evaluation is within 4.337e-19 m of the ideal filament; velocity is finite but sensitive to position.",
+        "Force recovery extreme-scale-ratio: target wing:bound:0:0, source wing:bound:1:0: Geometry/evaluation scale ratio 1.098e+16 may amplify IEEE-754 roundoff."
+      ]
+    },
+    {
+      "ar": 3,
+      "alphaDeg": 2,
+      "panels": 640,
+      "chordwise": 4,
+      "fullSpan": 160,
+      "configuration": {
+        "modelVersion": 1,
+        "surfaceIds": [
+          "wing"
+        ],
+        "chordwisePanels": 4,
+        "spanwisePanelsPerSection": 80,
+        "chordwiseSpacing": "uniform",
+        "spanwiseSpacing": "uniform",
+        "maximumPanelAspectRatio": 30
+      },
+      "reference": {
+        "areaM2": 0.08602133333333334,
+        "spanM": 0.508,
+        "meanChordM": 0.16933333333333334,
+        "momentPointM": [
+          0.042333333333333334,
+          0,
+          0
+        ]
+      },
+      "coefficients": {
+        "CL": 0.1101286818622014,
+        "CDi": 0.0012825629695485219,
+        "CY": 1.2642973199024708e-18,
+        "Cl": 3.6942742799807673e-17,
+        "Cm": 0.0025851855138466734,
+        "Cn": 8.036666854695003e-19
+      },
+      "residual": 3.368416656712725e-13,
+      "backwardError": 1.4554782899958526e-15,
+      "pivotProxy": 0.40368515618733086,
+      "timingMs": {
+        "assembly": 1233.6080000000075,
+        "factorization": 211.15090000000782,
+        "solution": 0.934399999998277,
+        "forceRecovery": 3793.218900000007,
+        "total": 5247.545799999993
+      },
+      "warnings": [
+        "dense-matrix-cost: A 640-panel dense system requires 3276800 matrix bytes and quadratic work.",
+        "Force recovery near-singular: target wing:bound:0:0, source wing:bound:1:0: Evaluation is within 4.337e-19 m of the ideal filament; velocity is finite but sensitive to position.",
+        "Force recovery extreme-scale-ratio: target wing:bound:0:0, source wing:bound:1:0: Geometry/evaluation scale ratio 1.098e+16 may amplify IEEE-754 roundoff."
+      ]
+    },
+    {
+      "ar": 3,
+      "alphaDeg": 2.1,
+      "panels": 640,
+      "chordwise": 4,
+      "fullSpan": 160,
+      "configuration": {
+        "modelVersion": 1,
+        "surfaceIds": [
+          "wing"
+        ],
+        "chordwisePanels": 4,
+        "spanwisePanelsPerSection": 80,
+        "chordwiseSpacing": "uniform",
+        "spanwiseSpacing": "uniform",
+        "maximumPanelAspectRatio": 30
+      },
+      "reference": {
+        "areaM2": 0.08602133333333334,
+        "spanM": 0.508,
+        "meanChordM": 0.16933333333333334,
+        "momentPointM": [
+          0.042333333333333334,
+          0,
+          0
+        ]
+      },
+      "coefficients": {
+        "CL": 0.11562789071048393,
+        "CDi": 0.001413878470416376,
+        "CY": 1.0535810999187256e-19,
+        "Cl": 4.5212732240606726e-17,
+        "Cm": 0.0027142187113571876,
+        "Cn": 3.370215132614034e-19
+      },
+      "residual": 4.642952688982405e-13,
+      "backwardError": 1.910706256409714e-15,
+      "pivotProxy": 0.40368515618733086,
+      "timingMs": {
+        "assembly": 1207.1964000000153,
+        "factorization": 213.89890000000014,
+        "solution": 0.7999999999883585,
+        "forceRecovery": 3599.7294999999867,
+        "total": 5030.035100000008
+      },
+      "warnings": [
+        "dense-matrix-cost: A 640-panel dense system requires 3276800 matrix bytes and quadratic work.",
+        "Force recovery near-singular: target wing:bound:0:0, source wing:bound:1:0: Evaluation is within 4.337e-19 m of the ideal filament; velocity is finite but sensitive to position.",
+        "Force recovery extreme-scale-ratio: target wing:bound:0:0, source wing:bound:1:0: Geometry/evaluation scale ratio 1.098e+16 may amplify IEEE-754 roundoff."
+      ]
+    },
+    {
+      "ar": 3,
+      "alphaDeg": 4.2,
+      "panels": 640,
+      "chordwise": 4,
+      "fullSpan": 160,
+      "configuration": {
+        "modelVersion": 1,
+        "surfaceIds": [
+          "wing"
+        ],
+        "chordwisePanels": 4,
+        "spanwisePanelsPerSection": 80,
+        "chordwiseSpacing": "uniform",
+        "spanwiseSpacing": "uniform",
+        "maximumPanelAspectRatio": 30
+      },
+      "reference": {
+        "areaM2": 0.08602133333333334,
+        "spanM": 0.508,
+        "meanChordM": 0.16933333333333334,
+        "momentPointM": [
+          0.042333333333333334,
+          0,
+          0
+        ]
+      },
+      "coefficients": {
+        "CL": 0.23079016663960897,
+        "CDi": 0.005636537792383994,
+        "CY": 1.2642973199024714e-18,
+        "Cl": 7.81112168812776e-17,
+        "Cm": 0.005413859230379945,
+        "Cn": 6.221935629441296e-19
+      },
+      "residual": 8.79296635503124e-13,
+      "backwardError": 1.810493024792939e-15,
+      "pivotProxy": 0.40368515618733086,
+      "timingMs": {
+        "assembly": 1191.9612999999954,
+        "factorization": 207.21340000000782,
+        "solution": 1.1228999999875668,
+        "forceRecovery": 3590.4911999999895,
+        "total": 4999.2729999999865
+      },
+      "warnings": [
+        "dense-matrix-cost: A 640-panel dense system requires 3276800 matrix bytes and quadratic work.",
+        "Force recovery near-singular: target wing:bound:0:0, source wing:bound:1:0: Evaluation is within 4.337e-19 m of the ideal filament; velocity is finite but sensitive to position.",
+        "Force recovery extreme-scale-ratio: target wing:bound:0:0, source wing:bound:1:0: Geometry/evaluation scale ratio 1.098e+16 may amplify IEEE-754 roundoff."
+      ]
+    },
+    {
+      "ar": 3,
+      "alphaDeg": 6.3,
+      "panels": 640,
+      "chordwise": 4,
+      "fullSpan": 160,
+      "configuration": {
+        "modelVersion": 1,
+        "surfaceIds": [
+          "wing"
+        ],
+        "chordwisePanels": 4,
+        "spanwisePanelsPerSection": 80,
+        "chordwiseSpacing": "uniform",
+        "spanwiseSpacing": "uniform",
+        "maximumPanelAspectRatio": 30
+      },
+      "reference": {
+        "areaM2": 0.08602133333333334,
+        "spanM": 0.508,
+        "meanChordM": 0.16933333333333334,
+        "momentPointM": [
+          0.042333333333333334,
+          0,
+          0
+        ]
+      },
+      "coefficients": {
+        "CL": 0.3450255862802982,
+        "CDi": 0.012611281443902476,
+        "CY": -1.685729759869961e-18,
+        "Cl": 8.262212021262249e-17,
+        "Cm": 0.008084421664869348,
+        "Cn": 1.1406881987309036e-18
+      },
+      "residual": 1.1652900866465643e-12,
+      "backwardError": 1.6013663556476586e-15,
+      "pivotProxy": 0.40368515618733086,
+      "timingMs": {
+        "assembly": 1246.8136999999988,
+        "factorization": 221.9201999999932,
+        "solution": 1.7405999999900814,
+        "forceRecovery": 3681.2363999999943,
+        "total": 5160.282800000015
+      },
+      "warnings": [
+        "dense-matrix-cost: A 640-panel dense system requires 3276800 matrix bytes and quadratic work.",
+        "Force recovery near-singular: target wing:bound:0:0, source wing:bound:1:0: Evaluation is within 4.337e-19 m of the ideal filament; velocity is finite but sensitive to position.",
+        "Force recovery extreme-scale-ratio: target wing:bound:0:0, source wing:bound:1:0: Geometry/evaluation scale ratio 1.098e+16 may amplify IEEE-754 roundoff."
+      ]
+    },
+    {
+      "ar": 3,
+      "alphaDeg": -2,
+      "panels": 128,
+      "chordwise": 2,
+      "fullSpan": 64,
+      "configuration": {
+        "modelVersion": 1,
+        "surfaceIds": [
+          "wing"
+        ],
+        "chordwisePanels": 2,
+        "spanwisePanelsPerSection": 32,
+        "chordwiseSpacing": "uniform",
+        "spanwiseSpacing": "uniform",
+        "maximumPanelAspectRatio": 30
+      },
+      "reference": {
+        "areaM2": 0.08602133333333334,
+        "spanM": 0.508,
+        "meanChordM": 0.16933333333333334,
+        "momentPointM": [
+          0.042333333333333334,
+          0,
+          0
+        ]
+      },
+      "coefficients": {
+        "CL": -0.110573421924481,
+        "CDi": 0.0012809157804013545,
+        "CY": -5.267905499593629e-19,
+        "Cl": -1.86139574247452e-17,
+        "Cm": -0.0020197886049847947,
+        "Cn": -1.8147312252537103e-19
+      },
+      "residual": 5.3734794391857577e-14,
+      "backwardError": 5.785054201165094e-16,
+      "pivotProxy": 0.4097702429490285,
+      "timingMs": {
+        "assembly": 65.98380000001634,
+        "factorization": 1.6925999999803025,
+        "solution": 0.03400000001420267,
+        "forceRecovery": 114.6823999999906,
+        "total": 183.22239999999874
+      },
+      "warnings": []
+    },
+    {
+      "ar": 3,
+      "alphaDeg": 2,
+      "panels": 128,
+      "chordwise": 2,
+      "fullSpan": 64,
+      "configuration": {
+        "modelVersion": 1,
+        "surfaceIds": [
+          "wing"
+        ],
+        "chordwisePanels": 2,
+        "spanwisePanelsPerSection": 32,
+        "chordwiseSpacing": "uniform",
+        "spanwiseSpacing": "uniform",
+        "maximumPanelAspectRatio": 30
+      },
+      "reference": {
+        "areaM2": 0.08602133333333334,
+        "spanM": 0.508,
+        "meanChordM": 0.16933333333333334,
+        "momentPointM": [
+          0.042333333333333334,
+          0,
+          0
+        ]
+      },
+      "coefficients": {
+        "CL": 0.110573421924481,
+        "CDi": 0.0012809157804013545,
+        "CY": -5.267905499593629e-19,
+        "Cl": 1.86139574247452e-17,
+        "Cm": 0.0020197886049847947,
+        "Cn": -1.8147312252537103e-19
+      },
+      "residual": 5.3734794391857577e-14,
+      "backwardError": 5.785054201165094e-16,
+      "pivotProxy": 0.4097702429490285,
+      "timingMs": {
+        "assembly": 53.968900000007125,
+        "factorization": 1.9156000000075437,
+        "solution": 0.0560000000114087,
+        "forceRecovery": 138.06979999999749,
+        "total": 194.7323000000033
+      },
+      "warnings": []
+    },
+    {
+      "ar": 3,
+      "alphaDeg": 2.1,
+      "panels": 128,
+      "chordwise": 2,
+      "fullSpan": 64,
+      "configuration": {
+        "modelVersion": 1,
+        "surfaceIds": [
+          "wing"
+        ],
+        "chordwisePanels": 2,
+        "spanwisePanelsPerSection": 32,
+        "chordwiseSpacing": "uniform",
+        "spanwiseSpacing": "uniform",
+        "maximumPanelAspectRatio": 30
+      },
+      "reference": {
+        "areaM2": 0.08602133333333334,
+        "spanM": 0.508,
+        "meanChordM": 0.16933333333333334,
+        "momentPointM": [
+          0.042333333333333334,
+          0,
+          0
+        ]
+      },
+      "coefficients": {
+        "CL": 0.11609486424258506,
+        "CDi": 0.0014120626334343518,
+        "CY": 1.0535810999187256e-19,
+        "Cl": 1.1043935742258294e-17,
+        "Cm": 0.0021206014018229696,
+        "Cn": -2.592473178933872e-20
+      },
+      "residual": 6.794564910705958e-14,
+      "backwardError": 6.966798257695895e-16,
+      "pivotProxy": 0.4097702429490285,
+      "timingMs": {
+        "assembly": 66.16909999999916,
+        "factorization": 2.0243999999947846,
+        "solution": 0.056799999991199,
+        "forceRecovery": 179.0225999999966,
+        "total": 247.9165000000212
+      },
+      "warnings": []
+    },
+    {
+      "ar": 3,
+      "alphaDeg": 4.2,
+      "panels": 128,
+      "chordwise": 2,
+      "fullSpan": 64,
+      "configuration": {
+        "modelVersion": 1,
+        "surfaceIds": [
+          "wing"
+        ],
+        "chordwisePanels": 2,
+        "spanwisePanelsPerSection": 32,
+        "chordwiseSpacing": "uniform",
+        "spanwiseSpacing": "uniform",
+        "maximumPanelAspectRatio": 30
+      },
+      "reference": {
+        "areaM2": 0.08602133333333334,
+        "spanM": 0.508,
+        "meanChordM": 0.16933333333333334,
+        "momentPointM": [
+          0.042333333333333334,
+          0,
+          0
+        ]
+      },
+      "coefficients": {
+        "CL": 0.2317238849783929,
+        "CDi": 0.005629298815351551,
+        "CY": -8.428648799349809e-19,
+        "Cl": 2.3747054319034276e-17,
+        "Cm": 0.004229812956921055,
+        "Cn": 0
+      },
+      "residual": 1.1102230246251565e-13,
+      "backwardError": 5.695653878487827e-16,
+      "pivotProxy": 0.4097702429490285,
+      "timingMs": {
+        "assembly": 68.90659999998752,
+        "factorization": 2.9464999999909196,
+        "solution": 0.07330000001820736,
+        "forceRecovery": 134.16860000000452,
+        "total": 207.07020000001648
+      },
+      "warnings": []
+    },
+    {
+      "ar": 3,
+      "alphaDeg": 6.3,
+      "panels": 128,
+      "chordwise": 2,
+      "fullSpan": 64,
+      "configuration": {
+        "modelVersion": 1,
+        "surfaceIds": [
+          "wing"
+        ],
+        "chordwisePanels": 2,
+        "spanwisePanelsPerSection": 32,
+        "chordwiseSpacing": "uniform",
+        "spanwiseSpacing": "uniform",
+        "maximumPanelAspectRatio": 30
+      },
+      "reference": {
+        "areaM2": 0.08602133333333334,
+        "spanM": 0.508,
+        "meanChordM": 0.16933333333333334,
+        "momentPointM": [
+          0.042333333333333334,
+          0,
+          0
+        ]
+      },
+      "coefficients": {
+        "CL": 0.34642558746880486,
+        "CDi": 0.012595084838808262,
+        "CY": -2.5285946398049415e-18,
+        "Cl": 4.510903331344937e-17,
+        "Cm": 0.006316305993954977,
+        "Cn": -9.33290344416194e-19
+      },
+      "residual": 1.9628743075372768e-13,
+      "backwardError": 6.720801269181573e-16,
+      "pivotProxy": 0.4097702429490285,
+      "timingMs": {
+        "assembly": 73.46929999999702,
+        "factorization": 1.4674999999988358,
+        "solution": 0.02770000000600703,
+        "forceRecovery": 124.487999999983,
+        "total": 200.10569999998552
+      },
+      "warnings": []
+    },
+    {
+      "ar": 3,
+      "alphaDeg": -2,
+      "panels": 512,
+      "chordwise": 8,
+      "fullSpan": 64,
+      "configuration": {
+        "modelVersion": 1,
+        "surfaceIds": [
+          "wing"
+        ],
+        "chordwisePanels": 8,
+        "spanwisePanelsPerSection": 32,
+        "chordwiseSpacing": "uniform",
+        "spanwiseSpacing": "uniform",
+        "maximumPanelAspectRatio": 30
+      },
+      "reference": {
+        "areaM2": 0.08602133333333334,
+        "spanM": 0.508,
+        "meanChordM": 0.16933333333333334,
+        "momentPointM": [
+          0.042333333333333334,
+          0,
+          0
+        ]
+      },
+      "coefficients": {
+        "CL": -0.11098963545783,
+        "CDi": 0.0012907561917254553,
+        "CY": 0,
+        "Cl": 2.773946301459243e-17,
+        "Cm": -0.0027395649594703616,
+        "Cn": -2.0739785431470977e-19
+      },
+      "residual": 1.4366285938649526e-13,
+      "backwardError": 1.446774318541997e-15,
+      "pivotProxy": 0.41913849201077535,
+      "timingMs": {
+        "assembly": 774.1725000000151,
+        "factorization": 104.68319999999949,
+        "solution": 0.7637000000104308,
+        "forceRecovery": 1583.5560000000114,
+        "total": 2470.328600000008
+      },
+      "warnings": []
+    },
+    {
+      "ar": 3,
+      "alphaDeg": 2,
+      "panels": 512,
+      "chordwise": 8,
+      "fullSpan": 64,
+      "configuration": {
+        "modelVersion": 1,
+        "surfaceIds": [
+          "wing"
+        ],
+        "chordwisePanels": 8,
+        "spanwisePanelsPerSection": 32,
+        "chordwiseSpacing": "uniform",
+        "spanwiseSpacing": "uniform",
+        "maximumPanelAspectRatio": 30
+      },
+      "reference": {
+        "areaM2": 0.08602133333333334,
+        "spanM": 0.508,
+        "meanChordM": 0.16933333333333334,
+        "momentPointM": [
+          0.042333333333333334,
+          0,
+          0
+        ]
+      },
+      "coefficients": {
+        "CL": 0.11098963545783,
+        "CDi": 0.0012907561917254553,
+        "CY": 0,
+        "Cl": -2.773946301459243e-17,
+        "Cm": 0.0027395649594703616,
+        "Cn": -2.0739785431470977e-19
+      },
+      "residual": 1.4366285938649526e-13,
+      "backwardError": 1.446774318541997e-15,
+      "pivotProxy": 0.41913849201077535,
+      "timingMs": {
+        "assembly": 855.6916000000201,
+        "factorization": 112.14639999999781,
+        "solution": 1.0377000000153203,
+        "forceRecovery": 1618.4069000000018,
+        "total": 2593.6039000000164
+      },
+      "warnings": []
+    },
+    {
+      "ar": 3,
+      "alphaDeg": 2.1,
+      "panels": 512,
+      "chordwise": 8,
+      "fullSpan": 64,
+      "configuration": {
+        "modelVersion": 1,
+        "surfaceIds": [
+          "wing"
+        ],
+        "chordwisePanels": 8,
+        "spanwisePanelsPerSection": 32,
+        "chordwiseSpacing": "uniform",
+        "spanwiseSpacing": "uniform",
+        "maximumPanelAspectRatio": 30
+      },
+      "reference": {
+        "areaM2": 0.08602133333333334,
+        "spanM": 0.508,
+        "meanChordM": 0.16933333333333334,
+        "momentPointM": [
+          0.042333333333333334,
+          0,
+          0
+        ]
+      },
+      "coefficients": {
+        "CL": 0.11653184238867441,
+        "CDi": 0.0014229105575063212,
+        "CY": 3.160743299756177e-19,
+        "Cl": -2.8309807113957883e-17,
+        "Cm": 0.0028763036285581007,
+        "Cn": 5.184946357867744e-20
+      },
+      "residual": 1.396660564978447e-13,
+      "backwardError": 1.3395745797343508e-15,
+      "pivotProxy": 0.41913849201077535,
+      "timingMs": {
+        "assembly": 803.0382999999856,
+        "factorization": 100.63120000000345,
+        "solution": 0.7770000000018626,
+        "forceRecovery": 1532.2627999999968,
+        "total": 2441.6992999999784
+      },
+      "warnings": []
+    },
+    {
+      "ar": 3,
+      "alphaDeg": 4.2,
+      "panels": 512,
+      "chordwise": 8,
+      "fullSpan": 64,
+      "configuration": {
+        "modelVersion": 1,
+        "surfaceIds": [
+          "wing"
+        ],
+        "chordwisePanels": 8,
+        "spanwisePanelsPerSection": 32,
+        "chordwiseSpacing": "uniform",
+        "spanwiseSpacing": "uniform",
+        "maximumPanelAspectRatio": 30
+      },
+      "reference": {
+        "areaM2": 0.08602133333333334,
+        "spanM": 0.508,
+        "meanChordM": 0.16933333333333334,
+        "momentPointM": [
+          0.042333333333333334,
+          0,
+          0
+        ]
+      },
+      "coefficients": {
+        "CL": 0.23259487353713895,
+        "CDi": 0.00567254491837948,
+        "CY": -8.428648799349809e-19,
+        "Cl": -6.128606594999676e-17,
+        "Cm": 0.005737158499308466,
+        "Cn": -1.1925376623095817e-18
+      },
+      "residual": 3.503863865716994e-13,
+      "backwardError": 1.6814541453517333e-15,
+      "pivotProxy": 0.41913849201077535,
+      "timingMs": {
+        "assembly": 795.7821000000113,
+        "factorization": 106.5576000000001,
+        "solution": 0.6217000000178814,
+        "forceRecovery": 1611.8141999999934,
+        "total": 2520.1491999999853
+      },
+      "warnings": []
+    },
+    {
+      "ar": 3,
+      "alphaDeg": 6.3,
+      "panels": 512,
+      "chordwise": 8,
+      "fullSpan": 64,
+      "configuration": {
+        "modelVersion": 1,
+        "surfaceIds": [
+          "wing"
+        ],
+        "chordwisePanels": 8,
+        "spanwisePanelsPerSection": 32,
+        "chordwiseSpacing": "uniform",
+        "spanwiseSpacing": "uniform",
+        "maximumPanelAspectRatio": 30
+      },
+      "reference": {
+        "areaM2": 0.08602133333333334,
+        "spanM": 0.508,
+        "meanChordM": 0.16933333333333334,
+        "momentPointM": [
+          0.042333333333333334,
+          0,
+          0
+        ]
+      },
+      "coefficients": {
+        "CL": 0.34772468371489906,
+        "CDi": 0.01269184437395657,
+        "CY": -4.214324399674903e-18,
+        "Cl": -8.098886210989416e-17,
+        "Cm": 0.00856719883042517,
+        "Cn": -2.2813763974618072e-18
+      },
+      "residual": 5.480060849549773e-13,
+      "backwardError": 1.7551667708158246e-15,
+      "pivotProxy": 0.41913849201077535,
+      "timingMs": {
+        "assembly": 850.8798999999999,
+        "factorization": 107.82490000000689,
+        "solution": 0.5101999999897089,
+        "forceRecovery": 1542.6965999999957,
+        "total": 2507.6092000000062
+      },
+      "warnings": []
+    },
+    {
+      "ar": 3,
+      "alphaDeg": -2,
+      "panels": 1024,
+      "chordwise": 16,
+      "fullSpan": 64,
+      "configuration": {
+        "modelVersion": 1,
+        "surfaceIds": [
+          "wing"
+        ],
+        "chordwisePanels": 16,
+        "spanwisePanelsPerSection": 32,
+        "chordwiseSpacing": "uniform",
+        "spanwiseSpacing": "uniform",
+        "maximumPanelAspectRatio": 30
+      },
+      "reference": {
+        "areaM2": 0.08602133333333334,
+        "spanM": 0.508,
+        "meanChordM": 0.16933333333333334,
+        "momentPointM": [
+          0.042333333333333334,
+          0,
+          0
+        ]
+      },
+      "coefficients": {
+        "CL": -0.11101002856953719,
+        "CDi": 0.0012912423482215893,
+        "CY": 8.428648799349805e-19,
+        "Cl": -2.8517204968272592e-18,
+        "Cm": -0.0027784996904431903,
+        "Cn": 9.073656126268552e-20
+      },
+      "residual": 2.0050627824730327e-13,
+      "backwardError": 1.7256701308393002e-15,
+      "pivotProxy": 0.3992257407804075,
+      "timingMs": {
+        "assembly": 3090.9532999999938,
+        "factorization": 875.5928999999887,
+        "solution": 2.655300000013085,
+        "forceRecovery": 6979.478800000012,
+        "total": 10990.316599999991
+      },
+      "warnings": [
+        "dense-matrix-cost: A 1024-panel dense system requires 8388608 matrix bytes and quadratic work."
+      ]
+    },
+    {
+      "ar": 3,
+      "alphaDeg": 2,
+      "panels": 1024,
+      "chordwise": 16,
+      "fullSpan": 64,
+      "configuration": {
+        "modelVersion": 1,
+        "surfaceIds": [
+          "wing"
+        ],
+        "chordwisePanels": 16,
+        "spanwisePanelsPerSection": 32,
+        "chordwiseSpacing": "uniform",
+        "spanwiseSpacing": "uniform",
+        "maximumPanelAspectRatio": 30
+      },
+      "reference": {
+        "areaM2": 0.08602133333333334,
+        "spanM": 0.508,
+        "meanChordM": 0.16933333333333334,
+        "momentPointM": [
+          0.042333333333333334,
+          0,
+          0
+        ]
+      },
+      "coefficients": {
+        "CL": 0.11101002856953719,
+        "CDi": 0.0012912423482215893,
+        "CY": 8.428648799349805e-19,
+        "Cl": 2.8517204968272592e-18,
+        "Cm": 0.0027784996904431903,
+        "Cn": 9.073656126268552e-20
+      },
+      "residual": 2.0050627824730327e-13,
+      "backwardError": 1.7256701308393002e-15,
+      "pivotProxy": 0.3992257407804075,
+      "timingMs": {
+        "assembly": 3419.1177000000025,
+        "factorization": 939.0537999999942,
+        "solution": 1.7213000000047032,
+        "forceRecovery": 7930.906799999997,
+        "total": 12311.059000000008
+      },
+      "warnings": [
+        "dense-matrix-cost: A 1024-panel dense system requires 8388608 matrix bytes and quadratic work."
+      ]
+    },
+    {
+      "ar": 3,
+      "alphaDeg": 2.1,
+      "panels": 1024,
+      "chordwise": 16,
+      "fullSpan": 64,
+      "configuration": {
+        "modelVersion": 1,
+        "surfaceIds": [
+          "wing"
+        ],
+        "chordwisePanels": 16,
+        "spanwisePanelsPerSection": 32,
+        "chordwiseSpacing": "uniform",
+        "spanwiseSpacing": "uniform",
+        "maximumPanelAspectRatio": 30
+      },
+      "reference": {
+        "areaM2": 0.08602133333333334,
+        "spanM": 0.508,
+        "meanChordM": 0.16933333333333334,
+        "momentPointM": [
+          0.042333333333333334,
+          0,
+          0
+        ]
+      },
+      "coefficients": {
+        "CL": 0.11655325288392672,
+        "CDi": 0.0014234464892457063,
+        "CY": -1.0535810999187257e-18,
+        "Cl": -6.792279728806745e-18,
+        "Cm": 0.0029171816911814333,
+        "Cn": -2.592473178933872e-19
+      },
+      "residual": 2.078337502098293e-13,
+      "backwardError": 1.70359211885035e-15,
+      "pivotProxy": 0.3992257407804075,
+      "timingMs": {
+        "assembly": 4352.455799999996,
+        "factorization": 971.8859999999986,
+        "solution": 3.2132999999739695,
+        "forceRecovery": 7525.06329999998,
+        "total": 12872.353200000012
+      },
+      "warnings": [
+        "dense-matrix-cost: A 1024-panel dense system requires 8388608 matrix bytes and quadratic work."
+      ]
+    },
+    {
+      "ar": 3,
+      "alphaDeg": 4.2,
+      "panels": 1024,
+      "chordwise": 16,
+      "fullSpan": 64,
+      "configuration": {
+        "modelVersion": 1,
+        "surfaceIds": [
+          "wing"
+        ],
+        "chordwisePanels": 16,
+        "spanwisePanelsPerSection": 32,
+        "chordwiseSpacing": "uniform",
+        "spanwiseSpacing": "uniform",
+        "maximumPanelAspectRatio": 30
+      },
+      "reference": {
+        "areaM2": 0.08602133333333334,
+        "spanM": 0.508,
+        "meanChordM": 0.16933333333333334,
+        "momentPointM": [
+          0.042333333333333334,
+          0,
+          0
+        ]
+      },
+      "coefficients": {
+        "CL": 0.2326375481485995,
+        "CDi": 0.005674681452435517,
+        "CY": 1.2642973199024714e-18,
+        "Cl": 1.6073333709390013e-17,
+        "Cm": 0.005818695066618784,
+        "Cn": -7.258924901014844e-19
+      },
+      "residual": 3.743672039036028e-13,
+      "backwardError": 1.5353561079094011e-15,
+      "pivotProxy": 0.3992257407804075,
+      "timingMs": {
+        "assembly": 3459.417300000001,
+        "factorization": 991.5602000000072,
+        "solution": 2.743900000001304,
+        "forceRecovery": 7377.733000000007,
+        "total": 11849.586099999986
+      },
+      "warnings": [
+        "dense-matrix-cost: A 1024-panel dense system requires 8388608 matrix bytes and quadratic work."
+      ]
+    },
+    {
+      "ar": 3,
+      "alphaDeg": 6.3,
+      "panels": 1024,
+      "chordwise": 16,
+      "fullSpan": 64,
+      "configuration": {
+        "modelVersion": 1,
+        "surfaceIds": [
+          "wing"
+        ],
+        "chordwisePanels": 16,
+        "spanwisePanelsPerSection": 32,
+        "chordwiseSpacing": "uniform",
+        "spanwiseSpacing": "uniform",
+        "maximumPanelAspectRatio": 30
+      },
+      "reference": {
+        "areaM2": 0.08602133333333334,
+        "spanM": 0.508,
+        "meanChordM": 0.16933333333333334,
+        "momentPointM": [
+          0.042333333333333334,
+          0,
+          0
+        ]
+      },
+      "coefficients": {
+        "CL": 0.3477883313017253,
+        "CDi": 0.012696624690045634,
+        "CY": -5.900054159544864e-18,
+        "Cl": -9.851398079948713e-18,
+        "Cm": 0.008688955965805366,
+        "Cn": -1.2443871258882586e-18
+      },
+      "residual": 7.105427357601002e-13,
+      "backwardError": 1.9448975645277995e-15,
+      "pivotProxy": 0.3992257407804075,
+      "timingMs": {
+        "assembly": 3315.470399999991,
+        "factorization": 909.2768999999971,
+        "solution": 2.555000000022119,
+        "forceRecovery": 6773.9038,
+        "total": 11024.515500000009
+      },
+      "warnings": [
+        "dense-matrix-cost: A 1024-panel dense system requires 8388608 matrix bytes and quadratic work."
+      ]
+    }
+  ]
+}

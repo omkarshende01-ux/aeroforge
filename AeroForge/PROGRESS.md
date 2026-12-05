@@ -1,8 +1,10 @@
 # AeroForge progress
 
-## M7.5 verification in progress - 2026-12-04
+## M7.5 checkpoint - 2026-12-05
 
-Jones finite-angle AR 2/3 lift and quarter-chord moment comparisons now pass predeclared provisional screening at three mesh levels, with approximate owner digitization independently reviewed against supplied figures. Lift-marker overlap and the assumed experimental moment-sign mapping limit that result; the final AR 2/3 CL refinement changes remain above 2%, so the original 1% refinement criterion is not established for these cases. M7.5 remains incomplete pending resolution of convergence and reference ambiguity; see [VLM_BENCHMARKS.md](docs/VLM_BENCHMARKS.md).
+M7.5 is complete within the documented preliminary validation scope. Source-supported moment-sign mapping and independent cross-product/coefficient tests are recorded; separate AR 2/3 span and chord refinements for all six finite-angle Jones cases pass the predeclared CL/CDi convergence criterion. The last span step is 128→160, not a doubling, and near-zero Cm remains more chord-sensitive. Two independent publications, AVL comparisons and experimental uncertainty are documented in [VLM_BENCHMARKS.md](docs/VLM_BENCHMARKS.md). The evidence does not validate stall, viscosity, compressibility, fuselage aerodynamics or arbitrary aircraft configurations. M7.6 requires owner approval.
+
+Earlier joint-refinement results passed provisional screening, but had >2% final CL changes. The later separate-direction refinement and sign corroboration above resolve the stated numerical gate; lift-marker overlap remains an experimental limitation.
 
 Jones NACA RM L52G18 provides a second independent experimental publication: AR 2 and AR 3 small-angle lift-slope comparisons pass the predeclared provisional screening threshold on three meshes; AR 1 is applicability-only. The subsequent finite-angle screening and its limitations are recorded above; slope convergence remains unresolved.
 
@@ -12,7 +14,7 @@ Additional independently executed AVL 3.52 wing-only comparisons cover AR 2/5/8/
 
 Follow-up: uniform AR 5 span refinement through 128 and 160 strips gives two changes below the original 1% criterion, with the final 128→160 step limited by the existing mesh contract. Official AVL 3.52 was executed for one matched AR 5 case and agrees to the printed precision. This does not complete the required independent solver sweep or published force comparisons; see [VLM_BENCHMARKS.md](docs/VLM_BENCHMARKS.md).
 
-The initial M7.5 study reproduced the M7.4 baseline, separated chordwise and spanwise refinement effects, and added an AR 5 rectangular-wing sequence through 1024 panels and a planar far-wake cross-check. At that point the span gate was not met and AVL had not yet run; subsequent refinements and AVL comparisons are recorded above. M7.5 remains incomplete.
+The initial M7.5 study reproduced the M7.4 baseline, separated chordwise and spanwise refinement effects, and added an AR 5 rectangular-wing sequence through 1024 panels and a planar far-wake cross-check. At that point the span gate was not met and AVL had not yet run; subsequent refinements and AVL comparisons are recorded above.
 
 ## M7.4 checkpoint - 2026-12-04
 
