@@ -1,5 +1,9 @@
 # AeroForge progress
 
+## M7.4 work in progress
+
+An uncommitted prototype provides worker-based single-point and bounded sweep analysis, a preliminary dashboard, overlays with numerical legends, plots and export payloads. Its worker cancellation and stale-message guard, data extraction, and direct-solver agreement have focused tests. Development-browser checks reproduced the M7.3 coefficients, selected a panel, showed the numerical legend, and contained a simulated WebGL context loss. M7.4 is **not complete or approved**: actual download delivery and the full browser/automated verification suite remain unresolved. See [VLM_METHOD.md](docs/VLM_METHOD.md) for the specific evidence and limitations. M7.3 remains the last completed milestone.
+
 ## M7.3 checkpoint - 2026-12-02
 
 M7.3, Circulation Solver, Aerodynamic Forces and Moment Integration, is complete on `development` for the declared fixed-wake, neutral-control, steady incompressible inviscid attached-flow scope. Partial-pivot LU solves `A Gamma=b`; physical edge strengths reconstruct the oriented rings; near-field Kutta–Joukowski forces and moments are integrated into strip, component and aircraft results with explicit wind axes and references. No visualization workspace, viscous/profile drag, stall, compressibility, wake relaxation or structural coupling was added.

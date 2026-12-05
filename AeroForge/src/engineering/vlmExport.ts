@@ -1,0 +1,22 @@
+import type { VlmResult } from '../domain/vlmAnalysis';
+import type { AerodynamicMesh } from '../domain/analysisGeometry';
+
+function csv(rows: (string | number | undefined)[][]): string {
+  return rows.map((row) => row.map((value) => `"${String(value ?? '').replace(/"/g, '""')}"`).join(',')).join('\r\n');
+}
+
+export type ExportContext = { altitudeM: number; densitySource: string; referenceSource: string };
+export function vlmJson(points: { alphaDeg: number; result: VlmResult; mesh: AerodynamicMesh }[], context: ExportContext): string {
+  return JSON.stringify({ units: { force: 'N', moment: 'N m', circulation: 'm²/s', position: 'm', velocity: 'm/s' }, ...context, points }, (_key, value: unknown) => value instanceof Float64Array ? Array.from(value) : value, 2);
+}
+export function vlmCsv(result: VlmResult, kind: 'summary' | 'panels' | 'strips' | 'components', context?: ExportContext): string {
+  const metadata: (string | number | undefined)[][] = [['model_version', result.modelVersion], ['formulation', result.formulation], ['status', result.status], ['design_revision', result.designRevision], ['mesh_model_version', result.meshModelVersion], ['mesh_configuration', JSON.stringify(result.meshConfiguration)], ['altitude_m', context?.altitudeM], ['density_source', context?.densitySource], ['reference_source', context?.referenceSource], ['density_kg_m3', result.conditions.densityKgM3], ['freestream_m_s', result.conditions.freestreamVelocityMps.join(' ')], ['reference_area_m2', result.reference.areaM2], ['reference_span_m', result.reference.spanM], ['reference_chord_m', result.reference.meanChordM], ['moment_reference_m', result.reference.momentPointM.join(' ')], ['residual_m_s', result.solverDiagnostics?.absoluteResidualInfinity], ['backward_error', result.solverDiagnostics?.relativeBackwardError], ['minimum_relative_pivot_proxy', result.solverDiagnostics?.minimumRelativePivot], ['pivot_growth', result.solverDiagnostics?.pivotGrowth], ['warnings', result.warnings.join('; ')], ['limitations', result.limitations.join('; ')], []];
+  if (kind === 'panels') return csv([...metadata, ['panel_id', 'ring_circulation_m2_s'], ...result.panelIds.map((id, i) => [id, result.panelCirculationM2PerS?.[i]])]);
+  if (kind === 'strips') return csv([...metadata, ['strip_id', 'surface', 'span_start_m', 'span_end_m', 'circulation_m2_s', 'lift_N', 'lift_per_span_N_m', 'induced_drag_N', 'Fx_N', 'Fy_N', 'Fz_N', 'Mx_Nm', 'My_Nm', 'Mz_Nm'], ...(result.strips ?? []).map((s) => [s.stripId, s.surfaceId, s.spanStartM, s.spanEndM, s.circulationM2PerS, s.liftN, s.liftPerSpanNPerM, s.inducedDragN, ...s.forceN, ...s.momentNm])]);
+  if (kind === 'components') return csv([...metadata, ['surface', 'lift_N', 'side_N', 'induced_drag_N', 'Fx_N', 'Fy_N', 'Fz_N', 'Mx_Nm', 'My_Nm', 'Mz_Nm'], ...Object.entries(result.components ?? {}).map(([id, c]) => [id, c.liftN, c.sideForceN, c.inducedDragN, ...c.forceN, ...c.momentNm])]);
+  return csv([...metadata, ['CL', 'CDi', 'CY', 'Cl', 'Cm', 'Cn', 'lift_N', 'side_N', 'induced_drag_N', 'Fx_N', 'Fy_N', 'Fz_N', 'Mx_Nm', 'My_Nm', 'Mz_Nm', 'dynamic_pressure_Pa'], [result.coefficients?.CL, result.coefficients?.CDi, result.coefficients?.CY, result.coefficients?.Cl, result.coefficients?.Cm, result.coefficients?.Cn, result.total?.liftN, result.total?.sideForceN, result.total?.inducedDragN, ...(result.total?.forceN ?? []), ...(result.total?.momentNm ?? []), result.dynamicPressurePa]]);
+}
+
+export function sweepCsv(points: { alphaDeg: number; result: VlmResult }[], context?: ExportContext): string {
+  return csv([['alpha_deg', 'status', 'CL', 'CDi', 'Cm', 'warnings', 'model_version', 'formulation', 'design_revision', 'mesh_configuration', 'altitude_m', 'density_source', 'reference_source', 'density_kg_m3', 'freestream_m_s', 'reference_area_m2', 'reference_span_m', 'reference_chord_m', 'moment_reference_m', 'residual_m_s', 'backward_error'], ...points.map(({ alphaDeg, result }) => [alphaDeg, result.status, result.coefficients?.CL, result.coefficients?.CDi, result.coefficients?.Cm, result.warnings.join('; '), result.modelVersion, result.formulation, result.designRevision, JSON.stringify(result.meshConfiguration), context?.altitudeM, context?.densitySource, context?.referenceSource, result.conditions.densityKgM3, result.conditions.freestreamVelocityMps.join(' '), result.reference.areaM2, result.reference.spanM, result.reference.meanChordM, result.reference.momentPointM.join(' '), result.solverDiagnostics?.absoluteResidualInfinity, result.solverDiagnostics?.relativeBackwardError])]);
+}

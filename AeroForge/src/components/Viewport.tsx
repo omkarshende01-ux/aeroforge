@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import * as THREE from 'three';
 import { Canvas, useThree } from '@react-three/fiber';
 import { Html, Line, OrbitControls, OrthographicCamera } from '@react-three/drei';
@@ -62,7 +62,7 @@ function segmentGeometry(segments: readonly (readonly [AnalysisPoint3, AnalysisP
   const geometry = new THREE.BufferGeometry(); geometry.setAttribute('position', new THREE.Float32BufferAttribute(segments.flatMap(([from, to]) => [...from, ...to]), 3)); return geometry;
 }
 
-function AnalysisSurfaceOverlay({ panels, surfaceId, showNormals, showCollocationPoints, showBoundVortices }: { panels: AerodynamicPanel[]; surfaceId: AnalysisSurfaceId; showNormals: boolean; showCollocationPoints: boolean; showBoundVortices: boolean }) {
+function AnalysisSurfaceOverlay({ panels, surfaceId, showNormals, showCollocationPoints, showBoundVortices, showEdges }: { panels: AerodynamicPanel[]; surfaceId: AnalysisSurfaceId; showNormals: boolean; showCollocationPoints: boolean; showBoundVortices: boolean; showEdges: boolean }) {
   const geometries = useMemo(() => {
     const edges = panels.flatMap((panel) => { const c = panel.corners; return [[c.leadingSpanStart, c.trailingSpanStart], [c.trailingSpanStart, c.trailingSpanEnd], [c.trailingSpanEnd, c.leadingSpanEnd], [c.leadingSpanEnd, c.leadingSpanStart]] as [AnalysisPoint3, AnalysisPoint3][]; });
     const normals = panels.map((panel) => [panel.centroidM, [panel.centroidM[0] + panel.unitNormal[0] * 0.18, panel.centroidM[1] + panel.unitNormal[1] * 0.18, panel.centroidM[2] + panel.unitNormal[2] * 0.18] as AnalysisPoint3] as const);
@@ -73,18 +73,18 @@ function AnalysisSurfaceOverlay({ panels, surfaceId, showNormals, showCollocatio
   useEffect(() => () => Object.values(geometries).forEach((geometry) => geometry.dispose()), [geometries]);
   const color = analysisColors[surfaceId];
   return <group>
-    <lineSegments geometry={geometries.edges} renderOrder={8}><lineBasicMaterial color={color} transparent opacity={0.92} depthTest={false} /></lineSegments>
+    {showEdges && <lineSegments geometry={geometries.edges} renderOrder={8}><lineBasicMaterial color={color} transparent opacity={0.92} depthTest={false} /></lineSegments>}
     {showNormals && <lineSegments geometry={geometries.normals} renderOrder={9}><lineBasicMaterial color="#fff0a8" depthTest={false} /></lineSegments>}
     {showBoundVortices && <lineSegments geometry={geometries.vortices} renderOrder={10}><lineBasicMaterial color="#ec6fb5" depthTest={false} /></lineSegments>}
     {showCollocationPoints && <points geometry={geometries.collocation} renderOrder={11}><pointsMaterial color="#ffffff" size={0.045} sizeAttenuation depthTest={false} /></points>}
   </group>;
 }
 
-function AnalysisMeshOverlay({ mesh, showNormals, showCollocationPoints, showBoundVortices }: { mesh: AerodynamicMesh; showNormals: boolean; showCollocationPoints: boolean; showBoundVortices: boolean }) {
-  return <>{mesh.surfaces.map((surface) => <AnalysisSurfaceOverlay key={surface.id} surfaceId={surface.id} panels={mesh.panels.filter((panel) => panel.parentSurfaceId === surface.id)} showNormals={showNormals} showCollocationPoints={showCollocationPoints} showBoundVortices={showBoundVortices} />)}</>;
+function AnalysisMeshOverlay({ mesh, showNormals, showCollocationPoints, showBoundVortices, showEdges }: { mesh: AerodynamicMesh; showNormals: boolean; showCollocationPoints: boolean; showBoundVortices: boolean; showEdges: boolean }) {
+  return <>{mesh.surfaces.map((surface) => <AnalysisSurfaceOverlay key={surface.id} surfaceId={surface.id} panels={mesh.panels.filter((panel) => panel.parentSurfaceId === surface.id)} showNormals={showNormals} showCollocationPoints={showCollocationPoints} showBoundVortices={showBoundVortices} showEdges={showEdges} />)}</>;
 }
 
-function Aircraft({ design, airfoilLibrary, selectedStationId, onSelectStation, selectedFuselageStationId, onSelectFuselageStation, selectedHorizontalTailStationId, onSelectHorizontalTailStation, selectedVerticalTailStationId, onSelectVerticalTailStation, selectedControlSurfaceId, onSelectControlSurface, showStationMarkers, showDimensions, showCrossSections, showGeometryGuides, analysisMesh, showPanelNormals, showCollocationPoints, showBoundVortices }: { design: AircraftDesign; airfoilLibrary: AirfoilLibrary; selectedStationId?: string; onSelectStation?: (stationId: string) => void; selectedFuselageStationId?: string; onSelectFuselageStation?: (stationId: string) => void; selectedHorizontalTailStationId?: string; onSelectHorizontalTailStation?: (stationId: string) => void; selectedVerticalTailStationId?: string; onSelectVerticalTailStation?: (stationId: string) => void; selectedControlSurfaceId?: string; onSelectControlSurface?: (controlSurfaceId: string) => void; showStationMarkers: boolean; showDimensions: boolean; showCrossSections: boolean; showGeometryGuides: boolean; analysisMesh?: AerodynamicMesh; showPanelNormals: boolean; showCollocationPoints: boolean; showBoundVortices: boolean }) {
+function Aircraft({ design, airfoilLibrary, selectedStationId, onSelectStation, selectedFuselageStationId, onSelectFuselageStation, selectedHorizontalTailStationId, onSelectHorizontalTailStation, selectedVerticalTailStationId, onSelectVerticalTailStation, selectedControlSurfaceId, onSelectControlSurface, showStationMarkers, showDimensions, showCrossSections, showGeometryGuides, analysisMesh, showPanelNormals, showCollocationPoints, showBoundVortices, showAnalysisEdges }: { design: AircraftDesign; airfoilLibrary: AirfoilLibrary; selectedStationId?: string; onSelectStation?: (stationId: string) => void; selectedFuselageStationId?: string; onSelectFuselageStation?: (stationId: string) => void; selectedHorizontalTailStationId?: string; onSelectHorizontalTailStation?: (stationId: string) => void; selectedVerticalTailStationId?: string; onSelectVerticalTailStation?: (stationId: string) => void; selectedControlSurfaceId?: string; onSelectControlSurface?: (controlSurfaceId: string) => void; showStationMarkers: boolean; showDimensions: boolean; showCrossSections: boolean; showGeometryGuides: boolean; analysisMesh?: AerodynamicMesh; showPanelNormals: boolean; showCollocationPoints: boolean; showBoundVortices: boolean; showAnalysisEdges: boolean }) {
   const geometries = useMemo(() => ({ wing: wingMesh(design, airfoilLibrary), fuselage: fuselageGeometry(design), horizontalTail: horizontalTailMesh(design, airfoilLibrary), verticalTail: verticalTailMesh(design, airfoilLibrary) }), [airfoilLibrary, design]);
   const controls = useMemo(() => controlSurfaceMeshes(design, airfoilLibrary), [airfoilLibrary, design]);
   useEffect(() => () => Object.values(geometries).forEach((geometry) => geometry.dispose()), [geometries]);
@@ -101,11 +101,11 @@ function Aircraft({ design, airfoilLibrary, selectedStationId, onSelectStation, 
     {showStationMarkers && <WingStationOverlay design={design} airfoilLibrary={airfoilLibrary} selectedStationId={selectedStationId} onSelectStation={onSelectStation} showDimensions={showDimensions} showCrossSections={showCrossSections} showGeometryGuides={showGeometryGuides} />}
     {showStationMarkers && <FuselageStationOverlay design={design} selectedStationId={selectedFuselageStationId} onSelectStation={onSelectFuselageStation} showCrossSections={showCrossSections} />}
     {showStationMarkers && <TailStationOverlay design={design} airfoilLibrary={airfoilLibrary} selectedHorizontalId={selectedHorizontalTailStationId} onSelectHorizontal={onSelectHorizontalTailStation} selectedVerticalId={selectedVerticalTailStationId} onSelectVertical={onSelectVerticalTailStation} showCrossSections={showCrossSections} />}
-    {analysisMesh && <AnalysisMeshOverlay mesh={analysisMesh} showNormals={showPanelNormals} showCollocationPoints={showCollocationPoints} showBoundVortices={showBoundVortices} />}
+    {analysisMesh && <AnalysisMeshOverlay mesh={analysisMesh} showNormals={showPanelNormals} showCollocationPoints={showCollocationPoints} showBoundVortices={showBoundVortices} showEdges={showAnalysisEdges} />}
   </>;
 }
 
-function ViewController({ view, centerX }: { view: StandardView; centerX: number }) {
+function ViewController({ view, centerX, reset }: { view: StandardView; centerX: number; reset: number }) {
   const camera = useThree((state) => state.camera) as THREE.OrthographicCamera;
   const controls = useThree((state) => state.controls) as { target: THREE.Vector3; update: () => void } | null;
   useEffect(() => {
@@ -117,24 +117,24 @@ function ViewController({ view, centerX }: { view: StandardView; centerX: number
     };
     const selected = settings[view]; camera.position.set(...selected.position); camera.up.set(...selected.up); camera.zoom = selected.zoom; camera.lookAt(centerX, 0, 0); camera.updateProjectionMatrix();
     if (controls) { controls.target.set(centerX, 0, 0); controls.update(); }
-  }, [camera, centerX, controls, view]);
+  }, [camera, centerX, controls, view, reset]);
   return null;
 }
 
-export function Viewport({ designOverride, selectedStationId, onSelectStation, selectedFuselageStationId, onSelectFuselageStation, selectedHorizontalTailStationId, onSelectHorizontalTailStation, selectedVerticalTailStationId, onSelectVerticalTailStation, selectedControlSurfaceId, onSelectControlSurface, showStationMarkers = false, showDimensions = false, showCrossSections = false, showGeometryGuides = false, analysisMesh, showPanelNormals = false, showCollocationPoints = false, showBoundVortices = false }: { designOverride?: AircraftDesign; selectedStationId?: string; onSelectStation?: (stationId: string) => void; selectedFuselageStationId?: string; onSelectFuselageStation?: (stationId: string) => void; selectedHorizontalTailStationId?: string; onSelectHorizontalTailStation?: (stationId: string) => void; selectedVerticalTailStationId?: string; onSelectVerticalTailStation?: (stationId: string) => void; selectedControlSurfaceId?: string; onSelectControlSurface?: (controlSurfaceId: string) => void; showStationMarkers?: boolean; showDimensions?: boolean; showCrossSections?: boolean; showGeometryGuides?: boolean; analysisMesh?: AerodynamicMesh; showPanelNormals?: boolean; showCollocationPoints?: boolean; showBoundVortices?: boolean } = {}) {
+export function Viewport({ designOverride, selectedStationId, onSelectStation, selectedFuselageStationId, onSelectFuselageStation, selectedHorizontalTailStationId, onSelectHorizontalTailStation, selectedVerticalTailStationId, onSelectVerticalTailStation, selectedControlSurfaceId, onSelectControlSurface, showStationMarkers = false, showDimensions = false, showCrossSections = false, showGeometryGuides = false, analysisMesh, showPanelNormals = false, showCollocationPoints = false, showBoundVortices = false, showAnalysisEdges = true, analysisOverlay }: { designOverride?: AircraftDesign; selectedStationId?: string; onSelectStation?: (stationId: string) => void; selectedFuselageStationId?: string; onSelectFuselageStation?: (stationId: string) => void; selectedHorizontalTailStationId?: string; onSelectHorizontalTailStation?: (stationId: string) => void; selectedVerticalTailStationId?: string; onSelectVerticalTailStation?: (stationId: string) => void; selectedControlSurfaceId?: string; onSelectControlSurface?: (controlSurfaceId: string) => void; showStationMarkers?: boolean; showDimensions?: boolean; showCrossSections?: boolean; showGeometryGuides?: boolean; analysisMesh?: AerodynamicMesh; showPanelNormals?: boolean; showCollocationPoints?: boolean; showBoundVortices?: boolean; showAnalysisEdges?: boolean; analysisOverlay?: ReactNode } = {}) {
   const storedDesign = useDesignStore((state) => state.design);
   const airfoilLibrary = useDesignStore((state) => state.airfoilLibrary);
   const design = designOverride ?? storedDesign;
-  const [view, setView] = useState<StandardView>('isometric'); const centerX = (design.fuselage.stations[0].xPositionM + design.fuselage.stations.at(-1)!.xPositionM) / 2;
+  const [view, setView] = useState<StandardView>('isometric'); const [reset, setReset] = useState(0); const [contextLost, setContextLost] = useState(false); const centerX = (design.fuselage.stations[0].xPositionM + design.fuselage.stations.at(-1)!.xPositionM) / 2;
   return <div className="viewport">
-    <Canvas resize={{ scroll: false, debounce: { scroll: 0, resize: 80 } }} gl={{ antialias: true }}>
+    {contextLost ? <div role="alert">WebGL context lost. <button onClick={() => setContextLost(false)}>Retry visualization</button></div> : <Canvas fallback={<div role="alert">WebGL unavailable; numerical results remain available.</div>} onCreated={({ gl }) => gl.domElement.addEventListener('webglcontextlost', (event) => { event.preventDefault(); setContextLost(true); }, { once: true })} resize={{ scroll: false, debounce: { scroll: 0, resize: 80 } }} gl={{ antialias: true }}>
       <OrthographicCamera makeDefault position={[centerX - 10, -12, 8]} up={[0, 0, 1]} zoom={28} near={0.1} far={100} />
-      <ViewController view={view} centerX={centerX} />
+      <ViewController view={view} centerX={centerX} reset={reset} />
       <color attach="background" args={['#0d121a']} /><hemisphereLight args={['#edf5ff', '#202833', 1.55]} /><directionalLight position={[-4, -6, 10]} intensity={2.35} /><directionalLight position={[8, 5, 3]} intensity={0.65} color="#b9d8f2" />
-      <Aircraft design={design} airfoilLibrary={airfoilLibrary} selectedStationId={selectedStationId} onSelectStation={onSelectStation} selectedFuselageStationId={selectedFuselageStationId} onSelectFuselageStation={onSelectFuselageStation} selectedHorizontalTailStationId={selectedHorizontalTailStationId} onSelectHorizontalTailStation={onSelectHorizontalTailStation} selectedVerticalTailStationId={selectedVerticalTailStationId} onSelectVerticalTailStation={onSelectVerticalTailStation} selectedControlSurfaceId={selectedControlSurfaceId} onSelectControlSurface={onSelectControlSurface} showStationMarkers={showStationMarkers} showDimensions={showDimensions} showCrossSections={showCrossSections} showGeometryGuides={showGeometryGuides} analysisMesh={analysisMesh} showPanelNormals={showPanelNormals} showCollocationPoints={showCollocationPoints} showBoundVortices={showBoundVortices} /><gridHelper args={[30, 30, '#405469', '#253343']} rotation={[Math.PI / 2, 0, 0]} position={[centerX, 0, -0.72]} /><axesHelper args={[1.2]} position={[0, 0, -0.7]} />
+      <Aircraft design={design} airfoilLibrary={airfoilLibrary} selectedStationId={selectedStationId} onSelectStation={onSelectStation} selectedFuselageStationId={selectedFuselageStationId} onSelectFuselageStation={onSelectFuselageStation} selectedHorizontalTailStationId={selectedHorizontalTailStationId} onSelectHorizontalTailStation={onSelectHorizontalTailStation} selectedVerticalTailStationId={selectedVerticalTailStationId} onSelectVerticalTailStation={onSelectVerticalTailStation} selectedControlSurfaceId={selectedControlSurfaceId} onSelectControlSurface={onSelectControlSurface} showStationMarkers={showStationMarkers} showDimensions={showDimensions} showCrossSections={showCrossSections} showGeometryGuides={showGeometryGuides} analysisMesh={analysisMesh} showPanelNormals={showPanelNormals} showCollocationPoints={showCollocationPoints} showBoundVortices={showBoundVortices} showAnalysisEdges={showAnalysisEdges} />{analysisOverlay}<gridHelper args={[30, 30, '#405469', '#253343']} rotation={[Math.PI / 2, 0, 0]} position={[centerX, 0, -0.72]} /><axesHelper args={[1.2]} position={[0, 0, -0.7]} />
       <OrbitControls makeDefault target={[centerX, 0, 0]} enableDamping dampingFactor={0.08} screenSpacePanning />
-    </Canvas>
-    <div className="view-toolbar" aria-label="Standard aircraft views">{(['isometric', 'top', 'side', 'front'] as StandardView[]).map((name) => <button key={name} className={view === name ? 'active' : ''} onClick={() => setView(name)}>{name}</button>)}</div>
+    </Canvas>}
+    <div className="view-toolbar" aria-label="Standard aircraft views">{(['isometric', 'top', 'side', 'front'] as StandardView[]).map((name) => <button key={name} className={view === name ? 'active' : ''} onClick={() => setView(name)}>{name}</button>)}<button onClick={() => setReset((value) => value + 1)}>reset camera</button></div>
     <div className="axis-note">x aft · y starboard · z up</div>
   </div>;
 }
