@@ -119,6 +119,8 @@ The current suite contains 208 tests across 31 test files. Detailed M4.5 evidenc
 
 ### 3. Airfoil analysis and VLM
 
+- M7.5 adds small-angle lift-slope screening against Jones NACA RM L52G18 at AR 2 and 3. Together with TM 1126 this uses two independent experimental publications, but Jones finite-angle lift and moment curves have not been independently digitized and the direct experimental lift/moment gate remains open. See `VLM_BENCHMARKS.md`.
+
 - M7.5 interim evidence includes TM 1126 owner-checked normal-force values for two geometries from one experimental publication, AVL wing-tail and lift-slope comparisons, and an AR 5 strip-load comparison. A second independent experimental publication and broader applicability evidence remain required; see `VLM_BENCHMARKS.md`.
 
 - M6.1 uses synthetic project-authored fixtures with declared non-experimental provenance to verify Selig, Lednicer, and coordinate CSV parsing; leading/trailing-edge identification; normalization; ordering; consecutive duplicate handling; and rejection of malformed, degenerate, crossing, nonfinite, or duplicated geometry.

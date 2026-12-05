@@ -2,13 +2,15 @@
 
 ## M7.5 verification in progress - 2026-12-04
 
-TM 1126 owner-checked normal-force values for two geometries from one publication have been compared at three mesh levels; both lower-angle cases pass a predeclared provisional screening bound, while high-angle cases are applicability checks only. AVL wing-tail and AR 5 slope/strip comparisons were added. A second independent experimental publication and broader validation remain open; M7.5 is not complete. See [VLM_BENCHMARKS.md](docs/VLM_BENCHMARKS.md).
+Jones NACA RM L52G18 now provides a second independent experimental publication: AR 2 and AR 3 small-angle lift-slope comparisons pass the predeclared provisional screening threshold on three meshes; AR 1 is applicability-only. This is a derivative comparison, not a direct finite-angle lift/moment measurement. The original direct lift/moment experimental comparison gate and slope convergence remain unresolved, so M7.5 remains incomplete. See [VLM_BENCHMARKS.md](docs/VLM_BENCHMARKS.md).
+
+TM 1126 owner-checked normal-force values for two geometries from one publication have been compared at three mesh levels; both lower-angle cases pass a predeclared provisional screening bound, while high-angle cases are applicability checks only. AVL wing-tail and AR 5 slope/strip comparisons were added. Jones slope evidence was added later as noted above; direct lift/moment and broader validation remain open.
 
 Additional independently executed AVL 3.52 wing-only comparisons cover AR 2/5/8/12 rectangles and an AR 5 tapered wing at three joint resolutions each; results agree at AVL's printed precision, but do not establish convergence or experimental validity. Compact taper/sweep/dihedral/twist/tail/sideslip solver studies are recorded. The two primary-source experimental comparisons, wing-and-tail AVL comparison, lift-slope and stripwise external checks remain open. See [VLM_BENCHMARKS.md](docs/VLM_BENCHMARKS.md).
 
 Follow-up: uniform AR 5 span refinement through 128 and 160 strips gives two changes below the original 1% criterion, with the final 128→160 step limited by the existing mesh contract. Official AVL 3.52 was executed for one matched AR 5 case and agrees to the printed precision. This does not complete the required independent solver sweep or published force comparisons; see [VLM_BENCHMARKS.md](docs/VLM_BENCHMARKS.md).
 
-Reproduced the M7.4 default-aircraft baseline and separated chordwise and spanwise refinement effects. Added a reproducible AR 5 rectangular-wing mesh sequence through 1024 panels, a separately implemented planar far-wake drag cross-check with an analytical test, machine-readable results and a plot. The predeclared 1% lift span-convergence criterion is not met on the last two refinements. No external solver was executed and the required two matched published aerodynamic force comparisons and broader parameter studies remain open. M7.5 is **not complete**; do not treat small residuals or this single wing as an established operating envelope. See [VLM_BENCHMARKS.md](docs/VLM_BENCHMARKS.md).
+The initial M7.5 study reproduced the M7.4 baseline, separated chordwise and spanwise refinement effects, and added an AR 5 rectangular-wing sequence through 1024 panels and a planar far-wake cross-check. At that point the span gate was not met and AVL had not yet run; subsequent refinements and AVL comparisons are recorded above. M7.5 remains incomplete.
 
 ## M7.4 checkpoint - 2026-12-04
 

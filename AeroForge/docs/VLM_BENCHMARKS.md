@@ -1,5 +1,21 @@
 # M7.5 aerodynamic validation ledger — in progress
 
+## Jones RM L52G18 slope criterion (declared before calculation)
+
+For AR 2 and 3, the primary small-angle lift-curve-slope screening bound is 15% of the measured slope plus the reported half-last-digit rounding interval, `0.0005 per degree` (0.0286479 per radian). This parallels the previously declared TM 1126 preliminary screening criterion; it is not a measured uncertainty, certification tolerance or universal physical-accuracy claim. AR 1 is a low-aspect-ratio applicability check, not a screening pass. Three or more mesh levels are required, and all results including failures will remain visible. A derivative measurement is not an independently measured finite-angle force coefficient.
+
+### Results and remaining gate
+
+Jones, NACA RM L52G18 (1952), [NASA original](https://ntrs.nasa.gov/citations/19930087204), printed p. 4, tabulates smooth-surface lift slopes at Re = 3 million. The owner visually inspected the scan; the experimental and separate Weissinger theoretical columns were independently checked against the accessible original PDF text. Wings have square-cut tips and NACA 0012 sections. Tunnel-wall corrections were applied, but support-fairing interference has no tare correction. Experimental Mach is 0.11/0.08/0.07 for AR 1/2/3; the model is incompressible and has no viscous, tunnel or support-fairing physics. `npx vite-node scripts/m7_5Jones.ts` generates [all operating points and diagnostics](validation/m7_5_jones.json). Slopes are least-squares fits through −2, −1, 0, +1, +2 degrees; model V=50 m/s and rho=1.225 kg/m³ do not match the experimental Reynolds conditions and do not model Reynolds effects.
+
+| AR | Experiment /rad | Weissinger /rad | AeroForge /rad, 16 / 64 / 256 panels | 256-panel absolute error /rad | Relative error | Status |
+|---:|---:|---:|---|---:|---:|---|
+| 1 | 1.66158 | 1.37510 | 1.61654 / 1.54093 / 1.50085 | 0.16073 | 9.67% | applicability only |
+| 2 | 2.52101 | 2.40642 | 2.70707 / 2.59552 / 2.53564 | 0.01463 | 0.58% | pass provisional slope screening |
+| 3 | 3.26586 | 3.09397 | 3.41458 / 3.28609 / 3.21660 | 0.04926 | 1.51% | pass provisional slope screening |
+
+Each AR 2 and AR 3 mesh passes the predeclared bound, but the final joint-refinement changes are approximately 2.3% and 2.1% respectively, so slope convergence is not established. AR 1 is not promoted to a validated operating range. Together with TM 1126, this is evidence from two independent experimental publications, but the original M7.5 requirement also called for independently checked *lift and moment measurements*. The Jones table supplies a lift derivative, not direct finite-angle CL or pitching moment; TM 1126 comparison supplies pressure-integrated normal force but no measured moment. No Figure 2(b)/(c) curves have been reliably digitized or independently checked. Therefore the direct lift/moment experimental gate remains **inconclusive**, not complete. Obtain and independently digitize the smooth Re=3 million curves from printed pp. 10–11 with explicit uncertainty and match reference axes before reassessing. No general operating envelope is established; only the stated cases have preliminary screening evidence.
+
 ## TM 1126 experimental normal-force comparison
 
 [NACA TM 1126 original](https://digital.library.unt.edu/ark:/67531/metadc64461/m2/1/high_res_d/20050019620.pdf), printed pp. 2–3: wings 5 and 9 are two geometries from **one publication**, not two independent experimental publications. The owner supplied and visually checked the table-free reported normal-force values; the original text independently confirms corrected angles and coefficients. A two-decimal reporting interval of ±0.005 is rounding only, not total experimental uncertainty. Geometry: span 1.5 m excluding rounded tips, projected area 0.45 m², root/tip chords 0.4/0.2 m, NACA 0012, nominal 50 m/s and Re about one million; zero sideslip and neutral controls. The reference MAC in each simulation is the calculated aerodynamic MAC, not the 0.3 m geometric mean chord. Only wing panels are enabled.
@@ -13,7 +29,7 @@ Quarter-chord sweep conversion uses `tan(Λ_LE)=tan(Λ_c/4)+(c_root−c_tip)/(4 
 | 9 | 5.8° | 0.39 | 0.39465 / 0.38456 / 0.37879 | 0.37984 | 0.01121 | 2.87% | pass provisional screening |
 | 9 | 11.6° | 0.74 | 0.77318 / 0.75342 / 0.74210 | 0.75048 | 0.00210 | 0.28% | applicability only |
 
-At 256 panels the lower-angle maximum absolute boundary residuals are `1.95e-13` and `1.28e-13 m/s`, with backward errors `9.37e-16` and `6.61e-16`. The progression is not evidence of a fully converged solution. Finite thickness, rounded tips, viscosity, tunnel corrections, approximate Reynolds number and fixed-x wake differ from the thin inviscid simulation. The second independent experimental-publication gate remains open; the 15% screening bound is not a measurement uncertainty.
+At 256 panels the lower-angle maximum absolute boundary residuals are `1.95e-13` and `1.28e-13 m/s`, with backward errors `9.37e-16` and `6.61e-16`. The progression is not evidence of a fully converged solution. Finite thickness, rounded tips, viscosity, tunnel corrections, approximate Reynolds number and fixed-x wake differ from the thin inviscid simulation. Jones provides a second publication's slope evidence above, but the direct lift/moment gate remains open; the 15% screening bound is not a measurement uncertainty.
 
 ## Additional AVL slopes and strip-load comparison
 
@@ -60,7 +76,7 @@ The original two-successive-changes-below-1% criterion now **passes numerically 
 
 The official [MIT AVL 3.52 Windows executable](https://web.mit.edu/drela/Public/web/avl/avl352.exe) was downloaded and executed separately, not added as an application dependency. Its SHA-256 is `443520d255408491222a8df9060bd000f78da95a68845a2f6efdbc67e203f07a`. The [input](validation/avl_ar5.avl), [total forces](validation/avl_ar5_total.txt), and [strip output](validation/avl_ar5_strips.txt) record an AR 5 flat rectangular wing, Mach 0, alpha 2.864788975654116°, beta 0°, four chordwise and 32 full-span uniform strips, S=20 m², b=10 m, c=2 m and reference (0.5,0,0). AVL reported CL 0.20151, near CDi 0.0025344, Trefftz CDff 0.0025376, Cm 0.00253; corresponding AeroForge values are 0.2015068144, 0.0025344424, 0.0025376137 and 0.0025315592. Differences are within AVL's printed rounding for these entries. AVL uses horseshoes and its own force and wake conventions; this is **one code-to-code check**, not an experimental comparison or a two-solver convergence study. With the executable downloaded to `%TEMP%\\aeroforge-avl-validation\\avl352.exe`, reproduce from the project folder in PowerShell using `@('load docs/validation/avl_ar5.avl','oper','a a 2.864788975654116','x','ft','docs/validation/avl_ar5_total.txt','fs','docs/validation/avl_ar5_strips.txt','','quit') | & "$env:TEMP\\aeroforge-avl-validation\\avl352.exe"`. Choose new output filenames or remove existing output files manually to avoid AVL's overwrite prompt.
 
-At this stage of the ledger, additional cases remained open; the subsequent work is recorded above. A second independent experimental publication and broader validation remain open. M7.5 remains incomplete and no general operating envelope is established.
+At this stage of the ledger, additional cases remained open; the subsequent work is recorded above. Direct experimental lift/moment and broader validation remain open. M7.5 remains incomplete and no general operating envelope is established.
 
 ## Predeclared criteria
 
