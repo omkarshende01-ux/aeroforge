@@ -1,5 +1,9 @@
 # AeroForge progress
 
+## M7.5 verification in progress - 2026-12-04
+
+Reproduced the M7.4 default-aircraft baseline and separated chordwise and spanwise refinement effects. Added a reproducible AR 5 rectangular-wing mesh sequence through 1024 panels, a separately implemented planar far-wake drag cross-check with an analytical test, machine-readable results and a plot. The predeclared 1% lift span-convergence criterion is not met on the last two refinements. No external solver was executed and the required two matched published aerodynamic force comparisons and broader parameter studies remain open. M7.5 is **not complete**; do not treat small residuals or this single wing as an established operating envelope. See [VLM_BENCHMARKS.md](docs/VLM_BENCHMARKS.md).
+
 ## M7.4 checkpoint - 2026-12-04
 
 M7.4 is complete for the declared preliminary fixed-wake inviscid scope. The worker-backed workspace provides single-point and bounded sweep analysis, numerical diagnostics, loading overlays and plots, and CSV/JSON exports. Worker cancellation and stale-message guarding, data extraction and direct-solver agreement have focused tests. The owner reports all 21 manual checks passed, including actual download and inspection of all six exports, geometry staleness, visualization and navigation. Earlier browser automation verified WebGL recovery, numerical regressions and 128/512-panel responsiveness. See [VLM_METHOD.md](docs/VLM_METHOD.md) for evidence, untested details and limitations. Comprehensive published comparison and aerodynamic mesh convergence remain M7.5 gates.

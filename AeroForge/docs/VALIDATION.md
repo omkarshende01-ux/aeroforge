@@ -30,7 +30,7 @@ The portfolio MVP requires V2 for its primary reference workflow and at least V1
 | Structures | Elliptical-load root shear/moment compared with analytical values | V1/V2 | Constant EI; no self-weight/torsion/buckling/material library/load-transfer evidence |
 | Build quality | Typecheck, 200 tests across 29 files, production build, M5.7 independent geometry audit, and M7.3 circulation/load audit complete successfully on Windows | V1/V2 geometry and bounded analytical checks | Existing Vite main-chunk warning remains; CI/clean-clone evidence is still planned |
 
-The current suite contains 206 tests across 30 test files. Detailed M4.5 evidence and source links are recorded in `BENCHMARKS.md`; the independently reproducible M5.7 geometry ledger is in `GEOMETRY_BENCHMARKS.md`; M7.1–M7.4 formulation and results are in `VLM_METHOD.md`. This count is inventory, not proof of completeness. Each release must reproduce tests and build from a clean checkout and record tool versions and environment.
+The current suite contains 208 tests across 31 test files. Detailed M4.5 evidence and source links are recorded in `BENCHMARKS.md`; the independently reproducible M5.7 geometry ledger is in `GEOMETRY_BENCHMARKS.md`; M7.1–M7.4 formulation and results are in `VLM_METHOD.md`. Partial M7.5 findings and open gates are in `VLM_BENCHMARKS.md`. This count is inventory, not proof of completeness. Each release must reproduce tests and build from a clean checkout and record tool versions and environment.
 
 ## Validation process
 
