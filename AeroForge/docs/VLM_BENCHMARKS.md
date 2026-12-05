@@ -1,5 +1,22 @@
 # M7.5 aerodynamic validation ledger — in progress
 
+## Follow-up: extended span refinement and first AVL execution
+
+The earlier 64-strip 1.03% result remains recorded below and was not rounded into a pass. The same AR 5 geometry, uniform spacing, 4 chordwise panels and operating conditions were extended to the two additional mesh-contract-supported levels. Percent changes below divide by the preceding value:
+
+| Full-span strips | Panels | CL | Absolute change | Relative change | CDi near | CDi far |
+|---:|---:|---:|---:|---:|---:|---:|
+| 32 | 128 | 0.2015068144 | — | — | 0.0025344424 | 0.0025376137 |
+| 64 | 256 | 0.1994608446 | −0.002045970 | 1.015% | 0.0025211674 | 0.0025243222 |
+| 128 | 512 | 0.1984189133 | −0.001041931 | 0.522% | 0.0025140464 | 0.0025171923 |
+| 160 | 640 | 0.1982090611 | −0.000209852 | 0.106% | 0.0025125849 | 0.0025157289 |
+
+The original two-successive-changes-below-1% criterion now **passes numerically for this sequence**. The last step is only 128→160, not a doubling, because the existing geometry contract permits at most 80 panels per half-span engineering section; this weaker refinement ratio limits the strength of the evidence. The production panel limit was not changed. Cosine spacing at 32/64/128/160 full-span strips gives CL 0.20196738/0.19970684/0.19854508/0.19831045. Detailed per-strip circulation and loads, coefficients, efficiency, diagnostics and timings are in [span extension results](validation/m7_5_span_extension.json); run `npx vite-node scripts/m7_5SpanExtension.ts`. This is a discretization comparison, not a different aerodynamic model or a general validation.
+
+The official [MIT AVL 3.52 Windows executable](https://web.mit.edu/drela/Public/web/avl/avl352.exe) was downloaded and executed separately, not added as an application dependency. Its SHA-256 is `443520d255408491222a8df9060bd000f78da95a68845a2f6efdbc67e203f07a`. The [input](validation/avl_ar5.avl), [total forces](validation/avl_ar5_total.txt), and [strip output](validation/avl_ar5_strips.txt) record an AR 5 flat rectangular wing, Mach 0, alpha 2.864788975654116°, beta 0°, four chordwise and 32 full-span uniform strips, S=20 m², b=10 m, c=2 m and reference (0.5,0,0). AVL reported CL 0.20151, near CDi 0.0025344, Trefftz CDff 0.0025376, Cm 0.00253; corresponding AeroForge values are 0.2015068144, 0.0025344424, 0.0025376137 and 0.0025315592. Differences are within AVL's printed rounding for these entries. AVL uses horseshoes and its own force and wake conventions; this is **one code-to-code check**, not an experimental comparison or a two-solver convergence study. With the executable downloaded to `%TEMP%\\aeroforge-avl-validation\\avl352.exe`, reproduce from the project folder in PowerShell using `@('load docs/validation/avl_ar5.avl','oper','a a 2.864788975654116','x','ft','docs/validation/avl_ar5_total.txt','fs','docs/validation/avl_ar5_strips.txt','','quit') | & "$env:TEMP\\aeroforge-avl-validation\\avl352.exe"`. Choose new output filenames or remove existing output files manually to avoid AVL's overwrite prompt.
+
+Additional AVL geometries, bilateral mesh refinement, two matched published aerodynamic force datasets and the remaining configuration studies have not been completed. M7.5 remains open and no general operating envelope is established.
+
 ## Predeclared criteria
 
 These criteria were set before running the M7.5 refinement runner. Exact symmetry and zero-load residuals use absolute tolerance `1e-10` in dimensionless coefficients; dimensional transformation checks use `1e-10` relative to the relevant scale. Approximate finite-wing elliptic lifting-line CL is a comparison, not an exact rectangular-wing acceptance target: report the discrepancy without passing or failing the VLM based on that approximation. A convergence gate requires three successive refinement levels, with both of the last two relative changes below 1% in CL and 3% in CDi, and consistent loading trends. Near-zero values use an absolute tolerance of `1e-8`. These thresholds do not establish experimental accuracy. External solver comparisons and experimental acceptance thresholds must be specified against each matched source before judging results. A small equation residual does not establish aerodynamic accuracy.
@@ -62,4 +79,4 @@ The elliptic formula assumes elliptic loading and differs in model from these re
 
 ## Open gates
 
-No AVL or other external VLM has been run. Two matched published aerodynamic force datasets have not been transcribed and checked. Tapered, elliptic-loading and controlled sweep/twist/dihedral/tail-incidence/sideslip studies remain incomplete. A broad published comparison and independent wake/leading-edge analysis are required before asserting a validated operating envelope or M7.6 readiness. This is a partial verification ledger, not a completed M7.5 validation.
+The initial study did not run AVL; the subsequent single-case execution is recorded above. Two matched published aerodynamic force datasets have not been transcribed and checked. Tapered, elliptic-loading and controlled sweep/twist/dihedral/tail-incidence/sideslip studies remain incomplete. A broad published comparison and independent wake/leading-edge analysis are required before asserting a validated operating envelope or M7.6 readiness. This is a partial verification ledger, not a completed M7.5 validation.

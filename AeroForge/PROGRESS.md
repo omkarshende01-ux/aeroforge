@@ -2,6 +2,8 @@
 
 ## M7.5 verification in progress - 2026-12-04
 
+Follow-up: uniform AR 5 span refinement through 128 and 160 strips gives two changes below the original 1% criterion, with the final 128→160 step limited by the existing mesh contract. Official AVL 3.52 was executed for one matched AR 5 case and agrees to the printed precision. This does not complete the required independent solver sweep or published force comparisons; see [VLM_BENCHMARKS.md](docs/VLM_BENCHMARKS.md).
+
 Reproduced the M7.4 default-aircraft baseline and separated chordwise and spanwise refinement effects. Added a reproducible AR 5 rectangular-wing mesh sequence through 1024 panels, a separately implemented planar far-wake drag cross-check with an analytical test, machine-readable results and a plot. The predeclared 1% lift span-convergence criterion is not met on the last two refinements. No external solver was executed and the required two matched published aerodynamic force comparisons and broader parameter studies remain open. M7.5 is **not complete**; do not treat small residuals or this single wing as an established operating envelope. See [VLM_BENCHMARKS.md](docs/VLM_BENCHMARKS.md).
 
 ## M7.4 checkpoint - 2026-12-04

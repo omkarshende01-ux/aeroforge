@@ -1,0 +1,31 @@
+ ---------------------------------------------------------------
+ Vortex Lattice Output -- Total Forces
+
+ Configuration: AR5 rectangular flat plate                                  
+     # Surfaces =   2
+     # Strips   =  32
+     # Vortices = 128
+
+  Sref =  20.000       Cref =  2.0000       Bref =  10.000    
+  Xref = 0.50000       Yref =  0.0000       Zref =  0.0000    
+
+ Standard axis orientation,  X fwd, Z down         
+
+ Run case:  -unnamed-                              
+
+  Alpha =   2.86479     pb/2V =  -0.00000     p'b/2V =  -0.00000
+  Beta  =   0.00000     qc/2V =   0.00000
+  Mach  =     0.000     rb/2V =  -0.00000     r'b/2V =  -0.00000
+
+  CXtot =   0.00754     Cltot =   0.00000     Cl'tot =   0.00000
+  CYtot =   0.00000     Cmtot =   0.00253
+  CZtot =  -0.20138     Cntot =   0.00000     Cn'tot =  -0.00000
+
+  CLtot =   0.20151
+  CDtot =   0.00253
+  CDvis =   0.00000     CDind = 0.0025344
+  CLff  =   0.20163     CDff  = 0.0025376    | Trefftz
+  CYff  =   0.00000         e =    1.0200    | Plane  
+
+
+ ---------------------------------------------------------------
