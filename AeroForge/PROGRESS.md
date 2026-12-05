@@ -2,6 +2,8 @@
 
 ## M7.5 verification in progress - 2026-12-04
 
+TM 1126 owner-checked normal-force values for two geometries from one publication have been compared at three mesh levels; both lower-angle cases pass a predeclared provisional screening bound, while high-angle cases are applicability checks only. AVL wing-tail and AR 5 slope/strip comparisons were added. A second independent experimental publication and broader validation remain open; M7.5 is not complete. See [VLM_BENCHMARKS.md](docs/VLM_BENCHMARKS.md).
+
 Additional independently executed AVL 3.52 wing-only comparisons cover AR 2/5/8/12 rectangles and an AR 5 tapered wing at three joint resolutions each; results agree at AVL's printed precision, but do not establish convergence or experimental validity. Compact taper/sweep/dihedral/twist/tail/sideslip solver studies are recorded. The two primary-source experimental comparisons, wing-and-tail AVL comparison, lift-slope and stripwise external checks remain open. See [VLM_BENCHMARKS.md](docs/VLM_BENCHMARKS.md).
 
 Follow-up: uniform AR 5 span refinement through 128 and 160 strips gives two changes below the original 1% criterion, with the final 128→160 step limited by the existing mesh contract. Official AVL 3.52 was executed for one matched AR 5 case and agrees to the printed precision. This does not complete the required independent solver sweep or published force comparisons; see [VLM_BENCHMARKS.md](docs/VLM_BENCHMARKS.md).

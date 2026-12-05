@@ -1,0 +1,138 @@
+{
+  "case": "AR5 4x16 alpha=0.05 rad",
+  "method": "AVL local cl times chord times dynamic pressure; nearest exact strip center; AVL cl rounded to 4 decimal places. AeroForge allocated strip forces include connector contributions.",
+  "dynamicPressurePa": 551.25,
+  "rmsNPerM": 0.0291314418198318,
+  "maximumNPerM": 0.05018456397314708,
+  "integratedDifferenceN": -0.09803689764165568,
+  "pairs": [
+    {
+      "y": -4.6875,
+      "width": 0.625,
+      "aeroNPerM": 137.1173446296592,
+      "avlNPerM": 137.151,
+      "difference": -0.03365537034082422,
+      "normalisedDifference": -0.00006105282601510062
+    },
+    {
+      "y": -4.0625,
+      "width": 0.625,
+      "aeroNPerM": 189.08993682464725,
+      "avlNPerM": 189.07875,
+      "difference": 0.011186824647239746,
+      "normalisedDifference": 0.00002029355945077505
+    },
+    {
+      "y": -3.4375,
+      "width": 0.625,
+      "aeroNPerM": 218.48424700091283,
+      "avlNPerM": 218.51549999999997,
+      "difference": -0.03125299908714396,
+      "normalisedDifference": -0.00005669478292452419
+    },
+    {
+      "y": -2.8125,
+      "width": 0.625,
+      "aeroNPerM": 236.90448335963083,
+      "avlNPerM": 236.92725000000002,
+      "difference": -0.022766640369184188,
+      "normalisedDifference": -0.00004130002788060624
+    },
+    {
+      "y": -2.1875,
+      "width": 0.625,
+      "aeroNPerM": 248.884434563973,
+      "avlNPerM": 248.83425000000003,
+      "difference": 0.05018456397297655,
+      "normalisedDifference": 0.00009103775777410711
+    },
+    {
+      "y": -1.5625,
+      "width": 0.625,
+      "aeroNPerM": 256.62477621589073,
+      "avlNPerM": 256.66200000000003,
+      "difference": -0.03722378410930105,
+      "normalisedDifference": -0.00006752613897378875
+    },
+    {
+      "y": -0.9375,
+      "width": 0.625,
+      "aeroNPerM": 261.2882963508567,
+      "avlNPerM": 261.29249999999996,
+      "difference": -0.004203649143278199,
+      "normalisedDifference": -0.000007625667380096505
+    },
+    {
+      "y": -0.3125,
+      "width": 0.625,
+      "aeroNPerM": 263.48680153631636,
+      "avlNPerM": 263.4975,
+      "difference": -0.010698463683638693,
+      "normalisedDifference": -0.00001940764387054638
+    },
+    {
+      "y": 0.3125,
+      "width": 0.625,
+      "aeroNPerM": 263.4868015363163,
+      "avlNPerM": 263.4975,
+      "difference": -0.010698463683695536,
+      "normalisedDifference": -0.000019407643870649498
+    },
+    {
+      "y": 0.9375,
+      "width": 0.625,
+      "aeroNPerM": 261.28829635085674,
+      "avlNPerM": 261.29249999999996,
+      "difference": -0.004203649143221355,
+      "normalisedDifference": -0.000007625667379993388
+    },
+    {
+      "y": 1.5625,
+      "width": 0.625,
+      "aeroNPerM": 256.6247762158904,
+      "avlNPerM": 256.66200000000003,
+      "difference": -0.03722378410964211,
+      "normalisedDifference": -0.00006752613897440745
+    },
+    {
+      "y": 2.1875,
+      "width": 0.625,
+      "aeroNPerM": 248.88443456397317,
+      "avlNPerM": 248.83425000000003,
+      "difference": 0.05018456397314708,
+      "normalisedDifference": 0.00009103775777441647
+    },
+    {
+      "y": 2.8125,
+      "width": 0.625,
+      "aeroNPerM": 236.9044833596309,
+      "avlNPerM": 236.92725000000002,
+      "difference": -0.022766640369127344,
+      "normalisedDifference": -0.00004130002788050312
+    },
+    {
+      "y": 3.4375,
+      "width": 0.625,
+      "aeroNPerM": 218.48424700091263,
+      "avlNPerM": 218.51549999999997,
+      "difference": -0.031252999087342914,
+      "normalisedDifference": -0.0000566947829248851
+    },
+    {
+      "y": 4.0625,
+      "width": 0.625,
+      "aeroNPerM": 189.08993682464725,
+      "avlNPerM": 189.07875,
+      "difference": 0.011186824647239746,
+      "normalisedDifference": 0.00002029355945077505
+    },
+    {
+      "y": 4.6875,
+      "width": 0.625,
+      "aeroNPerM": 137.11734462965916,
+      "avlNPerM": 137.151,
+      "difference": -0.03365537034085264,
+      "normalisedDifference": -0.00006105282601515219
+    }
+  ]
+}

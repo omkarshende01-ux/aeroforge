@@ -1,0 +1,105 @@
+{
+  "rows": [
+    {
+      "panels": 16,
+      "angleDeg": -2,
+      "CL": -0.14831003852248037,
+      "avlCL": -0.14831,
+      "raw": "docs/validation/avl_matrix/ar5_c2_s8_alpha-2.txt"
+    },
+    {
+      "panels": 16,
+      "angleDeg": 0,
+      "CL": 0,
+      "avlCL": 0,
+      "raw": "docs/validation/avl_matrix/ar5_c2_s8_alpha0.txt"
+    },
+    {
+      "panels": 16,
+      "angleDeg": 2,
+      "CL": 0.14831003852248037,
+      "avlCL": 0.14831,
+      "raw": "docs/validation/avl_matrix/ar5_c2_s8_alpha2.txt"
+    },
+    {
+      "panels": 16,
+      "angleDeg": 4,
+      "CL": 0.2961764953014175,
+      "avlCL": 0.29618,
+      "raw": "docs/validation/avl_matrix/ar5_c2_s8_alpha4.txt"
+    },
+    {
+      "panels": 64,
+      "angleDeg": -2,
+      "CL": -0.1434926390812773,
+      "avlCL": -0.14349,
+      "raw": "docs/validation/avl_matrix/ar5_c4_s16_alpha-2.txt"
+    },
+    {
+      "panels": 64,
+      "angleDeg": 0,
+      "CL": 0,
+      "avlCL": 0,
+      "raw": "docs/validation/avl_matrix/ar5_c4_s16_alpha0.txt"
+    },
+    {
+      "panels": 64,
+      "angleDeg": 2,
+      "CL": 0.1434926390812773,
+      "avlCL": 0.14349,
+      "raw": "docs/validation/avl_matrix/ar5_c4_s16_alpha2.txt"
+    },
+    {
+      "panels": 64,
+      "angleDeg": 4,
+      "CL": 0.28654967552763033,
+      "avlCL": 0.28655,
+      "raw": "docs/validation/avl_matrix/ar5_c4_s16_alpha4.txt"
+    },
+    {
+      "panels": 256,
+      "angleDeg": -2,
+      "CL": -0.14081379320579715,
+      "avlCL": -0.14081,
+      "raw": "docs/validation/avl_matrix/ar5_c8_s32_alpha-2.txt"
+    },
+    {
+      "panels": 256,
+      "angleDeg": 0,
+      "CL": 0,
+      "avlCL": 0,
+      "raw": "docs/validation/avl_matrix/ar5_c8_s32_alpha0.txt"
+    },
+    {
+      "panels": 256,
+      "angleDeg": 2,
+      "CL": 0.14081379320579715,
+      "avlCL": 0.14081,
+      "raw": "docs/validation/avl_matrix/ar5_c8_s32_alpha2.txt"
+    },
+    {
+      "panels": 256,
+      "angleDeg": 4,
+      "CL": 0.2811972729785763,
+      "avlCL": 0.2812,
+      "raw": "docs/validation/avl_matrix/ar5_c8_s32_alpha4.txt"
+    }
+  ],
+  "slopes": [
+    {
+      "panels": 16,
+      "aeroforgePerRad": 4.24876963338039,
+      "avlPerRad": 4.24876852979262
+    },
+    {
+      "panels": 64,
+      "aeroforgePerRad": 4.110761305275582,
+      "avlPerRad": 4.1106857011660916
+    },
+    {
+      "panels": 256,
+      "aeroforgePerRad": 4.034018023960061,
+      "avlPerRad": 4.033909356618561
+    }
+  ]
+}

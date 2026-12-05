@@ -1,0 +1,1617 @@
+{
+  "rows": [
+    {
+      "alphaDeg": -2,
+      "panels": 32,
+      "chordwise": 2,
+      "fullSpan": 8,
+      "reference": {
+        "areaM2": 20,
+        "spanM": 10,
+        "meanChordM": 2,
+        "momentPointM": [
+          0.5,
+          0,
+          0
+        ]
+      },
+      "geometry": {
+        "wing": {
+          "modelVersion": 2,
+          "symmetry": "symmetric",
+          "verticalPositionM": 0,
+          "stations": [
+            {
+              "id": "root",
+              "spanPositionM": 0,
+              "chordM": 2,
+              "leadingEdgeXM": 0,
+              "geometricTwistDeg": 0,
+              "airfoilId": "NACA 0012"
+            },
+            {
+              "id": "tip",
+              "spanPositionM": 5,
+              "chordM": 2,
+              "leadingEdgeXM": 0,
+              "geometricTwistDeg": 0,
+              "airfoilId": "NACA 0012"
+            }
+          ],
+          "sections": [
+            {
+              "id": "section",
+              "fromStationId": "root",
+              "toStationId": "tip",
+              "dihedralDeg": 0
+            }
+          ]
+        },
+        "tail": {
+          "modelVersion": 1,
+          "lateralPositionM": 0,
+          "verticalPositionM": 0.4,
+          "incidenceDeg": 0,
+          "stations": [
+            {
+              "id": "tr",
+              "spanPositionM": 0,
+              "chordM": 1,
+              "leadingEdgeXM": 5,
+              "geometricTwistDeg": 0,
+              "airfoilId": "NACA 0012"
+            },
+            {
+              "id": "tt",
+              "spanPositionM": 2,
+              "chordM": 1,
+              "leadingEdgeXM": 5,
+              "geometricTwistDeg": 0,
+              "airfoilId": "NACA 0012"
+            }
+          ],
+          "sections": [
+            {
+              "id": "ts",
+              "fromStationId": "tr",
+              "toStationId": "tt",
+              "dihedralDeg": 0
+            }
+          ]
+        }
+      },
+      "aeroforge": {
+        "CL": -0.16483126610530302,
+        "CDi": 0.0015684778252433153,
+        "CY": 1.1580557626475547e-19,
+        "Cl": -6.09036630651514e-18,
+        "Cm": 0.03454458831083774,
+        "Cn": 5.2364260571889436e-20
+      },
+      "components": {
+        "wing": {
+          "forceN": [
+            -43.85781566942381,
+            1.7763568394002505e-15,
+            -1650.1917109947515
+          ],
+          "momentNm": [
+            -6.821210263296962e-13,
+            -26.97968638155566,
+            1.0658141036401503e-14
+          ],
+          "liftN": -1650.7170744844348,
+          "sideForceN": 1.7763568394002505e-15,
+          "inducedDragN": 13.75976150323924
+        },
+        "horizontal-tail": {
+          "forceN": [
+            -2.2818741242813063,
+            -4.996003610813204e-16,
+            -166.5694676872144
+          ],
+          "momentNm": [
+            1.0658141036401503e-14,
+            788.6878586355283,
+            -4.884981308350689e-15
+          ],
+          "liftN": -166.5476343265316,
+          "sideForceN": -4.996003610813204e-16,
+          "inducedDragN": 3.5327065200683108
+        }
+      },
+      "avl": {
+        "CL": -0.16696,
+        "CDi": 0.0015775,
+        "CDff": 0.0015959,
+        "Cm": 0.03916,
+        "CY": 0,
+        "Cl": 0,
+        "Cn": 0
+      },
+      "raw": "docs/validation/avl_matrix/wingtail_c2_s4_alpha-2.txt",
+      "input": "docs/validation/avl_matrix/wingtail_c2_s4.avl",
+      "warnings": []
+    },
+    {
+      "alphaDeg": 0,
+      "panels": 32,
+      "chordwise": 2,
+      "fullSpan": 8,
+      "reference": {
+        "areaM2": 20,
+        "spanM": 10,
+        "meanChordM": 2,
+        "momentPointM": [
+          0.5,
+          0,
+          0
+        ]
+      },
+      "geometry": {
+        "wing": {
+          "modelVersion": 2,
+          "symmetry": "symmetric",
+          "verticalPositionM": 0,
+          "stations": [
+            {
+              "id": "root",
+              "spanPositionM": 0,
+              "chordM": 2,
+              "leadingEdgeXM": 0,
+              "geometricTwistDeg": 0,
+              "airfoilId": "NACA 0012"
+            },
+            {
+              "id": "tip",
+              "spanPositionM": 5,
+              "chordM": 2,
+              "leadingEdgeXM": 0,
+              "geometricTwistDeg": 0,
+              "airfoilId": "NACA 0012"
+            }
+          ],
+          "sections": [
+            {
+              "id": "section",
+              "fromStationId": "root",
+              "toStationId": "tip",
+              "dihedralDeg": 0
+            }
+          ]
+        },
+        "tail": {
+          "modelVersion": 1,
+          "lateralPositionM": 0,
+          "verticalPositionM": 0.4,
+          "incidenceDeg": 0,
+          "stations": [
+            {
+              "id": "tr",
+              "spanPositionM": 0,
+              "chordM": 1,
+              "leadingEdgeXM": 5,
+              "geometricTwistDeg": 0,
+              "airfoilId": "NACA 0012"
+            },
+            {
+              "id": "tt",
+              "spanPositionM": 2,
+              "chordM": 1,
+              "leadingEdgeXM": 5,
+              "geometricTwistDeg": 0,
+              "airfoilId": "NACA 0012"
+            }
+          ],
+          "sections": [
+            {
+              "id": "ts",
+              "fromStationId": "tr",
+              "toStationId": "tt",
+              "dihedralDeg": 0
+            }
+          ]
+        }
+      },
+      "aeroforge": {
+        "CL": 0,
+        "CDi": 0,
+        "CY": 0,
+        "Cl": 0,
+        "Cm": 0,
+        "Cn": 0
+      },
+      "components": {
+        "wing": {
+          "forceN": [
+            0,
+            0,
+            0
+          ],
+          "momentNm": [
+            0,
+            0,
+            0
+          ],
+          "liftN": 0,
+          "sideForceN": 0,
+          "inducedDragN": 0
+        },
+        "horizontal-tail": {
+          "forceN": [
+            0,
+            0,
+            0
+          ],
+          "momentNm": [
+            0,
+            0,
+            0
+          ],
+          "liftN": 0,
+          "sideForceN": 0,
+          "inducedDragN": 0
+        }
+      },
+      "avl": {
+        "CL": 0,
+        "CDi": 0,
+        "CDff": 0,
+        "Cm": 0,
+        "CY": 0,
+        "Cl": 0,
+        "Cn": 0
+      },
+      "raw": "docs/validation/avl_matrix/wingtail_c2_s4_alpha0.txt",
+      "input": "docs/validation/avl_matrix/wingtail_c2_s4.avl",
+      "warnings": []
+    },
+    {
+      "alphaDeg": 2,
+      "panels": 32,
+      "chordwise": 2,
+      "fullSpan": 8,
+      "reference": {
+        "areaM2": 20,
+        "spanM": 10,
+        "meanChordM": 2,
+        "momentPointM": [
+          0.5,
+          0,
+          0
+        ]
+      },
+      "geometry": {
+        "wing": {
+          "modelVersion": 2,
+          "symmetry": "symmetric",
+          "verticalPositionM": 0,
+          "stations": [
+            {
+              "id": "root",
+              "spanPositionM": 0,
+              "chordM": 2,
+              "leadingEdgeXM": 0,
+              "geometricTwistDeg": 0,
+              "airfoilId": "NACA 0012"
+            },
+            {
+              "id": "tip",
+              "spanPositionM": 5,
+              "chordM": 2,
+              "leadingEdgeXM": 0,
+              "geometricTwistDeg": 0,
+              "airfoilId": "NACA 0012"
+            }
+          ],
+          "sections": [
+            {
+              "id": "section",
+              "fromStationId": "root",
+              "toStationId": "tip",
+              "dihedralDeg": 0
+            }
+          ]
+        },
+        "tail": {
+          "modelVersion": 1,
+          "lateralPositionM": 0,
+          "verticalPositionM": 0.4,
+          "incidenceDeg": 0,
+          "stations": [
+            {
+              "id": "tr",
+              "spanPositionM": 0,
+              "chordM": 1,
+              "leadingEdgeXM": 5,
+              "geometricTwistDeg": 0,
+              "airfoilId": "NACA 0012"
+            },
+            {
+              "id": "tt",
+              "spanPositionM": 2,
+              "chordM": 1,
+              "leadingEdgeXM": 5,
+              "geometricTwistDeg": 0,
+              "airfoilId": "NACA 0012"
+            }
+          ],
+          "sections": [
+            {
+              "id": "ts",
+              "fromStationId": "tr",
+              "toStationId": "tt",
+              "dihedralDeg": 0
+            }
+          ]
+        }
+      },
+      "aeroforge": {
+        "CL": 0.16487470456376618,
+        "CDi": 0.001569994729638384,
+        "CY": 1.1580557626475547e-19,
+        "Cl": 3.834675081879903e-18,
+        "Cm": -0.03476406512722274,
+        "Cn": 5.2364260571889436e-20
+      },
+      "components": {
+        "wing": {
+          "forceN": [
+            -43.85781566942381,
+            1.7763568394002505e-15,
+            1650.0662330123776
+          ],
+          "momentNm": [
+            4.547473508864641e-13,
+            27.004220522217402,
+            1.0658141036401503e-14
+          ],
+          "liftN": 1650.5916729398575,
+          "sideForceN": 1.7763568394002505e-15,
+          "inducedDragN": 13.755382384807149
+        },
+        "horizontal-tail": {
+          "forceN": [
+            -2.2818741242813063,
+            -4.996003610813204e-16,
+            167.1741465903983
+          ],
+          "momentNm": [
+            -3.197442310920451e-14,
+            -793.5518565774794,
+            -4.884981308350689e-15
+          ],
+          "liftN": 167.15194487566555,
+          "sideForceN": -4.996003610813204e-16,
+          "inducedDragN": 3.5538095094560487
+        }
+      },
+      "avl": {
+        "CL": 0.16696,
+        "CDi": 0.0015775,
+        "CDff": 0.0015959,
+        "Cm": -0.03929,
+        "CY": 0,
+        "Cl": 0,
+        "Cn": 0
+      },
+      "raw": "docs/validation/avl_matrix/wingtail_c2_s4_alpha2.txt",
+      "input": "docs/validation/avl_matrix/wingtail_c2_s4.avl",
+      "warnings": []
+    },
+    {
+      "alphaDeg": 4,
+      "panels": 32,
+      "chordwise": 2,
+      "fullSpan": 8,
+      "reference": {
+        "areaM2": 20,
+        "spanM": 10,
+        "meanChordM": 2,
+        "momentPointM": [
+          0.5,
+          0,
+          0
+        ]
+      },
+      "geometry": {
+        "wing": {
+          "modelVersion": 2,
+          "symmetry": "symmetric",
+          "verticalPositionM": 0,
+          "stations": [
+            {
+              "id": "root",
+              "spanPositionM": 0,
+              "chordM": 2,
+              "leadingEdgeXM": 0,
+              "geometricTwistDeg": 0,
+              "airfoilId": "NACA 0012"
+            },
+            {
+              "id": "tip",
+              "spanPositionM": 5,
+              "chordM": 2,
+              "leadingEdgeXM": 0,
+              "geometricTwistDeg": 0,
+              "airfoilId": "NACA 0012"
+            }
+          ],
+          "sections": [
+            {
+              "id": "section",
+              "fromStationId": "root",
+              "toStationId": "tip",
+              "dihedralDeg": 0
+            }
+          ]
+        },
+        "tail": {
+          "modelVersion": 1,
+          "lateralPositionM": 0,
+          "verticalPositionM": 0.4,
+          "incidenceDeg": 0,
+          "stations": [
+            {
+              "id": "tr",
+              "spanPositionM": 0,
+              "chordM": 1,
+              "leadingEdgeXM": 5,
+              "geometricTwistDeg": 0,
+              "airfoilId": "NACA 0012"
+            },
+            {
+              "id": "tt",
+              "spanPositionM": 2,
+              "chordM": 1,
+              "leadingEdgeXM": 5,
+              "geometricTwistDeg": 0,
+              "airfoilId": "NACA 0012"
+            }
+          ],
+          "sections": [
+            {
+              "id": "ts",
+              "fromStationId": "tr",
+              "toStationId": "tt",
+              "dihedralDeg": 0
+            }
+          ]
+        }
+      },
+      "aeroforge": {
+        "CL": 0.3292636754818964,
+        "CDi": 0.006263896891689995,
+        "CY": 5.639228061588098e-19,
+        "Cl": -5.02696901490139e-18,
+        "Cm": -0.06957824004000232,
+        "Cn": 4.0280200439914983e-19
+      },
+      "components": {
+        "wing": {
+          "forceN": [
+            -175.21759180832612,
+            7.105427357601002e-15,
+            3291.968031219224
+          ],
+          "momentNm": [
+            -4.547473508864641e-13,
+            53.90141333716757,
+            5.684341886080802e-14
+          ],
+          "liftN": 3296.1715238913953,
+          "sideForceN": 7.105427357601002e-15,
+          "inducedDragN": 54.845310975157304
+        },
+        "horizontal-tail": {
+          "forceN": [
+            -9.116379435764918,
+            -8.881784197001252e-16,
+            334.13851644607865
+          ],
+          "momentNm": [
+            -9.947598300641403e-14,
+            -1588.1016062192184,
+            -1.2434497875801753e-14
+          ],
+          "liftN": 333.9604982965116,
+          "sideForceN": -8.881784197001252e-16,
+          "inducedDragN": 14.214152255724851
+        }
+      },
+      "avl": {
+        "CL": 0.33338,
+        "CDi": 0.0062907,
+        "CDff": 0.0063759,
+        "Cm": -0.07852,
+        "CY": 0,
+        "Cl": 0,
+        "Cn": 0
+      },
+      "raw": "docs/validation/avl_matrix/wingtail_c2_s4_alpha4.txt",
+      "input": "docs/validation/avl_matrix/wingtail_c2_s4.avl",
+      "warnings": []
+    },
+    {
+      "alphaDeg": -2,
+      "panels": 128,
+      "chordwise": 4,
+      "fullSpan": 16,
+      "reference": {
+        "areaM2": 20,
+        "spanM": 10,
+        "meanChordM": 2,
+        "momentPointM": [
+          0.5,
+          0,
+          0
+        ]
+      },
+      "geometry": {
+        "wing": {
+          "modelVersion": 2,
+          "symmetry": "symmetric",
+          "verticalPositionM": 0,
+          "stations": [
+            {
+              "id": "root",
+              "spanPositionM": 0,
+              "chordM": 2,
+              "leadingEdgeXM": 0,
+              "geometricTwistDeg": 0,
+              "airfoilId": "NACA 0012"
+            },
+            {
+              "id": "tip",
+              "spanPositionM": 5,
+              "chordM": 2,
+              "leadingEdgeXM": 0,
+              "geometricTwistDeg": 0,
+              "airfoilId": "NACA 0012"
+            }
+          ],
+          "sections": [
+            {
+              "id": "section",
+              "fromStationId": "root",
+              "toStationId": "tip",
+              "dihedralDeg": 0
+            }
+          ]
+        },
+        "tail": {
+          "modelVersion": 1,
+          "lateralPositionM": 0,
+          "verticalPositionM": 0.4,
+          "incidenceDeg": 0,
+          "stations": [
+            {
+              "id": "tr",
+              "spanPositionM": 0,
+              "chordM": 1,
+              "leadingEdgeXM": 5,
+              "geometricTwistDeg": 0,
+              "airfoilId": "NACA 0012"
+            },
+            {
+              "id": "tt",
+              "spanPositionM": 2,
+              "chordM": 1,
+              "leadingEdgeXM": 5,
+              "geometricTwistDeg": 0,
+              "airfoilId": "NACA 0012"
+            }
+          ],
+          "sections": [
+            {
+              "id": "ts",
+              "fromStationId": "tr",
+              "toStationId": "tt",
+              "dihedralDeg": 0
+            }
+          ]
+        }
+      },
+      "aeroforge": {
+        "CL": -0.15917837876644744,
+        "CDi": 0.0015484850124086696,
+        "CY": -1.1077055120976612e-19,
+        "Cl": -6.831521994609576e-18,
+        "Cm": 0.03231107809944324,
+        "Cn": 7.653238083583841e-20
+      },
+      "components": {
+        "wing": {
+          "forceN": [
+            -42.06617855351767,
+            -8.881784197001252e-16,
+            -1596.1310982836342
+          ],
+          "momentNm": [
+            -6.821210263296962e-13,
+            -36.69603386074208,
+            8.881784197001252e-15
+          ],
+          "liftN": -1596.6268668042937,
+          "sideForceN": -8.881784197001252e-16,
+          "inducedDragN": 13.663619027175969
+        },
+        "horizontal-tail": {
+          "forceN": [
+            -2.118753500779032,
+            -3.3306690738754696e-16,
+            -158.3372704520054
+          ],
+          "momentNm": [
+            -7.105427357601002e-14,
+            749.1553059534658,
+            -4.440892098500626e-16
+          ],
+          "liftN": -158.31475909578973,
+          "sideForceN": -3.3306690738754696e-16,
+          "inducedDragN": 3.4084282346296053
+        }
+      },
+      "avl": {
+        "CL": -0.15987,
+        "CDi": 0.0015535,
+        "CDff": 0.0015598,
+        "Cm": 0.03382,
+        "CY": 0,
+        "Cl": 0,
+        "Cn": 0
+      },
+      "raw": "docs/validation/avl_matrix/wingtail_c4_s8_alpha-2.txt",
+      "input": "docs/validation/avl_matrix/wingtail_c4_s8.avl",
+      "warnings": []
+    },
+    {
+      "alphaDeg": 0,
+      "panels": 128,
+      "chordwise": 4,
+      "fullSpan": 16,
+      "reference": {
+        "areaM2": 20,
+        "spanM": 10,
+        "meanChordM": 2,
+        "momentPointM": [
+          0.5,
+          0,
+          0
+        ]
+      },
+      "geometry": {
+        "wing": {
+          "modelVersion": 2,
+          "symmetry": "symmetric",
+          "verticalPositionM": 0,
+          "stations": [
+            {
+              "id": "root",
+              "spanPositionM": 0,
+              "chordM": 2,
+              "leadingEdgeXM": 0,
+              "geometricTwistDeg": 0,
+              "airfoilId": "NACA 0012"
+            },
+            {
+              "id": "tip",
+              "spanPositionM": 5,
+              "chordM": 2,
+              "leadingEdgeXM": 0,
+              "geometricTwistDeg": 0,
+              "airfoilId": "NACA 0012"
+            }
+          ],
+          "sections": [
+            {
+              "id": "section",
+              "fromStationId": "root",
+              "toStationId": "tip",
+              "dihedralDeg": 0
+            }
+          ]
+        },
+        "tail": {
+          "modelVersion": 1,
+          "lateralPositionM": 0,
+          "verticalPositionM": 0.4,
+          "incidenceDeg": 0,
+          "stations": [
+            {
+              "id": "tr",
+              "spanPositionM": 0,
+              "chordM": 1,
+              "leadingEdgeXM": 5,
+              "geometricTwistDeg": 0,
+              "airfoilId": "NACA 0012"
+            },
+            {
+              "id": "tt",
+              "spanPositionM": 2,
+              "chordM": 1,
+              "leadingEdgeXM": 5,
+              "geometricTwistDeg": 0,
+              "airfoilId": "NACA 0012"
+            }
+          ],
+          "sections": [
+            {
+              "id": "ts",
+              "fromStationId": "tr",
+              "toStationId": "tt",
+              "dihedralDeg": 0
+            }
+          ]
+        }
+      },
+      "aeroforge": {
+        "CL": 0,
+        "CDi": 0,
+        "CY": 0,
+        "Cl": 0,
+        "Cm": 0,
+        "Cn": 0
+      },
+      "components": {
+        "wing": {
+          "forceN": [
+            0,
+            0,
+            0
+          ],
+          "momentNm": [
+            0,
+            0,
+            0
+          ],
+          "liftN": 0,
+          "sideForceN": 0,
+          "inducedDragN": 0
+        },
+        "horizontal-tail": {
+          "forceN": [
+            0,
+            0,
+            0
+          ],
+          "momentNm": [
+            0,
+            0,
+            0
+          ],
+          "liftN": 0,
+          "sideForceN": 0,
+          "inducedDragN": 0
+        }
+      },
+      "avl": {
+        "CL": 0,
+        "CDi": 0,
+        "CDff": 0,
+        "Cm": 0,
+        "CY": 0,
+        "Cl": 0,
+        "Cn": 0
+      },
+      "raw": "docs/validation/avl_matrix/wingtail_c4_s8_alpha0.txt",
+      "input": "docs/validation/avl_matrix/wingtail_c4_s8.avl",
+      "warnings": []
+    },
+    {
+      "alphaDeg": 2,
+      "panels": 128,
+      "chordwise": 4,
+      "fullSpan": 16,
+      "reference": {
+        "areaM2": 20,
+        "spanM": 10,
+        "meanChordM": 2,
+        "momentPointM": [
+          0.5,
+          0,
+          0
+        ]
+      },
+      "geometry": {
+        "wing": {
+          "modelVersion": 2,
+          "symmetry": "symmetric",
+          "verticalPositionM": 0,
+          "stations": [
+            {
+              "id": "root",
+              "spanPositionM": 0,
+              "chordM": 2,
+              "leadingEdgeXM": 0,
+              "geometricTwistDeg": 0,
+              "airfoilId": "NACA 0012"
+            },
+            {
+              "id": "tip",
+              "spanPositionM": 5,
+              "chordM": 2,
+              "leadingEdgeXM": 0,
+              "geometricTwistDeg": 0,
+              "airfoilId": "NACA 0012"
+            }
+          ],
+          "sections": [
+            {
+              "id": "section",
+              "fromStationId": "root",
+              "toStationId": "tip",
+              "dihedralDeg": 0
+            }
+          ]
+        },
+        "tail": {
+          "modelVersion": 1,
+          "lateralPositionM": 0,
+          "verticalPositionM": 0.4,
+          "incidenceDeg": 0,
+          "stations": [
+            {
+              "id": "tr",
+              "spanPositionM": 0,
+              "chordM": 1,
+              "leadingEdgeXM": 5,
+              "geometricTwistDeg": 0,
+              "airfoilId": "NACA 0012"
+            },
+            {
+              "id": "tt",
+              "spanPositionM": 2,
+              "chordM": 1,
+              "leadingEdgeXM": 5,
+              "geometricTwistDeg": 0,
+              "airfoilId": "NACA 0012"
+            }
+          ],
+          "sections": [
+            {
+              "id": "ts",
+              "fromStationId": "tr",
+              "toStationId": "tt",
+              "dihedralDeg": 0
+            }
+          ]
+        }
+      },
+      "aeroforge": {
+        "CL": 0.15922877235428748,
+        "CDi": 0.0015502447952734943,
+        "CY": -1.1077055120976612e-19,
+        "Cl": 8.329945450974411e-18,
+        "Cm": -0.03254046941977236,
+        "Cn": 7.653238083583841e-20
+      },
+      "components": {
+        "wing": {
+          "forceN": [
+            -42.06617855351767,
+            -8.881784197001252e-16,
+            1596.0125804634183
+          ],
+          "momentNm": [
+            8.526512829121202e-13,
+            36.722550013662925,
+            8.881784197001252e-15
+          ],
+          "liftN": 1596.5084211819317,
+          "sideForceN": -8.881784197001252e-16,
+          "inducedDragN": 13.659482814900151
+        },
+        "horizontal-tail": {
+          "forceN": [
+            -2.118753500779032,
+            -3.3306690738754696e-16,
+            159.0117162344521
+          ],
+          "momentNm": [
+            6.572520305780927e-14,
+            -754.2399007196437,
+            -4.440892098500626e-16
+          ],
+          "liftN": 158.98879402408866,
+          "sideForceN": -3.3306690738754696e-16,
+          "inducedDragN": 3.43196605299012
+        }
+      },
+      "avl": {
+        "CL": 0.15987,
+        "CDi": 0.0015535,
+        "CDff": 0.0015598,
+        "Cm": -0.03392,
+        "CY": 0,
+        "Cl": 0,
+        "Cn": 0
+      },
+      "raw": "docs/validation/avl_matrix/wingtail_c4_s8_alpha2.txt",
+      "input": "docs/validation/avl_matrix/wingtail_c4_s8.avl",
+      "warnings": []
+    },
+    {
+      "alphaDeg": 4,
+      "panels": 128,
+      "chordwise": 4,
+      "fullSpan": 16,
+      "reference": {
+        "areaM2": 20,
+        "spanM": 10,
+        "meanChordM": 2,
+        "momentPointM": [
+          0.5,
+          0,
+          0
+        ]
+      },
+      "geometry": {
+        "wing": {
+          "modelVersion": 2,
+          "symmetry": "symmetric",
+          "verticalPositionM": 0,
+          "stations": [
+            {
+              "id": "root",
+              "spanPositionM": 0,
+              "chordM": 2,
+              "leadingEdgeXM": 0,
+              "geometricTwistDeg": 0,
+              "airfoilId": "NACA 0012"
+            },
+            {
+              "id": "tip",
+              "spanPositionM": 5,
+              "chordM": 2,
+              "leadingEdgeXM": 0,
+              "geometricTwistDeg": 0,
+              "airfoilId": "NACA 0012"
+            }
+          ],
+          "sections": [
+            {
+              "id": "section",
+              "fromStationId": "root",
+              "toStationId": "tip",
+              "dihedralDeg": 0
+            }
+          ]
+        },
+        "tail": {
+          "modelVersion": 1,
+          "lateralPositionM": 0,
+          "verticalPositionM": 0.4,
+          "incidenceDeg": 0,
+          "stations": [
+            {
+              "id": "tr",
+              "spanPositionM": 0,
+              "chordM": 1,
+              "leadingEdgeXM": 5,
+              "geometricTwistDeg": 0,
+              "airfoilId": "NACA 0012"
+            },
+            {
+              "id": "tt",
+              "spanPositionM": 2,
+              "chordM": 1,
+              "leadingEdgeXM": 5,
+              "geometricTwistDeg": 0,
+              "airfoilId": "NACA 0012"
+            }
+          ],
+          "sections": [
+            {
+              "id": "ts",
+              "fromStationId": "tr",
+              "toStationId": "tt",
+              "dihedralDeg": 0
+            }
+          ]
+        }
+      },
+      "aeroforge": {
+        "CL": 0.3179897610383879,
+        "CDi": 0.00618562306192654,
+        "CY": 8.056040087982997e-19,
+        "Cl": 1.0633972916137556e-18,
+        "Cm": -0.06515179626381724,
+        "Cn": 7.3309964800645265e-19
+      },
+      "components": {
+        "wing": {
+          "forceN": [
+            -168.05977202063548,
+            7.105427357601002e-15,
+            3184.1310302452257
+          ],
+          "momentNm": [
+            -1.1368683772161603e-13,
+            73.29270760791873,
+            6.394884621840902e-14
+          ],
+          "liftN": 3188.097904163816,
+          "sideForceN": 7.105427357601002e-15,
+          "inducedDragN": 54.463365746507975
+        },
+        "horizontal-tail": {
+          "forceN": [
+            -8.464691649036684,
+            1.7763568394002505e-15,
+            317.92318915365837
+          ],
+          "momentNm": [
+            2.3092638912203256e-13,
+            -1509.8898152250886,
+            1.687538997430238e-14
+          ],
+          "liftN": 317.73921128441185,
+          "sideForceN": 1.7763568394002505e-15,
+          "inducedDragN": 13.733128511232215
+        }
+      },
+      "avl": {
+        "CL": 0.31922,
+        "CDi": 0.0061951,
+        "CDff": 0.0062317,
+        "Cm": -0.06779,
+        "CY": 0,
+        "Cl": 0,
+        "Cn": 0
+      },
+      "raw": "docs/validation/avl_matrix/wingtail_c4_s8_alpha4.txt",
+      "input": "docs/validation/avl_matrix/wingtail_c4_s8.avl",
+      "warnings": []
+    },
+    {
+      "alphaDeg": -2,
+      "panels": 512,
+      "chordwise": 8,
+      "fullSpan": 32,
+      "reference": {
+        "areaM2": 20,
+        "spanM": 10,
+        "meanChordM": 2,
+        "momentPointM": [
+          0.5,
+          0,
+          0
+        ]
+      },
+      "geometry": {
+        "wing": {
+          "modelVersion": 2,
+          "symmetry": "symmetric",
+          "verticalPositionM": 0,
+          "stations": [
+            {
+              "id": "root",
+              "spanPositionM": 0,
+              "chordM": 2,
+              "leadingEdgeXM": 0,
+              "geometricTwistDeg": 0,
+              "airfoilId": "NACA 0012"
+            },
+            {
+              "id": "tip",
+              "spanPositionM": 5,
+              "chordM": 2,
+              "leadingEdgeXM": 0,
+              "geometricTwistDeg": 0,
+              "airfoilId": "NACA 0012"
+            }
+          ],
+          "sections": [
+            {
+              "id": "section",
+              "fromStationId": "root",
+              "toStationId": "tip",
+              "dihedralDeg": 0
+            }
+          ]
+        },
+        "tail": {
+          "modelVersion": 1,
+          "lateralPositionM": 0,
+          "verticalPositionM": 0.4,
+          "incidenceDeg": 0,
+          "stations": [
+            {
+              "id": "tr",
+              "spanPositionM": 0,
+              "chordM": 1,
+              "leadingEdgeXM": 5,
+              "geometricTwistDeg": 0,
+              "airfoilId": "NACA 0012"
+            },
+            {
+              "id": "tt",
+              "spanPositionM": 2,
+              "chordM": 1,
+              "leadingEdgeXM": 5,
+              "geometricTwistDeg": 0,
+              "airfoilId": "NACA 0012"
+            }
+          ],
+          "sections": [
+            {
+              "id": "ts",
+              "fromStationId": "tr",
+              "toStationId": "tt",
+              "dihedralDeg": 0
+            }
+          ]
+        }
+      },
+      "aeroforge": {
+        "CL": -0.156081946494049,
+        "CDi": 0.0015333471321076627,
+        "CY": 1.7119085186963855e-19,
+        "Cl": 7.862695125871398e-18,
+        "Cm": 0.03129536073083084,
+        "Cn": -8.861644096781289e-20
+      },
+      "components": {
+        "wing": {
+          "forceN": [
+            -41.116761815871996,
+            0,
+            -1566.0823188258153
+          ],
+          "momentNm": [
+            1.0942358130705543e-12,
+            -39.62881790082246,
+            -2.220446049250313e-14
+          ],
+          "liftN": -1566.563258084725,
+          "sideForceN": 0,
+          "inducedDragN": 13.563770126195116
+        },
+        "horizontal-tail": {
+          "forceN": [
+            -2.043558895861347,
+            1.887379141862766e-15,
+            -154.26285559880736
+          ],
+          "momentNm": [
+            -2.1316282072803006e-13,
+            729.691522015643,
+            1.2434497875801753e-14
+          ],
+          "liftN": -154.24020201216686,
+          "sideForceN": 1.887379141862766e-15,
+          "inducedDragN": 3.3413820052918584
+        }
+      },
+      "avl": {
+        "CL": -0.15625,
+        "CDi": 0.0015353,
+        "CDff": 0.0015374,
+        "Cm": 0.03168,
+        "CY": 0,
+        "Cl": 0,
+        "Cn": 0
+      },
+      "raw": "docs/validation/avl_matrix/wingtail_c8_s16_alpha-2.txt",
+      "input": "docs/validation/avl_matrix/wingtail_c8_s16.avl",
+      "warnings": []
+    },
+    {
+      "alphaDeg": 0,
+      "panels": 512,
+      "chordwise": 8,
+      "fullSpan": 32,
+      "reference": {
+        "areaM2": 20,
+        "spanM": 10,
+        "meanChordM": 2,
+        "momentPointM": [
+          0.5,
+          0,
+          0
+        ]
+      },
+      "geometry": {
+        "wing": {
+          "modelVersion": 2,
+          "symmetry": "symmetric",
+          "verticalPositionM": 0,
+          "stations": [
+            {
+              "id": "root",
+              "spanPositionM": 0,
+              "chordM": 2,
+              "leadingEdgeXM": 0,
+              "geometricTwistDeg": 0,
+              "airfoilId": "NACA 0012"
+            },
+            {
+              "id": "tip",
+              "spanPositionM": 5,
+              "chordM": 2,
+              "leadingEdgeXM": 0,
+              "geometricTwistDeg": 0,
+              "airfoilId": "NACA 0012"
+            }
+          ],
+          "sections": [
+            {
+              "id": "section",
+              "fromStationId": "root",
+              "toStationId": "tip",
+              "dihedralDeg": 0
+            }
+          ]
+        },
+        "tail": {
+          "modelVersion": 1,
+          "lateralPositionM": 0,
+          "verticalPositionM": 0.4,
+          "incidenceDeg": 0,
+          "stations": [
+            {
+              "id": "tr",
+              "spanPositionM": 0,
+              "chordM": 1,
+              "leadingEdgeXM": 5,
+              "geometricTwistDeg": 0,
+              "airfoilId": "NACA 0012"
+            },
+            {
+              "id": "tt",
+              "spanPositionM": 2,
+              "chordM": 1,
+              "leadingEdgeXM": 5,
+              "geometricTwistDeg": 0,
+              "airfoilId": "NACA 0012"
+            }
+          ],
+          "sections": [
+            {
+              "id": "ts",
+              "fromStationId": "tr",
+              "toStationId": "tt",
+              "dihedralDeg": 0
+            }
+          ]
+        }
+      },
+      "aeroforge": {
+        "CL": 0,
+        "CDi": 0,
+        "CY": 0,
+        "Cl": 0,
+        "Cm": 0,
+        "Cn": 0
+      },
+      "components": {
+        "wing": {
+          "forceN": [
+            0,
+            0,
+            0
+          ],
+          "momentNm": [
+            0,
+            0,
+            0
+          ],
+          "liftN": 0,
+          "sideForceN": 0,
+          "inducedDragN": 0
+        },
+        "horizontal-tail": {
+          "forceN": [
+            0,
+            0,
+            0
+          ],
+          "momentNm": [
+            0,
+            0,
+            0
+          ],
+          "liftN": 0,
+          "sideForceN": 0,
+          "inducedDragN": 0
+        }
+      },
+      "avl": {
+        "CL": 0,
+        "CDi": 0,
+        "CDff": 0,
+        "Cm": 0,
+        "CY": 0,
+        "Cl": 0,
+        "Cn": 0
+      },
+      "raw": "docs/validation/avl_matrix/wingtail_c8_s16_alpha0.txt",
+      "input": "docs/validation/avl_matrix/wingtail_c8_s16.avl",
+      "warnings": []
+    },
+    {
+      "alphaDeg": 2,
+      "panels": 512,
+      "chordwise": 8,
+      "fullSpan": 32,
+      "reference": {
+        "areaM2": 20,
+        "spanM": 10,
+        "meanChordM": 2,
+        "momentPointM": [
+          0.5,
+          0,
+          0
+        ]
+      },
+      "geometry": {
+        "wing": {
+          "modelVersion": 2,
+          "symmetry": "symmetric",
+          "verticalPositionM": 0,
+          "stations": [
+            {
+              "id": "root",
+              "spanPositionM": 0,
+              "chordM": 2,
+              "leadingEdgeXM": 0,
+              "geometricTwistDeg": 0,
+              "airfoilId": "NACA 0012"
+            },
+            {
+              "id": "tip",
+              "spanPositionM": 5,
+              "chordM": 2,
+              "leadingEdgeXM": 0,
+              "geometricTwistDeg": 0,
+              "airfoilId": "NACA 0012"
+            }
+          ],
+          "sections": [
+            {
+              "id": "section",
+              "fromStationId": "root",
+              "toStationId": "tip",
+              "dihedralDeg": 0
+            }
+          ]
+        },
+        "tail": {
+          "modelVersion": 1,
+          "lateralPositionM": 0,
+          "verticalPositionM": 0.4,
+          "incidenceDeg": 0,
+          "stations": [
+            {
+              "id": "tr",
+              "spanPositionM": 0,
+              "chordM": 1,
+              "leadingEdgeXM": 5,
+              "geometricTwistDeg": 0,
+              "airfoilId": "NACA 0012"
+            },
+            {
+              "id": "tt",
+              "spanPositionM": 2,
+              "chordM": 1,
+              "leadingEdgeXM": 5,
+              "geometricTwistDeg": 0,
+              "airfoilId": "NACA 0012"
+            }
+          ],
+          "sections": [
+            {
+              "id": "ts",
+              "fromStationId": "tr",
+              "toStationId": "tt",
+              "dihedralDeg": 0
+            }
+          ]
+        }
+      },
+      "aeroforge": {
+        "CL": 0.15613265612375354,
+        "CDi": 0.001535117951397587,
+        "CY": 1.7119085186963855e-19,
+        "Cl": -4.366373727686781e-18,
+        "Cm": -0.03152191930937013,
+        "Cn": -8.861644096781289e-20
+      },
+      "components": {
+        "wing": {
+          "forceN": [
+            -41.116761815871996,
+            0,
+            1565.9676456654693
+          ],
+          "momentNm": [
+            -7.105427357601002e-13,
+            39.6554179459215,
+            -2.220446049250313e-14
+          ],
+          "liftN": 1566.4486547801698,
+          "sideForceN": 0,
+          "inducedDragN": 13.559768090613758
+        },
+        "horizontal-tail": {
+          "forceN": [
+            -2.043558895861347,
+            1.887379141862766e-15,
+            154.93694320681314
+          ],
+          "momentNm": [
+            2.291500322826323e-13,
+            -734.7137387175331,
+            1.2434497875801753e-14
+          ],
+          "liftN": 154.9138789842151,
+          "sideForceN": 1.887379141862766e-15,
+          "inducedDragN": 3.3649073235446534
+        }
+      },
+      "avl": {
+        "CL": 0.15625,
+        "CDi": 0.0015353,
+        "CDff": 0.0015374,
+        "Cm": -0.03177,
+        "CY": 0,
+        "Cl": 0,
+        "Cn": 0
+      },
+      "raw": "docs/validation/avl_matrix/wingtail_c8_s16_alpha2.txt",
+      "input": "docs/validation/avl_matrix/wingtail_c8_s16.avl",
+      "warnings": []
+    },
+    {
+      "alphaDeg": 4,
+      "panels": 512,
+      "chordwise": 8,
+      "fullSpan": 32,
+      "reference": {
+        "areaM2": 20,
+        "spanM": 10,
+        "meanChordM": 2,
+        "momentPointM": [
+          0.5,
+          0,
+          0
+        ]
+      },
+      "geometry": {
+        "wing": {
+          "modelVersion": 2,
+          "symmetry": "symmetric",
+          "verticalPositionM": 0,
+          "stations": [
+            {
+              "id": "root",
+              "spanPositionM": 0,
+              "chordM": 2,
+              "leadingEdgeXM": 0,
+              "geometricTwistDeg": 0,
+              "airfoilId": "NACA 0012"
+            },
+            {
+              "id": "tip",
+              "spanPositionM": 5,
+              "chordM": 2,
+              "leadingEdgeXM": 0,
+              "geometricTwistDeg": 0,
+              "airfoilId": "NACA 0012"
+            }
+          ],
+          "sections": [
+            {
+              "id": "section",
+              "fromStationId": "root",
+              "toStationId": "tip",
+              "dihedralDeg": 0
+            }
+          ]
+        },
+        "tail": {
+          "modelVersion": 1,
+          "lateralPositionM": 0,
+          "verticalPositionM": 0.4,
+          "incidenceDeg": 0,
+          "stations": [
+            {
+              "id": "tr",
+              "spanPositionM": 0,
+              "chordM": 1,
+              "leadingEdgeXM": 5,
+              "geometricTwistDeg": 0,
+              "airfoilId": "NACA 0012"
+            },
+            {
+              "id": "tt",
+              "spanPositionM": 2,
+              "chordM": 1,
+              "leadingEdgeXM": 5,
+              "geometricTwistDeg": 0,
+              "airfoilId": "NACA 0012"
+            }
+          ],
+          "sections": [
+            {
+              "id": "ts",
+              "fromStationId": "tr",
+              "toStationId": "tt",
+              "dihedralDeg": 0
+            }
+          ]
+        }
+      },
+      "aeroforge": {
+        "CL": 0.3118047785536908,
+        "CDi": 0.0061253219084231045,
+        "CY": -9.264446101180446e-19,
+        "Cl": -6.686513273025888e-17,
+        "Cm": -0.06311682557497657,
+        "Cn": -6.444832070386397e-19
+      },
+      "components": {
+        "wing": {
+          "forceN": [
+            -164.26673053296352,
+            -1.7763568394002505e-14,
+            3124.1913812114267
+          ],
+          "momentNm": [
+            -7.844391802791506e-12,
+            79.14423872685875,
+            -1.3145040611561853e-13
+          ],
+          "liftN": 3128.0396759035616,
+          "sideForceN": -1.7763568394002505e-14,
+          "inducedDragN": 54.06598902169529
+        },
+        "horizontal-tail": {
+          "forceN": [
+            -8.164279569922584,
+            7.549516567451064e-15,
+            309.7931368085358
+          ],
+          "momentNm": [
+            4.725109192804666e-13,
+            -1470.8702426550917,
+            6.039613253960852e-14
+          ],
+          "liftN": 309.6080076508779,
+          "sideForceN": 7.549516567451064e-15,
+          "inducedDragN": 13.465685018669342
+        }
+      },
+      "avl": {
+        "CL": 0.312,
+        "CDi": 0.0061223,
+        "CDff": 0.0061421,
+        "Cm": -0.06349,
+        "CY": 0,
+        "Cl": 0,
+        "Cn": 0
+      },
+      "raw": "docs/validation/avl_matrix/wingtail_c8_s16_alpha4.txt",
+      "input": "docs/validation/avl_matrix/wingtail_c8_s16.avl",
+      "warnings": []
+    }
+  ],
+  "slopes": [
+    {
+      "panels": 32,
+      "aeroforgePerRad": 4.722690149900444,
+      "avlPerRad": 4.783051673752112
+    },
+    {
+      "panels": 128,
+      "aeroforgePerRad": 4.560846481500578,
+      "avlPerRad": 4.579938135378236
+    },
+    {
+      "panels": 512,
+      "aeroforgePerRad": 4.472144758088557,
+      "avlPerRad": 4.4762327744595565
+    }
+  ]
+}

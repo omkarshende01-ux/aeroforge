@@ -119,6 +119,8 @@ The current suite contains 208 tests across 31 test files. Detailed M4.5 evidenc
 
 ### 3. Airfoil analysis and VLM
 
+- M7.5 interim evidence includes TM 1126 owner-checked normal-force values for two geometries from one experimental publication, AVL wing-tail and lift-slope comparisons, and an AR 5 strip-load comparison. A second independent experimental publication and broader applicability evidence remain required; see `VLM_BENCHMARKS.md`.
+
 - M6.1 uses synthetic project-authored fixtures with declared non-experimental provenance to verify Selig, Lednicer, and coordinate CSV parsing; leading/trailing-edge identification; normalization; ordering; consecutive duplicate handling; and rejection of malformed, degenerate, crossing, nonfinite, or duplicated geometry.
 - CSV and XFOIL polar fixtures verify exact tabulated recovery, missing coefficient preservation, convergence and transition metadata, multiple Reynolds groups, negative-drag/invalid-condition rejection, duplicate operating points, explicit moment reference/sign, raw-source retention, and source classification.
 - Imported geometry is cosine-resampled through the same wing loft, render mesh, and thin analysis-mesh paths as generated NACA profiles. Station airfoil changes increment design revision and make retained meshes stale; referenced imported geometry cannot be removed.
