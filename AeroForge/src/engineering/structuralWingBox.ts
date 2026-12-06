@@ -42,7 +42,7 @@ export function validateStructuralGeometry(model: StructuralGeometryModel, desig
   if (model.modelVersion !== STRUCTURAL_GEOMETRY_MODEL_VERSION) errors.push(`Unsupported structural geometry model version ${String(model.modelVersion)}.`);
   if (model.parentSurfaceId !== 'wing') errors.push('Only the authoritative main wing is supported by the initial structural topology.');
   if (model.parentGeometryModelVersion !== design.wing.modelVersion) errors.push('Structural model parent geometry model version is incompatible with the wing.');
-  if (model.spanSide !== 'starboard') errors.push('Only the starboard half-wing is supported initially; port mirroring is not yet implemented.');
+  if (model.spanSide !== 'starboard' && model.spanSide !== 'port') errors.push('Structural branch must be starboard or port.');
   if (model.localCoordinateFrame.chordAxis !== 'parent-local-chord' || model.localCoordinateFrame.spanAxis !== 'parent-span' || model.localCoordinateFrame.normalAxis !== 'parent-local-normal') errors.push('Structural local coordinate frame is incompatible with the authoritative wing frame.');
   if (!finite(model.rootSpanPositionM) || !finite(model.tipSpanPositionM) || model.tipSpanPositionM <= model.rootSpanPositionM) errors.push('Structural root and tip positions must be finite and strictly ordered.');
   if (!finite(model.referenceAxis.chordFraction) || model.referenceAxis.chordFraction < 0 || model.referenceAxis.chordFraction > 1) errors.push('Structural reference-axis chord fraction must lie within [0, 1].');
@@ -51,8 +51,8 @@ export function validateStructuralGeometry(model: StructuralGeometryModel, desig
   if (design.wing.symmetry !== 'symmetric') errors.push('The initial wing-box topology requires a symmetric parent wing.');
   if (model.stations.length < 2) errors.push('Structural geometry requires at least root and tip stations.');
   const wingStations = design.wing.stations;
-  const wingMin = Math.min(...wingStations.map((station) => station.spanPositionM)); const wingMax = Math.max(...wingStations.map((station) => station.spanPositionM));
-  if (model.rootSpanPositionM < wingMin - tolerance || model.tipSpanPositionM > wingMax + tolerance) errors.push('Structural root/tip positions must lie within the authoritative wing span.');
+  const wingMax = Math.max(...wingStations.map((station) => Math.abs(station.spanPositionM)));
+  if (model.rootSpanPositionM < 0 || model.tipSpanPositionM > wingMax + tolerance) errors.push('Structural branch root/tip distances must lie within the authoritative wing half-span.');
   if (model.stations[0] && Math.abs(model.stations[0].spanPositionM - model.rootSpanPositionM) > tolerance) errors.push('The first structural station must equal the structural root position.');
   if (model.stations.at(-1) && Math.abs(model.stations.at(-1)!.spanPositionM - model.tipSpanPositionM) > tolerance) errors.push('The last structural station must equal the structural tip position.');
   const materialIds = new Set(materials.keys());
@@ -88,8 +88,11 @@ function stationAt(model: StructuralGeometryModel, spanPositionM: number): Struc
   const index = model.stations.findIndex((station) => station.spanPositionM > spanPositionM) - 1; return interpolateStation(model.stations[index], model.stations[index + 1], spanPositionM);
 }
 
-function pointAt(design: AircraftDesign, spanPositionM: number, chordFraction: number, side: 'upper' | 'lower', airfoilLibrary?: AirfoilLibrary): SectionPoint {
-  const location = wingLocationAtSpan(design.wing, spanPositionM); const normalized = airfoilPointAtChordFraction(location.airfoilId, chordFraction, side, airfoilLibrary);
+export function structuralBranchSign(model: StructuralGeometryModel): 1 | -1 { return model.spanSide === 'port' ? -1 : 1; }
+export function parentWingSpanAtStructuralPosition(model: StructuralGeometryModel, spanPositionM: number): number { return structuralBranchSign(model) * spanPositionM; }
+
+function pointAt(model: StructuralGeometryModel, design: AircraftDesign, spanPositionM: number, chordFraction: number, side: 'upper' | 'lower', airfoilLibrary?: AirfoilLibrary): SectionPoint {
+  const location = wingLocationAtSpan(design.wing, parentWingSpanAtStructuralPosition(model, spanPositionM)); const normalized = airfoilPointAtChordFraction(location.airfoilId, chordFraction, side, airfoilLibrary);
   return [location.leadingEdgeXM + chordFraction * location.chordM, location.verticalPositionM + normalized[1] * location.chordM];
 }
 
@@ -101,7 +104,7 @@ export function evaluateWingBoxStation(model: StructuralGeometryModel, design: A
   if (new Set(materials.map((material) => material.id)).size !== materials.length) return evaluateInvalid(spanPositionM, 'Structural material ids must be unique.');
   const validation = validateStructuralGeometry(model, design, resolved, airfoilLibrary); if (!validation.valid) return { ...evaluateInvalid(spanPositionM, validation.errors.join(' ')), warnings: [...validation.warnings, ...materialWarnings] }; if (validation.stale) return { ...evaluateInvalid(spanPositionM, 'Structural geometry is stale relative to the parent wing revision.'), warnings: [...validation.warnings, ...materialWarnings] };
   try {
-    const station = stationAt(model, spanPositionM); const frontUpper = pointAt(design, spanPositionM, station.frontSparChordFraction, 'upper', airfoilLibrary); const rearUpper = pointAt(design, spanPositionM, station.rearSparChordFraction, 'upper', airfoilLibrary); const frontLower = pointAt(design, spanPositionM, station.frontSparChordFraction, 'lower', airfoilLibrary); const rearLower = pointAt(design, spanPositionM, station.rearSparChordFraction, 'lower', airfoilLibrary);
+    const station = stationAt(model, spanPositionM); const frontUpper = pointAt(model, design, spanPositionM, station.frontSparChordFraction, 'upper', airfoilLibrary); const rearUpper = pointAt(model, design, spanPositionM, station.rearSparChordFraction, 'upper', airfoilLibrary); const frontLower = pointAt(model, design, spanPositionM, station.frontSparChordFraction, 'lower', airfoilLibrary); const rearLower = pointAt(model, design, spanPositionM, station.rearSparChordFraction, 'lower', airfoilLibrary);
     const frontTopMedian: SectionPoint = [frontUpper[0], frontUpper[1] - station.upperSkinThicknessM / 2]; const rearTopMedian: SectionPoint = [rearUpper[0], rearUpper[1] - station.upperSkinThicknessM / 2]; const frontBottomMedian: SectionPoint = [frontLower[0], frontLower[1] + station.lowerSkinThicknessM / 2]; const rearBottomMedian: SectionPoint = [rearLower[0], rearLower[1] + station.lowerSkinThicknessM / 2];
     if (frontTopMedian[1] <= frontBottomMedian[1] || rearTopMedian[1] <= rearBottomMedian[1]) return evaluateInvalid(spanPositionM, 'Skin thicknesses consume the available airfoil structural depth.');
     const members: StructuralPrimitive[] = [
@@ -117,7 +120,7 @@ export function evaluateWingBoxStation(model: StructuralGeometryModel, design: A
     const memberAreasM2: Record<string, number> = {};
     for (const member of members) memberAreasM2[member.id] = member.kind === 'thin-plate' ? Math.hypot(member.endM[0] - member.startM[0], member.endM[1] - member.startM[1]) * member.thicknessM : member.kind === 'boom' ? member.areaM2 : 0;
     for (const stringer of station.stringers) {
-      const point = pointAt(design, spanPositionM, stringer.chordFraction, stringer.surface, airfoilLibrary); const skinThickness = stringer.surface === 'upper' ? station.upperSkinThicknessM : station.lowerSkinThicknessM; const median: SectionPoint = [point[0], point[1] + (stringer.surface === 'upper' ? -skinThickness / 2 : skinThickness / 2)];
+      const point = pointAt(model, design, spanPositionM, stringer.chordFraction, stringer.surface, airfoilLibrary); const skinThickness = stringer.surface === 'upper' ? station.upperSkinThicknessM : station.lowerSkinThicknessM; const median: SectionPoint = [point[0], point[1] + (stringer.surface === 'upper' ? -skinThickness / 2 : skinThickness / 2)];
       const member = { kind: 'boom' as const, id: `stringer-${stringer.id}`, centerM: median, areaM2: stringer.areaM2, materialId: stringer.materialId }; members.push(member); memberAreasM2[member.id] = member.areaM2;
     }
     const walls: ThinWallSegment[] = [

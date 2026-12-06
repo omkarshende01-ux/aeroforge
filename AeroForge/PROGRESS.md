@@ -1,5 +1,16 @@
 # AeroForge progress
 
+## M8.2 checkpoint - 2026-12-06
+
+M8.2, conservative aerodynamic-to-structural load transfer, is complete for its declared aerodynamic-only scope. The versioned load-case contract transfers actual M7 main-wing physical-edge forces and moments to independent port/starboard M8.1 wing-box branches using bracketing-station interpolation and equivalent station couples. M7 shared-edge connector allocation is preserved; no CL/CD reconstruction or panel/edge/strip/component double counting is used. Optional M7.6 sectional profile drag requires a current compatible result and airfoil-library revision, with incomplete coverage explicit.
+
+- Added [`structuralLoads.ts`](src/domain/structuralLoads.ts) and [`structuralLoadTransfer.ts`](src/engineering/structuralLoadTransfer.ts) with revision/status/provenance/coverage contracts, global and branch-local frames, source/target wrench diagnostics, station/interval loads, `N`/`N/m` and `N m`/`N m/m` distinctions, stale/missing handling, and no gravity, inertial, maneuver, certification, beam, stress, deflection, margin, or optimization calculations.
+- Extended the M8.1 wing-box geometry contract to represent independent port and starboard branches. Port maps structural root-to-tip distance to the authoritative negative-y wing while retaining a right-handed geometric frame and branch-local span axis.
+- Independent manufactured tests cover eccentric six-component loads, pure couples, interpolation, coarse/fine distributions, boundaries, sweep/dihedral/twist, root/tip, mirror branches, reference translation, duplicate physical edges, missing/stale data, and manufactured profile drag. An implementation audit fixed upper-interval misassignment and station-moment overwrite defects found by actual VLM runs.
+- Actual unchanged M7 default-aircraft runs cover 128 and 512 panels at positive/negative angle of attack and sideslip. Positive-AoA coefficients remain `CL/CDi=0.4546211245/0.0076140149` and `0.4651094019/0.0083623856`; all transfer cases close force and moment with normalized residuals below `3.3e-14` and zero unmapped/rejected contributions. Results are retained in [`m8_2_load_transfer.json`](docs/validation/m8_2_load_transfer.json) and [`m8_2_spanwise_loads.svg`](docs/validation/m8_2_spanwise_loads.svg).
+
+Current stop point: M8.2 is complete for owner review. Do not begin M8.3 response solving, reactions, stress, deflection, or margins without explicit approval.
+
 ## M8.1 checkpoint - 2026-12-06
 
 M8.1, Structural Materials and Cross-Section Numerical Foundation, is complete for its limited property-calculation scope. The existing constant-EI cantilever workflow remains unchanged. New pure, versioned contracts and calculations provide provenance-aware isotropic materials, analytical structural primitives, mixed-material stiffness, single-cell thin-wall torsion, and a revision-bound starboard-half two-spar wing-box distribution derived from the authoritative wing stations and airfoil thickness.
@@ -11,7 +22,7 @@ M8.1, Structural Materials and Cross-Section Numerical Foundation, is complete f
 - Audited M7 force direction. Existing production behavior matches the documented aircraft axes and reference translation; the added regression explicitly verifies sectional profile drag opposes the freestream. No M7 aerodynamic equation was changed.
 - Dedicated focused verification passes: 15 tests across the new M8.1 numerical suites and M7.6 audit regression. Full regression, typecheck and production build remain the final completion checks below.
 
-Current stop point: M8.1 is complete for owner review. Do not begin M8.2 load transfer until explicitly approved.
+M8.1 remains complete as the structural property foundation consumed by M8.2.
 
 ## M7.5 checkpoint - 2026-12-05
 

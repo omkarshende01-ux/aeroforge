@@ -1,8 +1,8 @@
-# M8.1 Structural Materials and Cross-Section Method
+# M8.1/M8.2 Structural Materials, Sections, and Aerodynamic Load Transfer
 
 ## Scope
 
-M8.1 establishes a versioned numerical foundation for conventional lifting-surface structure. It provides isotropic material records, supported two-dimensional cross-section primitives, composite section properties, a single-cell two-spar wing-box section, and deterministic spanwise property evaluation. It does **not** apply aerodynamic loads, solve beam deflections, recover stress, estimate failure margins, or estimate full-aircraft structural mass.
+M8.1 establishes a versioned numerical foundation for conventional lifting-surface structure. M8.2 adds a conservative aerodynamic-to-structural load-transfer contract for the main wing. It applies actual M7 inviscid physical-edge loads, and optionally compatible M7.6 sectional profile-drag strip loads, to independent port/starboard wing-box branches. Neither milestone solves beam deflections, recovers stress, estimates failure margins, or estimates full-aircraft structural mass.
 
 The existing constant-`EI` cantilever demonstration in [`src/engineering/structures.ts`](../src/engineering/structures.ts) is preserved and remains the only interactive structural analysis workflow. The M8.1 functions are independent of React, Three.js, Zustand, and the existing beam result.
 
@@ -14,7 +14,7 @@ AeroForge uses a right-handed aircraft-fixed system:
 - `y` positive starboard and spanwise;
 - `z` positive up.
 
-The wing-box section is evaluated in the parent-local `x-z` plane at a spanwise `y` station. The beam axis is `+y`; the structural frame explicitly records parent-local chord, parent span and parent-local normal axes. Section primitives store metres and square/cubic/fourth-power metre quantities explicitly in their field names. The initial topology evaluates the starboard half of a symmetric main wing; no port mirroring or asymmetric structural load response is inferred.
+The wing-box section is evaluated in the parent-local `x-z` plane at a spanwise `y` station. The beam axis is `+y`; the structural frame explicitly records parent-local chord, parent span and parent-local normal axes. Section primitives store metres and square/cubic/fourth-power metre quantities explicitly in their field names. M8.2 represents port and starboard branches independently: structural span position is nonnegative on both branches, while port maps to the parent negative-`y` wing. The geometric frame remains right-handed; the port branch span axis reverses so local spanwise components follow root-to-tip structural distance.
 
 The authoritative parent is the schema-v3 wing station model. Structural geometry stores the parent geometry model version and design revision. A revision mismatch is stale and is rejected for property generation rather than silently using changed wing geometry.
 
@@ -101,7 +101,7 @@ For variable material `G`, only the directly calculated `GJ` is reported; no uni
 
 ## Initial wing-box model
 
-[`src/engineering/structuralWingBox.ts`](../src/engineering/structuralWingBox.ts) implements a version-1 conventional single-cell, two-spar starboard wing-box:
+[`src/engineering/structuralWingBox.ts`](../src/engineering/structuralWingBox.ts) implements a version-1 conventional single-cell, two-spar wing-box branch. M8.1 introduced the starboard branch; M8.2 represents an independently validated port branch by mapping structural span distance to the mirrored parent wing:
 
 - front and rear spar webs;
 - straight idealized upper and lower skin segments;
@@ -135,4 +135,12 @@ All 15 focused M8.1/M7.6 tests pass at the current checkpoint. The fixtures are 
 
 M8.1 does not provide distributed aerodynamic/inertial load mapping, reactions, shear/moment diagrams, torsional loads from aerodynamics, deflection, stress recovery, buckling, fatigue, joints, failure criteria, self-weight iteration, aeroelasticity, or structural optimization. It does not support arbitrary topology, multi-cell torsion, open-section torsion, shells/solids/FEA, composites, fuselage structure, or full-aircraft structural mass.
 
-M8.2 may consume the versioned spanwise properties only after owner approval. It must introduce load-transfer contracts, preserve the current aerodynamic force vectors and references, close applied loads and reactions independently, and keep load mapping separate from this material/section foundation.
+## M8.2 aerodynamic-to-structural load transfer
+
+[`src/domain/structuralLoads.ts`](../src/domain/structuralLoads.ts) defines a model-version-1 load case. It records source result/mesh/design revisions, structural revision, conditions, reference point, selection, provenance, independent branches, station and interval loads, units, coverage/status, warnings, limitations, and scale-normalized conservation diagnostics. Forces are `N`, force densities are `N/m`, moments/equivalent couples are `N m`, and couple densities are `N m/m`.
+
+[`src/engineering/structuralLoadTransfer.ts`](../src/engineering/structuralLoadTransfer.ts) consumes actual M7 main-wing physical-edge loads without CL/CD reconstruction. Unique edge IDs and M7 shared-edge connector allocation are preserved. Profile drag is accepted only from a current compatible M7.6 result and matching airfoil-library revision; unsupported or partial coverage remains explicit and is never called total-aircraft drag.
+
+For a source wrench applied at `r_source` and a structural target station at `r_target`, the translated moment is `M_target = M_source + (r_source-r_target) x F`. Each source contribution is linearly distributed to bracketing stations by span position, with an equivalent station couple that preserves all three global force and all three global moment components. Root loads split equally between branches; out-of-domain loads are counted as unmapped and make the case invalid rather than being silently dropped.
+
+The transfer is aerodynamic-only: no weight, gravity, inertial, maneuver, gust, certification, safety-factor, reaction, beam-response, stress, deflection, failure-margin, or optimization calculation is included. Independent manufactured and actual-solver verification is in [`structuralLoadTransfer.test.ts`](../src/engineering/structuralLoadTransfer.test.ts) and [`m8_2StructuralLoadTransfer.test.ts`](../src/validation/m8_2StructuralLoadTransfer.test.ts); retained artifacts are [`m8_2_load_transfer.json`](validation/m8_2_load_transfer.json) and [`m8_2_spanwise_loads.svg`](validation/m8_2_spanwise_loads.svg).

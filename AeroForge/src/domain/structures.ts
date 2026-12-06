@@ -82,7 +82,7 @@ export type StructuralLocalCoordinateFrame = {
   normalAxis: 'parent-local-normal';
 };
 
-/** Initial topology: one starboard half-wing, mirrored only by a later consumer for symmetric wings. */
+/** Version-1 topology: one independently represented port or starboard half-wing branch. */
 export type StructuralGeometryModel = {
   modelVersion: typeof STRUCTURAL_GEOMETRY_MODEL_VERSION;
   id: string;

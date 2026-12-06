@@ -71,6 +71,13 @@ For a symmetric, single trapezoidal wing, span b, root chord cr, tip chord ct, t
 - Circular/annular Saint-Venant `J` is distinct from the polar second moment. Thin-wall single-cell torsion uses `GJ=4 Am^2 / integral(ds/(G t))`; uniform `G` additionally reports `J`, while variable `G` reports direct `GJ` only. Open, non-thin, zero-area and unsupported topologies are rejected.
 - The initial structural geometry is a revision-bound, starboard-half, symmetric main-wing two-spar box. It samples the authoritative airfoil thickness distribution at front/rear spar chord fractions, uses straight idealized upper/lower skin paths, discrete cap/stringer booms, and member-specific isotropic materials. It returns spanwise properties only; it does not map aerodynamic loads or solve stress/deflection.
 
+## M8.2 aerodynamic-to-structural load transfer
+
+- `domain/structuralLoads.ts` defines a versioned load-case contract with source result/mesh/design/structural revisions, inviscid-only or inviscid-plus-profile-drag selection, source provenance, independent port/starboard branches, station and interval resultants/densities, global/local components, coverage/status, and normalized force/moment conservation diagnostics.
+- `engineering/structuralLoadTransfer.ts` consumes M7 physical edge forces and moments without CL/CD reconstruction. Unique edge IDs and M7 shared-edge connector allocation are preserved; profile drag is accepted only from a current compatible M7.6 result and matching airfoil-library revision. Partial/missing/stale data remain explicit.
+- Source wrenches map to bracketing stations using `M_target = M_source + (r_source-r_target)×F`; equivalent station couples preserve the six-component global wrench. Root loads split between branches, and out-of-span contributions are reported as unmapped rather than discarded.
+- M8.2 is aerodynamic-only. It adds no weight/gravity/inertial/maneuver scaling, beam response, reactions, stress, deflection, failure margins, certification, or optimization.
+
 ## Phase 4A mission requirements and design feasibility
 
 - Mission requirements are stored in SI as a typed part of the shared aircraft design. The editor may display kilograms or pounds, kilometres or nautical miles, metres or feet, metres per second or knots, and metres per second or feet per minute. Conversions occur only at the UI boundary.

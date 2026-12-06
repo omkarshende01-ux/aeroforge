@@ -195,6 +195,10 @@ For these planar, zero-sideslip cases only, a separate reference reconstructs wa
 
 The elliptic formula assumes elliptic loading and differs in model from these rectangular wings, especially at low AR; the differences are **informative/inconclusive**, not validation failures or tolerance passes. Increasing CL with AR is observed at this mesh and incidence; the results do not establish low-AR accuracy.
 
+## M8.2 load-transfer regression
+
+The unchanged default-aircraft M7 solver at 4×4 and 8×8 settings produces 128/512 panels and retains `CL/CDi = 0.4546211245/0.0076140149` and `0.4651094019/0.0083623856` at `alpha=+4°`. The M8.2 transfer consumes only the main-wing physical-edge result and closes the global six-component wrench after mapping to independent port/starboard stations. Positive and negative angle-of-attack cases and a `beta=3°` asymmetric loading case all pass with normalized force/moment residuals below `3.3e-14`, with no unmapped or rejected sources. Machine-readable values and a representative station-load plot are in [`m8_2_load_transfer.json`](validation/m8_2_load_transfer.json) and [`m8_2_spanwise_loads.svg`](validation/m8_2_spanwise_loads.svg). This is load-transfer conservation evidence, not structural response or material validation.
+
 ## Open gates
 
 The initial study did not run AVL; later executions, TM 1126 and Jones comparisons, and final acceptance are recorded above. Elliptic-loading verification and broader wake/leading-edge studies remain opportunities for future work outside the bounded milestone claim.

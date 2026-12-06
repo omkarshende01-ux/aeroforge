@@ -256,6 +256,14 @@ The M8.1 scope is property calculation only. No structural stress, deflection, f
 
 The M7.6 audit regression in [`m7_6SectionalCoupling.test.ts`](../src/validation/m7_6SectionalCoupling.test.ts) independently checks that a supported sectional profile-drag vector has negative projection on the freestream and points opposite the aircraft-axis freestream components. Existing M7.3 tests continue to cover Kutta–Joukowski, wind-axis, moment-translation, and sideslip signs. No M7 aerodynamic equation was changed.
 
+## M8.2 aerodynamic-to-structural load-transfer evidence
+
+The manufactured transfer suite in [`structuralLoadTransfer.test.ts`](../src/engineering/structuralLoadTransfer.test.ts) independently checks eccentric forces, pure couples, all six wrench components, interior interpolation, coarse/fine station distributions, root/tip boundaries, out-of-span reporting, swept/tapered/dihedral/twisted frames, port/starboard orientation, reference-point translation, duplicate physical-edge aggregation, missing/stale results, and manufactured sectional profile drag. The profile-drag fixture is user-supplied synthetic data and is not physical validation.
+
+The actual default-aircraft suite in [`m8_2StructuralLoadTransfer.test.ts`](../src/validation/m8_2StructuralLoadTransfer.test.ts) runs the unchanged M7 solver at 128 panels (4×4) and 512 panels (8×8), at `alpha=+4°`, `alpha=-4°`, and `beta=3°`. It reproduces the M7 positive-AoA inviscid regressions `CL/CDi = 0.4546211245/0.0076140149` and `0.4651094019/0.0083623856`. All cases transfer only main-wing physical-edge loads into independent port/starboard structural branches; normalized force and moment residuals are below `3.3e-14`, with zero unmapped or rejected contributions. The known M7 solver warning status is retained and is not converted to success.
+
+Machine-readable benchmark values are retained in [`m8_2_load_transfer.json`](validation/m8_2_load_transfer.json), with representative port/starboard spanwise station-force plots in [`m8_2_spanwise_loads.svg`](validation/m8_2_spanwise_loads.svg). These artifacts support load-transfer conservation and provenance claims only; they do not claim beam response, structural equilibrium with weight/reactions, stress, deflection, margins, certification, or material allowables.
+
 | Tolerance | Absolute/relative and rationale |
 | Actual result | Value/curve, residual, convergence |
 | Environment | Browser/OS/runtime/tool versions |

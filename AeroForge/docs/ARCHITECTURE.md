@@ -2,7 +2,7 @@
 
 ## M8.1 structural property boundary
 
-`domain/structures.ts` defines version-1 isotropic material and revision-bound structural geometry contracts. `engineering/structuralMaterials.ts` validates provenance-aware material records and derives `G` only from the isotropic identity when justified. `engineering/structuralSections.ts` owns pure primitive, composite, inertia, mixed-material stiffness, and supported closed-cell torsion calculations. `engineering/structuralWingBox.ts` derives a starboard-half two-spar wing-box from the authoritative schema-v3 wing stations and airfoil sections. These modules do not depend on React, Three.js, Zustand, aerodynamic loads, or the existing constant-EI beam result. M8.2 load transfer is intentionally not implemented.
+`domain/structures.ts` defines version-1 isotropic material and revision-bound structural geometry contracts. `engineering/structuralMaterials.ts` validates provenance-aware material records and derives `G` only from the isotropic identity when justified. `engineering/structuralSections.ts` owns pure primitive, composite, inertia, mixed-material stiffness, and supported closed-cell torsion calculations. `engineering/structuralWingBox.ts` derives independent port/starboard two-spar branches from the authoritative schema-v3 wing stations and airfoil sections. `domain/structuralLoads.ts` and `engineering/structuralLoadTransfer.ts` define and execute the revision-bound M8.2 aerodynamic-to-structural transfer. These modules do not depend on React, Three.js, Zustand, or the existing constant-EI beam result; M8.2 remains load mapping only.
 
 ## M7.4 analysis workspace boundary
 

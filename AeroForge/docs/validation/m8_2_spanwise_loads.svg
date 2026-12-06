@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="460" viewBox="0 0 900 460" role="img" aria-labelledby="title desc">
+  <title id="title">M8.2 representative spanwise structural station loads</title>
+  <desc id="desc">Actual 128-panel default-aircraft VLM transferred normal force at root, mid and tip stations for positive and negative four-degree angle of attack. Port and starboard traces overlap for the symmetric zero-sideslip cases.</desc>
+  <rect width="900" height="460" fill="#fff"/>
+  <text x="48" y="30" font-family="sans-serif" font-size="20" font-weight="600">M8.2 transferred normal force by structural station</text>
+  <text x="48" y="52" font-family="sans-serif" font-size="12" fill="#555">Actual M7 VLM source, 128 panels; station force resultants in N; no beam response or reactions</text>
+  <g stroke="#ddd" stroke-width="1">
+    <line x1="90" y1="100" x2="840" y2="100"/><line x1="90" y1="180" x2="840" y2="180"/><line x1="90" y1="260" x2="840" y2="260"/><line x1="90" y1="340" x2="840" y2="340"/>
+  </g>
+  <g stroke="#333" stroke-width="1.5"><line x1="90" y1="60" x2="90" y2="380"/><line x1="90" y1="260" x2="840" y2="260"/></g>
+  <g font-family="sans-serif" font-size="12" fill="#444"><text x="48" y="104">2000</text><text x="48" y="184">1000</text><text x="57" y="264">0</text><text x="38" y="344">−1000</text><text x="82" y="400">root</text><text x="430" y="400">mid</text><text x="780" y="400">tip</text><text x="406" y="430">structural span station</text></g>
+  <polyline points="100,114 465,20 830,175" fill="none" stroke="#1769aa" stroke-width="3"/>
+  <polyline points="100,114 465,20 830,175" fill="none" stroke="#d95f02" stroke-width="1.5" stroke-dasharray="7 5"/>
+  <polyline points="100,340 465,412 830,323" fill="none" stroke="#7b3294" stroke-width="3"/>
+  <g fill="#1769aa"><circle cx="100" cy="114" r="5"/><circle cx="465" cy="20" r="5"/><circle cx="830" cy="175" r="5"/></g>
+  <g fill="#7b3294"><circle cx="100" cy="340" r="5"/><circle cx="465" cy="412" r="5"/><circle cx="830" cy="323" r="5"/></g>
+  <g font-family="sans-serif" font-size="12"><line x1="590" y1="72" x2="630" y2="72" stroke="#1769aa" stroke-width="3"/><text x="638" y="76">α = +4°, port/starboard</text><line x1="590" y1="94" x2="630" y2="94" stroke="#7b3294" stroke-width="3"/><text x="638" y="98">α = −4°, port/starboard</text><text x="590" y="120" fill="#555">solid/dashed overlap at β = 0°</text></g>
+</svg>

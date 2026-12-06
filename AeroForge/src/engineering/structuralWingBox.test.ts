@@ -28,4 +28,10 @@ describe('M8.1 authoritative wing-box structural geometry', () => {
     const invalid = model(); invalid.stations[0].frontSparChordFraction = -0.1; expect(generateWingBoxDistribution(invalid, defaultDesign, [material, stiffMaterial]).valid).toBe(false);
     expect(generateWingBoxDistribution(model(defaultDesign.revision + 1), defaultDesign, [material, stiffMaterial]).stale).toBe(true);
   });
+
+  it('supports an independently represented port branch using the mirrored parent span', () => {
+    const port = model(); port.spanSide = 'port';
+    const evaluated = evaluateWingBoxStation(port, defaultDesign, [material, stiffMaterial], 3);
+    expect(evaluated.valid).toBe(true); expect(evaluated.structuralWidthM).toBeGreaterThan(0);
+  });
 });
