@@ -57,7 +57,7 @@ At the end of week 12, a user should be able to define a mission, size and edit 
 **M7.2:** versioned shared-edge ring topology, trailing-edge-only fixed `+x` wake, deterministic dense influence matrix and no-penetration vector, mesh/staleness/size/singularity validation, and independent one- and two-panel analytical benchmarks. No circulation solve or loads are present.
 **M7.3:** pivoted LU circulation solution with residual and conditioning-proxy diagnostics; signed shared-edge reconstruction; near-field Kutta–Joukowski forces, wind-axis induced drag, moments and strip/component loads; analytical benchmarks and a preliminary lifting-line sanity check. **M7.4:** worker-backed interactive analysis, loading visualization, plots and exports, with owner-reported manual checks. M7.5 comprehensive aerodynamic comparison and convergence remain open.
 
-**M7.5 complete within preliminary scope:** documented analytical, AVL, mesh-refinement, planar wake and two-publication experimental screening evidence; applicability is restricted and moment sensitivity, digitization uncertainty and fixed-wake limitations remain. See `VLM_BENCHMARKS.md`. M7.6 is complete for the separately documented one-way sectional-polar/profile-drag scope; M8 requires owner approval.
+**M7.5 complete within preliminary scope:** documented analytical, AVL, mesh-refinement, planar wake and two-publication experimental screening evidence; applicability is restricted and moment sensitivity, digitization uncertainty and fixed-wake limitations remain. See `VLM_BENCHMARKS.md`. M7.6 is complete for the separately documented one-way sectional-polar/profile-drag scope; M8.1 structural property foundation is complete, and M8.2 remains owner-gated.
 
 - **Objective:** replace purely supplied aerodynamic coefficients with geometry-sensitive attached-flow analysis while keeping viscous and stall limits explicit.
 - **Milestones:** airfoil coordinate/polar import with provenance; polar interpolation; horseshoe/ring VLM lattice; boundary conditions and linear solve; force/moment/span-load results; mesh convergence UI; comparison against the current analytical model.
@@ -67,15 +67,16 @@ At the end of week 12, a user should be able to define a mission, size and edit 
 - **Validation:** flat-plate/elliptic-wing analytical trends, published VLM/OpenVSP VSPAERO cases where licensing permits, and reciprocal/reference-frame checks.
 - **Remaining effort:** 8–12 days for wake/ring topology, boundary conditions, robust circulation solve, loads, convergence, UI, and external comparison; this remains the largest MVP technical risk.
 
-### 4. Structural analysis and material selection — partial precursor, MVP-lite
+### 4. Structural analysis and material selection — M8.1 foundation complete; load solving remains
 
 - **Objective:** connect aerodynamic loads to a preliminary wing-box model and compare material/spar candidates without presenting beam theory as FEA.
-- **Milestones:** material library with sources and aerodynamic/inertial load mapping into the existing transparent beam are MVP. Geometry-varying EI/GJ and candidate margin plots are P1 pull work. Shell/solid FEA, buckling panels, fatigue, and aeroelasticity are stretch.
+- **Completed (M8.1):** versioned provenance-aware isotropic materials; independently verified rectangle/circle/annulus/plate/boom/composite section properties; product-of-inertia and principal-axis retention; mixed-isotropic stiffness weighting; single-cell Bredt–Batho torsion; and a revision-bound, airfoil-conforming, two-spar wing-box property distribution. The existing constant-EI beam remains unchanged.
+- **Remaining milestones:** aerodynamic/inertial load mapping into the existing transparent beam, equilibrium checks, variable-EI load solving, stress/deflection/margins, candidate comparison, and later shell/solid FEA, buckling, fatigue, and aeroelasticity.
 - **Engineering methods:** Euler–Bernoulli/Timoshenko selection by slenderness, thin-wall section properties, yield/ultimate allowables with declared factors, and conservative load cases.
 - **Dependencies:** mass distribution, VLM loads, maneuver/gust cases, and geometry stations.
 - **Acceptance:** load equilibrium closes; uniform cantilever benchmarks pass; material ranking is based on traceable density/allowables; failed margins are prominent.
 - **Validation:** closed-form beam cases, mesh/station convergence, reaction-force balance, and one independent spreadsheet or FEA comparison.
-- **Remaining effort:** 6–8 days for MVP-lite; 15+ days for advanced structures.
+- **Remaining effort:** 6–8 days for load-transfer/solver MVP-lite; 15+ days for advanced structures.
 
 ### 5. Propulsion system sizing — partial, MVP
 
@@ -187,7 +188,7 @@ Contingency rule: if VLM has not passed convergence and reference checks by the 
 
 ## M7.6 checkpoint
 
-M7.6 is complete for the documented one-way sectional-polar/profile-drag scope. M8 should begin only after owner approval and should preserve the explicit lifting-surface-only, incomplete-data-safe result contract.
+M7.6 is complete for the documented one-way sectional-polar/profile-drag scope. M8.1 is complete for its documented structural property scope. M8.2 should begin only after owner approval and should preserve the explicit, revision-bound and incomplete-data-safe contracts.
 
 ## Recommended next milestone
 

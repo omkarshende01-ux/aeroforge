@@ -1,0 +1,138 @@
+# M8.1 Structural Materials and Cross-Section Method
+
+## Scope
+
+M8.1 establishes a versioned numerical foundation for conventional lifting-surface structure. It provides isotropic material records, supported two-dimensional cross-section primitives, composite section properties, a single-cell two-spar wing-box section, and deterministic spanwise property evaluation. It does **not** apply aerodynamic loads, solve beam deflections, recover stress, estimate failure margins, or estimate full-aircraft structural mass.
+
+The existing constant-`EI` cantilever demonstration in [`src/engineering/structures.ts`](../src/engineering/structures.ts) is preserved and remains the only interactive structural analysis workflow. The M8.1 functions are independent of React, Three.js, Zustand, and the existing beam result.
+
+## Coordinates and references
+
+AeroForge uses a right-handed aircraft-fixed system:
+
+- `x` positive aft;
+- `y` positive starboard and spanwise;
+- `z` positive up.
+
+The wing-box section is evaluated in the parent-local `x-z` plane at a spanwise `y` station. The beam axis is `+y`; the structural frame explicitly records parent-local chord, parent span and parent-local normal axes. Section primitives store metres and square/cubic/fourth-power metre quantities explicitly in their field names. The initial topology evaluates the starboard half of a symmetric main wing; no port mirroring or asymmetric structural load response is inferred.
+
+The authoritative parent is the schema-v3 wing station model. Structural geometry stores the parent geometry model version and design revision. A revision mismatch is stale and is rejected for property generation rather than silently using changed wing geometry.
+
+## Material contract
+
+[`src/domain/structures.ts`](../src/domain/structures.ts) defines model-version-1 homogeneous, linear-elastic, isotropic materials. Each record contains density, `E`, optional `G`, Poisson ratio, optional yield/ultimate/shear properties, provenance, environmental limitations, validity status, assumptions, and warnings.
+
+The provenance class is explicit: measured, published, manufacturer-supplied, illustrative, or user-supplied. A published typical property is not a certified allowable. Missing strength values remain missing; ultimate strength is never copied into a yield field. Composite laminates, orthotropy, laminate stacking sequences, and composite failure criteria are intentionally unsupported.
+
+For an isotropic material, the checked consistency relation is
+
+\[
+G = \frac{E}{2(1+\nu)}.
+\]
+
+If `G` is absent, this relation derives the effective value and records that it was derived. If `G` is supplied, the relative consistency error must be within `1e-6`. Invalid density, modulus, Poisson ratio, or strength values make the material unusable for section calculations. Incomplete or illustrative records can still support numerical demonstrations, but retain warnings.
+
+## Section primitives and area properties
+
+The pure functions in [`src/engineering/structuralSections.ts`](../src/engineering/structuralSections.ts) support:
+
+- solid rectangles;
+- hollow rectangles by outer-minus-inner properties;
+- circular and annular sections;
+- thin rectangular plates between arbitrary endpoints;
+- discrete boom/spar-cap areas;
+- composite assemblies of those isotropic members.
+
+For a member with area `A`, centroid `(x,z)`, and local centroidal properties, the composite centroid is
+
+\[
+\bar{x}=\frac{\sum A_i x_i}{\sum A_i}, \qquad
+\bar{z}=\frac{\sum A_i z_i}{\sum A_i}.
+\]
+
+The parallel-axis theorem is applied to both diagonal moments and the product of inertia:
+
+\[
+I_{xx}=\sum(I_{xx,i}+A_i\Delta z_i^2),\quad
+I_{zz}=\sum(I_{zz,i}+A_i\Delta x_i^2),\quad
+I_{xz}=\sum(I_{xz,i}+A_i\Delta x_i\Delta z_i).
+\]
+
+The product of inertia is retained. It is not silently set to zero for asymmetric member placement. The principal moments are
+
+\[
+I_{1,2}=\frac{I_{xx}+I_{zz}}{2}\pm
+\sqrt{\left(\frac{I_{xx}-I_{zz}}{2}\right)^2+I_{xz}^2},
+\]
+
+with the reported principal-axis angle measured from local `+x` using
+`0.5 atan2(-2 Ixz, Ixx - Izz)`.
+
+Circular and annular sections report their Saint-Venant constant,
+`J = πR⁴/2` and `J = π(Ro⁴-Ri⁴)/2`, respectively. A polar second moment and a Saint-Venant torsion constant are distinct quantities; no `J = Ixx + Izz` assumption is made for noncircular members.
+
+## Mixed isotropic stiffness
+
+For a composite section, material stiffness is integrated member-by-member. With axial strain and curvatures represented by `[ε, κx, κz]`, each member contributes the stiffness of its `E A` and `E I` terms. The reported axial stiffness is the direct sum
+
+\[
+EA=\sum E_i A_i.
+\]
+
+The bending stiffnesses are the Schur-complement values after eliminating the axial strain, and the stiffness-weighted elastic neutral axis is reported. This is a transformed/stiffness-weighted formulation; an arbitrary single modulus is never multiplied by a mixed-material geometric inertia. The geometric centroid remains separately reported for mass and area accounting.
+
+## Thin-walled closed-cell torsion
+
+[`calculateClosedCellTorsion`](../src/engineering/structuralSections.ts) accepts one ordered closed median-line loop. It rejects open paths, zero-area paths, unknown materials, nonpositive thickness, and wall thickness at or above ten percent of its segment length. The documented assumptions are thin walls, one cell, Saint-Venant torsion, and uniform shear flow around the cell.
+
+For median-line area `A_m`, wall segments `ds`, thicknesses `t`, and possibly varying shear moduli `G`, the Bredt–Batho rigidity is
+
+\[
+GJ = \frac{4A_m^2}{\oint \frac{ds}{G t}}.
+\]
+
+For uniform `G`, the equivalent Saint-Venant constant is also reported:
+
+\[
+J = \frac{4A_m^2}{\oint \frac{ds}{t}}.
+\]
+
+For variable material `G`, only the directly calculated `GJ` is reported; no universal equivalent modulus or `J` is invented. The section contract does not infer the shear center from the centroid.
+
+## Initial wing-box model
+
+[`src/engineering/structuralWingBox.ts`](../src/engineering/structuralWingBox.ts) implements a version-1 conventional single-cell, two-spar starboard wing-box:
+
+- front and rear spar webs;
+- straight idealized upper and lower skin segments;
+- discrete upper and lower spar-cap boom areas at each spar;
+- optional discrete upper/lower stringer boom areas;
+- independently assigned isotropic materials for each web, skin, cap, and stringer.
+
+Spar and stringer positions are chord fractions of the authoritative wing station. Upper and lower skin median-line points are sampled from the actual airfoil thickness distribution at the spar locations, then connected by straight segments. This is a structural idealization, not a closed render surface and not a shell mesh. Skin and web material does not include cap area; caps are discrete booms at the skin median line, so member intersections are not counted a second time as finite cap geometry.
+
+The evaluator reports member areas, structural width/depth, enclosed median-line area, total area, geometric centroid, mass per unit span, `EA`, stiffness-weighted bending stiffness, and supported torsional rigidity. It rejects spar ordering errors, out-of-envelope placement, excessive thickness, incompatible stringer topology during interpolation, invalid materials, invalid parent wing geometry, and stale parent revisions.
+
+## Spanwise interpolation
+
+Structural stations are ordered from root to tip and include both endpoints. Numeric dimensions, spar chord fractions, cap areas, and stringer areas/locations interpolate linearly at requested positions. Material assignments and stringer identity/surface topology must remain compatible between bracketing stations; otherwise interpolation is explicitly rejected. The generated distribution retains one result per requested position and does not extrapolate outside the structural interval.
+
+## Independent numerical verification
+
+The dedicated tests in [`src/engineering/structuralMaterials.test.ts`](../src/engineering/structuralMaterials.test.ts), [`src/engineering/structuralSections.test.ts`](../src/engineering/structuralSections.test.ts), and [`src/engineering/structuralWingBox.test.ts`](../src/engineering/structuralWingBox.test.ts) use independently derived analytical expectations for:
+
+- isotropic `E`, `G`, and `ν` consistency and invalid definitions;
+- solid/hollow rectangle area and inertia;
+- circular and annular Saint-Venant constants;
+- translation, centroid, first moments, product inertia, principal moments, mass, and `EA`;
+- uniform-thickness rectangular closed-cell torsion;
+- variable thickness and variable-material `GJ`;
+- airfoil-envelope constraints, mixed-material stiffness, spanwise interpolation, and stale geometry.
+
+All 15 focused M8.1/M7.6 tests pass at the current checkpoint. The fixtures are numerical verification data, not certification evidence and not sourced material allowables.
+
+## Limitations and M8.2 readiness
+
+M8.1 does not provide distributed aerodynamic/inertial load mapping, reactions, shear/moment diagrams, torsional loads from aerodynamics, deflection, stress recovery, buckling, fatigue, joints, failure criteria, self-weight iteration, aeroelasticity, or structural optimization. It does not support arbitrary topology, multi-cell torsion, open-section torsion, shells/solids/FEA, composites, fuselage structure, or full-aircraft structural mass.
+
+M8.2 may consume the versioned spanwise properties only after owner approval. It must introduce load-transfer contracts, preserve the current aerodynamic force vectors and references, close applied loads and reactions independently, and keep load mapping separate from this material/section foundation.

@@ -1,5 +1,9 @@
 # Proposed architecture
 
+## M8.1 structural property boundary
+
+`domain/structures.ts` defines version-1 isotropic material and revision-bound structural geometry contracts. `engineering/structuralMaterials.ts` validates provenance-aware material records and derives `G` only from the isotropic identity when justified. `engineering/structuralSections.ts` owns pure primitive, composite, inertia, mixed-material stiffness, and supported closed-cell torsion calculations. `engineering/structuralWingBox.ts` derives a starboard-half two-spar wing-box from the authoritative schema-v3 wing stations and airfoil sections. These modules do not depend on React, Three.js, Zustand, aerodynamic loads, or the existing constant-EI beam result. M8.2 load transfer is intentionally not implemented.
+
 ## M7.4 analysis workspace boundary
 
 The VLM workspace snapshots the design, airfoil library, mesh settings, conditions and references into typed worker requests. The worker generates the mesh and invokes the unchanged numerical solver; a generation-guarded client terminates it on cancellation, navigation or disposal. Presentation, plots and export serializers consume returned numerical results and cannot modify the solver. Input changes mark retained results stale and disable export. Visualization errors are isolated from the numerical dashboard; see `VLM_METHOD.md` for details and limitations.

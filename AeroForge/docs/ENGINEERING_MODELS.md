@@ -64,6 +64,13 @@ For a symmetric, single trapezoidal wing, span b, root chord cr, tip chord ct, t
 - Horizontal-tail volume is `V_H=S_t*l_t/(S*c_bar)`. The neutral point is `x_np=x_ac_w+c_bar*eta_t*(a_t/a_w)*(1-d_epsilon/d_alpha)*V_H`, and static margin is `(x_np-x_cg)/c_bar`. Wing and tail quarter-chord stations are derived from the rendered planform placement, sweep, taper and MAC; tail slope, efficiency and downwash gradient remain supplied inputs.
 - The wing structure is a rigid-root Euler-Bernoulli cantilever with constant `E*I`. A supplied limit load factor scales an elliptical lift distribution; numerical integration gives shear, moment, curvature, slope and deflection. Root stress is `sigma=M*c/I`, compared with a supplied allowable stress. Wing self-weight, torsion, shear stress, buckling, joints and aeroelasticity are excluded.
 
+## M8.1 structural materials and cross-sections
+
+- M8.1 adds versioned homogeneous linear-elastic isotropic material records with explicit density, `E`, `G`/Poisson consistency, optional strengths, provenance class, validity status, assumptions and environmental limitations. Missing strengths remain unavailable; illustrative or typical values are not certified allowables. Orthotropic composites and laminate theory are excluded.
+- Section coordinates use the aircraft-fixed `x` aft, `y` starboard, `z` up convention. Pure section functions calculate supported rectangles, hollow rectangles, circular/annular sections, thin plates, discrete booms and composite assemblies. Area, centroid, first moments, centroidal `Ixx/Izz/Ixz`, principal moments, mass per span and stiffness-weighted `EA/EI` are retained without discarding product-of-inertia coupling.
+- Circular/annular Saint-Venant `J` is distinct from the polar second moment. Thin-wall single-cell torsion uses `GJ=4 Am^2 / integral(ds/(G t))`; uniform `G` additionally reports `J`, while variable `G` reports direct `GJ` only. Open, non-thin, zero-area and unsupported topologies are rejected.
+- The initial structural geometry is a revision-bound, starboard-half, symmetric main-wing two-spar box. It samples the authoritative airfoil thickness distribution at front/rear spar chord fractions, uses straight idealized upper/lower skin paths, discrete cap/stringer booms, and member-specific isotropic materials. It returns spanwise properties only; it does not map aerodynamic loads or solve stress/deflection.
+
 ## Phase 4A mission requirements and design feasibility
 
 - Mission requirements are stored in SI as a typed part of the shared aircraft design. The editor may display kilograms or pounds, kilometres or nautical miles, metres or feet, metres per second or knots, and metres per second or feet per minute. Conversions occur only at the UI boundary.

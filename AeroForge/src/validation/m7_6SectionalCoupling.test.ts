@@ -42,6 +42,13 @@ describe('M7.6 sectional polar coupling', () => {
     const strips = [strip(0, 0.5), strip(1, 1)]; const integrated = integrateSectionalProfileDrag(mesh(strips), defaultDesign, variable, result(strips), { enabled: true });
     expect(integrated.profileDragForceN).toBeCloseTo(2, 12); expect(integrated.profileDragCoefficient).toBeCloseTo(0.02, 12); expect(integrated.strips[0].profileDragCoefficient).toBeCloseTo(0.01, 12); expect(integrated.strips[1].profileDragCoefficient).toBeCloseTo(0.03, 12);
   });
+  it('points sectional profile-drag force opposite the freestream in aircraft axes', () => {
+    const strips = [strip(0, 0)]; const inclinedResult = result(strips); inclinedResult.conditions.freestreamVelocityMps = [10, 0, 1]; inclinedResult.conditions.dynamicViscosityPaS = Math.sqrt(101) / 1e6; inclinedResult.conditions.speedOfSoundMs = Math.sqrt(101) / 0.1;
+    const inclinedMesh = mesh(strips); inclinedMesh.panels.forEach((item) => { item.unitNormal = [0, 1, 0]; });
+    const integrated = integrateSectionalProfileDrag(inclinedMesh, defaultDesign, library(), inclinedResult, { enabled: true }); const force = integrated.strips[0].profileDragForceVectorN!;
+    expect(force[0]).toBeLessThan(0); expect(force[2]).toBeLessThan(0); expect(force[1]).toBeCloseTo(0, 12);
+    expect(force[0] * inclinedResult.conditions.freestreamVelocityMps[0] + force[2] * inclinedResult.conditions.freestreamVelocityMps[2]).toBeLessThan(0);
+  });
   it('rejects ambiguous branches and reports partial coverage without fabricated zeros', () => {
     const ambiguous = library([ { angleOfAttackDeg: -1, liftCoefficient: 0, dragCoefficient: 0.02, converged: true }, { angleOfAttackDeg: 0, liftCoefficient: 1, dragCoefficient: 0.02, converged: true }, { angleOfAttackDeg: 1, liftCoefficient: 0.5, dragCoefficient: 0.02, converged: true } ]);
     const inversion = invertAirfoilPolar(ambiguous, { airfoilId: 'NACA 2412', liftCoefficient: 0.5, reynoldsNumber: 1e6, machNumber: 0.1 }); expect(inversion.status).toBe('unsupported'); expect(inversion.reason).toContain('non-monotonic');

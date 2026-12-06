@@ -1,8 +1,21 @@
 # AeroForge progress
 
+## M8.1 checkpoint - 2026-12-06
+
+M8.1, Structural Materials and Cross-Section Numerical Foundation, is complete for its limited property-calculation scope. The existing constant-EI cantilever workflow remains unchanged. New pure, versioned contracts and calculations provide provenance-aware isotropic materials, analytical structural primitives, mixed-material stiffness, single-cell thin-wall torsion, and a revision-bound starboard-half two-spar wing-box distribution derived from the authoritative wing stations and airfoil thickness.
+
+- Added model-version-1 material and structural-geometry contracts. Material validation checks density, `E`, `G`, Poisson consistency, optional strengths, provenance class, validity status, assumptions and environmental limitations. Missing strengths remain unavailable; no ultimate-to-yield substitution or composite-isotropic approximation is made.
+- Added independently tested solid/hollow rectangles, circular/annular sections, thin plates, discrete booms, composite centroid/inertia/principal-axis calculations, parallel-axis translation, mass per unit length, `EA`, and stiffness-weighted mixed-material bending properties.
+- Added circular/annular Saint-Venant constants and supported single-cell Bredt-Batho torsion. Variable thickness and variable material `GJ` are calculated directly; unsupported/open/non-thin configurations are rejected and no shear center is inferred.
+- Added the initial main-wing box with front/rear webs, straight idealized airfoil-conforming skin segments, discrete spar-cap booms, optional stringers, spanwise interpolation, compatible material topology checks, and stale parent-geometry rejection. No aerodynamic load transfer, beam solving, stress, deflection or margin analysis was added.
+- Audited M7 force direction. Existing production behavior matches the documented aircraft axes and reference translation; the added regression explicitly verifies sectional profile drag opposes the freestream. No M7 aerodynamic equation was changed.
+- Dedicated focused verification passes: 15 tests across the new M8.1 numerical suites and M7.6 audit regression. Full regression, typecheck and production build remain the final completion checks below.
+
+Current stop point: M8.1 is complete for owner review. Do not begin M8.2 load transfer until explicitly approved.
+
 ## M7.5 checkpoint - 2026-12-05
 
-M7.5 is complete within the documented preliminary validation scope. Source-supported moment-sign mapping and independent cross-product/coefficient tests are recorded; separate AR 2/3 span and chord refinements for all six finite-angle Jones cases pass the predeclared CL/CDi convergence criterion. The last span step is 128→160, not a doubling, and near-zero Cm remains more chord-sensitive. Two independent publications, AVL comparisons and experimental uncertainty are documented in [VLM_BENCHMARKS.md](docs/VLM_BENCHMARKS.md). The evidence does not validate stall, viscosity, compressibility, fuselage aerodynamics or arbitrary aircraft configurations. M7.6 is now complete for its separately documented one-way sectional-coupling scope; M8 requires owner approval.
+M7.5 is complete within the documented preliminary validation scope. Source-supported moment-sign mapping and independent cross-product/coefficient tests are recorded; separate AR 2/3 span and chord refinements for all six finite-angle Jones cases pass the predeclared CL/CDi convergence criterion. The last span step is 128→160, not a doubling, and near-zero Cm remains more chord-sensitive. Two independent publications, AVL comparisons and experimental uncertainty are documented in [VLM_BENCHMARKS.md](docs/VLM_BENCHMARKS.md). The evidence does not validate stall, viscosity, compressibility, fuselage aerodynamics or arbitrary aircraft configurations. M7.6 is now complete for its separately documented one-way sectional-coupling scope; M8.1 is complete and M8.2 remains owner-gated.
 
 Earlier joint-refinement results passed provisional screening, but had >2% final CL changes. The later separate-direction refinement and sign corroboration above resolve the stated numerical gate; lift-marker overlap remains an experimental limitation.
 
@@ -265,15 +278,15 @@ The codebase is a functional conceptual-design demonstrator with three prelimina
 | Propulsion/performance | Supplied shaft power/efficiency/energy, level-flight power, excess-power climb, endurance, range, and aggregate electric/fuel preliminary sizing | Implemented baseline; no maps, derating, takeoff, or segment mission simulation |
 | Stability | Tail area/volume, neutral point, static margin from supplied tail/downwash assumptions | Implemented baseline; no trim, control authority, lateral or dynamic stability |
 | Flight envelope | Simplified aerodynamic/structural maneuver envelope | Implemented baseline; no gust or dynamic effects |
-| Structures | Half-wing Euler–Bernoulli cantilever, constant EI, elliptical limit load, shear/moment/stress/deflection/safety factor | Implemented benchmark model; no wing box, materials workflow, self-weight, torsion, buckling, or FEA |
-| Tests | 200 automated tests in 29 files, including M7.3 LU, force, moment, reconstruction and load-conservation checks plus existing vortex, airfoil, geometry, sizing, mission, and regression suites | Bounded numerical/analytical verification complete; full-aircraft VLM convergence and external validation remain incomplete |
+| Structures | Preserved half-wing Euler–Bernoulli cantilever, constant EI, elliptical limit load, shear/moment/stress/deflection/safety factor; M8.1 material/section/wing-box property foundation | M8.1 property scope implemented; no load transfer, variable-EI solving, structural stress recovery, buckling, or FEA |
+| Tests | 224 automated tests in 36 files, including M8.1 material, section, wing-box, M7.6 force-direction, M7.3 LU/force/moment/reconstruction checks plus existing suites | Bounded numerical/analytical verification complete; full-aircraft VLM convergence and external validation remain incomplete |
 | Optimization, 6-DOF, flight controls | Conventional movable geometry only; no aerodynamic effectiveness, dynamics, or controller implementation | Planned beyond geometry |
 | Save/load, reports, geometry/data export, public release workflow | No implementation found | Planned |
 
 ## Verification performed at this checkpoint
 
 - `npm.cmd run typecheck`: **passed**.
-- `npm.cmd test`: **passed**, 200 tests across 29 files.
+- `npm.cmd test`: **passed**, 224 tests across 36 files.
 - `npm.cmd run build`: **passed**.
 - Vite reports the existing production chunk warning: approximately 1.270 MB minified / 349.04 kB gzip for the main JavaScript asset.
 
@@ -284,7 +297,7 @@ The codebase is a functional conceptual-design demonstrator with three prelimina
 | 1. Mission requirements and preliminary sizing | M4.2–M4.5 complete; broader phase partial | Analytical pipeline independently verified; no takeoff model, matched full-aircraft closure validation, sourced empty-mass correlation, or segment mission sizing |
 | 2. Advanced parametric geometry | M5.7 conventional aircraft and neutral analysis geometry complete | Independently benchmarked schema-v3 definitions, migrations, render lofts, references, controls, and analysis lattice exist; unconventional configurations, complex mechanisms, deflected lattice, persistence, and export remain later extensions |
 | 3. Airfoil analysis and VLM | M7.3 circulation and preliminary inviscid loads complete; phase partial | Visualization, aerodynamic convergence assessment, external VLM validation, and viscous/profile coupling remain |
-| 4. Structures and materials | Partial precursor | Constant-EI beam only; no load transfer, wing box, materials, or advanced failure modes |
+| 4. Structures and materials | M8.1 complete for property foundation; phase partial | Materials, primitive/composite section properties, single-cell torsion and revision-bound wing box are implemented; no load transfer, structural solver, or advanced failure modes |
 | 5. Propulsion sizing | Partial precursor | Aggregate electric/fuel cruise sizing exists; no component maps, electrical details, derating, or operating-point coverage |
 | 6. Weight and CG | Partial | Fixed-mass closure and four lumped CG masses exist; no hierarchy, loading envelope, inertia, or consumable CG changes |
 | 7. Static and dynamic stability | Partial static precursor | Static margin only; no trim, control derivatives, lateral/directional or dynamic modes |
@@ -334,4 +347,4 @@ The worker, sectional result contract, VLM workspace, plots and CSV/JSON exports
 
 ## Current stop point
 
-M7 is complete for the documented preliminary VLM and one-way sectional-polar/profile-drag scope. M7.6 closeout includes a reusable manufactured verification fixture, browser procedure, provenance/coverage reporting and manual export inspection instructions. M7 does not claim universal aircraft drag, physical profile-drag validation, nonlinear viscous coupling, stall, compressibility, fuselage aerodynamics, trim, control effectiveness or mission feasibility. M8 may begin only after owner approval.
+M7 is complete for the documented preliminary VLM and one-way sectional-polar/profile-drag scope. M7.6 closeout includes a reusable manufactured verification fixture, browser procedure, provenance/coverage reporting and manual export inspection instructions. M7 does not claim universal aircraft drag, physical profile-drag validation, nonlinear viscous coupling, stall, compressibility, fuselage aerodynamics, trim, control effectiveness or mission feasibility. M8.1 is now complete for materials and section properties; M8.2 load transfer requires owner approval.

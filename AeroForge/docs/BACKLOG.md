@@ -51,7 +51,7 @@ M7.3 adds partial-pivot LU, physical-edge circulation reconstruction, near-field
 | PRO-01 | 7 | P0 | Electric/fuel propulsion contracts and sourced map import/interpolation | ARC-01 | 2.0 d | Map boundaries, interpolation, and derating tests pass |
 | PRO-02 | 7 | P0 | Installed power and energy/fuel sizing across mission points | PRO-01, MIS-03 | 1.5 d | All sizing points pass or infeasibility is explicit |
 | WGT-01 | 7 | P0 | Component hierarchy, loading cases, CG envelope, and mass closure | ARC-01, MIS-03 | 1.5 d | Independent mass-moment cases and tolerance checks pass |
-| STR-01 | 8 | P0 | Spanwise spar/wing-box properties and traceable material library | GEO-02 | 1.5 d | Section properties and material records have sources |
+| STR-01 | 8 | P0 | Spanwise spar/wing-box properties and traceable material library | GEO-02 | 1.5 d | **Complete for M8.1 limited scope:** versioned material records, primitive/composite properties, single-cell wing-box distributions, provenance, stale handling, and independent benchmarks; load mapping remains STR-02 |
 | STR-02 | 8 | P0 | Aero/inertial load mapping with equilibrium checks | VLM-03, WGT-01 | 1.5 d | Applied loads and reactions close within 0.5% |
 | STR-03 | 8 | P1 | Variable-EI stress/deflection/margin plots and candidate comparison | STR-01, STR-02 | 2.0 d | Beam benchmarks and station-convergence checks pass |
 | STA-01 | 9 | P1 | Force/moment references, longitudinal trim, and control-authority solve | VLM-02, WGT-01, GEO-03 | 2.0 d | Residual and control-limit acceptance tests pass |
