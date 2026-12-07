@@ -168,3 +168,24 @@ For each member sample, compatible generalized strain is `epsilon = epsilon_NA -
 Supported torsional wall shear reuses the M8.1 single-cell Bredt–Batho model with signed `q=T/(2 A_m)` and member-specific `tau=q/t`, including variable wall thickness. The current mixed/asymmetric wing-box does not claim a transverse shear-flow solution: a homogeneous rectangular `VQ/(I t)` benchmark helper is exported and tested, but actual wing-box transverse shear is explicitly unsupported. Von-Mises/principal stress is unavailable whenever the required shear components are missing; no zero shear is substituted.
 
 Failure screening keeps tensile/compressive yield, ultimate tension/compression, and shear allowables separate. Missing allowables are unavailable, zero demand is explicit, and the required safety factor scales the reported margin without changing the raw factor of safety. Local elastic plate buckling is supported only when width, unsupported length, thickness, boundary condition, coefficient, material and provenance are explicitly supplied; no dimensions are invented from the wing-box idealization. Results remain `incomplete` when shear, combined stress, profile coverage, or allowables are incomplete. Actual evidence is retained in [`m8_4_structural_stress.json`](validation/m8_4_structural_stress.json), [`m8_4_structural_stress.csv`](validation/m8_4_structural_stress.csv), and [`m8_4_structural_stress.svg`](validation/m8_4_structural_stress.svg). M8.5 UI integration is not part of this milestone.
+
+## M8.5 interactive workspace and worker pipeline
+
+The M8.5 UI is implemented in `src/components/StructuralWorkspace.tsx` and uses the authoritative `StructuralGeometryModel` and `IsotropicStructuralMaterial` contracts. It supports both wing branches, station insertion/removal/reset, spar chord fractions, skin/web thickness, cap area, stringers and material assignment. Display conversions are UI-only: entered mm/mm² values are converted to metres/metres² before state updates. Geometry and material revisions are part of the result signature; any edit marks a prior result stale.
+
+The worker pipeline in `src/engineering/structuralWorkspace.ts` and `src/workers/structural.worker.ts` runs these stages in order: validation, aerodynamic source selection/generation, M8.2 load transfer, M8.3 beam solve, M8.4 stress/failure screening, and completion. A compatible current VLM result may be reused; otherwise the worker generates a new requested source. The client discards responses from superseded generations and cancels the worker on cleanup.
+
+The cross-section view is an actual airfoil-section projection with configured thin-wall members and booms. It reports area, inertias, coupling, axial/bending/torsional stiffness, centroid and elastic neutral axis. It intentionally does not claim a shear center. Result dashboards and plots use returned arrays from the beam/stress results. Unsupported quantities are rendered as `UNAVAILABLE`; no zero is substituted for missing strength data, transverse shear recovery, or combined stress.
+
+Exports are result snapshots only: JSON preserves the full structural result and CSV includes branch/span/member stress, torsion, utilization, factor of safety, margin and status. The illustrative default aluminum record is labeled as such and is not a certified allowable.
+
+### M8.5 browser smoke checklist
+
+1. Open **Structural analysis** and confirm the 3D viewport, station editor, material inspector and source-load controls render.
+2. Change a skin thickness or material field; confirm the result state becomes stale and the run button is gated if validation fails.
+3. Add/remove a station and synchronize geometry revision; confirm the section drawing and properties update.
+4. Run analysis; confirm visible `validate → aerodynamic → load-transfer → beam → stress → complete` status progression, then inspect dashboard/plots/diagnostics.
+5. Toggle aircraft, port/starboard, loads, deformation and stress quantity; confirm overlays change without changing the stored result.
+6. Export JSON and CSV; verify the CSV contains explicit blank fields for unavailable quantities and the JSON includes provenance/limitations.
+
+This checklist is a manual UI check and is not represented as automated browser-test evidence unless run in an available browser session.

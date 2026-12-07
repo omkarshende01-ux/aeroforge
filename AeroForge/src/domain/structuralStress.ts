@@ -156,6 +156,7 @@ export type StructuralStressAnalysisRequest = {
   analysisId: string;
   sourceLoadCase: StructuralLoadCase;
   sourceBeamAnalysis: StructuralBeamAnalysisResult;
+  sourceLoadCaseRevision?: number;
   design: AircraftDesign;
   structuralModels: { port: StructuralGeometryModel; starboard: StructuralGeometryModel };
   structuralMaterials: readonly IsotropicStructuralMaterial[];

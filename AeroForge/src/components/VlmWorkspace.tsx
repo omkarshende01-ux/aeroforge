@@ -20,7 +20,7 @@ type Point = { alphaDeg: number; result: VlmResult; mesh: AerodynamicMesh };
 const number = (n: number | undefined) => n === undefined ? '—' : n.toPrecision(6);
 
 export function VlmWorkspace({ active }: { active: boolean }) {
-  const design = useDesignStore((s) => s.design); const airfoilLibrary = useDesignStore((s) => s.airfoilLibrary); const projectMesh = useDesignStore((s) => s.analysisMesh);
+  const design = useDesignStore((s) => s.design); const airfoilLibrary = useDesignStore((s) => s.airfoilLibrary); const projectMesh = useDesignStore((s) => s.analysisMesh); const setLatestVlm = useDesignStore((s) => s.setLatestVlm);
   const wing = useMemo(() => calculateWingReferenceProperties(design.wing), [design.wing]);
   const [speed, setSpeed] = useState(50); const [alpha, setAlpha] = useState(4); const [beta, setBeta] = useState(0); const [altitude, setAltitude] = useState(0);
   const [densityOverride, setDensityOverride] = useState(false); const [densityInput, setDensityInput] = useState(1.225);
@@ -50,7 +50,7 @@ export function VlmWorkspace({ active }: { active: boolean }) {
     setPoints([]); setSelected(undefined); setKey(signature); setRunning(true); setStatus('Starting worker');
     client.current.start(request, (msg: VlmWorkspaceResponse) => { if (msg.id !== sequence.current) return;
       if (msg.type === 'stage') setStatus(msg.message);
-      if (msg.type === 'point') setPoints((current) => [...current, { alphaDeg: msg.alphaDeg, result: msg.result, mesh: msg.mesh }]);
+      if (msg.type === 'point') { setPoints((current) => [...current, { alphaDeg: msg.alphaDeg, result: msg.result, mesh: msg.mesh }]); setLatestVlm(msg.result, msg.mesh); }
       if (msg.type === 'complete' || msg.type === 'error') { setStatus(msg.type === 'complete' ? 'Completed' : `Failed: ${msg.message}`); setRunning(false); }
     }, (message) => { if (request.id !== sequence.current) return; setStatus(`Worker failed: ${message}`); setRunning(false); });
   };

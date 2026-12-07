@@ -6,6 +6,7 @@ import { validateControlSurfaceModel } from '../engineering/controlSurfaces';
 import { validateFuselageGeometry } from '../engineering/fuselageGeometry';
 import { validateHorizontalTailGeometry, validateVerticalTailGeometry } from '../engineering/tailGeometry';
 import type { AerodynamicMesh } from '../domain/analysisGeometry';
+import type { VlmResult } from '../domain/vlmAnalysis';
 import type { AerodynamicPolarDataset, AirfoilLibrary, ImportedAirfoilGeometry } from '../domain/airfoilData';
 import { emptyAirfoilLibrary } from '../domain/airfoilData';
 import { referencedAirfoilIds, registerAirfoilGeometry, registerPolarDatasets, removeAirfoilGeometry, removePolarDataset } from '../engineering/airfoilData';
@@ -24,6 +25,7 @@ type Store = {
   selectedVerticalTailStationId?: string;
   selectedControlSurfaceId?: string;
   analysisMesh?: AerodynamicMesh;
+  latestVlm?: { result: VlmResult; mesh: AerodynamicMesh };
   selectedSizingPoint?: SelectedSizingPoint;
   update: (path: string, value: number | string) => void;
   commitWingGeometry: (wing: WingGeometry, selectedStationId?: string) => string[];
@@ -45,6 +47,7 @@ type Store = {
   commitControlSurfaces: (model: ControlSurfaceModel, selectedControlSurfaceId?: string) => string[];
   selectControlSurface: (controlSurfaceId: string | undefined) => void;
   setAnalysisMesh: (analysisMesh: AerodynamicMesh | undefined) => void;
+  setLatestVlm: (result: VlmResult, mesh: AerodynamicMesh) => void;
   selectSizingPoint: (point: SelectedSizingPoint | undefined) => void;
   registerAirfoilGeometry: (geometry: ImportedAirfoilGeometry) => string[];
   registerPolarDatasets: (datasets: AerodynamicPolarDataset[]) => string[];
@@ -62,6 +65,7 @@ export const useDesignStore = create<Store>((set, get) => ({
   selectedVerticalTailStationId: defaultDesign.verticalTail.stations[0].id,
   selectedControlSurfaceId: undefined,
   analysisMesh: undefined,
+  latestVlm: undefined,
   selectedSizingPoint: undefined,
   selectSizingPoint: (selectedSizingPoint) => set({ selectedSizingPoint }),
   selectWingStation: (selectedWingStationId) => set({ selectedWingStationId }),
@@ -70,6 +74,7 @@ export const useDesignStore = create<Store>((set, get) => ({
   selectVerticalTailStation: (selectedVerticalTailStationId) => set({ selectedVerticalTailStationId }),
   selectControlSurface: (selectedControlSurfaceId) => set({ selectedControlSurfaceId }),
   setAnalysisMesh: (analysisMesh) => set({ analysisMesh }),
+  setLatestVlm: (result, mesh) => set({ latestVlm: { result, mesh } }),
   registerAirfoilGeometry: (geometry) => { const result = registerAirfoilGeometry(get().airfoilLibrary, geometry); if (result.value) set({ airfoilLibrary: result.value }); return result.messages.map((item) => item.message); },
   registerPolarDatasets: (datasets) => { const result = registerPolarDatasets(get().airfoilLibrary, datasets); if (result.value) set({ airfoilLibrary: result.value }); return result.messages.map((item) => item.message); },
   removeAirfoilGeometry: (airfoilId) => { const state = get(); const result = removeAirfoilGeometry(state.airfoilLibrary, airfoilId, referencedAirfoilIds(state.design)); if (result.value) set({ airfoilLibrary: result.value }); return result.messages.map((item) => item.message); },
