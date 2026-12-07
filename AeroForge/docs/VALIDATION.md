@@ -284,3 +284,9 @@ The 512-panel profile case is deliberately `partial` at the load-case level and 
 | Discrepancy/limitations | Open difference and effect on claim |
 
 The ledger is release evidence. A benchmark failure changes the implementation or narrows the claim; it is never hidden by changing a tolerance after observing the result.
+
+## M8.6 independent structural verification
+
+M8.6 evidence is catalogued in [`STRUCTURAL_BENCHMARKS.md`](STRUCTURAL_BENCHMARKS.md). It separates analytical property/stress/buckling checks, fixed-aerodynamic-source structural mesh convergence, external solver comparison, experimental evidence and physical applicability. The independent analytical reference and actual coupled/convergence artifacts are [`m8_6_analytical_reference.json`](validation/m8_6_analytical_reference.json) and [`m8_6_coupled_benchmarks.json`](validation/m8_6_coupled_benchmarks.json); the dedicated independent test is [`m8_6StructuralVerification.test.ts`](../src/validation/m8_6StructuralVerification.test.ts).
+
+Analytical gates pass at relative `1e-10`; actual coupled force/moment and beam equilibrium residuals are below `1e-8`; 8/16/32/64-element structural refinement shows two consecutive sub-1% changes for primary global response quantities. External solver comparison is pending because no supported solver executable was available. Experimental sources are applicability-only and do not support a quantitative validation claim.

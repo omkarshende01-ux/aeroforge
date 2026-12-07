@@ -193,7 +193,11 @@ M7.6 is complete for the documented one-way sectional-polar/profile-drag scope. 
 
 ## M8.4 stop point
 
-M8.4 is the current structural stop point. Do not begin M8.5 UI work, higher-fidelity FEA, complete combined-stress recovery, global/local buckling, fatigue, optimization or aeroelastic load iteration in this milestone.
+M8.4 was the prior structural stop point. M8.5 UI integration and M8.6 independent verification are now recorded separately; higher-fidelity FEA, complete combined-stress recovery, global/local buckling, fatigue, optimization and aeroelastic load iteration remain outside the completed milestones.
+
+## M8.6 independent verification stop point
+
+M8.6 analytical verification and internal structural convergence are implemented and documented in [`STRUCTURAL_BENCHMARKS.md`](STRUCTURAL_BENCHMARKS.md). External solver comparison is pending because the environment does not provide a compatible executable; experimental validation is applicability-only pending complete source-data extraction. M8.7 remains reserved for structural mass and load-case integration.
 
 ## Recommended next milestone
 

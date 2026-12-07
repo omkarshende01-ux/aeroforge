@@ -1,0 +1,128 @@
+{
+  "model": "M8.6-independent-reference-v1",
+  "units": "SI",
+  "section_cases": {
+    "solid_rectangle": {
+      "area_m2": 0.06,
+      "centroid_m": [
+        0.0,
+        0.0
+      ],
+      "ixx_m4": 0.00020000000000000006,
+      "izz_m4": 0.00044999999999999993,
+      "ixz_m4": 0.0,
+      "mass_per_length_kg_m": 162.0
+    },
+    "hollow_rectangle": {
+      "area_m2": 0.06,
+      "centroid_m": [
+        0.1,
+        -0.05
+      ],
+      "ixx_m4": 0.0006999999999999998,
+      "izz_m4": 0.0011500000000000006,
+      "ixz_m4": 0.0,
+      "mass_per_length_kg_m": 162.0
+    },
+    "circle": {
+      "area_m2": 0.07068583470577035,
+      "centroid_m": [
+        0.0,
+        0.0
+      ],
+      "ixx_m4": 0.00039760782021995816,
+      "izz_m4": 0.00039760782021995816,
+      "ixz_m4": 0.0,
+      "mass_per_length_kg_m": 190.85175370557994
+    },
+    "annulus": {
+      "area_m2": 0.08042477193189873,
+      "centroid_m": [
+        0.0,
+        0.0
+      ],
+      "ixx_m4": 0.0010937768982738226,
+      "izz_m4": 0.0010937768982738226,
+      "ixz_m4": 0.0,
+      "mass_per_length_kg_m": 217.14688421612658
+    },
+    "asymmetric_mixed_rectangles": {
+      "area_m2": 0.0095,
+      "centroid_m": [
+        0.13315789473684211,
+        0.026842105263157896
+      ],
+      "ixx_m4": 7.909005482456141e-05,
+      "izz_m4": 0.0002626619298245614,
+      "ixz_m4": -3.1705263157894736e-05,
+      "ea_n": 505000000.0,
+      "elastic_neutral_axis_m": [
+        0.11831683168316831,
+        0.04485148514851485
+      ],
+      "bending_about_x_nm2": 4514215.944719473,
+      "bending_about_z_nm2": 17902702.640264027,
+      "product_xz_nm2": -1658376.2376237616
+    },
+    "single_cell_uniform": {
+      "median_area_m2": 0.5,
+      "torsional_stiffness_nm2": 26923076.923076924,
+      "torsion_constant_m4": 0.001
+    }
+  },
+  "beam_cases": {
+    "axial_end_force": {
+      "force_n": 1200.0,
+      "tip_displacement_m": 3e-05,
+      "root_reaction_n": -1200.0
+    },
+    "tip_transverse_force": {
+      "force_n": 1200.0,
+      "tip_displacement_m": 0.048,
+      "tip_rotation_rad": 0.012,
+      "root_shear_n": -1200.0,
+      "root_moment_nm": -7200.0
+    },
+    "uniform_load": {
+      "load_n_per_m": 300.0,
+      "tip_displacement_m": 0.027,
+      "tip_rotation_rad": 0.006,
+      "root_shear_n": -1800.0,
+      "root_moment_nm": -5400.0
+    },
+    "triangular_root_max_load": {
+      "load_n_per_m": 300.0,
+      "tip_displacement_m": 0.0072,
+      "tip_rotation_rad": 0.0015,
+      "root_shear_n": -900.0,
+      "root_moment_nm": -1800.0
+    },
+    "end_moment": {
+      "moment_nm": 850.0,
+      "tip_displacement_m": 0.0085,
+      "tip_rotation_rad": 0.0028333333333333335,
+      "root_moment_nm": -850.0
+    },
+    "pure_torque": {
+      "torque_nm": 420.0,
+      "tip_twist_rad": 0.00315,
+      "root_torque_nm": -420.0
+    }
+  },
+  "buckling_case": {
+    "youngs_modulus_pa": 70000000000.0,
+    "poisson_ratio": 0.3,
+    "coefficient": 4.0,
+    "thickness_m": 0.003,
+    "width_m": 0.5,
+    "critical_stress_pa": 9110404.062544022
+  },
+  "tolerances": {
+    "exact_relative": 1e-10,
+    "beam_matched_relative": 0.01,
+    "higher_fidelity_global_relative": 0.05,
+    "nominal_stress_relative": 0.1,
+    "equilibrium_normalized": 1e-08,
+    "mesh_successive_relative": 0.01
+  }
+}

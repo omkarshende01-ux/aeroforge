@@ -116,3 +116,7 @@ Estimated workload is 49.5 focused days for P0 and 11.5 days for P1. A one-engin
 ## Approval gate
 
 The owner approved and completed the bounded Phase 4A mission-requirements/feasibility slice. Further implementation in this backlog remains gated by owner approval. Before propulsion sizing begins, select the MVP propulsion demonstration: electric, fuel-powered, or one primary path with the other retained as a schema-only extension.
+
+## M8.6 verification audit
+
+M8.6 analytical and internal numerical evidence is available in [`STRUCTURAL_BENCHMARKS.md`](STRUCTURAL_BENCHMARKS.md). Full closure requires owner review of the pending external-solver gate and any selected experimental dataset; no solver or experimental result is fabricated.

@@ -152,3 +152,11 @@ The 12-week MVP excludes certification compliance, general-purpose CAD, arbitrar
 ## Change control
 
 The owner is chief engineer and approves scope, engineering correlations, reference datasets, and release claims. A requirement may enter the MVP only with an identifier, acceptance test, dependencies, validation method, and schedule trade. Failed validation narrows or removes a capability claim; coefficients are not tuned solely to match a target.
+
+## M8.6 structural verification requirements
+
+- Independent analytical section, beam, stress and elastic plate-buckling references must be recorded separately from production equations.
+- Actual M7-derived load cases must preserve source provenance and report normalized force/moment conservation and beam equilibrium residuals.
+- Structural refinement must keep the aerodynamic source fixed and report successive changes for displacement, rotation, internal response, stress and margins where supported.
+- External solver comparison and experimental validation must be labeled separately from analytical verification and may remain pending with documented reproduction instructions.
+- Missing transverse shear, complete equivalent stress, certified allowables, nonlinear buckling and external validation must remain explicitly unsupported.

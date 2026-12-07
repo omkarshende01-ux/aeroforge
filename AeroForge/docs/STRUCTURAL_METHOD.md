@@ -189,3 +189,11 @@ Exports are result snapshots only: JSON preserves the full structural result and
 6. Export JSON and CSV; verify the CSV contains explicit blank fields for unavailable quantities and the JSON includes provenance/limitations.
 
 This checklist is a manual UI check and is not represented as automated browser-test evidence unless run in an available browser session.
+
+## M8.6 independent verification and applicability audit
+
+M8.6 adds no production structural formulation. Independent section and beam reference equations, actual coupled 128/512-panel cases, structural refinement data, performance measurements and acceptance criteria are recorded in [STRUCTURAL_BENCHMARKS.md](STRUCTURAL_BENCHMARKS.md). The standalone reference generator is [`scripts/m8_6_structural_reference.py`](../scripts/m8_6_structural_reference.py); the actual coupled runner is [`scripts/m8_6_coupled_benchmarks.ts`](../scripts/m8_6_coupled_benchmarks.ts). The output is retained in [`m8_6_analytical_reference.json`](validation/m8_6_analytical_reference.json) and [`m8_6_coupled_benchmarks.json`](validation/m8_6_coupled_benchmarks.json).
+
+The audit separates exact analytical verification, independent numerical/convergence evidence, external solver agreement and experimental validation. The analytical section/stress/buckling gates pass at the declared `1e-10` relative criterion. Fixed-source structural refinement reaches two consecutive sub-1% changes for primary global response after the 16-element level. Actual M7-to-M8 cases preserve force/moment transfer and beam residuals below the declared `1e-8` scale.
+
+External solver comparison is pending because no compatible CalculiX, Code_Aster, OpenSees, Abaqus or Gmsh executable was available. A separate CalculiX-style Case A input and owner reproduction procedure are in [`docs/validation/m8_6_external/`](validation/m8_6_external/). Public NACA/NASA reports are recorded as applicability references only; no experimental validation is claimed without a fully extracted compatible specimen dataset.

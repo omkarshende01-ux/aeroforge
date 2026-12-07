@@ -113,3 +113,7 @@ Sectional coupling lives in pure engineering modules and is invoked by the exist
 - Wing area, AR, MAC, tip chord, wing loading and conditional stall-speed estimate computed from shared inputs.
 - Invalid inputs rejected or explicitly flagged; unfinished modules clearly labeled.
 - Automated independent tests pass, production build passes, instructions reproduce local run.
+
+## M8.6 verification boundary
+
+Verification code remains outside the production frontend: standalone analytical references live under `scripts/`, reproducible evidence lives under `docs/validation/`, and the Vitest independent checks live under `src/validation/`. M8.6 does not add a general-purpose FEA dependency, external solver runtime, or new production structural formulation. External model inputs are isolated under `docs/validation/m8_6_external/`.
