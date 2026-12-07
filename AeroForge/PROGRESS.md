@@ -1,5 +1,16 @@
 # AeroForge progress
 
+## M8.4 checkpoint - 2026-12-07
+
+M8.4, member stress recovery and preliminary failure screening, is complete for its declared analytical scope. The versioned stress contract consumes M8.1 section/member properties and M8.3 end resultants, recovers axial/biaxial/product-coupled normal stress at skins, webs, caps and stringers, checks recovered resultants, carries signed single-cell Bredt–Batho torsional shear, and reports explicit material screening, required-safety-factor margins, critical locations and optional explicit local plate buckling.
+
+- Added [`structuralStress.ts`](src/domain/structuralStress.ts) and [`structuralStress.ts`](src/engineering/structuralStress.ts) with versioned samples, member summaries, failure checks, availability/status fields, source revisions, profile provenance, resultant-recovery diagnostics, and explicit limitations. Detailed M8.1 member geometry is now available from [`structuralWingBox.ts`](src/engineering/structuralWingBox.ts).
+- Actual evidence covers 128-panel positive-AoA, negative-AoA and sideslip sources plus a 512-panel manufactured-profile source. Axial and both bending resultants reproduce to relative error below `4.21e-15`. The profile case remains partial/warning and the stress result remains incomplete; no unsupported transverse shear, von-Mises value or allowable is fabricated.
+- Added analytical tests for axial/pure-bending/biaxial/product-coupled stress, rectangular `VQ/(It)`, signed torsion, plate buckling, utilization/FOS/margin/missing allowables, and actual M7→M8.3 stress recovery. Evidence is [`m8_4_structural_stress.json`](docs/validation/m8_4_structural_stress.json), [`m8_4_structural_stress.csv`](docs/validation/m8_4_structural_stress.csv), and [`m8_4_structural_stress.svg`](docs/validation/m8_4_structural_stress.svg).
+- Corrected the absolute elastic-neutral-axis contract and retained M8.1 product-coupling sign consistency in beam constitutive assembly. Partial M8.2 profile coverage is now propagated through M8.3 with warning status and into M8.4 as incomplete.
+
+Current stop point: M8.4 is complete for owner review. M8.5 workspace/UI integration and higher-fidelity structures are outside this task.
+
 ## M8.2 checkpoint - 2026-12-06
 
 M8.2, conservative aerodynamic-to-structural load transfer, is complete for its declared aerodynamic-only scope. The versioned load-case contract transfers actual M7 main-wing physical-edge forces and moments to independent port/starboard M8.1 wing-box branches using bracketing-station interpolation and equivalent station couples. M7 shared-edge connector allocation is preserved; no CL/CD reconstruction or panel/edge/strip/component double counting is used. Optional M7.6 sectional profile drag requires a current compatible result and airfoil-library revision, with incomplete coverage explicit.
@@ -17,7 +28,7 @@ M8.3, variable-stiffness linear-elastic structural beam response, is complete fo
 - M8.2 station forces and equivalent couples are consumed once; no coefficient reconstruction, interval double counting, artificial springs, matrix inverse, regularization, stress recovery, failure margin, or aeroelastic feedback is included. Small-deformation and elastic-neutral-axis/shear-center limitations remain explicit.
 - Focused verification covers analytical local element stiffness, product coupling and invalid matrices, actual 128/512-panel positive-AoA cases, negative AoA, sideslip, stale revisions, equilibrium, energy consistency, and manufactured full-coverage profile provenance. Artifacts are [`m8_3_structural_beam.json`](docs/validation/m8_3_structural_beam.json), [`m8_3_structural_beam.csv`](docs/validation/m8_3_structural_beam.csv), and [`m8_3_tip_deflection.svg`](docs/validation/m8_3_tip_deflection.svg).
 
-Current stop point: M8.3 is complete for owner review. Do not begin M8.4 or add stress, failure margins, optimization, shell/solid FEA, buckling, fatigue, or aeroelastic coupling in this task.
+M8.3 remains complete for its declared beam-response scope; M8.4 adds the separate analytical stress-screening scope documented above.
 
 ## M8.1 checkpoint - 2026-12-06
 

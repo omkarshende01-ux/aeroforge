@@ -65,8 +65,8 @@ Priority: **P0** is required for a releasable MVP, **P1** is desired if it does 
 |---|---|---:|---|
 | STR-001 | Preserve the current constant-EI cantilever as a transparent benchmark model. | P0 | Implemented |
 | STR-002 | Map aerodynamic and inertial loads to spanwise structure while demonstrating force/moment equilibrium. | P0 | **Partial (M8.3):** actual M7/M8.2 aerodynamic load cases and fixed-root beam reactions/equilibrium are implemented; weight, gravity, inertia and maneuver cases remain excluded |
-| STR-003 | Model spanwise spar/wing-box properties and calculate stress, deflection, and margins for declared load cases. | P1 | **Partial (M8.3):** revision-bound M8.1 stiffness, M8.2 load cases, variable-stiffness beam response, deflection and rotation are implemented; stress, failure margins, load factors and allowables remain excluded |
-| STR-004 | Compare traceable material candidates by density and allowables; keep safety factors/load factors explicit. | P0 | **Partial (M8.1):** provenance-aware isotropic material contracts exist; candidate comparison and allowables workflow remain planned |
+| STR-003 | Model spanwise spar/wing-box properties and calculate stress, deflection, and margins for declared load cases. | P1 | **Partial (M8.4):** revision-bound M8.1 stiffness, M8.2/M8.3 response, member normal stress, signed torsional shear, explicit plate-buckling screening and preliminary yield/ultimate/shear checks are implemented; current wingbox transverse shear, complete von-Mises, certification allowables and continuous peak proof remain excluded |
+| STR-004 | Compare traceable material candidates by density and allowables; keep safety factors/load factors explicit. | P0 | **Partial (M8.4):** provenance-aware isotropic materials, separate allowables, required safety factor, factor-of-safety and margin fields exist; candidate ranking and certified allowables remain planned |
 | STR-005 | Detailed buckling, fatigue, joints, composites, modal response, and general FEA are P2. | P2 | Planned |
 
 ### Propulsion

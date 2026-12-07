@@ -8,6 +8,10 @@
 
 The M8.3 solver consumes a complete M8.2 load case and independently evaluates M8.1 section properties at the load stations. It assembles local 12-DOF Euler–Bernoulli elements, transforms them to global coordinates, applies exact fixed-root constraints by DOF elimination, and uses the shared dense partial-pivot LU solver. It owns response, end-resultant, reaction, equilibrium, energy, residual, conditioning-proxy and stale/provenance diagnostics; it does not mutate aerodynamic results or feed displacement back into any upstream model. UI integration, stress/failure/margin visualization, shell/solid FEA and M8.4 scope remain outside this boundary.
 
+## M8.4 stress and failure-result boundary
+
+`domain/structuralStress.ts` owns the versioned result contract. `engineering/structuralStress.ts` resolves detailed M8.1 member geometry/materials and consumes only the versioned M8.3 end resultants; it does not rerun VLM, reconstruct aerodynamic loads, mutate beam results, or infer missing allowables. It owns neutral-axis normal stress, member-level signed torsional wall shear, explicit rectangular shear benchmark, combined-stress availability, failure checks, required-safety-factor margins, optional explicit local plate buckling, summaries and critical-location provenance. Partial source coverage propagates to `incomplete`/warning states. No React/Three/Zustand dependency, UI, shell/solid FEA, nonlinear, fatigue or aeroelastic feedback is introduced; M8.5 remains the separate workspace-UI milestone.
+
 ## M7.4 analysis workspace boundary
 
 The VLM workspace snapshots the design, airfoil library, mesh settings, conditions and references into typed worker requests. The worker generates the mesh and invokes the unchanged numerical solver; a generation-guarded client terminates it on cancellation, navigation or disposal. Presentation, plots and export serializers consume returned numerical results and cannot modify the solver. Input changes mark retained results stale and disable export. Visualization errors are isolated from the numerical dashboard; see `VLM_METHOD.md` for details and limitations.

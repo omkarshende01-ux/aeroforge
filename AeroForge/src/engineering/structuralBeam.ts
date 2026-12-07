@@ -124,7 +124,10 @@ function localElementStiffness(start: StructuralSectionProperties, end: Structur
     B[3][3] = -1 / lengthM; B[3][9] = 1 / lengthM;
     B[1][1] = d2N1; B[1][5] = d2N2; B[1][7] = d2N3; B[1][11] = d2N4;
     B[2][2] = -d2N1; B[2][4] = d2N2; B[2][8] = -d2N3; B[2][10] = d2N4;
-    const D = [[properties.EA, 0, 0, 0], [0, properties.EIChord, properties.product, 0], [0, properties.product, properties.EINormal, 0], [0, 0, 0, properties.GJ]];
+    // M8.1 reports productXZ as +E*Ixz after axial elimination; with the
+    // [epsilon, kappa_about_chord, kappa_about_normal] strain signs used here,
+    // the physical bending constitutive off-diagonal is -productXZ.
+    const D = [[properties.EA, 0, 0, 0], [0, properties.EIChord, -properties.product, 0], [0, -properties.product, properties.EINormal, 0], [0, 0, 0, properties.GJ]];
     const scale = point.weight * lengthM;
     for (let row = 0; row < 12; row += 1) for (let column = 0; column < 12; column += 1) {
       let value = 0;
@@ -244,7 +247,9 @@ export function analyzeStructuralBeam(request: StructuralBeamAnalysisRequest): S
   const warnings: string[] = []; const errors: string[] = []; const integrationOrder = request.integrationOrder ?? defaultIntegrationOrder; const maximumNodes = request.maximumNodesPerBranch ?? defaultMaximumNodes;
   if (!request.analysisId.trim()) errors.push('Structural analysis id must be nonempty.');
   if (!Number.isInteger(request.sourceLoadCaseRevision) || request.sourceLoadCaseRevision < 0 || !Number.isInteger(request.structuralRevision) || request.structuralRevision < 0 || !Number.isInteger(request.materialRevision) || request.materialRevision < 0) errors.push('Structural, material and source load-case revisions must be nonnegative integers.');
-  if (request.sourceLoadCase.status !== 'valid' || !request.sourceLoadCase.diagnostics.mappingValid || request.sourceLoadCase.diagnostics.unmappedContributionCount || request.sourceLoadCase.diagnostics.rejectedContributionCount) errors.push('Structural analysis requires a complete valid M8.2 load case with valid conservation diagnostics.');
+  const partialLoadCase = request.sourceLoadCase.status === 'partial';
+  if (request.sourceLoadCase.status === 'invalid' || request.sourceLoadCase.status === 'stale' || !request.sourceLoadCase.diagnostics.mappingValid || request.sourceLoadCase.diagnostics.unmappedContributionCount || request.sourceLoadCase.diagnostics.rejectedContributionCount) errors.push('Structural analysis requires a non-invalid M8.2 load case with valid conservation diagnostics.');
+  if (partialLoadCase) warnings.push('The M8.2 load case has partial source coverage; the beam response retains that limitation and is reported with warning status.');
   if (request.sourceLoadCase.sourceGeometryRevision !== request.design.revision || request.sourceLoadCase.sourceMeshRevision !== request.design.revision) errors.push('Structural source load case is stale relative to the authoritative design revision.');
   if (request.sourceLoadCase.structuralRevision !== request.structuralRevision) errors.push('Structural source load case revision does not match the requested structural revision.');
   if (integrationOrder !== 2 && integrationOrder !== 3) errors.push('Beam integration order must be 2 or 3.');

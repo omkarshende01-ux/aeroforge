@@ -6,18 +6,18 @@
   "source": "default AeroForge design, M8.2 actual VLM load transfer, illustrative isotropic wing-box material",
   "units": { "force": "N", "moment": "N m", "displacement": "m", "rotation": "rad", "energy": "J" },
   "cases": [
-    { "panelCount": 128, "alphaDeg": 4, "betaDeg": 0, "status": "valid", "portTipDeflectionM": 0.03219475441962402, "starboardTipDeflectionM": 0.032200553997241005, "portTipRotationRad": 0.017656701278391203, "starboardTipRotationRad": 0.017658332056377644, "elasticStrainEnergyJ": 192.3775475276472, "forceResidualNormN": 1.1656227811178992e-11, "momentResidualNormNm": 1.8301484431383903e-11 },
-    { "panelCount": 128, "alphaDeg": -4, "betaDeg": 0, "status": "valid", "portTipDeflectionM": 0.022229278077567683, "starboardTipDeflectionM": 0.022297021316176766, "portTipRotationRad": 0.01090376078414649, "starboardTipRotationRad": 0.010915358385022047, "elasticStrainEnergyJ": 72.39670712366716, "forceResidualNormN": 8.86775553085954e-12, "momentResidualNormNm": 2.0739670164387242e-11 },
-    { "panelCount": 128, "alphaDeg": 4, "betaDeg": 3, "status": "valid", "portTipDeflectionM": 0.03076134204858214, "starboardTipDeflectionM": 0.033487830544141284, "portTipRotationRad": 0.016875189843900427, "starboardTipRotationRad": 0.018360810992365122, "elasticStrainEnergyJ": 191.7520338584967, "forceResidualNormN": 4.415164137101644e-12, "momentResidualNormNm": 2.7301947927961382e-11 },
-    { "panelCount": 512, "alphaDeg": 4, "betaDeg": 0, "status": "valid", "portTipDeflectionM": 0.032076676121552364, "starboardTipDeflectionM": 0.032082687637996904, "portTipRotationRad": 0.01756563293680246, "starboardTipRotationRad": 0.017567129505531336, "elasticStrainEnergyJ": 195.056154204163, "forceResidualNormN": 5.968558980540e-12, "momentResidualNormNm": 2.468904430540e-11 }
+    { "panelCount": 128, "alphaDeg": 4, "betaDeg": 0, "status": "valid", "portTipDeflectionM": 0.032469075654692196, "starboardTipDeflectionM": 0.03250237622778696, "portTipRotationRad": 0.008398524968104237, "starboardTipRotationRad": 0.008406891704236598, "elasticStrainEnergyJ": 64.84743549351992, "forceResidualNormN": 5.1320793541463636e-11, "momentResidualNormNm": 1.795077570114964e-10 },
+    { "panelCount": 128, "alphaDeg": -4, "betaDeg": 0, "status": "valid", "portTipDeflectionM": 0.02260414672873606, "starboardTipDeflectionM": 0.022572826880482694, "portTipRotationRad": 0.0061538043640486685, "starboardTipRotationRad": 0.006145680413534442, "elasticStrainEnergyJ": 32.482097239956104, "forceResidualN": 3.0496957756694e-11, "momentResidualNm": 8.193311882238087e-11 },
+    { "panelCount": 128, "alphaDeg": 4, "betaDeg": 3, "status": "valid", "portTipDeflectionM": 0.03102595510239043, "starboardTipDeflectionM": 0.03380080130643629, "portTipRotationRad": 0.008009683592207896, "starboardTipRotationRad": 0.008759488068314556, "elasticStrainEnergyJ": 64.66731620271088, "forceResidualNormN": 8.570647417314771e-11, "momentResidualNormNm": 2.412366721802598e-10 },
+    { "panelCount": 512, "alphaDeg": 4, "betaDeg": 0, "status": "valid", "portTipDeflectionM": 0.032349758454057215, "starboardTipDeflectionM": 0.03238198798490534, "portTipRotationRad": 0.008313793180232572, "starboardTipRotationRad": 0.008321852167585206, "elasticStrainEnergyJ": 64.83318903228482, "forceResidualNormN": 6.651651618115882e-11, "momentResidualNm": 1.8650882936139963e-10 }
   ],
   "structuralMeshRefinement": {
     "fixedAerodynamicSourceResultId": "m7-vlm-128",
     "coarseNodeCountPerBranch": 3,
     "refinedNodeCountPerBranch": 7,
-    "coarseStarboardTipDeflectionM": 0.032200553997241005,
-    "refinedStarboardTipDeflectionM": 0.02836196630285483,
-    "relativeTipDeflectionChange": 0.1192087469897279
+    "coarseStarboardTipDeflectionM": 0.03250237622778696,
+    "refinedStarboardTipDeflectionM": 0.028671339872106277,
+    "relativeTipDeflectionChange": 0.11786942372556294
   },
   "verificationNotes": [
     "M8.2 station forces and equivalent couples are consumed once; no CL/CD reconstruction is performed.",

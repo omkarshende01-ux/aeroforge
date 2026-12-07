@@ -3,12 +3,26 @@ import type { AircraftDesign } from '../domain/types';
 import type { IsotropicStructuralMaterial, StructuralGeometryModel, StructuralStation, StructuralStringer } from '../domain/structures';
 import { STRUCTURAL_GEOMETRY_MODEL_VERSION } from '../domain/structures';
 import { airfoilPointAtChordFraction } from './airfoilData';
-import { calculateClosedCellTorsion, calculateCompositeSectionProperties, type SectionPoint, type StructuralPrimitive, type StructuralSectionProperties, type ThinWallSegment } from './structuralSections';
+import { calculateClosedCellTorsion, calculateCompositeSectionProperties, type SectionInertia, type SectionPoint, type StructuralPrimitive, type StructuralSectionProperties, type ThinWallSegment } from './structuralSections';
 import { materialMap, resolveIsotropicMaterial } from './structuralMaterials';
 import type { ResolvedIsotropicMaterial } from './structuralMaterials';
 import { validateWingGeometry, wingLocationAtSpan } from './wingGeometry';
 
 export type StructuralModelValidation = { valid: boolean; stale: boolean; errors: string[]; warnings: string[] };
+export type StructuralWingBoxMember = {
+  id: string;
+  kind: 'thin-wall' | 'boom';
+  role: 'skin' | 'spar-web' | 'spar-cap' | 'stringer';
+  centerM: SectionPoint;
+  areaM2: number;
+  materialId: string;
+  centroidalInertiaM4: SectionInertia;
+  startM?: SectionPoint;
+  endM?: SectionPoint;
+  thicknessM?: number;
+};
+export type StructuralWingBoxWall = ThinWallSegment;
+type StructuralWingBoxPrimitive = Extract<StructuralPrimitive, { kind: 'thin-plate' | 'boom' }>;
 export type WingBoxStationProperties = {
   valid: boolean;
   spanPositionM: number;
@@ -16,6 +30,8 @@ export type WingBoxStationProperties = {
   structuralDepthM: number;
   enclosedMedianAreaM2: number;
   memberAreasM2: Record<string, number>;
+  members?: StructuralWingBoxMember[];
+  walls?: StructuralWingBoxWall[];
   section?: StructuralSectionProperties;
   warnings: string[];
   errors: string[];
@@ -98,6 +114,23 @@ function pointAt(model: StructuralGeometryModel, design: AircraftDesign, spanPos
 
 function evaluateInvalid(spanPositionM: number, error: string): WingBoxStationProperties { return { valid: false, spanPositionM, structuralWidthM: 0, structuralDepthM: 0, enclosedMedianAreaM2: 0, memberAreasM2: {}, warnings: [], errors: [error] }; }
 
+function memberRole(id: string): StructuralWingBoxMember['role'] {
+  if (id.includes('skin')) return 'skin';
+  if (id.includes('web')) return 'spar-web';
+  if (id.includes('cap')) return 'spar-cap';
+  return 'stringer';
+}
+
+function detailedMember(member: StructuralWingBoxPrimitive): StructuralWingBoxMember {
+  if (member.kind === 'boom') return { id: member.id, kind: 'boom', role: memberRole(member.id), centerM: member.centerM, areaM2: member.areaM2, materialId: member.materialId, centroidalInertiaM4: { IxxM4: 0, IzzM4: 0, IxzM4: 0 } };
+  const lengthM = Math.hypot(member.endM[0] - member.startM[0], member.endM[1] - member.startM[1]);
+  const cosine = (member.endM[0] - member.startM[0]) / lengthM;
+  const sine = (member.endM[1] - member.startM[1]) / lengthM;
+  const aboutUM4 = lengthM * member.thicknessM ** 3 / 12;
+  const aboutVM4 = member.thicknessM * lengthM ** 3 / 12;
+  return { id: member.id, kind: 'thin-wall', role: memberRole(member.id), centerM: [(member.startM[0] + member.endM[0]) / 2, (member.startM[1] + member.endM[1]) / 2], areaM2: lengthM * member.thicknessM, materialId: member.materialId, centroidalInertiaM4: { IxxM4: aboutVM4 * sine ** 2 + aboutUM4 * cosine ** 2, IzzM4: aboutVM4 * cosine ** 2 + aboutUM4 * sine ** 2, IxzM4: (aboutVM4 - aboutUM4) * sine * cosine }, startM: member.startM, endM: member.endM, thicknessM: member.thicknessM };
+}
+
 export function evaluateWingBoxStation(model: StructuralGeometryModel, design: AircraftDesign, materials: readonly IsotropicStructuralMaterial[], spanPositionM: number, airfoilLibrary?: AirfoilLibrary): WingBoxStationProperties {
   const resolved = new Map<string, ResolvedIsotropicMaterial>(); const materialWarnings: string[] = [];
   for (const material of materials) { const result = resolveIsotropicMaterial(material); materialWarnings.push(...result.validation.warnings); if (result.material) resolved.set(material.id, result.material); }
@@ -107,7 +140,7 @@ export function evaluateWingBoxStation(model: StructuralGeometryModel, design: A
     const station = stationAt(model, spanPositionM); const frontUpper = pointAt(model, design, spanPositionM, station.frontSparChordFraction, 'upper', airfoilLibrary); const rearUpper = pointAt(model, design, spanPositionM, station.rearSparChordFraction, 'upper', airfoilLibrary); const frontLower = pointAt(model, design, spanPositionM, station.frontSparChordFraction, 'lower', airfoilLibrary); const rearLower = pointAt(model, design, spanPositionM, station.rearSparChordFraction, 'lower', airfoilLibrary);
     const frontTopMedian: SectionPoint = [frontUpper[0], frontUpper[1] - station.upperSkinThicknessM / 2]; const rearTopMedian: SectionPoint = [rearUpper[0], rearUpper[1] - station.upperSkinThicknessM / 2]; const frontBottomMedian: SectionPoint = [frontLower[0], frontLower[1] + station.lowerSkinThicknessM / 2]; const rearBottomMedian: SectionPoint = [rearLower[0], rearLower[1] + station.lowerSkinThicknessM / 2];
     if (frontTopMedian[1] <= frontBottomMedian[1] || rearTopMedian[1] <= rearBottomMedian[1]) return evaluateInvalid(spanPositionM, 'Skin thicknesses consume the available airfoil structural depth.');
-    const members: StructuralPrimitive[] = [
+    const members: Array<Extract<StructuralPrimitive, { kind: 'thin-plate' | 'boom' }>> = [
       { kind: 'thin-plate', id: 'upper-skin', startM: frontTopMedian, endM: rearTopMedian, thicknessM: station.upperSkinThicknessM, materialId: station.upperSkinMaterialId },
       { kind: 'thin-plate', id: 'lower-skin', startM: rearBottomMedian, endM: frontBottomMedian, thicknessM: station.lowerSkinThicknessM, materialId: station.lowerSkinMaterialId },
       { kind: 'thin-plate', id: 'front-spar-web', startM: frontBottomMedian, endM: frontTopMedian, thicknessM: station.sparWebThicknessM, materialId: station.frontSparWebMaterialId },
@@ -132,7 +165,7 @@ export function evaluateWingBoxStation(model: StructuralGeometryModel, design: A
     const torsion = calculateClosedCellTorsion(walls, resolved); const section = calculateCompositeSectionProperties(members, resolved, { closedCellTorsion: torsion });
     const structuralWidthM = rearTopMedian[0] - frontTopMedian[0]; const structuralDepthM = Math.max(frontUpper[1], rearUpper[1]) - Math.min(frontLower[1], rearLower[1]);
     const warnings = [...validation.warnings, ...materialWarnings, ...section.warnings]; const errors = [...section.errors];
-    return { valid: section.valid && torsion.valid && structuralWidthM > 0 && structuralDepthM > 0, spanPositionM, structuralWidthM, structuralDepthM, enclosedMedianAreaM2: torsion.enclosedMedianAreaM2, memberAreasM2, section, warnings, errors: [...errors, ...torsion.errors] };
+    return { valid: section.valid && torsion.valid && structuralWidthM > 0 && structuralDepthM > 0, spanPositionM, structuralWidthM, structuralDepthM, enclosedMedianAreaM2: torsion.enclosedMedianAreaM2, memberAreasM2, members: members.map(detailedMember), walls, section, warnings, errors: [...errors, ...torsion.errors] };
   } catch (error) { return evaluateInvalid(spanPositionM, error instanceof Error ? error.message : 'Structural section evaluation failed.'); }
 }
 

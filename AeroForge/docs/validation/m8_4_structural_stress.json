@@ -1,0 +1,60 @@
+{
+  "modelVersion": 1,
+  "analysis": "M8.4 structural stress recovery and preliminary failure screening",
+  "source": "M7 VLM -> M8.2 structural load transfer -> M8.3 beam end resultants",
+  "cases": [
+    {
+      "id": "128-positive",
+      "panelCount": 128,
+      "alphaDeg": 4,
+      "betaDeg": 0,
+      "loadStatus": "valid",
+      "stressStatus": "incomplete",
+      "resultantRecovery": { "forceErrorN": 4.808953235624358e-11, "chordMomentErrorNm": 3.637978807091713e-12, "normalMomentErrorNm": 9.094947017729282e-12, "relativeError": 3.877582377259242e-15 },
+      "starboardSampleCount": 64,
+      "critical": { "maximumTensileStressPa": 19463509.29672787, "maximumCompressionMagnitudePa": 19105133.87016251, "maximumTorsionalShearMagnitudePa": 125307.49521936568, "maximumUtilization": 0.07785403718691147, "upperSkinPanelBucklingMargin": 23.028304980893733 }
+    },
+    {
+      "id": "128-negative",
+      "panelCount": 128,
+      "alphaDeg": -4,
+      "betaDeg": 0,
+      "loadStatus": "valid",
+      "stressStatus": "incomplete",
+      "resultantRecovery": { "forceErrorN": 3.1022295843285974e-11, "chordMomentErrorNm": 1.8189894035458565e-12, "normalMomentErrorNm": 8.185452315956354e-12, "relativeError": 3.396068920266825e-15 },
+      "starboardSampleCount": 64,
+      "critical": { "maximumTensileStressPa": 13218052.658413202, "maximumCompressionMagnitudePa": 12904981.588124916, "maximumTorsionalShearMagnitudePa": 1124965.5851902848, "maximumUtilization": 0.05287221063365281 }
+    },
+    {
+      "id": "128-sideslip",
+      "panelCount": 128,
+      "alphaDeg": 0,
+      "betaDeg": 4,
+      "loadStatus": "valid",
+      "stressStatus": "incomplete",
+      "resultantRecovery": { "forceErrorN": 8.472333945519495e-12, "chordMomentErrorNm": 4.547473508864641e-13, "normalMomentErrorNm": 1.3642420526593924e-12, "relativeError": 4.191756554611891e-15 },
+      "starboardSampleCount": 64,
+      "critical": { "maximumTensileStressPa": 3765293.176390155, "maximumCompressionMagnitudePa": 3001276.409851284, "maximumTorsionalShearMagnitudePa": 521892.2452082894, "maximumUtilization": 0.015061172705560621 }
+    },
+    {
+      "id": "512-positive-profile",
+      "panelCount": 512,
+      "alphaDeg": 4,
+      "betaDeg": 0,
+      "loadStatus": "partial",
+      "beamStatus": "warning",
+      "profileCoverage": "partial",
+      "profileProvenance": "M8.4 manufactured profile provenance fixture",
+      "stressStatus": "incomplete",
+      "resultantRecovery": { "forceErrorN": 6.039613253960852e-11, "chordMomentErrorNm": 3.637978807091713e-12, "normalMomentErrorNm": 9.094947017729282e-12, "relativeError": 4.206081645521902e-15 },
+      "starboardSampleCount": 64,
+      "critical": { "maximumTensileStressPa": 18271859.40000352, "maximumCompressionMagnitudePa": 17613994.940110665, "maximumTorsionalShearMagnitudePa": 113740.14424955881, "maximumUtilization": 0.07308743760001407 }
+    }
+  ],
+  "limitations": [
+    "Current mixed/asymmetric wingbox has no supported transverse-shear recovery; the rectangular VQ/It helper is analytical-only.",
+    "Complete von-Mises/principal stress is unavailable until compatible transverse shear data exist.",
+    "The manufactured profile case preserves partial source coverage and is not certification evidence.",
+    "Critical values are sampled at member endpoints/centers and do not establish continuous maxima."
+  ]
+}

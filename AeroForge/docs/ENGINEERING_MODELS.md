@@ -253,3 +253,11 @@ The optional VLM post-processor uses the existing M6 polar and atmosphere contra
 
 ## Limits
 These are preliminary model proposals, not a complete derivation or an airworthiness analysis. Document source, assumptions, valid regime, uncertainty and benchmarks before releasing a model. Do not silently implement arbitrary coefficients or build-critical dimensions. Advanced models may use AeroSandbox/SciPy rather than reinventing solvers.
+
+## M8.4 member stress recovery and failure screening
+
+- `domain/structuralStress.ts` versions stress samples, member summaries, critical locations, failure checks, local buckling inputs/results, availability statuses, source revisions, load-selection/profile provenance, assumptions and limitations. `engineering/structuralStress.ts` is pure and consumes M8.1 member/section properties plus M8.3 end resultants.
+- Normal stress is recovered from the stiffness-weighted elastic neutral axis with axial strain, chord bending, normal bending and retained product-of-inertia coupling. Recovered axial force and both bending moments are independently re-integrated over detailed upper/lower skins, front/rear webs, spar-cap booms and stringer booms; mismatch is reported rather than hidden.
+- Signed single-cell torsion uses `q=T/(2Am)` and `tau=q/t` for thin-wall members with M8.1 area/thickness/material provenance. Actual transverse shear is unsupported for the current mixed/asymmetric wingbox; the exported `VQ/(It)` calculation is limited to a homogeneous rectangular benchmark. Combined von-Mises/principal stress is unavailable when required components are unavailable.
+- Yield, ultimate and shear screening never substitutes one allowable for another. Zero demand, missing allowables, raw factor of safety, required safety factor and margin are distinct result fields. Elastic plate buckling requires explicit panel dimensions and coefficient/provenance; no geometry is inferred.
+- Actual 128-panel positive/negative/sideslip and 512-panel manufactured-profile cases reproduce supplied axial/bending resultants to relative error below `4.21e-15`. The result remains `incomplete` for unsupported transverse shear/combined stress and partial profile coverage. No UI, certification, FEA, nonlinear, fatigue, or aeroelastic claim is made.

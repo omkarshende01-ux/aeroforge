@@ -141,7 +141,10 @@ export function calculateCompositeSectionProperties(members: readonly Structural
     axialStiffnessEAN += EA; k01 += -EA * dz; k02 += EA * dx; k11 += E * (item.centroidalInertia.IxxM4 + item.areaM2 * dz ** 2); k22 += E * (item.centroidalInertia.IzzM4 + item.areaM2 * dx ** 2); k12 += -E * (item.centroidalInertia.IxzM4 + item.areaM2 * dx * dz); massPerUnitLengthKgM += item.areaM2 * item.material.densityKgM3;
   }
   const bendingStiffness: SectionStiffness = { aboutXMNm2: k11 - k01 ** 2 / axialStiffnessEAN, aboutZNm2: k22 - k02 ** 2 / axialStiffnessEAN, productXZNm2: -(k12 - k01 * k02 / axialStiffnessEAN) };
-  const elasticNeutralAxisM: SectionPoint = [k02 / axialStiffnessEAN, -k01 / axialStiffnessEAN];
+  // k01/k02 are formed about the section centroid, so convert the elastic
+  // neutral-axis offset back into the absolute section coordinate system used
+  // by member geometry and beam station positions.
+  const elasticNeutralAxisM: SectionPoint = [centroidM[0] + k02 / axialStiffnessEAN, centroidM[1] - k01 / axialStiffnessEAN];
   let torsionConstantM4 = options.closedCellTorsion?.torsionConstantM4; let torsionalStiffnessNm2 = options.closedCellTorsion?.torsionalStiffnessNm2; let torsionMethod: StructuralSectionProperties['torsionMethod'];
   if (options.closedCellTorsion) { warnings.push(...options.closedCellTorsion.warnings); errors.push(...options.closedCellTorsion.errors); assumptions.push(...options.closedCellTorsion.assumptions); torsionMethod = 'bredt-batho-single-cell'; }
   else if (members.length === 1 && members[0].kind === 'circular') { torsionConstantM4 = Math.PI * members[0].radiusM ** 4 / 2; torsionalStiffnessNm2 = items[0].material.shearModulusPa * torsionConstantM4; torsionMethod = 'circular-saint-venant'; }
