@@ -64,8 +64,8 @@ Priority: **P0** is required for a releasable MVP, **P1** is desired if it does 
 | ID | Requirement | Priority | Status |
 |---|---|---:|---|
 | STR-001 | Preserve the current constant-EI cantilever as a transparent benchmark model. | P0 | Implemented |
-| STR-002 | Map aerodynamic and inertial loads to spanwise structure while demonstrating force/moment equilibrium. | P0 | Planned |
-| STR-003 | Model spanwise spar/wing-box properties and calculate stress, deflection, and margins for declared load cases. | P1 | **Partial (M8.2):** revision-bound wing-box properties and conservative aerodynamic load cases exist; beam response, stress, deflection and margins remain planned |
+| STR-002 | Map aerodynamic and inertial loads to spanwise structure while demonstrating force/moment equilibrium. | P0 | **Partial (M8.3):** actual M7/M8.2 aerodynamic load cases and fixed-root beam reactions/equilibrium are implemented; weight, gravity, inertia and maneuver cases remain excluded |
+| STR-003 | Model spanwise spar/wing-box properties and calculate stress, deflection, and margins for declared load cases. | P1 | **Partial (M8.3):** revision-bound M8.1 stiffness, M8.2 load cases, variable-stiffness beam response, deflection and rotation are implemented; stress, failure margins, load factors and allowables remain excluded |
 | STR-004 | Compare traceable material candidates by density and allowables; keep safety factors/load factors explicit. | P0 | **Partial (M8.1):** provenance-aware isotropic material contracts exist; candidate comparison and allowables workflow remain planned |
 | STR-005 | Detailed buckling, fatigue, joints, composites, modal response, and general FEA are P2. | P2 | Planned |
 

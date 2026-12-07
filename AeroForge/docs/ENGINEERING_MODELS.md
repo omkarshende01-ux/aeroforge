@@ -78,6 +78,13 @@ For a symmetric, single trapezoidal wing, span b, root chord cr, tip chord ct, t
 - Source wrenches map to bracketing stations using `M_target = M_source + (r_source-r_target)×F`; equivalent station couples preserve the six-component global wrench. Root loads split between branches, and out-of-span contributions are reported as unmapped rather than discarded.
 - M8.2 is aerodynamic-only. It adds no weight/gravity/inertial/maneuver scaling, beam response, reactions, stress, deflection, failure margins, certification, or optimization.
 
+## M8.3 variable-stiffness structural beam response
+
+- `domain/structuralBeam.ts` and `engineering/structuralBeam.ts` define a versioned linear-elastic 3D Euler–Bernoulli beam result. Each node has three translations and three small rotations; independent port/starboard branches are fixed at all six root DOFs and free at their tips.
+- The beam line uses the M8.1 elastic neutral axis. Element frames are explicit and right-handed. Local stiffness retains `EA`, bending about both section axes, nonzero product-of-inertia coupling, and M8.1 `GJ`; variable properties are integrated through the element and transformed into the global assembled system.
+- M8.2 station forces and equivalent couples are applied once, with couples translated to the elastic neutral axis. The result includes nodal displacements/rotations, deformed reference axes, tip response, element matrices/end resultants, shear/bending/torsion recovery, root reactions, equilibrium and energy diagnostics, residual/backward-error/pivot diagnostics, provenance, profile coverage and revision metadata.
+- The solver rejects stale or incomplete source cases and invalid/singular systems. It uses constrained-DOF elimination and scaled partial-pivot LU without inverse or regularization. It remains preliminary beam theory: no stress/failure/margins, shear deformation, warping, shell/solid FEA, joints/fuselage flexibility, shear-center inference, gravity/inertia/maneuver factors, optimization, or aeroelastic feedback.
+
 ## Phase 4A mission requirements and design feasibility
 
 - Mission requirements are stored in SI as a typed part of the shared aircraft design. The editor may display kilograms or pounds, kilometres or nautical miles, metres or feet, metres per second or knots, and metres per second or feet per minute. Conversions occur only at the UI boundary.

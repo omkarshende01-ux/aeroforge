@@ -1,0 +1,27 @@
+{
+  "milestone": "M8.3",
+  "modelVersion": 1,
+  "solver": "variable-stiffness 3D Euler-Bernoulli beam",
+  "boundaryCondition": "fixed-root-cantilever-port-starboard",
+  "source": "default AeroForge design, M8.2 actual VLM load transfer, illustrative isotropic wing-box material",
+  "units": { "force": "N", "moment": "N m", "displacement": "m", "rotation": "rad", "energy": "J" },
+  "cases": [
+    { "panelCount": 128, "alphaDeg": 4, "betaDeg": 0, "status": "valid", "portTipDeflectionM": 0.03219475441962402, "starboardTipDeflectionM": 0.032200553997241005, "portTipRotationRad": 0.017656701278391203, "starboardTipRotationRad": 0.017658332056377644, "elasticStrainEnergyJ": 192.3775475276472, "forceResidualNormN": 1.1656227811178992e-11, "momentResidualNormNm": 1.8301484431383903e-11 },
+    { "panelCount": 128, "alphaDeg": -4, "betaDeg": 0, "status": "valid", "portTipDeflectionM": 0.022229278077567683, "starboardTipDeflectionM": 0.022297021316176766, "portTipRotationRad": 0.01090376078414649, "starboardTipRotationRad": 0.010915358385022047, "elasticStrainEnergyJ": 72.39670712366716, "forceResidualNormN": 8.86775553085954e-12, "momentResidualNormNm": 2.0739670164387242e-11 },
+    { "panelCount": 128, "alphaDeg": 4, "betaDeg": 3, "status": "valid", "portTipDeflectionM": 0.03076134204858214, "starboardTipDeflectionM": 0.033487830544141284, "portTipRotationRad": 0.016875189843900427, "starboardTipRotationRad": 0.018360810992365122, "elasticStrainEnergyJ": 191.7520338584967, "forceResidualNormN": 4.415164137101644e-12, "momentResidualNormNm": 2.7301947927961382e-11 },
+    { "panelCount": 512, "alphaDeg": 4, "betaDeg": 0, "status": "valid", "portTipDeflectionM": 0.032076676121552364, "starboardTipDeflectionM": 0.032082687637996904, "portTipRotationRad": 0.01756563293680246, "starboardTipRotationRad": 0.017567129505531336, "elasticStrainEnergyJ": 195.056154204163, "forceResidualNormN": 5.968558980540e-12, "momentResidualNormNm": 2.468904430540e-11 }
+  ],
+  "structuralMeshRefinement": {
+    "fixedAerodynamicSourceResultId": "m7-vlm-128",
+    "coarseNodeCountPerBranch": 3,
+    "refinedNodeCountPerBranch": 7,
+    "coarseStarboardTipDeflectionM": 0.032200553997241005,
+    "refinedStarboardTipDeflectionM": 0.02836196630285483,
+    "relativeTipDeflectionChange": 0.1192087469897279
+  },
+  "verificationNotes": [
+    "M8.2 station forces and equivalent couples are consumed once; no CL/CD reconstruction is performed.",
+    "The manufactured full-coverage profile provenance path is covered by the M8.3 contract test; the profile fixture remains synthetic and is not physical validation.",
+    "Illustrative material properties are not certified allowables and no stress, failure margin, optimization, or aeroelastic feedback is calculated."
+  ]
+}

@@ -6,7 +6,7 @@ This backlog implements the roadmap in dependency order. **P0** items form the p
 
 ## Current baseline
 
-The repository already contains the browser shell, parametric single-section wing/fuselage/tails, NACA four-digit sections, ISA atmosphere, analytical finite-wing aerodynamics, component mass/CG, simplified power/range/climb, static margin, maneuver envelope, and constant-EI beam. These are foundations to preserve and regression-test, not backlog items to reimplement.
+The repository already contains the browser shell, parametric single-section wing/fuselage/tails, NACA four-digit sections, ISA atmosphere, analytical finite-wing aerodynamics, component mass/CG, simplified power/range/climb, static margin, maneuver envelope, constant-EI beam, and the completed M8.1–M8.3 preliminary structural pipeline. These are foundations to preserve and regression-test, not backlog items to reimplement.
 
 Milestone status as of 2026-11-26:
 
@@ -52,8 +52,9 @@ M7.3 adds partial-pivot LU, physical-edge circulation reconstruction, near-field
 | PRO-02 | 7 | P0 | Installed power and energy/fuel sizing across mission points | PRO-01, MIS-03 | 1.5 d | All sizing points pass or infeasibility is explicit |
 | WGT-01 | 7 | P0 | Component hierarchy, loading cases, CG envelope, and mass closure | ARC-01, MIS-03 | 1.5 d | Independent mass-moment cases and tolerance checks pass |
 | STR-01 | 8 | P0 | Spanwise spar/wing-box properties and traceable material library | GEO-02 | 1.5 d | **Complete for M8.1 limited scope:** versioned material records, primitive/composite properties, single-cell wing-box distributions, provenance, stale handling, and independent benchmarks; load mapping remains STR-02 |
-| STR-02 | 8 | P0 | Aero/inertial load mapping with equilibrium checks | VLM-03, WGT-01 | 1.5 d | Applied loads and reactions close within 0.5% |
-| STR-03 | 8 | P1 | Variable-EI stress/deflection/margin plots and candidate comparison | STR-01, STR-02 | 2.0 d | Beam benchmarks and station-convergence checks pass |
+| STR-02 | 8 | P0 | Aero/inertial load mapping with equilibrium checks | VLM-03, WGT-01 | 1.5 d | **Complete for M8.2/M8.3 aerodynamic branch scope:** M7/M8.2 loads conserve six-component wrenches and fixed-root reactions close; gravity/inertia/maneuver cases remain excluded |
+| STR-03 | 8 | P1 | Variable-stiffness 3D beam response and deflection result contract | STR-01, STR-02 | 2.0 d | **Complete for M8.3 preliminary scope:** element/beam checks, port/starboard response, mesh refinement, reaction/energy diagnostics and stale/provenance handling pass; no stress or margins |
+| STR-04 | 8 | P1 | Stress/failure/margin plots and candidate comparison | STR-03 | 2.0 d | **Planned:** requires explicit allowables/load factors and a new validation gate; not started in M8.3 |
 | STA-01 | 9 | P1 | Force/moment references, longitudinal trim, and control-authority solve | VLM-02, WGT-01, GEO-03 | 2.0 d | Residual and control-limit acceptance tests pass |
 | PER-01 | 9 | P0 | Drag/power curves, climb/ceiling, takeoff/landing, turn performance | VLM-03, PRO-02 | 2.0 d | Analytic limits and plotted optima agree |
 | PER-02 | 9 | P1 | Gust envelope with cited category assumptions | PER-01, STR-02 | 1.0 d | Published example reproduces within tolerance |

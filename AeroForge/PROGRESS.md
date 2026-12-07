@@ -9,7 +9,15 @@ M8.2, conservative aerodynamic-to-structural load transfer, is complete for its 
 - Independent manufactured tests cover eccentric six-component loads, pure couples, interpolation, coarse/fine distributions, boundaries, sweep/dihedral/twist, root/tip, mirror branches, reference translation, duplicate physical edges, missing/stale data, and manufactured profile drag. An implementation audit fixed upper-interval misassignment and station-moment overwrite defects found by actual VLM runs.
 - Actual unchanged M7 default-aircraft runs cover 128 and 512 panels at positive/negative angle of attack and sideslip. Positive-AoA coefficients remain `CL/CDi=0.4546211245/0.0076140149` and `0.4651094019/0.0083623856`; all transfer cases close force and moment with normalized residuals below `3.3e-14` and zero unmapped/rejected contributions. Results are retained in [`m8_2_load_transfer.json`](docs/validation/m8_2_load_transfer.json) and [`m8_2_spanwise_loads.svg`](docs/validation/m8_2_spanwise_loads.svg).
 
-Current stop point: M8.2 is complete for owner review. Do not begin M8.3 response solving, reactions, stress, deflection, or margins without explicit approval.
+## M8.3 checkpoint - 2026-12-06
+
+M8.3, variable-stiffness linear-elastic structural beam response, is complete for its declared preliminary Euler–Bernoulli scope. The solver consumes the versioned M8.1 cross-section stiffness and M8.2 station load cases, solves independent port/starboard 3D six-DOF fixed-root branches, preserves bending product coupling and Saint-Venant torsion, and reports nodal response, deformed reference axes, end resultants, root reactions, equilibrium, residual, conditioning-proxy and energy diagnostics.
+
+- Added [`structuralBeam.ts`](src/domain/structuralBeam.ts) and [`structuralBeam.ts`](src/engineering/structuralBeam.ts) with revision/provenance/profile-coverage result contracts, local/global frame transforms, variable `EA`, two-axis `EI`, nonzero product coupling, `GJ`, constrained-DOF elimination, translation/rotation scaling, finite partial-pivot LU, stale/invalid/singular checks, and deterministic diagnostics.
+- M8.2 station forces and equivalent couples are consumed once; no coefficient reconstruction, interval double counting, artificial springs, matrix inverse, regularization, stress recovery, failure margin, or aeroelastic feedback is included. Small-deformation and elastic-neutral-axis/shear-center limitations remain explicit.
+- Focused verification covers analytical local element stiffness, product coupling and invalid matrices, actual 128/512-panel positive-AoA cases, negative AoA, sideslip, stale revisions, equilibrium, energy consistency, and manufactured full-coverage profile provenance. Artifacts are [`m8_3_structural_beam.json`](docs/validation/m8_3_structural_beam.json), [`m8_3_structural_beam.csv`](docs/validation/m8_3_structural_beam.csv), and [`m8_3_tip_deflection.svg`](docs/validation/m8_3_tip_deflection.svg).
+
+Current stop point: M8.3 is complete for owner review. Do not begin M8.4 or add stress, failure margins, optimization, shell/solid FEA, buckling, fatigue, or aeroelastic coupling in this task.
 
 ## M8.1 checkpoint - 2026-12-06
 
@@ -26,7 +34,7 @@ M8.1 remains complete as the structural property foundation consumed by M8.2.
 
 ## M7.5 checkpoint - 2026-12-05
 
-M7.5 is complete within the documented preliminary validation scope. Source-supported moment-sign mapping and independent cross-product/coefficient tests are recorded; separate AR 2/3 span and chord refinements for all six finite-angle Jones cases pass the predeclared CL/CDi convergence criterion. The last span step is 128→160, not a doubling, and near-zero Cm remains more chord-sensitive. Two independent publications, AVL comparisons and experimental uncertainty are documented in [VLM_BENCHMARKS.md](docs/VLM_BENCHMARKS.md). The evidence does not validate stall, viscosity, compressibility, fuselage aerodynamics or arbitrary aircraft configurations. M7.6 is now complete for its separately documented one-way sectional-coupling scope; M8.1 is complete and M8.2 remains owner-gated.
+M7.5 is complete within the documented preliminary validation scope. Source-supported moment-sign mapping and independent cross-product/coefficient tests are recorded; separate AR 2/3 span and chord refinements for all six finite-angle Jones cases pass the predeclared CL/CDi convergence criterion. The last span step is 128→160, not a doubling, and near-zero Cm remains more chord-sensitive. Two independent publications, AVL comparisons and experimental uncertainty are documented in [VLM_BENCHMARKS.md](docs/VLM_BENCHMARKS.md). The evidence does not validate stall, viscosity, compressibility, fuselage aerodynamics or arbitrary aircraft configurations. M7.6 is now complete for its separately documented one-way sectional-coupling scope; M8.1–M8.3 are complete for their declared structural scopes.
 
 Earlier joint-refinement results passed provisional screening, but had >2% final CL changes. The later separate-direction refinement and sign corroboration above resolve the stated numerical gate; lift-marker overlap remains an experimental limitation.
 

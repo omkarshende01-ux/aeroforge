@@ -67,15 +67,15 @@ At the end of week 12, a user should be able to define a mission, size and edit 
 - **Validation:** flat-plate/elliptic-wing analytical trends, published VLM/OpenVSP VSPAERO cases where licensing permits, and reciprocal/reference-frame checks.
 - **Remaining effort:** 8–12 days for wake/ring topology, boundary conditions, robust circulation solve, loads, convergence, UI, and external comparison; this remains the largest MVP technical risk.
 
-### 4. Structural analysis and material selection — M8.1 foundation and M8.2 load transfer complete; response solving remains
+### 4. Structural analysis and material selection — M8.1–M8.3 preliminary beam scope complete
 
 - **Objective:** connect aerodynamic loads to a preliminary wing-box model and compare material/spar candidates without presenting beam theory as FEA.
-- **Completed (M8.1/M8.2):** versioned provenance-aware isotropic materials; independently verified rectangle/circle/annulus/plate/boom/composite section properties; product-of-inertia and principal-axis retention; mixed-isotropic stiffness weighting; single-cell Bredt–Batho torsion; revision-bound independent port/starboard wing-box property distributions; and conservative M7 inviscid/profile-drag source-wrench transfer with station/interval resultants and equivalent couples.
-- **Remaining milestones:** beam response/reactions, variable-EI load solving, stress/deflection/margins, candidate comparison, and later shell/solid FEA, buckling, fatigue, and aeroelasticity.
+- **Completed (M8.1–M8.3):** versioned provenance-aware isotropic materials; independently verified rectangle/circle/annulus/plate/boom/composite section properties; product-of-inertia and principal-axis retention; mixed-isotropic stiffness weighting; single-cell Bredt–Batho torsion; revision-bound independent port/starboard wing-box property distributions; conservative M7 inviscid/profile-drag source-wrench transfer with station/interval resultants and equivalent couples; and variable-stiffness 3D Euler–Bernoulli beam response with fixed-root reactions, energy and equilibrium diagnostics.
+- **Remaining milestones:** stress/failure/margins and candidate comparison, then later shell/solid FEA, buckling, fatigue, and aeroelasticity. These are outside M8.3 and are not started here.
 - **Engineering methods:** Euler–Bernoulli/Timoshenko selection by slenderness, thin-wall section properties, yield/ultimate allowables with declared factors, and conservative load cases.
 - **Dependencies:** mass distribution, VLM loads, maneuver/gust cases, and geometry stations.
 - **Acceptance:** load equilibrium closes; uniform cantilever benchmarks pass; material ranking is based on traceable density/allowables; failed margins are prominent.
-- **Validation:** closed-form beam cases, mesh/station convergence, reaction-force balance, and one independent spreadsheet or FEA comparison.
+- **Validation:** closed-form element/beam cases, structural mesh refinement, reaction-force balance, actual 128/512-panel source cases, manufactured profile provenance coverage, and retained JSON/CSV/plot artifacts. No physical material or FEA validation claim is made.
 - **Remaining effort:** 6–8 days for load-transfer/solver MVP-lite; 15+ days for advanced structures.
 
 ### 5. Propulsion system sizing — partial, MVP
@@ -188,7 +188,11 @@ Contingency rule: if VLM has not passed convergence and reference checks by the 
 
 ## M7.6 checkpoint
 
-M7.6 is complete for the documented one-way sectional-polar/profile-drag scope. M8.1 and M8.2 are complete for their documented structural-property and aerodynamic-load-transfer scopes. M8.3 response solving remains separate and must preserve the explicit, revision-bound and incomplete-data-safe contracts.
+M7.6 is complete for the documented one-way sectional-polar/profile-drag scope. M8.1–M8.3 are complete for their documented structural-property, aerodynamic-load-transfer and preliminary beam-response scopes. The next structural work requires a separately approved milestone for stress/failure margins or higher-fidelity FEA; it is not part of M8.3.
+
+## M8.3 stop point
+
+M8.3 is the current structural stop point. Do not begin M8.4, stress/failure margins, optimization, shell/solid FEA, buckling, fatigue, or aeroelastic load iteration without a new scope decision and validation plan.
 
 ## Recommended next milestone
 

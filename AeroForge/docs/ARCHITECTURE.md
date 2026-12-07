@@ -2,7 +2,11 @@
 
 ## M8.1 structural property boundary
 
-`domain/structures.ts` defines version-1 isotropic material and revision-bound structural geometry contracts. `engineering/structuralMaterials.ts` validates provenance-aware material records and derives `G` only from the isotropic identity when justified. `engineering/structuralSections.ts` owns pure primitive, composite, inertia, mixed-material stiffness, and supported closed-cell torsion calculations. `engineering/structuralWingBox.ts` derives independent port/starboard two-spar branches from the authoritative schema-v3 wing stations and airfoil sections. `domain/structuralLoads.ts` and `engineering/structuralLoadTransfer.ts` define and execute the revision-bound M8.2 aerodynamic-to-structural transfer. These modules do not depend on React, Three.js, Zustand, or the existing constant-EI beam result; M8.2 remains load mapping only.
+`domain/structures.ts` defines version-1 isotropic material and revision-bound structural geometry contracts. `engineering/structuralMaterials.ts` validates provenance-aware material records and derives `G` only from the isotropic identity when justified. `engineering/structuralSections.ts` owns pure primitive, composite, inertia, mixed-material stiffness, and supported closed-cell torsion calculations. `engineering/structuralWingBox.ts` derives independent port/starboard two-spar branches from the authoritative schema-v3 wing stations and airfoil sections. `domain/structuralLoads.ts` and `engineering/structuralLoadTransfer.ts` define and execute the revision-bound M8.2 aerodynamic-to-structural transfer. `domain/structuralBeam.ts` and `engineering/structuralBeam.ts` define and execute the M8.3 variable-stiffness beam result and solver. These modules do not depend on React, Three.js, Zustand, or the existing constant-EI beam result.
+
+## M8.3 structural response boundary
+
+The M8.3 solver consumes a complete M8.2 load case and independently evaluates M8.1 section properties at the load stations. It assembles local 12-DOF Euler–Bernoulli elements, transforms them to global coordinates, applies exact fixed-root constraints by DOF elimination, and uses the shared dense partial-pivot LU solver. It owns response, end-resultant, reaction, equilibrium, energy, residual, conditioning-proxy and stale/provenance diagnostics; it does not mutate aerodynamic results or feed displacement back into any upstream model. UI integration, stress/failure/margin visualization, shell/solid FEA and M8.4 scope remain outside this boundary.
 
 ## M7.4 analysis workspace boundary
 
