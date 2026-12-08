@@ -117,3 +117,5 @@ Sectional coupling lives in pure engineering modules and is invoked by the exist
 ## M8.6 verification boundary
 
 Verification code remains outside the production frontend: standalone analytical references live under `scripts/`, reproducible evidence lives under `docs/validation/`, and the Vitest independent checks live under `src/validation/`. M8.6 does not add a general-purpose FEA dependency, external solver runtime, or new production structural formulation. External model inputs are isolated under `docs/validation/m8_6_external/`.
+
+The external solver package is execution evidence only. CalculiX inputs and raw outputs remain outside production dependencies, and shell/beam output conventions are not substituted for AeroForge nominal beam quantities without matched extraction. Future M10.5 rendering work must preserve the authoritative computational geometry contract separately from visual geometry.

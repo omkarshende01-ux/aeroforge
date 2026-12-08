@@ -1,0 +1,18 @@
+Solver: CalculiX CCX
+Version: 2.24
+Executable: C:\Tools\CalculiX\CalculiX-2.24.0-win-x64\bin\ccx.exe
+Executable version command: C:\Tools\CalculiX\CalculiX-2.24.0-win-x64\bin\ccx.exe -v
+Version output: This is Version 2.24
+PATH lookup: ccx not found; executable was invoked by absolute path.
+Execution host: Windows PowerShell, AeroForge repository, 2026-12-07, America/New_York
+Units: millimetres, newtons, megapascals, seconds
+Element formulations: Case A/B B31 beam; Case C S4R shell
+Production dependency: none; the executable is not committed and is not an application dependency.
+Execution commands:
+  & 'C:\Tools\CalculiX\CalculiX-2.24.0-win-x64\bin\ccx.exe' caseA_axial
+  & 'C:\Tools\CalculiX\CalculiX-2.24.0-win-x64\bin\ccx.exe' caseA_transverse
+  & 'C:\Tools\CalculiX\CalculiX-2.24.0-win-x64\bin\ccx.exe' caseA_torque
+  & 'C:\Tools\CalculiX\CalculiX-2.24.0-win-x64\bin\ccx.exe' caseA_end_moment
+  & 'C:\Tools\CalculiX\CalculiX-2.24.0-win-x64\bin\ccx.exe' caseA_transverse_refined
+  & 'C:\Tools\CalculiX\CalculiX-2.24.0-win-x64\bin\ccx.exe' caseB_variable
+  & 'C:\Tools\CalculiX\CalculiX-2.24.0-win-x64\bin\ccx.exe' caseC_wingbox

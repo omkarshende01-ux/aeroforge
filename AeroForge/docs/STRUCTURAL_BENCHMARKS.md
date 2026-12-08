@@ -1,6 +1,6 @@
 # M8.6 structural verification and applicability assessment
 
-**Checkpoint:** 2026-12-07 · **Status:** analytical and internal numerical gates complete; external solver comparison pending; quantitative experimental validation pending.
+**Checkpoint:** 2026-12-07 · **Status:** analytical and internal numerical gates complete; CalculiX execution complete for Cases A–C; Case A translational/reaction comparison passes; rotational, stress and full Case B/C cross-model comparisons remain limited/pending; quantitative experimental validation pending.
 
 M8.6 is an independent verification milestone. It does not add production structural formulations. Production M8.1–M8.4 equations remain unchanged unless a separately demonstrated defect is found. Agreement between AeroForge and another numerical method is recorded as solver comparison, not experimental validation.
 
@@ -11,8 +11,8 @@ M8.6 is an independent verification milestone. It does not add production struct
 | Exact analytical | area, centroid, inertia, `EA`, `GJ`, plate buckling | relative `1e-10` when reference is nonzero; absolute tolerance for zero terms | pass only when independently calculated equations agree |
 | Matched beam | tip displacement/rotation/twist and reactions | relative `1%` against independent matched solution | not claimed for the tapered coupled wing case; analytical fixtures cover formulas and local section response |
 | Equilibrium | force/moment residuals | normalized `< 1e-8` | pass |
-| Higher-fidelity solver | global displacement/rotation | relative `5%` after matched mesh/model assumptions | pending; no external solver installed |
-| Nominal stress | away from support/load singularities | relative `10%` | pending external comparison |
+| Higher-fidelity solver | global displacement/rotation | relative `5%` after matched mesh/model assumptions | Case A translational response pass; rotations/twist and Cases B/C matched response pending |
+| Nominal stress | away from support/load singularities | relative `10%` | pending: FRD stress-field convention and matched nominal extraction not yet established |
 | Structural refinement | two consecutive changes in primary nonzero global response | relative `< 1%` | pass for tip displacement after 16 elements and for rotation/twist after 16 elements |
 
 The proposed thresholds are project screening criteria, not universal certification standards. Near-zero values use absolute residuals or meaningful reference scales.
@@ -32,9 +32,9 @@ The proposed thresholds are project screening criteria, not universal certificat
 | COUP-02 | same | actual M7 VLM 512 panels, `alpha=+4°` | same pipeline | aerodynamic mesh sensitivity, not structural validation | pass; stress status incomplete |
 | COUP-03 | same | actual M7 VLM 128 panels, `alpha=-4°` | same pipeline | signed load-direction regression | pass |
 | CONV-01 | same illustrative wing box | fixed 128-panel source; 8/16/32/64 elements per branch | successive response changes | structural refinement only; aerodynamic source fixed | pass for global response convergence |
-| EXT-A | constant rectangular cantilever | external beam solver, force/axial/torque | [caseA_cantilever.inp](validation/m8_6_external/caseA_cantilever.inp) | matched numerical solver comparison | pending: solver unavailable |
-| EXT-B | variable-stiffness cantilever | external beam solver, distributed/combined loads | to be prepared after EXT-A execution | independent numerical comparison | pending |
-| EXT-C | tapered single-cell wing box | shell or justified higher-fidelity model | to be prepared after EXT-A/EXT-B | nominal stress/displacement comparison | pending |
+| EXT-A | constant rectangular cantilever | CalculiX CCX 2.24 B31; separate axial, transverse, torque and end-moment loads | [caseA_comparison.json](validation/m8_6_external/caseA_comparison.json) and [caseA_cantilever.inp](validation/m8_6_external/caseA_cantilever.inp) | matched numerical beam comparison | pass for measured translation/reactions; rotation/twist and nominal stress pending |
+| EXT-B | variable-stiffness cantilever | CalculiX CCX 2.24 B31; six explicit sections and combined equivalent distributed nodal loads | [caseB_variable.inp](validation/m8_6_external/caseB_variable.inp) and [caseBC_execution_summary.json](validation/m8_6_external/caseBC_execution_summary.json) | independent execution/equilibrium evidence | execution pass; AeroForge cross-model acceptance pending |
+| EXT-C | explicit rectangular conventional wing box | CalculiX CCX 2.24 S4R; four shell walls, explicit dimensions/material, fixed root and representative distributed loads | [caseC_wingbox.inp](validation/m8_6_external/caseC_wingbox.inp) and [caseBC_execution_summary.json](validation/m8_6_external/caseBC_execution_summary.json) | independent shell execution/equilibrium evidence | execution pass; matched response, root moments and nominal stress acceptance pending |
 | EXP-A | NASA/NACA beam/box/plate evidence | source-specific test conditions | primary report inputs must be fully extracted first | experimental validation | applicability-only/pending |
 
 ## Independent analytical results
@@ -73,7 +73,34 @@ The prior actual VLM cases remain preserved in [m8_2_load_transfer.json](validat
 
 ## External solver comparison
 
-The environment check found no `ccx`, CalculiX, Code_Aster, OpenSees, Abaqus, or Gmsh executable. Therefore no external numerical result, agreement percentage, or higher-fidelity wing-box claim is made. [validation/m8_6_external/README.md](validation/m8_6_external/README.md) records the blocker and the standalone Case A input. External comparison remains a mandatory pending gate for full M8.6 closure.
+CalculiX CCX 2.24 was executed from `C:\Tools\CalculiX\CalculiX-2.24.0-win-x64\bin\ccx.exe`; `ccx` was not on `PATH`. Version, commands, formulation and environment are preserved in [solver_version.txt](validation/m8_6_external/solver_version.txt). The four Case A load modes, variable-section Case B and explicit shell Case C completed without solver errors. Raw `.frd`, `.sta`, `.cvg`, `.12d` and solver-log files are preserved in [validation/m8_6_external/](validation/m8_6_external/).
+
+### Case A measured comparison
+
+The independent reference uses `E=70,000 MPa`, `nu=0.3`, `L=6,000 mm`, a `200 x 100 mm` rectangle, and the same load magnitudes and axes as each input. Acceptance thresholds were not changed after execution: 1% for the matched beam fixture and 5% for higher-fidelity global response; nominal stress remains 10% away from singularities.
+
+| Case/quantity | Independent reference | CalculiX | Absolute difference | Relative difference | Result |
+|---|---:|---:|---:|---:|---|
+| Axial tip `D1` (mm) | 0.004285714 | 0.004285710 | 4.29e-9 mm | 1.00e-6 | pass |
+| Axial root `F1` (N) | -1000 | -1000 | 0 | 0 | pass |
+| Transverse tip `D3` (mm) | 18.514286 | 18.3843 | 0.129986 | 0.7021% | pass |
+| Transverse root `F3` (N) | -1200 | -1200 | 0 | 0 | pass |
+| Torque root `M1` (N mm) | -420000 | -420000 | 0 | 0 | pass |
+| End-moment tip `D3` (mm) | -1.620000 | -1.620000 | 2.22e-16 | 1.37e-14% | pass |
+| End-moment root `M2` (N mm) | -420000 | -420000 | 0 | 0 | pass |
+| Axial midspan nominal `SXX` (MPa) | 0.050000 | 0.049998 | 2.00e-6 | 0.0040% | pass |
+| Transverse x=5,000 mm nominal `SXX` (MPa) | 1.800000 | 1.83762 | 0.03762 | 2.0900% | pass |
+| End-moment nominal `SXX` (MPa) | 0.630000 | 0.629996 | 4.00e-6 | 0.000635% | pass |
+| Transverse tip rotation | 0.00462857 rad | not in current FRD | — | — | pending |
+| Torque tip twist | 0.00204474 rad | not in current FRD | — | — | pending |
+
+The maximum measured relative difference among nonzero Case A global responses is 0.7021% for transverse tip displacement; the maximum measured absolute difference is 0.129986 mm. The maximum nonzero nominal normal-stress difference is 2.0900%, below the declared 10% threshold. Root force/moment residuals are zero to the reported precision for the applied nonzero resultants. The transverse result's remaining difference is consistent with the B31 section/formulation treatment and external discretization, not a production-equation change. The solid-rectangle torsional stress field is not promoted to an accepted comparison because the current AeroForge supported torsional-stress contract is for thin-wall single-cell paths and CalculiX's beam stress component convention is not a matched field definition.
+
+### External mesh convergence and model limitations
+
+The 6-element and 12-element CalculiX B31 transverse models produce 18.3843 mm and 18.4915 mm, respectively: a 0.5797% change. The 12-element result is 0.1231% from the independent Euler reference. Evidence is in [external_mesh_convergence.json](validation/m8_6_external/external_mesh_convergence.json) and [external_mesh_convergence.csv](validation/m8_6_external/external_mesh_convergence.csv). This separates external FEA discretization from AeroForge's already-recorded 8/16/32/64 structural refinement. B31 shear/section treatment and shell local effects are not equivalent to one-dimensional nominal stresses; local shell/solid peaks are not used as beam-stress comparisons.
+
+Case B uses six explicit variable rectangular sections and combined equivalent nodal loads representing distributed loading; it demonstrates external execution and root equilibrium but has no completed AeroForge-matched result ledger. Case C independently constructs a four-wall, 2 mm thick, 400 mm wide by 200 mm deep, 6 m long shell wing box with `E=70,000 MPa`, `nu=0.3`, fixed root and 1,200 N representative top-skin load. Its root force balances the applied vertical load to the reported precision. Rotational reactions, shell nominal stress extraction away from root/load concentrations, and a matched AeroForge comparison remain pending. These physically justified limitations prevent claiming full external closure for B/C.
 
 ## Experimental evidence and applicability
 
@@ -89,7 +116,7 @@ No quantitative experimental comparison is claimed. Solver agreement would not c
 
 The existing browser evidence verified the Structural Analysis module render, station/material editor, actual cross-section properties, worker run completion, dashboard, plots, limitations, and JSON/CSV action controls. The shared browser snapshot also shows an `INCOMPLETE` result and `UNAVAILABLE` minimum margin rather than silently substituting a value.
 
-The following remain owner-check items rather than completed M8.6 evidence: actual downloaded-file delivery and inspection, cancellation during a long run, stale-result behavior after an in-flight edit, a 512-panel browser run, and WebGL failure injection. The current UI shows actual deformation but does not provide an independent deformation-amplification control; deformation-display acceptance is therefore limited to the true response scale. This audit does not claim that one worker regression independently validates the full workspace.
+The targeted browser closeout is recorded in [m8_6_browser_closeout.md](validation/m8_6_browser_closeout.md). Stale-result behavior passed when the mesh changed; manual JSON and CSV downloads were non-empty and structurally inspected. Cancellation during a long run and a fresh fine/512-panel browser completion remain pending because the attempted run hit the browser worker `ERR_ABORTED` failure. The current UI shows actual deformation but does not provide an independent deformation-amplification control; deformation-display acceptance is therefore limited to the true response scale. This audit does not claim that one worker regression independently validates the full workspace.
 
 ## Reproduction
 

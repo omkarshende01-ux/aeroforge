@@ -23,12 +23,12 @@ M8.6 Case A - constant rectangular cantilever beam; external comparison pending
 0.,0.,1.
 *BOUNDARY
 1,1,6
+*STEP
+*STATIC
 *CLOAD
 7,1,1000.
 7,3,1200.
 7,4,420000.
-*STEP
-*STATIC
 *NODE FILE
 U,RF
 *EL FILE

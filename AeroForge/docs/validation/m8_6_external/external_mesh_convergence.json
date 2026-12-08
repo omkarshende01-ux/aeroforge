@@ -1,0 +1,19 @@
+{
+  "case": "A_transverse",
+  "euler_reference_tip_displacement_mm": 18.514285714285716,
+  "results": [
+    {
+      "elements": 6,
+      "tip_displacement_mm": 18.3843,
+      "change_from_previous_percent": null,
+      "difference_from_euler_reference_percent": 0.7020833333333445
+    },
+    {
+      "elements": 12,
+      "tip_displacement_mm": 18.4915,
+      "change_from_previous_percent": 0.579725819971332,
+      "difference_from_euler_reference_percent": 0.12307098765433842
+    }
+  ],
+  "interpretation": "The external B31 result changes by less than 1% from 6 to 12 elements; the remaining difference from Euler-Bernoulli is attributed to beam formulation/section treatment."
+}

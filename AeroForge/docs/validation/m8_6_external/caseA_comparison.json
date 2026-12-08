@@ -1,0 +1,298 @@
+{
+  "solver": {
+    "name": "CalculiX CCX",
+    "version": "2.24",
+    "executable": "C:\\Tools\\CalculiX\\CalculiX-2.24.0-win-x64\\bin\\ccx.exe",
+    "units": "mm-N-MPa"
+  },
+  "acceptance_thresholds": {
+    "global_response_relative": 0.05,
+    "nominal_stress_relative": 0.1
+  },
+  "cases": [
+    {
+      "case": "axial",
+      "solver_output": "docs\\validation\\m8_6_external\\caseA_axial.frd",
+      "root_nodes": [
+        8,
+        9,
+        10,
+        11
+      ],
+      "tip_nodes": [
+        56,
+        57,
+        58,
+        59
+      ],
+      "tip_displacement_mm": [
+        0.00428571,
+        0.0,
+        0.0
+      ],
+      "root_force_N": [
+        -1000.0,
+        5.630062e-12,
+        3.978403e-12
+      ],
+      "root_moment_Nmm": [
+        -3.6201064999999997e-10,
+        0.0,
+        0.0
+      ],
+      "comparisons": [
+        {
+          "quantity": "tip_d1",
+          "reference": 0.004285714285714286,
+          "external": 0.00428571,
+          "absolute_difference": 4.28571428606056e-09,
+          "relative_difference": 1.0000000000807974e-06,
+          "status": "measured"
+        },
+        {
+          "quantity": "tip_d3",
+          "reference": 0.0,
+          "external": 0.0,
+          "absolute_difference": 0.0,
+          "relative_difference": 0.0,
+          "status": "measured"
+        },
+        {
+          "quantity": "root_f1",
+          "reference": -1000.0,
+          "external": -1000.0,
+          "absolute_difference": 0.0,
+          "relative_difference": 0.0,
+          "status": "measured"
+        },
+        {
+          "quantity": "nominal_sxx_mpa",
+          "reference": 0.05,
+          "external": 0.049998,
+          "absolute_difference": 2.000000000002e-06,
+          "relative_difference": 4.0000000000040004e-05,
+          "status": "measured"
+        }
+      ]
+    },
+    {
+      "case": "transverse",
+      "solver_output": "docs\\validation\\m8_6_external\\caseA_transverse.frd",
+      "root_nodes": [
+        8,
+        9,
+        10,
+        11
+      ],
+      "tip_nodes": [
+        56,
+        57,
+        58,
+        59
+      ],
+      "tip_displacement_mm": [
+        0.0,
+        5.000000000078726e-10,
+        18.3843
+      ],
+      "root_force_N": [
+        0.0,
+        4.4354000000000015e-09,
+        -1200.0
+      ],
+      "root_moment_Nmm": [
+        1.0559740985627286e-05,
+        7200000.0,
+        0.0
+      ],
+      "comparisons": [
+        {
+          "quantity": "tip_d1",
+          "reference": 0.0,
+          "external": 0.0,
+          "absolute_difference": 0.0,
+          "relative_difference": 0.0,
+          "status": "measured"
+        },
+        {
+          "quantity": "tip_d3",
+          "reference": 18.514285714285716,
+          "external": 18.3843,
+          "absolute_difference": 0.12998571428571637,
+          "relative_difference": 0.007020833333333445,
+          "status": "measured"
+        },
+        {
+          "quantity": "root_f3",
+          "reference": -1200.0,
+          "external": -1200.0,
+          "absolute_difference": 0.0,
+          "relative_difference": 0.0,
+          "status": "measured"
+        },
+        {
+          "quantity": "tip_rotation",
+          "reference": 0.004628571428571429,
+          "external": null,
+          "absolute_difference": null,
+          "relative_difference": null,
+          "status": "pending_external_rotation_or_twist_output"
+        },
+        {
+          "quantity": "nominal_sxx_mpa",
+          "reference": 1.8,
+          "external": 1.83762,
+          "absolute_difference": 0.03761999999999999,
+          "relative_difference": 0.02089999999999999,
+          "status": "measured"
+        }
+      ]
+    },
+    {
+      "case": "torque",
+      "solver_output": "docs\\validation\\m8_6_external\\caseA_torque.frd",
+      "root_nodes": [
+        8,
+        9,
+        10,
+        11
+      ],
+      "tip_nodes": [
+        56,
+        57,
+        58,
+        59
+      ],
+      "tip_displacement_mm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "root_force_N": [
+        -1.320000000001232e-11,
+        0.0,
+        0.0
+      ],
+      "root_moment_Nmm": [
+        -420000.0,
+        -1.989946e-05,
+        2.4392169999999998e-05
+      ],
+      "comparisons": [
+        {
+          "quantity": "tip_d1",
+          "reference": 0.0,
+          "external": 0.0,
+          "absolute_difference": 0.0,
+          "relative_difference": 0.0,
+          "status": "measured"
+        },
+        {
+          "quantity": "tip_d3",
+          "reference": 0.0,
+          "external": 0.0,
+          "absolute_difference": 0.0,
+          "relative_difference": 0.0,
+          "status": "measured"
+        },
+        {
+          "quantity": "root_m1",
+          "reference": -420000.0,
+          "external": -420000.0,
+          "absolute_difference": 0.0,
+          "relative_difference": 0.0,
+          "status": "measured"
+        },
+        {
+          "quantity": "tip_twist",
+          "reference": 0.002044737740357265,
+          "external": null,
+          "absolute_difference": null,
+          "relative_difference": null,
+          "status": "pending_external_rotation_or_twist_output"
+        },
+        {
+          "quantity": "nominal_sxx_mpa",
+          "reference": 0.0,
+          "external": 0.000169969,
+          "absolute_difference": 0.000169969,
+          "relative_difference": 1.69969e+26,
+          "status": "measured"
+        }
+      ]
+    },
+    {
+      "case": "end_moment",
+      "solver_output": "docs\\validation\\m8_6_external\\caseA_end_moment.frd",
+      "root_nodes": [
+        8,
+        9,
+        10,
+        11
+      ],
+      "tip_nodes": [
+        56,
+        57,
+        58,
+        59
+      ],
+      "tip_displacement_mm": [
+        0.0,
+        0.0,
+        -1.62
+      ],
+      "root_force_N": [
+        0.0,
+        -4.15134e-09,
+        -7.10521e-08
+      ],
+      "root_moment_Nmm": [
+        -6.558309999999997e-07,
+        -420000.0,
+        0.0
+      ],
+      "comparisons": [
+        {
+          "quantity": "tip_d1",
+          "reference": 0.0,
+          "external": 0.0,
+          "absolute_difference": 0.0,
+          "relative_difference": 0.0,
+          "status": "measured"
+        },
+        {
+          "quantity": "tip_d3",
+          "reference": -1.6200000000000003,
+          "external": -1.62,
+          "absolute_difference": 2.220446049250313e-16,
+          "relative_difference": 1.3706457094137732e-16,
+          "status": "measured"
+        },
+        {
+          "quantity": "root_m2",
+          "reference": -420000.0,
+          "external": -420000.0,
+          "absolute_difference": 0.0,
+          "relative_difference": 0.0,
+          "status": "measured"
+        },
+        {
+          "quantity": "tip_rotation",
+          "reference": -0.0005400000000000001,
+          "external": null,
+          "absolute_difference": null,
+          "relative_difference": null,
+          "status": "pending_external_rotation_or_twist_output"
+        },
+        {
+          "quantity": "nominal_sxx_mpa",
+          "reference": 0.63,
+          "external": 0.629996,
+          "absolute_difference": 4.000000000004e-06,
+          "relative_difference": 6.349206349212699e-06,
+          "status": "measured"
+        }
+      ]
+    }
+  ]
+}

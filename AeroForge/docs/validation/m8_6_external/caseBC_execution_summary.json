@@ -1,0 +1,99 @@
+{
+  "solver": {
+    "name": "CalculiX CCX",
+    "version": "2.24",
+    "units": "mm-N-MPa"
+  },
+  "cases": [
+    {
+      "case": "variable_stiffness_cantilever",
+      "solver_output": "docs\\validation\\m8_6_external\\caseB_variable.frd",
+      "root_nodes": [
+        8,
+        9,
+        10,
+        11
+      ],
+      "tip_nodes": [
+        186,
+        187,
+        188,
+        189
+      ],
+      "tip_displacement_mm": [
+        0.0015129249999999983,
+        2.4999999997249445e-08,
+        4.42646
+      ],
+      "root_force_N": [
+        -600.0,
+        0.0,
+        -1000.0
+      ],
+      "root_moment_Nmm": [
+        -210000.0,
+        3500001.6,
+        0.0
+      ],
+      "reported_force_records": 48,
+      "comparison_status": "external_execution_and_equilibrium_recorded; AeroForge_global_response_match_pending"
+    },
+    {
+      "case": "conventional_wing_box_shell",
+      "solver_output": "docs\\validation\\m8_6_external\\caseC_wingbox.frd",
+      "root_nodes": [
+        29,
+        31,
+        32,
+        34,
+        43,
+        45,
+        46,
+        48,
+        57,
+        59,
+        60,
+        62,
+        71,
+        73,
+        74,
+        76
+      ],
+      "tip_nodes": [
+        365,
+        367,
+        368,
+        370,
+        379,
+        381,
+        382,
+        384,
+        393,
+        395,
+        396,
+        398,
+        407,
+        409,
+        410,
+        412
+      ],
+      "tip_displacement_mm": [
+        -2.4642374999999998e-05,
+        -1.0624999999933466e-13,
+        0.1912325
+      ],
+      "root_force_N": [
+        3.637978807091713e-12,
+        0.0,
+        -1199.9992
+      ],
+      "root_moment_Nmm": [
+        0.0,
+        4200004.6,
+        1.1641532182693481e-10
+      ],
+      "reported_force_records": 112,
+      "comparison_status": "external_execution_and_equilibrium_recorded; AeroForge_global_response_match_pending"
+    }
+  ]
+}

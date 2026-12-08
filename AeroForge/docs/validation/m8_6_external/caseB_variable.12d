@@ -1,0 +1,57 @@
+ a KNOT was generated in node            2
+
+ a KNOT was generated in node            3
+
+ a KNOT was generated in node            4
+
+ a KNOT was generated in node            5
+
+ a KNOT was generated in node            6
+
+ ELEMENT            1 with label "B31    R" and with nodes:
+          1          2
+  is expanded into a "C3D8I BR" element with topology:
+          8         16         17          9         11         19         18         10          0          0
+          0
+
+ ELEMENT            2 with label "B31    R" and with nodes:
+          2          3
+  is expanded into a "C3D8I BR" element with topology:
+         24         50         51         25         27         53         52         26          0          0
+          0
+
+ ELEMENT            3 with label "B31    R" and with nodes:
+          3          4
+  is expanded into a "C3D8I BR" element with topology:
+         58         84         85         59         61         87         86         60          0          0
+          0
+
+ ELEMENT            4 with label "B31    R" and with nodes:
+          4          5
+  is expanded into a "C3D8I BR" element with topology:
+         92        118        119         93         95        121        120         94          0          0
+          0
+
+ ELEMENT            5 with label "B31    R" and with nodes:
+          5          6
+  is expanded into a "C3D8I BR" element with topology:
+        126        152        153        127        129        155        154        128          0          0
+          0
+
+ ELEMENT            6 with label "B31    R" and with nodes:
+          6          7
+  is expanded into a "C3D8I BR" element with topology:
+        160        186        187        161        163        189        188        162          0          0
+          0
+
+ a MEAN ROTATION MPC was generated in node            1
+                 about the axis (   1.0000000000000000      ,   0.0000000000000000      ,   0.0000000000000000      )
+
+ a MEAN ROTATION MPC was generated in node            1
+                 about the axis (   0.0000000000000000      ,   1.0000000000000000      ,   0.0000000000000000      )
+
+ a MEAN ROTATION MPC was generated in node            1
+                 about the axis (   0.0000000000000000      ,   0.0000000000000000      ,   1.0000000000000000      )
+
+ a MEAN ROTATION MPC was generated in node            7
+

@@ -120,3 +120,13 @@ The owner approved and completed the bounded Phase 4A mission-requirements/feasi
 ## M8.6 verification audit
 
 M8.6 analytical and internal numerical evidence is available in [`STRUCTURAL_BENCHMARKS.md`](STRUCTURAL_BENCHMARKS.md). Full closure requires owner review of the pending external-solver gate and any selected experimental dataset; no solver or experimental result is fabricated.
+
+## Approved future mandatory milestones
+
+| Milestone | Schedule | Mandatory scope | Status |
+|---|---|---|---|
+| M8.8 | after M8.7, before M9 | Application reliability, functional audit, simpler controls, navigation and error reporting across supported workspaces | approved; not started |
+| M10.5 | after M10, before M11 | Advanced aircraft geometry and visual realism while preserving verified computational geometry separately from rendering geometry | approved; not started |
+| M11.5 | after M11, before M12 | Professional UI/UX redesign, guided workflow, modes, tutorials, dashboards, project management, accessibility and UAT | approved; not started |
+
+These are public-release gates; this checkpoint does not implement them.

@@ -197,7 +197,17 @@ M8.4 was the prior structural stop point. M8.5 UI integration and M8.6 independe
 
 ## M8.6 independent verification stop point
 
-M8.6 analytical verification and internal structural convergence are implemented and documented in [`STRUCTURAL_BENCHMARKS.md`](STRUCTURAL_BENCHMARKS.md). External solver comparison is pending because the environment does not provide a compatible executable; experimental validation is applicability-only pending complete source-data extraction. M8.7 remains reserved for structural mass and load-case integration.
+M8.6 analytical verification, internal structural convergence and the executed CalculiX comparison package are documented in [`STRUCTURAL_BENCHMARKS.md`](STRUCTURAL_BENCHMARKS.md). Case A measured translation/reaction checks pass; rotational output, nominal stress extraction and matched Case B/C comparisons remain explicitly limited. Experimental validation is applicability-only pending complete source-data extraction. M8.7 remains reserved for structural mass and load-case integration.
+
+## Approved mandatory public-release milestones
+
+These milestones are scheduled but not implemented in this checkpoint:
+
+- **M8.8 — Application Reliability, Functional Audit and Immediate Usability Improvements:** after M8.7 and before M9. Audit all supported workspaces, repair broken functionality, simplify controls, improve navigation and improve error reporting.
+- **M10.5 — Advanced Aircraft Geometry and Visual Realism:** after M10 and before M11. Improve fuselage curvature, wing/tail transitions, fairings, wingtips, cockpit geometry, propulsion visualization, materials, lighting and structural cutaway views. Preserve verified computational geometry separately from visual rendering geometry.
+- **M11.5 — Professional UI/UX Redesign and Workflow Integration:** after M11 and before M12. Add a unified design system, guided aircraft-design workflow, beginner/advanced modes, tutorials, improved engineering dashboards, project management, accessibility and user acceptance testing.
+
+All three are mandatory public-release requirements and do not alter the current M8.6 implementation scope.
 
 ## Recommended next milestone
 

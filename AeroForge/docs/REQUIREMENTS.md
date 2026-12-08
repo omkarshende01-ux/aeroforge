@@ -160,3 +160,11 @@ The owner is chief engineer and approves scope, engineering correlations, refere
 - Structural refinement must keep the aerodynamic source fixed and report successive changes for displacement, rotation, internal response, stress and margins where supported.
 - External solver comparison and experimental validation must be labeled separately from analytical verification and may remain pending with documented reproduction instructions.
 - Missing transverse shear, complete equivalent stress, certified allowables, nonlinear buckling and external validation must remain explicitly unsupported.
+
+## Approved future public-release requirements
+
+- **M8.8:** after M8.7 and before M9, audit all supported workspaces for functional reliability and immediately improve broken behavior, control simplicity, navigation and error reporting.
+- **M10.5:** after M10 and before M11, improve aircraft visual realism while keeping verified computational geometry separate from rendering geometry.
+- **M11.5:** after M11 and before M12, deliver a unified UI/UX system, guided design workflow, beginner/advanced modes, tutorials, engineering dashboards, project management, accessibility and user acceptance testing.
+
+M8.8, M10.5 and M11.5 are mandatory public-release requirements. They are approved roadmap scope only and are not implemented by M8.6.
