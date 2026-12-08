@@ -168,3 +168,7 @@ The owner is chief engineer and approves scope, engineering correlations, refere
 - **M11.5:** after M11 and before M12, deliver a unified UI/UX system, guided design workflow, beginner/advanced modes, tutorials, engineering dashboards, project management, accessibility and user acceptance testing.
 
 M8.8, M10.5 and M11.5 are mandatory public-release requirements. They are approved roadmap scope only and are not implemented by M8.6.
+
+## M8.7 requirements status
+
+M8.7 requirements are satisfied for the bounded preliminary scope: actual M8.1 member/material mass integration, separate modeled structural mass versus existing aircraft component assumptions, structural CG and material totals, explicit gravity/inertial source contracts, load-case provenance, six-component conservation diagnostics, beam/stress reuse and focused automated verification. Full aircraft mass/inertia, trim, gust, landing, aeroelastic and experimental validation remain out of scope.

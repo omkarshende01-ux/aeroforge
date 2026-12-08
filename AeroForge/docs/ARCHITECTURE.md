@@ -119,3 +119,7 @@ Sectional coupling lives in pure engineering modules and is invoked by the exist
 Verification code remains outside the production frontend: standalone analytical references live under `scripts/`, reproducible evidence lives under `docs/validation/`, and the Vitest independent checks live under `src/validation/`. M8.6 does not add a general-purpose FEA dependency, external solver runtime, or new production structural formulation. External model inputs are isolated under `docs/validation/m8_6_external/`.
 
 The external solver package is execution evidence only. CalculiX inputs and raw outputs remain outside production dependencies, and shell/beam output conventions are not substituted for AeroForge nominal beam quantities without matched extraction. Future M10.5 rendering work must preserve the authoritative computational geometry contract separately from visual geometry.
+
+## M8.7 mass/load integration boundary
+
+`domain/structuralMass.ts` and `engineering/structuralMass.ts` own the revision-bound modeled-wing structural mass result. `engineering/structuralLoadCases.ts` composes that result with the existing M8.2 aerodynamic load case and emits the same beam-compatible station/interval contract plus explicit preliminary-load metadata and contribution provenance. The worker passes the combined case into unchanged M8.3/M8.4 solvers. UI controls are presentation/request state; they do not replace the aircraft mass model or invent omitted masses. M8.8 owns the later reliability/functionality audit and usability improvements.

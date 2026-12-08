@@ -5,6 +5,7 @@ import type { AirfoilLibrary } from './airfoilData';
 import type { IsotropicStructuralMaterial, StructuralGeometryModel } from './structures';
 import type { StructuralBeamAnalysisResult } from './structuralBeam';
 import type { StructuralLoadCase } from './structuralLoads';
+import type { StructuralLoadCaseDefinition, StructuralMassResult } from './structuralMass';
 import type { StructuralStressAnalysisResult, StructuralBucklingPanelInput } from './structuralStress';
 import type { AnalysisMeshConfiguration } from './analysisGeometry';
 
@@ -27,6 +28,7 @@ export type StructuralWorkspaceRequest = {
   requiredSafetyFactor: number;
   bucklingPanels: StructuralBucklingPanelInput[];
   currentAerodynamic?: { result: VlmResult; mesh: AerodynamicMesh };
+  preliminaryLoadCase?: StructuralLoadCaseDefinition;
 };
 
 export type StructuralWorkspaceResult = {
@@ -35,6 +37,8 @@ export type StructuralWorkspaceResult = {
   loadCase: StructuralLoadCase;
   beam: StructuralBeamAnalysisResult;
   stress: StructuralStressAnalysisResult;
+  structuralMass: StructuralMassResult;
+  preliminaryLoadCase?: StructuralLoadCaseDefinition;
   timingsMs: { aerodynamic: number; loadTransfer: number; beam: number; stress: number; total: number };
 };
 

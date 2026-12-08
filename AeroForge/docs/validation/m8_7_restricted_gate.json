@@ -1,0 +1,16 @@
+{
+  "milestone": "M8.7 restricted M8.6 continuation gate",
+  "status": "passed_for_bounded_mass_load_scope",
+  "externalSolverCampaign": "not repeated",
+  "obviousConsistencyAudit": {
+    "materialUnitsDensityForceConservation": "no established production defect",
+    "caseB": { "status": "unresolved", "relativeTranslationNorm": [0.9973, 1.0286], "relativeRotationNorm": [0.9793, 0.9171], "meshTwistChange": 2.17, "likelyRemainingCause": "external shell/beam idealisation, end-effect and reference-axis response differences" },
+    "caseC": { "status": "unresolved", "relativeTranslationNorm": [0.9990, 1.0325], "relativeRotationNorm": [0.9852, 0.9422], "meshTwistChange": 1.89, "likelyRemainingCause": "external shell/beam idealisation, end-effect and reference-axis response differences" },
+    "rectangularTorque": { "status": "failed", "relativeTwistDifference": 0.141460753 },
+    "thinWallShellTorque": { "status": "failed", "relativeTwistDifference": 0.999981107 },
+    "circularShaft": { "status": "passed", "relativeTwistDifference": 0.007805860357920499, "relativeNominalStressDifference": 0.007228049618853432 }
+  },
+  "decision": "Do not change production equations or claim external Case B/C acceptance; proceed with M8.7 actual geometry-based mass and preliminary load contracts only.",
+  "experimentalValidation": "outstanding",
+  "source": "Preserved M8.6 artifacts under validation/m8_6_external and STRUCTURAL_BENCHMARKS.md"
+}

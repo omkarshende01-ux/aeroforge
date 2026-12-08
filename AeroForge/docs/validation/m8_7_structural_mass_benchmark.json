@@ -1,0 +1,1319 @@
+{
+  "milestone": "M8.7",
+  "status": "bounded preliminary validation",
+  "source": "current VLM generated from defaultDesign; M8.2 transfer; M8.7 mass/load composition; unchanged M8.3/M8.4 solvers",
+  "units": {
+    "mass": "kg",
+    "force": "N",
+    "moment": "N m",
+    "displacement": "m",
+    "rotation": "rad"
+  },
+  "mass": {
+    "modelVersion": 1,
+    "id": "m8-7-structural-mass-0-1-1",
+    "status": "valid",
+    "designRevision": 0,
+    "structuralRevision": 1,
+    "materialRevision": 1,
+    "integrationOrder": 4,
+    "segments": [
+      {
+        "id": "port:upper-skin:0:6:-0.8611363115940526",
+        "branchId": "port",
+        "memberId": "upper-skin",
+        "role": "skin",
+        "materialId": "m8-5-illustrative-al",
+        "spanStartM": 0,
+        "spanEndM": 6,
+        "lengthM": 1.0446659876899893,
+        "areaM2": 0.0033595359639838826,
+        "densityKgM3": 2700,
+        "massKg": 9.475900981187209,
+        "centroidM": [
+          3.0133655564740045,
+          -0.41659106521784217,
+          -0.25196216563732665
+        ]
+      },
+      {
+        "id": "port:lower-skin:0:6:-0.8611363115940526",
+        "branchId": "port",
+        "memberId": "lower-skin",
+        "role": "skin",
+        "materialId": "m8-5-illustrative-al",
+        "spanStartM": 0,
+        "spanEndM": 6,
+        "lengthM": 1.0454207240751252,
+        "areaM2": 0.004481060480531865,
+        "densityKgM3": 2700,
+        "massKg": 12.648402428891538,
+        "centroidM": [
+          3.0133655564740045,
+          -0.41659106521784217,
+          -0.41522229164214086
+        ]
+      },
+      {
+        "id": "port:front-spar-web:0:6:-0.8611363115940526",
+        "branchId": "port",
+        "memberId": "front-spar-web",
+        "role": "spar-web",
+        "materialId": "m8-5-illustrative-al",
+        "spanStartM": 0,
+        "spanEndM": 6,
+        "lengthM": 1.0454524845737745,
+        "areaM2": 0.0007545213905721579,
+        "densityKgM3": 2700,
+        "massKg": 2.129803908581849,
+        "centroidM": [
+          2.453500791292867,
+          -0.41659106521784217,
+          -0.3382255922136467
+        ]
+      },
+      {
+        "id": "port:rear-spar-web:0:6:-0.8611363115940526",
+        "branchId": "port",
+        "memberId": "rear-spar-web",
+        "role": "spar-web",
+        "materialId": "m8-5-illustrative-al",
+        "spanStartM": 0,
+        "spanEndM": 6,
+        "lengthM": 1.0470130315108332,
+        "areaM2": 0.0005515596174663558,
+        "densityKgM3": 2700,
+        "massKg": 1.559223289284493,
+        "centroidM": [
+          3.573230321655142,
+          -0.41659106521784217,
+          -0.32895886506582095
+        ]
+      },
+      {
+        "id": "port:upper-front-spar-cap:0:6:-0.8611363115940526",
+        "branchId": "port",
+        "memberId": "upper-front-spar-cap",
+        "role": "spar-cap",
+        "materialId": "m8-5-illustrative-al",
+        "spanStartM": 0,
+        "spanEndM": 6,
+        "lengthM": 1.0450501653460382,
+        "areaM2": 0.0008,
+        "densityKgM3": 2700,
+        "massKg": 2.257308357147443,
+        "centroidM": [
+          2.453500791292867,
+          -0.41659106521784217,
+          -0.2439104183921269
+        ]
+      },
+      {
+        "id": "port:lower-front-spar-cap:0:6:-0.8611363115940526",
+        "branchId": "port",
+        "memberId": "lower-front-spar-cap",
+        "role": "spar-cap",
+        "materialId": "m8-5-illustrative-al",
+        "spanStartM": 0,
+        "spanEndM": 6,
+        "lengthM": 1.0459262652898067,
+        "areaM2": 0.001,
+        "densityKgM3": 2700,
+        "massKg": 2.8240009162824777,
+        "centroidM": [
+          2.453500791292867,
+          -0.41659106521784217,
+          -0.4325407660351664
+        ]
+      },
+      {
+        "id": "port:upper-rear-spar-cap:0:6:-0.8611363115940526",
+        "branchId": "port",
+        "memberId": "upper-rear-spar-cap",
+        "role": "spar-cap",
+        "materialId": "m8-5-illustrative-al",
+        "spanStartM": 0,
+        "spanEndM": 6,
+        "lengthM": 1.046715544854004,
+        "areaM2": 0.0008,
+        "densityKgM3": 2700,
+        "massKg": 2.260905576884649,
+        "centroidM": [
+          3.573230321655142,
+          -0.41659106521784217,
+          -0.26001391288252645
+        ]
+      },
+      {
+        "id": "port:lower-rear-spar-cap:0:6:-0.8611363115940526",
+        "branchId": "port",
+        "memberId": "lower-rear-spar-cap",
+        "role": "spar-cap",
+        "materialId": "m8-5-illustrative-al",
+        "spanStartM": 0,
+        "spanEndM": 6,
+        "lengthM": 1.0473491647103768,
+        "areaM2": 0.001,
+        "densityKgM3": 2700,
+        "massKg": 2.827842744718017,
+        "centroidM": [
+          3.573230321655142,
+          -0.41659106521784217,
+          -0.3979038172491154
+        ]
+      },
+      {
+        "id": "port:upper-skin:0:6:-0.3399810435848563",
+        "branchId": "port",
+        "memberId": "upper-skin",
+        "role": "skin",
+        "materialId": "m8-5-illustrative-al",
+        "spanStartM": 0,
+        "spanEndM": 6,
+        "lengthM": 1.9585004258098497,
+        "areaM2": 0.0029060839943035564,
+        "densityKgM3": 2700,
+        "massKg": 15.3672301987633,
+        "centroidM": [
+          2.9884664973061796,
+          -1.980056869245431,
+          -0.1845618623819899
+        ]
+      },
+      {
+        "id": "port:lower-skin:0:6:-0.3399810435848563",
+        "branchId": "port",
+        "memberId": "lower-skin",
+        "role": "skin",
+        "materialId": "m8-5-illustrative-al",
+        "spanStartM": 0,
+        "spanEndM": 6,
+        "lengthM": 1.9599153771426978,
+        "areaM2": 0.0038762312056148988,
+        "densityKgM3": 2700,
+        "massKg": 20.512129892161553,
+        "centroidM": [
+          2.9884664973061796,
+          -1.980056869245431,
+          -0.32531360972627277
+        ]
+      },
+      {
+        "id": "port:front-spar-web:0:6:-0.3399810435848563",
+        "branchId": "port",
+        "memberId": "front-spar-web",
+        "role": "spar-web",
+        "materialId": "m8-5-illustrative-al",
+        "spanStartM": 0,
+        "spanEndM": 6,
+        "lengthM": 1.9599749205286814,
+        "areaM2": 0.0006507905354682415,
+        "densityKgM3": 2700,
+        "massKg": 3.4439394456949985,
+        "centroidM": [
+          2.5041692459863754,
+          -1.980056869245431,
+          -0.2589457133064332
+        ]
+      },
+      {
+        "id": "port:rear-spar-web:0:6:-0.3399810435848563",
+        "branchId": "port",
+        "memberId": "rear-spar-web",
+        "role": "spar-web",
+        "materialId": "m8-5-illustrative-al",
+        "spanStartM": 0,
+        "spanEndM": 6,
+        "lengthM": 1.9629005751175554,
+        "areaM2": 0.0004752234432860213,
+        "densityKgM3": 2700,
+        "massKg": 2.5186041993657855,
+        "centroidM": [
+          3.472763748625984,
+          -1.980056869245431,
+          -0.2509297588018295
+        ]
+      },
+      {
+        "id": "port:upper-front-spar-cap:0:6:-0.3399810435848563",
+        "branchId": "port",
+        "memberId": "upper-front-spar-cap",
+        "role": "spar-cap",
+        "materialId": "m8-5-illustrative-al",
+        "spanStartM": 0,
+        "spanEndM": 6,
+        "lengthM": 1.9592206676017956,
+        "areaM2": 0.0008,
+        "densityKgM3": 2700,
+        "massKg": 4.231916642019878,
+        "centroidM": [
+          2.5041692459863754,
+          -1.980056869245431,
+          -0.177596896372903
+        ]
+      },
+      {
+        "id": "port:lower-front-spar-cap:0:6:-0.3399810435848563",
+        "branchId": "port",
+        "memberId": "lower-front-spar-cap",
+        "role": "spar-cap",
+        "materialId": "m8-5-illustrative-al",
+        "spanStartM": 0,
+        "spanEndM": 6,
+        "lengthM": 1.9608631467608197,
+        "areaM2": 0.001,
+        "densityKgM3": 2700,
+        "massKg": 5.294330496254213,
+        "centroidM": [
+          2.5041692459863754,
+          -1.980056869245431,
+          -0.34029453023996337
+        ]
+      },
+      {
+        "id": "port:upper-rear-spar-cap:0:6:-0.3399810435848563",
+        "branchId": "port",
+        "memberId": "upper-rear-spar-cap",
+        "role": "spar-cap",
+        "materialId": "m8-5-illustrative-al",
+        "spanStartM": 0,
+        "spanEndM": 6,
+        "lengthM": 1.9623428583440232,
+        "areaM2": 0.0008,
+        "densityKgM3": 2700,
+        "massKg": 4.238660574023091,
+        "centroidM": [
+          3.472763748625984,
+          -1.980056869245431,
+          -0.19152682839107685
+        ]
+      },
+      {
+        "id": "port:lower-rear-spar-cap:0:6:-0.3399810435848563",
+        "branchId": "port",
+        "memberId": "lower-rear-spar-cap",
+        "role": "spar-cap",
+        "materialId": "m8-5-illustrative-al",
+        "spanStartM": 0,
+        "spanEndM": 6,
+        "lengthM": 1.9635307449729849,
+        "areaM2": 0.001,
+        "densityKgM3": 2700,
+        "massKg": 5.301533011427059,
+        "centroidM": [
+          3.472763748625984,
+          -1.980056869245431,
+          -0.31033268921258217
+        ]
+      },
+      {
+        "id": "port:upper-skin:0:6:0.3399810435848563",
+        "branchId": "port",
+        "memberId": "upper-skin",
+        "role": "skin",
+        "materialId": "m8-5-illustrative-al",
+        "spanStartM": 0,
+        "spanEndM": 6,
+        "lengthM": 1.9585004258098497,
+        "areaM2": 0.002314455804660827,
+        "densityKgM3": 2700,
+        "massKg": 12.238729233155034,
+        "centroidM": [
+          2.955980178392068,
+          -4.019943130754569,
+          -0.09662328881170079
+        ]
+      },
+      {
+        "id": "port:lower-skin:0:6:0.3399810435848563",
+        "branchId": "port",
+        "memberId": "lower-skin",
+        "role": "skin",
+        "materialId": "m8-5-illustrative-al",
+        "spanStartM": 0,
+        "spanEndM": 6,
+        "lengthM": 1.9599153771426978,
+        "areaM2": 0.003087097906195525,
+        "densityKgM3": 2700,
+        "massKg": 16.336216774163614,
+        "centroidM": [
+          2.955980178392068,
+          -4.019943130754569,
+          -0.20800788768354211
+        ]
+      },
+      {
+        "id": "port:front-spar-web:0:6:0.3399810435848563",
+        "branchId": "port",
+        "memberId": "front-spar-web",
+        "role": "spar-web",
+        "materialId": "m8-5-illustrative-al",
+        "spanStartM": 0,
+        "spanEndM": 6,
+        "lengthM": 1.9599749205286814,
+        "areaM2": 0.0005154507373888839,
+        "densityKgM3": 2700,
+        "massKg": 2.7277303987356154,
+        "centroidM": [
+          2.5702774297118722,
+          -4.019943130754569,
+          -0.15550761099531962
+        ]
+      },
+      {
+        "id": "port:rear-spar-web:0:6:0.3399810435848563",
+        "branchId": "port",
+        "memberId": "rear-spar-web",
+        "role": "spar-web",
+        "materialId": "m8-5-illustrative-al",
+        "spanStartM": 0,
+        "spanEndM": 6,
+        "lengthM": 1.9629005751175554,
+        "areaM2": 0.0003756260535858467,
+        "densityKgM3": 2700,
+        "massKg": 1.9907548108545494,
+        "centroidM": [
+          3.341682927072264,
+          -4.019943130754569,
+          -0.14912356549992328
+        ]
+      },
+      {
+        "id": "port:upper-front-spar-cap:0:6:0.3399810435848563",
+        "branchId": "port",
+        "memberId": "upper-front-spar-cap",
+        "role": "spar-cap",
+        "materialId": "m8-5-illustrative-al",
+        "spanStartM": 0,
+        "spanEndM": 6,
+        "lengthM": 1.9592206676017956,
+        "areaM2": 0.0008,
+        "densityKgM3": 2700,
+        "massKg": 4.231916642019878,
+        "centroidM": [
+          2.5702774297118722,
+          -4.019943130754569,
+          -0.09107626882170915
+        ]
+      },
+      {
+        "id": "port:lower-front-spar-cap:0:6:0.3399810435848563",
+        "branchId": "port",
+        "memberId": "lower-front-spar-cap",
+        "role": "spar-cap",
+        "materialId": "m8-5-illustrative-al",
+        "spanStartM": 0,
+        "spanEndM": 6,
+        "lengthM": 1.9608631467608197,
+        "areaM2": 0.001,
+        "densityKgM3": 2700,
+        "massKg": 5.294330496254213,
+        "centroidM": [
+          2.5702774297118722,
+          -4.019943130754569,
+          -0.2199389531689301
+        ]
+      },
+      {
+        "id": "port:upper-rear-spar-cap:0:6:0.3399810435848563",
+        "branchId": "port",
+        "memberId": "upper-rear-spar-cap",
+        "role": "spar-cap",
+        "materialId": "m8-5-illustrative-al",
+        "spanStartM": 0,
+        "spanEndM": 6,
+        "lengthM": 1.9623428583440232,
+        "areaM2": 0.0008,
+        "densityKgM3": 2700,
+        "massKg": 4.238660574023091,
+        "centroidM": [
+          3.341682927072264,
+          -4.019943130754569,
+          -0.10217030880169245
+        ]
+      },
+      {
+        "id": "port:lower-rear-spar-cap:0:6:0.3399810435848563",
+        "branchId": "port",
+        "memberId": "lower-rear-spar-cap",
+        "role": "spar-cap",
+        "materialId": "m8-5-illustrative-al",
+        "spanStartM": 0,
+        "spanEndM": 6,
+        "lengthM": 1.9635307449729849,
+        "areaM2": 0.001,
+        "densityKgM3": 2700,
+        "massKg": 5.301533011427059,
+        "centroidM": [
+          3.341682927072264,
+          -4.019943130754569,
+          -0.19607682219815412
+        ]
+      },
+      {
+        "id": "port:upper-skin:0:6:0.8611363115940526",
+        "branchId": "port",
+        "memberId": "upper-skin",
+        "role": "skin",
+        "materialId": "m8-5-illustrative-al",
+        "spanStartM": 0,
+        "spanEndM": 6,
+        "lengthM": 1.0446659876899893,
+        "areaM2": 0.0018610038349805007,
+        "densityKgM3": 2700,
+        "massKg": 5.249144005284859,
+        "centroidM": [
+          2.9310811192242427,
+          -5.583408934782158,
+          -0.029222985556363993
+        ]
+      },
+      {
+        "id": "port:lower-skin:0:6:0.8611363115940526",
+        "branchId": "port",
+        "memberId": "lower-skin",
+        "role": "skin",
+        "materialId": "m8-5-illustrative-al",
+        "spanStartM": 0,
+        "spanEndM": 6,
+        "lengthM": 1.0454207240751252,
+        "areaM2": 0.0024822686312785587,
+        "densityKgM3": 2700,
+        "massKg": 7.006540688622542,
+        "centroidM": [
+          2.9310811192242427,
+          -5.583408934782158,
+          -0.11809920576767399
+        ]
+      },
+      {
+        "id": "port:front-spar-web:0:6:0.8611363115940526",
+        "branchId": "port",
+        "memberId": "front-spar-web",
+        "role": "spar-web",
+        "materialId": "m8-5-illustrative-al",
+        "spanStartM": 0,
+        "spanEndM": 6,
+        "lengthM": 1.0454524845737745,
+        "areaM2": 0.0004117198822849675,
+        "densityKgM3": 2700,
+        "massKg": 1.1621706494847515,
+        "centroidM": [
+          2.6209458844053803,
+          -5.583408934782158,
+          -0.07622773208810613
+        ]
+      },
+      {
+        "id": "port:rear-spar-web:0:6:0.8611363115940526",
+        "branchId": "port",
+        "memberId": "rear-spar-web",
+        "role": "spar-web",
+        "materialId": "m8-5-illustrative-al",
+        "spanStartM": 0,
+        "spanEndM": 6,
+        "lengthM": 1.0470130315108332,
+        "areaM2": 0.00029928987940551244,
+        "densityKgM3": 2700,
+        "massKg": 0.8460730906295687,
+        "centroidM": [
+          3.241216354043105,
+          -5.583408934782158,
+          -0.07109445923593186
+        ]
+      },
+      {
+        "id": "port:upper-front-spar-cap:0:6:0.8611363115940526",
+        "branchId": "port",
+        "memberId": "upper-front-spar-cap",
+        "role": "spar-cap",
+        "materialId": "m8-5-illustrative-al",
+        "spanStartM": 0,
+        "spanEndM": 6,
+        "lengthM": 1.0450501653460382,
+        "areaM2": 0.0008,
+        "densityKgM3": 2700,
+        "massKg": 2.257308357147443,
+        "centroidM": [
+          2.6209458844053803,
+          -5.583408934782158,
+          -0.02476274680248519
+        ]
+      },
+      {
+        "id": "port:lower-front-spar-cap:0:6:0.8611363115940526",
+        "branchId": "port",
+        "memberId": "lower-front-spar-cap",
+        "role": "spar-cap",
+        "materialId": "m8-5-illustrative-al",
+        "spanStartM": 0,
+        "spanEndM": 6,
+        "lengthM": 1.0459262652898067,
+        "areaM2": 0.001,
+        "densityKgM3": 2700,
+        "massKg": 2.8240009162824777,
+        "centroidM": [
+          2.6209458844053803,
+          -5.583408934782158,
+          -0.12769271737372706
+        ]
+      },
+      {
+        "id": "port:upper-rear-spar-cap:0:6:0.8611363115940526",
+        "branchId": "port",
+        "memberId": "upper-rear-spar-cap",
+        "role": "spar-cap",
+        "materialId": "m8-5-illustrative-al",
+        "spanStartM": 0,
+        "spanEndM": 6,
+        "lengthM": 1.046715544854004,
+        "areaM2": 0.0008,
+        "densityKgM3": 2700,
+        "massKg": 2.260905576884649,
+        "centroidM": [
+          3.241216354043105,
+          -5.583408934782158,
+          -0.033683224310242794
+        ]
+      },
+      {
+        "id": "port:lower-rear-spar-cap:0:6:0.8611363115940526",
+        "branchId": "port",
+        "memberId": "lower-rear-spar-cap",
+        "role": "spar-cap",
+        "materialId": "m8-5-illustrative-al",
+        "spanStartM": 0,
+        "spanEndM": 6,
+        "lengthM": 1.0473491647103768,
+        "areaM2": 0.001,
+        "densityKgM3": 2700,
+        "massKg": 2.827842744718017,
+        "centroidM": [
+          3.241216354043105,
+          -5.583408934782158,
+          -0.10850569416162091
+        ]
+      },
+      {
+        "id": "starboard:upper-skin:0:6:-0.8611363115940526",
+        "branchId": "starboard",
+        "memberId": "upper-skin",
+        "role": "skin",
+        "materialId": "m8-5-illustrative-al",
+        "spanStartM": 0,
+        "spanEndM": 6,
+        "lengthM": 1.0446659876899893,
+        "areaM2": 0.0033595359639838813,
+        "densityKgM3": 2700,
+        "massKg": 9.475900981187205,
+        "centroidM": [
+          3.013365556474005,
+          0.41659106521784217,
+          -0.25196216563732665
+        ]
+      },
+      {
+        "id": "starboard:lower-skin:0:6:-0.8611363115940526",
+        "branchId": "starboard",
+        "memberId": "lower-skin",
+        "role": "skin",
+        "materialId": "m8-5-illustrative-al",
+        "spanStartM": 0,
+        "spanEndM": 6,
+        "lengthM": 1.0454207240751252,
+        "areaM2": 0.004481060480531864,
+        "densityKgM3": 2700,
+        "massKg": 12.648402428891533,
+        "centroidM": [
+          3.013365556474005,
+          0.41659106521784217,
+          -0.41522229164214086
+        ]
+      },
+      {
+        "id": "starboard:front-spar-web:0:6:-0.8611363115940526",
+        "branchId": "starboard",
+        "memberId": "front-spar-web",
+        "role": "spar-web",
+        "materialId": "m8-5-illustrative-al",
+        "spanStartM": 0,
+        "spanEndM": 6,
+        "lengthM": 1.0454524845737745,
+        "areaM2": 0.0007545213905721579,
+        "densityKgM3": 2700,
+        "massKg": 2.129803908581849,
+        "centroidM": [
+          2.4535007912928672,
+          0.41659106521784217,
+          -0.3382255922136467
+        ]
+      },
+      {
+        "id": "starboard:rear-spar-web:0:6:-0.8611363115940526",
+        "branchId": "starboard",
+        "memberId": "rear-spar-web",
+        "role": "spar-web",
+        "materialId": "m8-5-illustrative-al",
+        "spanStartM": 0,
+        "spanEndM": 6,
+        "lengthM": 1.0470130315108332,
+        "areaM2": 0.0005515596174663558,
+        "densityKgM3": 2700,
+        "massKg": 1.559223289284493,
+        "centroidM": [
+          3.573230321655142,
+          0.41659106521784217,
+          -0.32895886506582095
+        ]
+      },
+      {
+        "id": "starboard:upper-front-spar-cap:0:6:-0.8611363115940526",
+        "branchId": "starboard",
+        "memberId": "upper-front-spar-cap",
+        "role": "spar-cap",
+        "materialId": "m8-5-illustrative-al",
+        "spanStartM": 0,
+        "spanEndM": 6,
+        "lengthM": 1.0450501653460382,
+        "areaM2": 0.0008,
+        "densityKgM3": 2700,
+        "massKg": 2.257308357147443,
+        "centroidM": [
+          2.4535007912928672,
+          0.41659106521784217,
+          -0.2439104183921269
+        ]
+      },
+      {
+        "id": "starboard:lower-front-spar-cap:0:6:-0.8611363115940526",
+        "branchId": "starboard",
+        "memberId": "lower-front-spar-cap",
+        "role": "spar-cap",
+        "materialId": "m8-5-illustrative-al",
+        "spanStartM": 0,
+        "spanEndM": 6,
+        "lengthM": 1.0459262652898067,
+        "areaM2": 0.001,
+        "densityKgM3": 2700,
+        "massKg": 2.8240009162824777,
+        "centroidM": [
+          2.4535007912928672,
+          0.41659106521784217,
+          -0.4325407660351664
+        ]
+      },
+      {
+        "id": "starboard:upper-rear-spar-cap:0:6:-0.8611363115940526",
+        "branchId": "starboard",
+        "memberId": "upper-rear-spar-cap",
+        "role": "spar-cap",
+        "materialId": "m8-5-illustrative-al",
+        "spanStartM": 0,
+        "spanEndM": 6,
+        "lengthM": 1.046715544854004,
+        "areaM2": 0.0008,
+        "densityKgM3": 2700,
+        "massKg": 2.260905576884649,
+        "centroidM": [
+          3.573230321655142,
+          0.41659106521784217,
+          -0.26001391288252645
+        ]
+      },
+      {
+        "id": "starboard:lower-rear-spar-cap:0:6:-0.8611363115940526",
+        "branchId": "starboard",
+        "memberId": "lower-rear-spar-cap",
+        "role": "spar-cap",
+        "materialId": "m8-5-illustrative-al",
+        "spanStartM": 0,
+        "spanEndM": 6,
+        "lengthM": 1.0473491647103768,
+        "areaM2": 0.001,
+        "densityKgM3": 2700,
+        "massKg": 2.827842744718017,
+        "centroidM": [
+          3.573230321655142,
+          0.41659106521784217,
+          -0.3979038172491154
+        ]
+      },
+      {
+        "id": "starboard:upper-skin:0:6:-0.3399810435848563",
+        "branchId": "starboard",
+        "memberId": "upper-skin",
+        "role": "skin",
+        "materialId": "m8-5-illustrative-al",
+        "spanStartM": 0,
+        "spanEndM": 6,
+        "lengthM": 1.9585004258098497,
+        "areaM2": 0.0029060839943035564,
+        "densityKgM3": 2700,
+        "massKg": 15.3672301987633,
+        "centroidM": [
+          2.9884664973061796,
+          1.980056869245431,
+          -0.18456186238198985
+        ]
+      },
+      {
+        "id": "starboard:lower-skin:0:6:-0.3399810435848563",
+        "branchId": "starboard",
+        "memberId": "lower-skin",
+        "role": "skin",
+        "materialId": "m8-5-illustrative-al",
+        "spanStartM": 0,
+        "spanEndM": 6,
+        "lengthM": 1.9599153771426978,
+        "areaM2": 0.0038762312056148988,
+        "densityKgM3": 2700,
+        "massKg": 20.512129892161553,
+        "centroidM": [
+          2.9884664973061796,
+          1.980056869245431,
+          -0.32531360972627266
+        ]
+      },
+      {
+        "id": "starboard:front-spar-web:0:6:-0.3399810435848563",
+        "branchId": "starboard",
+        "memberId": "front-spar-web",
+        "role": "spar-web",
+        "materialId": "m8-5-illustrative-al",
+        "spanStartM": 0,
+        "spanEndM": 6,
+        "lengthM": 1.9599749205286814,
+        "areaM2": 0.0006507905354682413,
+        "densityKgM3": 2700,
+        "massKg": 3.443939445694997,
+        "centroidM": [
+          2.5041692459863754,
+          1.980056869245431,
+          -0.2589457133064331
+        ]
+      },
+      {
+        "id": "starboard:rear-spar-web:0:6:-0.3399810435848563",
+        "branchId": "starboard",
+        "memberId": "rear-spar-web",
+        "role": "spar-web",
+        "materialId": "m8-5-illustrative-al",
+        "spanStartM": 0,
+        "spanEndM": 6,
+        "lengthM": 1.9629005751175554,
+        "areaM2": 0.0004752234432860213,
+        "densityKgM3": 2700,
+        "massKg": 2.5186041993657855,
+        "centroidM": [
+          3.472763748625984,
+          1.980056869245431,
+          -0.25092975880182944
+        ]
+      },
+      {
+        "id": "starboard:upper-front-spar-cap:0:6:-0.3399810435848563",
+        "branchId": "starboard",
+        "memberId": "upper-front-spar-cap",
+        "role": "spar-cap",
+        "materialId": "m8-5-illustrative-al",
+        "spanStartM": 0,
+        "spanEndM": 6,
+        "lengthM": 1.9592206676017956,
+        "areaM2": 0.0008,
+        "densityKgM3": 2700,
+        "massKg": 4.231916642019878,
+        "centroidM": [
+          2.5041692459863754,
+          1.980056869245431,
+          -0.17759689637290293
+        ]
+      },
+      {
+        "id": "starboard:lower-front-spar-cap:0:6:-0.3399810435848563",
+        "branchId": "starboard",
+        "memberId": "lower-front-spar-cap",
+        "role": "spar-cap",
+        "materialId": "m8-5-illustrative-al",
+        "spanStartM": 0,
+        "spanEndM": 6,
+        "lengthM": 1.9608631467608197,
+        "areaM2": 0.001,
+        "densityKgM3": 2700,
+        "massKg": 5.294330496254213,
+        "centroidM": [
+          2.5041692459863754,
+          1.980056869245431,
+          -0.34029453023996326
+        ]
+      },
+      {
+        "id": "starboard:upper-rear-spar-cap:0:6:-0.3399810435848563",
+        "branchId": "starboard",
+        "memberId": "upper-rear-spar-cap",
+        "role": "spar-cap",
+        "materialId": "m8-5-illustrative-al",
+        "spanStartM": 0,
+        "spanEndM": 6,
+        "lengthM": 1.9623428583440232,
+        "areaM2": 0.0008,
+        "densityKgM3": 2700,
+        "massKg": 4.238660574023091,
+        "centroidM": [
+          3.472763748625984,
+          1.980056869245431,
+          -0.1915268283910768
+        ]
+      },
+      {
+        "id": "starboard:lower-rear-spar-cap:0:6:-0.3399810435848563",
+        "branchId": "starboard",
+        "memberId": "lower-rear-spar-cap",
+        "role": "spar-cap",
+        "materialId": "m8-5-illustrative-al",
+        "spanStartM": 0,
+        "spanEndM": 6,
+        "lengthM": 1.9635307449729849,
+        "areaM2": 0.001,
+        "densityKgM3": 2700,
+        "massKg": 5.301533011427059,
+        "centroidM": [
+          3.472763748625984,
+          1.980056869245431,
+          -0.3103326892125821
+        ]
+      },
+      {
+        "id": "starboard:upper-skin:0:6:0.3399810435848563",
+        "branchId": "starboard",
+        "memberId": "upper-skin",
+        "role": "skin",
+        "materialId": "m8-5-illustrative-al",
+        "spanStartM": 0,
+        "spanEndM": 6,
+        "lengthM": 1.9585004258098497,
+        "areaM2": 0.002314455804660827,
+        "densityKgM3": 2700,
+        "massKg": 12.238729233155034,
+        "centroidM": [
+          2.955980178392068,
+          4.019943130754569,
+          -0.09662328881170079
+        ]
+      },
+      {
+        "id": "starboard:lower-skin:0:6:0.3399810435848563",
+        "branchId": "starboard",
+        "memberId": "lower-skin",
+        "role": "skin",
+        "materialId": "m8-5-illustrative-al",
+        "spanStartM": 0,
+        "spanEndM": 6,
+        "lengthM": 1.9599153771426978,
+        "areaM2": 0.003087097906195525,
+        "densityKgM3": 2700,
+        "massKg": 16.336216774163614,
+        "centroidM": [
+          2.955980178392068,
+          4.019943130754569,
+          -0.20800788768354211
+        ]
+      },
+      {
+        "id": "starboard:front-spar-web:0:6:0.3399810435848563",
+        "branchId": "starboard",
+        "memberId": "front-spar-web",
+        "role": "spar-web",
+        "materialId": "m8-5-illustrative-al",
+        "spanStartM": 0,
+        "spanEndM": 6,
+        "lengthM": 1.9599749205286814,
+        "areaM2": 0.0005154507373888839,
+        "densityKgM3": 2700,
+        "massKg": 2.7277303987356154,
+        "centroidM": [
+          2.5702774297118722,
+          4.019943130754569,
+          -0.15550761099531962
+        ]
+      },
+      {
+        "id": "starboard:rear-spar-web:0:6:0.3399810435848563",
+        "branchId": "starboard",
+        "memberId": "rear-spar-web",
+        "role": "spar-web",
+        "materialId": "m8-5-illustrative-al",
+        "spanStartM": 0,
+        "spanEndM": 6,
+        "lengthM": 1.9629005751175554,
+        "areaM2": 0.0003756260535858467,
+        "densityKgM3": 2700,
+        "massKg": 1.9907548108545494,
+        "centroidM": [
+          3.341682927072264,
+          4.019943130754569,
+          -0.14912356549992328
+        ]
+      },
+      {
+        "id": "starboard:upper-front-spar-cap:0:6:0.3399810435848563",
+        "branchId": "starboard",
+        "memberId": "upper-front-spar-cap",
+        "role": "spar-cap",
+        "materialId": "m8-5-illustrative-al",
+        "spanStartM": 0,
+        "spanEndM": 6,
+        "lengthM": 1.9592206676017956,
+        "areaM2": 0.0008,
+        "densityKgM3": 2700,
+        "massKg": 4.231916642019878,
+        "centroidM": [
+          2.5702774297118722,
+          4.019943130754569,
+          -0.09107626882170915
+        ]
+      },
+      {
+        "id": "starboard:lower-front-spar-cap:0:6:0.3399810435848563",
+        "branchId": "starboard",
+        "memberId": "lower-front-spar-cap",
+        "role": "spar-cap",
+        "materialId": "m8-5-illustrative-al",
+        "spanStartM": 0,
+        "spanEndM": 6,
+        "lengthM": 1.9608631467608197,
+        "areaM2": 0.001,
+        "densityKgM3": 2700,
+        "massKg": 5.294330496254213,
+        "centroidM": [
+          2.5702774297118722,
+          4.019943130754569,
+          -0.2199389531689301
+        ]
+      },
+      {
+        "id": "starboard:upper-rear-spar-cap:0:6:0.3399810435848563",
+        "branchId": "starboard",
+        "memberId": "upper-rear-spar-cap",
+        "role": "spar-cap",
+        "materialId": "m8-5-illustrative-al",
+        "spanStartM": 0,
+        "spanEndM": 6,
+        "lengthM": 1.9623428583440232,
+        "areaM2": 0.0008,
+        "densityKgM3": 2700,
+        "massKg": 4.238660574023091,
+        "centroidM": [
+          3.341682927072264,
+          4.019943130754569,
+          -0.10217030880169245
+        ]
+      },
+      {
+        "id": "starboard:lower-rear-spar-cap:0:6:0.3399810435848563",
+        "branchId": "starboard",
+        "memberId": "lower-rear-spar-cap",
+        "role": "spar-cap",
+        "materialId": "m8-5-illustrative-al",
+        "spanStartM": 0,
+        "spanEndM": 6,
+        "lengthM": 1.9635307449729849,
+        "areaM2": 0.001,
+        "densityKgM3": 2700,
+        "massKg": 5.301533011427059,
+        "centroidM": [
+          3.341682927072264,
+          4.019943130754569,
+          -0.19607682219815412
+        ]
+      },
+      {
+        "id": "starboard:upper-skin:0:6:0.8611363115940526",
+        "branchId": "starboard",
+        "memberId": "upper-skin",
+        "role": "skin",
+        "materialId": "m8-5-illustrative-al",
+        "spanStartM": 0,
+        "spanEndM": 6,
+        "lengthM": 1.0446659876899893,
+        "areaM2": 0.0018610038349805007,
+        "densityKgM3": 2700,
+        "massKg": 5.249144005284859,
+        "centroidM": [
+          2.9310811192242427,
+          5.583408934782158,
+          -0.029222985556363993
+        ]
+      },
+      {
+        "id": "starboard:lower-skin:0:6:0.8611363115940526",
+        "branchId": "starboard",
+        "memberId": "lower-skin",
+        "role": "skin",
+        "materialId": "m8-5-illustrative-al",
+        "spanStartM": 0,
+        "spanEndM": 6,
+        "lengthM": 1.0454207240751252,
+        "areaM2": 0.0024822686312785587,
+        "densityKgM3": 2700,
+        "massKg": 7.006540688622542,
+        "centroidM": [
+          2.9310811192242427,
+          5.583408934782158,
+          -0.11809920576767396
+        ]
+      },
+      {
+        "id": "starboard:front-spar-web:0:6:0.8611363115940526",
+        "branchId": "starboard",
+        "memberId": "front-spar-web",
+        "role": "spar-web",
+        "materialId": "m8-5-illustrative-al",
+        "spanStartM": 0,
+        "spanEndM": 6,
+        "lengthM": 1.0454524845737745,
+        "areaM2": 0.00041171988228496737,
+        "densityKgM3": 2700,
+        "massKg": 1.162170649484751,
+        "centroidM": [
+          2.6209458844053803,
+          5.583408934782158,
+          -0.07622773208810611
+        ]
+      },
+      {
+        "id": "starboard:rear-spar-web:0:6:0.8611363115940526",
+        "branchId": "starboard",
+        "memberId": "rear-spar-web",
+        "role": "spar-web",
+        "materialId": "m8-5-illustrative-al",
+        "spanStartM": 0,
+        "spanEndM": 6,
+        "lengthM": 1.0470130315108332,
+        "areaM2": 0.00029928987940551244,
+        "densityKgM3": 2700,
+        "massKg": 0.8460730906295687,
+        "centroidM": [
+          3.241216354043105,
+          5.583408934782158,
+          -0.07109445923593184
+        ]
+      },
+      {
+        "id": "starboard:upper-front-spar-cap:0:6:0.8611363115940526",
+        "branchId": "starboard",
+        "memberId": "upper-front-spar-cap",
+        "role": "spar-cap",
+        "materialId": "m8-5-illustrative-al",
+        "spanStartM": 0,
+        "spanEndM": 6,
+        "lengthM": 1.0450501653460382,
+        "areaM2": 0.0008,
+        "densityKgM3": 2700,
+        "massKg": 2.257308357147443,
+        "centroidM": [
+          2.6209458844053803,
+          5.583408934782158,
+          -0.02476274680248519
+        ]
+      },
+      {
+        "id": "starboard:lower-front-spar-cap:0:6:0.8611363115940526",
+        "branchId": "starboard",
+        "memberId": "lower-front-spar-cap",
+        "role": "spar-cap",
+        "materialId": "m8-5-illustrative-al",
+        "spanStartM": 0,
+        "spanEndM": 6,
+        "lengthM": 1.0459262652898067,
+        "areaM2": 0.001,
+        "densityKgM3": 2700,
+        "massKg": 2.8240009162824777,
+        "centroidM": [
+          2.6209458844053803,
+          5.583408934782158,
+          -0.12769271737372703
+        ]
+      },
+      {
+        "id": "starboard:upper-rear-spar-cap:0:6:0.8611363115940526",
+        "branchId": "starboard",
+        "memberId": "upper-rear-spar-cap",
+        "role": "spar-cap",
+        "materialId": "m8-5-illustrative-al",
+        "spanStartM": 0,
+        "spanEndM": 6,
+        "lengthM": 1.046715544854004,
+        "areaM2": 0.0008,
+        "densityKgM3": 2700,
+        "massKg": 2.260905576884649,
+        "centroidM": [
+          3.241216354043105,
+          5.583408934782158,
+          -0.033683224310242794
+        ]
+      },
+      {
+        "id": "starboard:lower-rear-spar-cap:0:6:0.8611363115940526",
+        "branchId": "starboard",
+        "memberId": "lower-rear-spar-cap",
+        "role": "spar-cap",
+        "materialId": "m8-5-illustrative-al",
+        "spanStartM": 0,
+        "spanEndM": 6,
+        "lengthM": 1.0473491647103768,
+        "areaM2": 0.001,
+        "densityKgM3": 2700,
+        "massKg": 2.827842744718017,
+        "centroidM": [
+          3.241216354043105,
+          5.583408934782158,
+          -0.1085056941616209
+        ]
+      }
+    ],
+    "branches": {
+      "port": {
+        "branchId": "port",
+        "massKg": 173.68559063237495,
+        "centerOfMassM": [
+          2.969245288909779,
+          -2.778013913235955,
+          -0.2225527688935275
+        ],
+        "sectionMassPerLengthKgM": [
+          {
+            "spanPositionM": 0,
+            "massPerLengthKgM": 35.30692742490684
+          },
+          {
+            "spanPositionM": 6,
+            "massPerLengthKgM": 22.47566371245341
+          }
+        ],
+        "memberMassKg": {
+          "upper-skin": 42.33100441839041,
+          "lower-skin": 56.50328978383924,
+          "front-spar-web": 9.463644402497215,
+          "rear-spar-web": 6.914655390134397,
+          "upper-front-spar-cap": 12.978449998334641,
+          "lower-front-spar-cap": 16.23666282507338,
+          "upper-rear-spar-cap": 12.999132301815479,
+          "lower-rear-spar-cap": 16.258751512290154
+        }
+      },
+      "starboard": {
+        "branchId": "starboard",
+        "massKg": 173.68559063237495,
+        "centerOfMassM": [
+          2.969245288909779,
+          2.7780139132359545,
+          -0.2225527688935275
+        ],
+        "sectionMassPerLengthKgM": [
+          {
+            "spanPositionM": 0,
+            "massPerLengthKgM": 35.30692742490684
+          },
+          {
+            "spanPositionM": 6,
+            "massPerLengthKgM": 22.47566371245341
+          }
+        ],
+        "memberMassKg": {
+          "upper-skin": 42.3310044183904,
+          "lower-skin": 56.50328978383924,
+          "front-spar-web": 9.463644402497213,
+          "rear-spar-web": 6.914655390134397,
+          "upper-front-spar-cap": 12.978449998334641,
+          "lower-front-spar-cap": 16.23666282507338,
+          "upper-rear-spar-cap": 12.999132301815479,
+          "lower-rear-spar-cap": 16.258751512290154
+        }
+      }
+    },
+    "totalMassKg": 347.3711812647498,
+    "centerOfMassM": [
+      2.96924528890978,
+      -2.6079940909193095e-16,
+      -0.2225527688935275
+    ],
+    "materialMassKg": {
+      "m8-5-illustrative-al": 347.3711812647498
+    },
+    "warnings": [
+      "m8-5-illustrative-al: Material properties are illustrative and are not certified design allowables.",
+      "m8-5-illustrative-al: Not a certified design allowable."
+    ],
+    "limitations": [
+      "This is the modeled main-wing structural mass only; omitted fasteners, fittings, systems and non-modeled aircraft masses are not invented."
+    ],
+    "assumptions": [
+      "Each member area is a physical cross-sectional area and is counted once.",
+      "Member centerlines follow the evaluated structural section and include sweep, dihedral and branch side in physical length.",
+      "Four-point Gauss-Legendre quadrature is used over each structural interval."
+    ]
+  },
+  "cases": [
+    {
+      "requestedPanelCount": 128,
+      "actualPanelCount": 128,
+      "aerodynamicStatus": "warning",
+      "loadStatus": "valid",
+      "beamStatus": "valid",
+      "stressStatus": "incomplete",
+      "normalizedForceResidual": 7.823801409058164e-15,
+      "normalizedMomentResidual": 3.453000366200776e-15,
+      "beamForceResidual": 1.1929979494448595e-15,
+      "beamMomentResidual": 1.0901540253211185e-15,
+      "starboardTipDeflectionM": 0.02811981051819342,
+      "starboardTipRotationRad": 0.00849435039084667,
+      "sourceForceN": [
+        -644.6323507813822,
+        -5.284661597215745e-14,
+        8363.325909371204
+      ],
+      "sourceMomentNm": [
+        -3.0127011996228248e-12,
+        -24051.909772554838,
+        -1.2967404927621828e-13
+      ]
+    },
+    {
+      "requestedPanelCount": 512,
+      "actualPanelCount": 512,
+      "aerodynamicStatus": "warning",
+      "loadStatus": "valid",
+      "beamStatus": "valid",
+      "stressStatus": "incomplete",
+      "normalizedForceResidual": 1.3199254892773974e-14,
+      "normalizedMomentResidual": 2.1485569086667018e-14,
+      "beamForceResidual": 4.108529846633731e-15,
+      "beamMomentResidual": 4.0711917726172625e-15,
+      "starboardTipDeflectionM": 0.028472739822019033,
+      "starboardTipRotationRad": 0.008599516045583693,
+      "sourceForceN": [
+        -648.6605472010225,
+        -1.0837997166390778e-12,
+        8751.135272610707
+      ],
+      "sourceMomentNm": [
+        3.8824055081931874e-11,
+        -25128.078350481654,
+        -1.830535723001958e-12
+      ]
+    }
+  ],
+  "preservedM86Limitations": {
+    "rectangularTorqueRelativeDifference": 0.141460753,
+    "thinWallTorqueRelativeDifference": 0.999981107,
+    "caseB": "unresolved",
+    "caseC": "unresolved",
+    "experimentalValidation": "outstanding"
+  },
+  "reproduction": [
+    "npx.cmd vite-node scripts/m8_7_structural_mass_benchmarks.ts",
+    "npm.cmd run typecheck",
+    "npm.cmd test",
+    "npm.cmd run build"
+  ]
+}

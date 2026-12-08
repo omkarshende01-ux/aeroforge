@@ -10,7 +10,7 @@ export const STRUCTURAL_LOAD_CASE_MODEL_VERSION = 1 as const;
 export type StructuralLoadSelection = 'inviscid-only' | 'inviscid-plus-profile-drag';
 export type StructuralLoadCaseStatus = 'valid' | 'partial' | 'invalid' | 'stale';
 export type StructuralBranchId = 'port' | 'starboard';
-export type StructuralSourceLoadKind = 'inviscid-physical-edge' | 'sectional-profile-drag';
+export type StructuralSourceLoadKind = 'inviscid-physical-edge' | 'sectional-profile-drag' | 'structural-gravity' | 'structural-inertia' | 'concentrated-mass';
 
 export type StructuralLoadSource = {
   id: string;
@@ -115,6 +115,12 @@ export type StructuralLoadCase = {
   warnings: string[];
   limitations: string[];
   assumptions: string[];
+  /** Optional M8.7 preliminary mass/load integration metadata. */
+  caseKind?: string;
+  preliminaryLoadModelVersion?: number;
+  aerodynamicScale?: number;
+  massResultId?: string;
+  loadContributions?: Array<StructuralLoadSource & { sourceKind: string; massKg?: number; accelerationMps2?: VortexVector3 }>;
 };
 
 export type StructuralLoadTransferRequest = {

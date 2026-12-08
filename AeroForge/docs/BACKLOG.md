@@ -130,3 +130,10 @@ M8.6 analytical and internal numerical evidence is available in [`STRUCTURAL_BEN
 | M11.5 | after M11, before M12 | Professional UI/UX redesign, guided workflow, modes, tutorials, dashboards, project management, accessibility and UAT | approved; not started |
 
 These are public-release gates; this checkpoint does not implement them.
+
+## M8.7 completed bounded scope
+
+- Integrate modeled M8.1 wing-box mass from member geometry, physical length and material density.
+- Add versioned preliminary self-weight, translational-inertia and combined load-case provenance/conservation.
+- Expose focused Structural workspace controls without performing the later M8.8 UI/reliability redesign.
+- Preserve M8.6 external torsion failures and Case B/C unresolved status.

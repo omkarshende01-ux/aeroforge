@@ -1,0 +1,3 @@
+requestedPanelCount,actualPanelCount,aerodynamicStatus,loadStatus,beamStatus,stressStatus,normalizedForceResidual,normalizedMomentResidual,beamForceResidual,beamMomentResidual,starboardTipDeflectionM,starboardTipRotationRad
+128,128,warning,valid,valid,incomplete,7.823801409058164e-15,3.453000366200776e-15,1.1929979494448595e-15,1.0901540253211185e-15,0.02811981051819342,0.00849435039084667
+512,512,warning,valid,valid,incomplete,1.3199254892773974e-14,2.1485569086667018e-14,4.108529846633731e-15,4.0711917726172625e-15,0.028472739822019033,0.008599516045583693

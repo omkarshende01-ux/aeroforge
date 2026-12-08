@@ -159,3 +159,18 @@ The supported default AeroForge wingbox was independently exported at root, mids
 Case B/C are not accepted: the independent physical models remain outside the 5% global-response threshold, the variable-section shell/beam meshes are not converged over the retained 6-to-12 element refinement, and mixed S4R/B31 nominal stress extraction still needs element/integration-point filtering. The main hypotheses investigated were unit conversion, force/moment axis mapping, application-point translation, closed-cell topology, duplicated constraints and FRD expanded-node correspondence. Unit and wrench totals are correct; root/tip base-node DAT output confirms the force balance, while FRD shell output is expanded and is not summed as a support reaction. The remaining discrepancy is most consistent with external shell/beam idealisation, nodal force-couple/end-effect treatment and reference-axis response differences; no production equation was changed.
 
 The original rectangular and thin-wall failures remain in the ledger and thresholds are unchanged. This targeted work therefore improves evidence and isolates the circular torsion pass but does not promote M8.6 to full acceptance. NACA TN-500, TN-1750 and TN-530 remain applicability references only; no quantitative experimental structural validation is claimed.
+
+## M8.7 structural mass and load-case benchmark
+
+M8.7 is a production-path mass/load integration milestone, not an external FEA campaign. The actual default M8.1 port/starboard wing-box models and the illustrative material record are evaluated without importing section `EI` or `GJ`. The benchmark records modeled main-wing mass, branch masses, material totals, structural CG, member totals and self-weight conservation. It also records the existing M8.6 restricted gate: no new Case B/C solver campaign was run, and the original rectangular/closed-shell failures remain failed/unresolved.
+
+| Quantity | Source/reference | Result and acceptance |
+|---|---|---|
+| Structural member mass | `dm = rho A ds`, four-point span quadrature | pass if finite, positive and material/member totals close to total mass |
+| Mirrored branch mass | independent port/starboard comparison | pass if equal within `1e-10` relative for the symmetric default |
+| Structural CG | first moment of integrated member masses | pass if default lateral CG is zero within `1e-12 m` |
+| Self-weight wrench | `dF = g dm`, explicit application positions | pass if force/moment residual is below `1e-9` normalized |
+| Inertia contract | `dF = -a dm`, explicit acceleration | invalid mass is rejected; no angular acceleration inferred |
+| M8.6 external gate | preserved prior ledger | rectangular torsion failed `14.1461%`; closed shell failed `99.9981%`; Case B/C unresolved |
+
+The numerical values and per-material/per-branch breakdown are in [`m8_7_structural_mass_benchmark.json`](validation/m8_7_structural_mass_benchmark.json) and [`m8_7_structural_mass_benchmark.csv`](validation/m8_7_structural_mass_benchmark.csv). This is numerical model verification only; no quantitative experimental structural validation is claimed.

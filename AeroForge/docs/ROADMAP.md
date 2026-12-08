@@ -209,6 +209,10 @@ These milestones are scheduled but not implemented in this checkpoint:
 
 All three are mandatory public-release requirements and do not alter the current M8.6 implementation scope.
 
+## M8.7 status
+
+M8.7 structural mass estimation and preliminary structural load-case integration is implemented after M8.6. It integrates actual M8.1 member geometry/material density, exposes modeled structural mass and CG separately from aircraft mass assumptions, and supports explicit self-weight/translational-inertia preliminary cases. M8.6 unresolved external evidence remains preserved. M8.8 is the next approved milestone; it is not started here.
+
 ## Recommended next milestone
 
 Approve **Milestone M4: Traceable mission sizing and versioned design contract** (weeks 1–2). It should add no advanced solver yet. First freeze the versioned input/result contracts and validation ledger, then implement the mission constraint diagram and iterative mass/wing/power closure using the already-tested atmosphere, metrics, performance, and mass modules. This closes the largest workflow gap, creates inputs for every later discipline, and provides an end-to-end portfolio story before taking on VLM risk.

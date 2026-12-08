@@ -262,6 +262,10 @@ These are preliminary model proposals, not a complete derivation or an airworthi
 - Yield, ultimate and shear screening never substitutes one allowable for another. Zero demand, missing allowables, raw factor of safety, required safety factor and margin are distinct result fields. Elastic plate buckling requires explicit panel dimensions and coefficient/provenance; no geometry is inferred.
 - Actual 128-panel positive/negative/sideslip and 512-panel manufactured-profile cases reproduce supplied axial/bending resultants to relative error below `4.21e-15`. The result remains `incomplete` for unsupported transverse shear/combined stress and partial profile coverage. No UI, certification, FEA, nonlinear, fatigue, or aeroelastic claim is made.
 
+## M8.7 structural mass and preliminary load cases
+
+`StructuralMassResult` is a separately versioned, modeled-main-wing result. It integrates actual member areas, declared material densities and physical member center paths, preserving branch/member/material totals and first moments. `StructuralLoadCaseDefinition` distinguishes aerodynamic, self-weight, translational-inertia, combined and screening load-factor cases. The integrated case preserves source contributions and six-component wrenches and remains revision-bound to the aerodynamic, design, structural and material inputs. It does not claim complete-aircraft mass, inertia, trim or certification loading.
+
 ## M8.6 verification boundary
 
 M8.6 does not change the M8.1–M8.4 equations. It adds independent analytical references for section properties, cantilever load cases, torsion, signed stress recovery and elastic plate buckling; actual fixed-source VLM-to-structure refinement; and an applicability audit. The benchmark thresholds and evidence classes are defined before results in [`STRUCTURAL_BENCHMARKS.md`](STRUCTURAL_BENCHMARKS.md). External solver agreement and experimental validation are separate evidence classes and remain pending where inputs or tools are unavailable.
