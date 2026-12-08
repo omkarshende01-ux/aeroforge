@@ -125,11 +125,20 @@ M8.6 analytical and internal numerical evidence is available in [`STRUCTURAL_BEN
 
 | Milestone | Schedule | Mandatory scope | Status |
 |---|---|---|---|
-| M8.8 | after M8.7, before M9 | Application reliability, functional audit, simpler controls, navigation and error reporting across supported workspaces | approved; not started |
+| M8.8 | after M8.7, before M9 | Application reliability, functional audit, simpler controls, navigation and error reporting across supported workspaces | bounded scope complete; owner-pending manual checks |
 | M10.5 | after M10, before M11 | Advanced aircraft geometry and visual realism while preserving verified computational geometry separately from rendering geometry | approved; not started |
 | M11.5 | after M11, before M12 | Professional UI/UX redesign, guided workflow, modes, tutorials, dashboards, project management, accessibility and UAT | approved; not started |
 
 These are public-release gates; this checkpoint does not implement them.
+
+## M8.8 completed bounded scope
+
+- Audit every supported workspace and distinguish supported defects from planned/disabled capabilities.
+- Improve workflow navigation, local/session-only project disclosure, render-error recovery and structural prerequisite visibility.
+- Verify the actual 512-panel browser VLM path and compatible structural completion; preserve WebGL, cancellation, stale-result and manual-export limitations explicitly.
+- Record evidence in [`FUNCTIONAL_AUDIT.md`](FUNCTIONAL_AUDIT.md) and [`USER_GUIDE.md`](USER_GUIDE.md).
+
+M9 is the next roadmap milestone and is not started by this checkpoint.
 
 ## M8.7 completed bounded scope
 

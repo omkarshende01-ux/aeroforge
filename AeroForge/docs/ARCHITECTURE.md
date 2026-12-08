@@ -123,3 +123,7 @@ The external solver package is execution evidence only. CalculiX inputs and raw 
 ## M8.7 mass/load integration boundary
 
 `domain/structuralMass.ts` and `engineering/structuralMass.ts` own the revision-bound modeled-wing structural mass result. `engineering/structuralLoadCases.ts` composes that result with the existing M8.2 aerodynamic load case and emits the same beam-compatible station/interval contract plus explicit preliminary-load metadata and contribution provenance. The worker passes the combined case into unchanged M8.3/M8.4 solvers. UI controls are presentation/request state; they do not replace the aircraft mass model or invent omitted masses. M8.8 owns the later reliability/functionality audit and usability improvements.
+
+## M8.8 reliability boundary
+
+`App.tsx` owns only module routing, active-state accessibility, the session-only project notice and the VLM navigation callback. Active workspace rendering is contained by `WorkspaceErrorBoundary`; the boundary preserves in-memory state and offers a retry action. `Viewport` remains responsible for WebGL fallback/context-loss reporting, and worker clients retain their existing cancellation/stale-message guards. The Structural workspace presents prerequisite state without changing the worker contract. `docs/FUNCTIONAL_AUDIT.md` owns the audit evidence; no engineering result is stored in UI-only navigation state.

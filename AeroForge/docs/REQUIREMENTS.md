@@ -172,3 +172,7 @@ M8.8, M10.5 and M11.5 are mandatory public-release requirements. They are approv
 ## M8.7 requirements status
 
 M8.7 requirements are satisfied for the bounded preliminary scope: actual M8.1 member/material mass integration, separate modeled structural mass versus existing aircraft component assumptions, structural CG and material totals, explicit gravity/inertial source contracts, load-case provenance, six-component conservation diagnostics, beam/stress reuse and focused automated verification. Full aircraft mass/inertia, trim, gust, landing, aeroelastic and experimental validation remain out of scope.
+
+## M8.8 requirements status
+
+M8.8 is satisfied for the bounded application-reliability scope: all supported workspaces are inventoried in [`FUNCTIONAL_AUDIT.md`](FUNCTIONAL_AUDIT.md), navigation follows the approved workflow, planned workspaces remain clearly disabled, render failures are contained, project persistence limitations are explicit, structural prerequisites are visible, fine-mesh prerequisite errors are actionable, and browser evidence distinguishes numerical completion from WebGL and manual-export limitations. No new engineering formulation or external validation claim is introduced. M9 remains unopened.

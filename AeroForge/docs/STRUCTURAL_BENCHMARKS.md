@@ -174,3 +174,7 @@ M8.7 is a production-path mass/load integration milestone, not an external FEA c
 | M8.6 external gate | preserved prior ledger | rectangular torsion failed `14.1461%`; closed shell failed `99.9981%`; Case B/C unresolved |
 
 The numerical values and per-material/per-branch breakdown are in [`m8_7_structural_mass_benchmark.json`](validation/m8_7_structural_mass_benchmark.json) and [`m8_7_structural_mass_benchmark.csv`](validation/m8_7_structural_mass_benchmark.csv). This is numerical model verification only; no quantitative experimental structural validation is claimed.
+
+## M8.8 application audit boundary
+
+The M8.8 functional audit is recorded in [`FUNCTIONAL_AUDIT.md`](FUNCTIONAL_AUDIT.md). It does not add a structural benchmark or reopen the CalculiX campaign. The browser completed the actual medium/512-panel VLM result and a compatible structural worker run; the structural status remained `INCOMPLETE` where the existing stress contract does not support complete quantities. WebGL fallback, explicit fine-mesh matrix-limit reporting, stale/cancellation provenance and manual-export limitations are recorded separately from numerical acceptance. All M8.6 external solver discrepancies and the absence of quantitative experimental validation remain unchanged.

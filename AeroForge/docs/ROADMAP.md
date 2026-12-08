@@ -211,7 +211,11 @@ All three are mandatory public-release requirements and do not alter the current
 
 ## M8.7 status
 
-M8.7 structural mass estimation and preliminary structural load-case integration is implemented after M8.6. It integrates actual M8.1 member geometry/material density, exposes modeled structural mass and CG separately from aircraft mass assumptions, and supports explicit self-weight/translational-inertia preliminary cases. M8.6 unresolved external evidence remains preserved. M8.8 is the next approved milestone; it is not started here.
+M8.7 structural mass estimation and preliminary structural load-case integration is implemented after M8.6. It integrates actual M8.1 member geometry/material density, exposes modeled structural mass and CG separately from aircraft mass assumptions, and supports explicit self-weight/translational-inertia preliminary cases. M8.6 unresolved external evidence remains preserved.
+
+## M8.8 status
+
+M8.8 is complete for its bounded application-reliability and immediate-usability scope. The functional inventory and browser evidence are in [`FUNCTIONAL_AUDIT.md`](FUNCTIONAL_AUDIT.md). The next milestone remains M9 and is intentionally not started in this checkpoint; M10.5 and M11.5 remain scheduled mandatory milestones after their stated dependencies.
 
 ## Recommended next milestone
 

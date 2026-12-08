@@ -295,7 +295,7 @@ Analytical gates pass at relative `1e-10`; actual coupled force/moment and beam 
 
 ## Approved future public-release milestones
 
-M8.8 is scheduled after M8.7 and before M9 for application reliability and immediate usability improvements. M10.5 is scheduled after M10 and before M11 for advanced aircraft geometry and visual realism with separate computational and rendering geometry. M11.5 is scheduled after M11 and before M12 for professional UI/UX redesign and workflow integration. All three are mandatory public-release requirements and are not implemented here.
+M8.8 is scheduled after M8.7 and before M9 for application reliability and immediate usability improvements; its bounded audit evidence is recorded below. M10.5 is scheduled after M10 and before M11 for advanced aircraft geometry and visual realism with separate computational and rendering geometry. M11.5 is scheduled after M11 and before M12 for professional UI/UX redesign and workflow integration. M10.5 and M11.5 remain approved future requirements and are not implemented here.
 
 ## M8.6 targeted torsion and matched external validation status
 
@@ -308,3 +308,7 @@ The supported AeroForge default wingbox and current 128-panel VLM station wrench
 M8.7 mass and preliminary load-case integration is implemented and focused unit verification passes. The modeled mass source is the actual M8.1 wing-box geometry/material contract; the result distinguishes modeled main-wing structural mass from the existing aircraft component mass model. Gravity, translational inertia, source scaling, branch ownership and equivalent nodal force/couple conservation are explicit. The Structural workspace controls are integrated without a full UI redesign.
 
 The M8.6 restricted continuation gate remains open only for the documented obvious-consistency audit: retained Case B/C unit, wrench and reference-axis checks show no established production defect, and no additional external solver campaign is claimed. Rectangular and closed-shell torsion remain failed; matched Case B/C remains unresolved. See [`m8_7_restricted_gate.json`](validation/m8_7_restricted_gate.json). No quantitative experimental validation is claimed.
+
+## M8.8 functional audit evidence
+
+The supported-workspace inventory, browser procedures, issue severities, environment limits and retest states are recorded in [`FUNCTIONAL_AUDIT.md`](FUNCTIONAL_AUDIT.md). The operator-facing workflow is [`USER_GUIDE.md`](USER_GUIDE.md). The audit found no reproducible P0/P1 supported-workspace defect. It verified the approved navigation order, local/unsaved project disclosure, active-workspace error containment, actionable VLM matrix-limit reporting, an actual 512-panel browser result (`CL=0.465109`, `CDi=0.00836239`) and a compatible structural completion. WebGL availability and manual file-content inspection remain explicitly limited/pending in the audit; no automated download-event timeout is presented as export evidence.
