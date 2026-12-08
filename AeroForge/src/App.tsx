@@ -14,22 +14,13 @@ import { AirfoilAnalysisWorkspace } from './components/AirfoilAnalysisWorkspace'
 import { WorkspaceErrorBoundary } from './components/WorkspaceErrorBoundary';
 import { VlmWorkspace } from './components/VlmWorkspace';
 import { StructuralWorkspace } from './components/StructuralWorkspace';
+import { WORKSPACE_NAVIGATION_ORDER } from './appNavigation';
 import './styles.css';
 
-const modules = [
-  { id: 'mission', name: 'Mission', icon: Route },
-  { id: 'sizing', name: 'Sizing', icon: Calculator },
-  { id: 'geometry', name: 'Geometry', icon: Box },
-  { id: 'airfoils', name: 'Airfoils', icon: Wind },
-  { id: 'aerodynamics', name: 'Aerodynamics', icon: CircleGauge },
-  { id: 'structural', name: 'Structures', icon: Wrench },
-  { id: 'constraints', name: 'Constraints', icon: TrendingUp },
-  { id: 'mesh', name: 'Analysis mesh', icon: Grid3X3 },
-  { id: 'vlm', name: 'VLM analysis', icon: Wind },
-  { id: 'performance', name: 'Performance', icon: SlidersHorizontal },
-  { id: 'overview', name: 'Overview', icon: Layers3 },
-  { id: 'validation', name: 'Validation', icon: ClipboardList },
-] as const;
+const moduleDefinitions = {
+  mission: { id: 'mission', name: 'Mission', icon: Route }, sizing: { id: 'sizing', name: 'Sizing', icon: Calculator }, geometry: { id: 'geometry', name: 'Geometry', icon: Box }, airfoils: { id: 'airfoils', name: 'Airfoils', icon: Wind }, aerodynamics: { id: 'aerodynamics', name: 'Aerodynamics', icon: CircleGauge }, structural: { id: 'structural', name: 'Structures', icon: Wrench }, constraints: { id: 'constraints', name: 'Constraints', icon: TrendingUp }, mesh: { id: 'mesh', name: 'Analysis mesh', icon: Grid3X3 }, vlm: { id: 'vlm', name: 'VLM analysis', icon: Wind }, performance: { id: 'performance', name: 'Performance', icon: SlidersHorizontal }, overview: { id: 'overview', name: 'Overview', icon: Layers3 }, validation: { id: 'validation', name: 'Validation', icon: ClipboardList },
+} as const;
+const modules = [...WORKSPACE_NAVIGATION_ORDER.map((id) => moduleDefinitions[id]), moduleDefinitions.overview, moduleDefinitions.validation];
 
 type ActiveModule = 'mission' | 'constraints' | 'sizing' | 'geometry' | 'airfoils' | 'mesh' | 'vlm' | 'structural' | 'aerodynamics' | 'performance';
 const enabledModules = new Set<ActiveModule>(['mission', 'constraints', 'sizing', 'geometry', 'airfoils', 'mesh', 'vlm', 'structural', 'aerodynamics', 'performance']);
