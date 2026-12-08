@@ -18,8 +18,8 @@ def main() -> None:
         relative = [point[axis] - reference[axis] for axis in range(3)]
         displacements[node] = [translation[0] + rotation[1] * relative[2] - rotation[2] * relative[1], translation[1] + rotation[2] * relative[0] - rotation[0] * relative[2], translation[2] + rotation[0] * relative[1] - rotation[1] * relative[0]]
     result = fit_rigid_section(coordinates, displacements, tuple(coordinates))
-    errors = [abs(actual - expected) for actual, expected in zip(result["translation_m"], translation)] + [abs(actual - expected) for actual, expected in zip(result["rotation_rad"], rotation)]
-    payload = {"manufactured_translation_m": translation, "manufactured_rotation_rad": rotation, "recovered": result, "maximum_parameter_error": max(errors), "pass": max(errors) < 1.0e-12 and result["max_residual_m"] < 1.0e-12}
+    errors = [abs(actual - expected) for actual, expected in zip(result["translation_mm"], translation)] + [abs(actual - expected) for actual, expected in zip(result["rotation_rad"], rotation)]
+    payload = {"manufactured_translation_mm": translation, "manufactured_rotation_rad": rotation, "recovered": result, "maximum_parameter_error": max(errors), "pass": max(errors) < 1.0e-12 and result["max_residual_mm"] < 1.0e-12}
     output = Path("docs/validation/m8_6_external/rotation_recovery.json")
     output.write_text(json.dumps(payload, indent=2) + "\n")
     print(json.dumps(payload, indent=2))

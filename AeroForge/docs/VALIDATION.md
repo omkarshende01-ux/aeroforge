@@ -296,3 +296,9 @@ Analytical gates pass at relative `1e-10`; actual coupled force/moment and beam 
 ## Approved future public-release milestones
 
 M8.8 is scheduled after M8.7 and before M9 for application reliability and immediate usability improvements. M10.5 is scheduled after M10 and before M11 for advanced aircraft geometry and visual realism with separate computational and rendering geometry. M11.5 is scheduled after M11 and before M12 for professional UI/UX redesign and workflow integration. All three are mandatory public-release requirements and are not implemented here.
+
+## M8.6 targeted torsion and matched external validation status
+
+The original rectangular B31 torque comparison remains failed at `14.1461%`; the supplemental closed-shell comparison remains failed at `99.9981%`. A separately constructed homogeneous circular solid shaft isolates load application and rotation extraction and passes at `0.7806%` twist difference and `0.7228%` nominal torsional-stress difference at the 16-element axial mesh. Full details and raw evidence are in [docs/validation/m8_6_external/](validation/m8_6_external/), especially [torsion_diagnosis_comparison.json](validation/m8_6_external/torsion_diagnosis_comparison.json) and [caseA_circular_shaft_comparison.json](validation/m8_6_external/caseA_circular_shaft_comparison.json).
+
+The supported AeroForge default wingbox and current 128-panel VLM station wrenches were independently exported, then used to construct variable-section Case B and physical shell/beam Case C models without importing AeroForge `EI` or `GJ`. Both remain pending/failed for acceptance because global response is outside the unchanged 5% threshold, external refinement is not converged, and mixed shell/beam nominal stress extraction is not yet comparable. No production equation was changed and no quantitative experimental validation is claimed.

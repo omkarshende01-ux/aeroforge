@@ -1,0 +1,160 @@
+{
+  "solver": {
+    "name": "CalculiX CCX",
+    "version": "2.24",
+    "executable": "C:\\Tools\\CalculiX\\CalculiX-2.24.0-win-x64\\bin\\ccx.exe",
+    "units": "mm-N-MPa"
+  },
+  "model": {
+    "source_section": "C:/Projects/aeroforge/AeroForge/docs/validation/m8_6_external/matched_aeroforge_section.json",
+    "source_load_case": "C:/Projects/aeroforge/AeroForge/docs/validation/m8_6_external/matched_aeroforge_load_case.json",
+    "geometry": "four independent S4R walls plus B31 cap members; prismatic section at AeroForge span 3 m over 6 m external span",
+    "idealization": "constant extracted section; production is variable-section beam, so this is a bounded matched physical section comparison"
+  },
+  "acceptance_thresholds": {
+    "global_response_relative": 0.05,
+    "nominal_stress_relative": 0.1
+  },
+  "meshes": [
+    {
+      "mesh_longitudinal_elements": 6,
+      "solver_output": "C:/Projects/aeroforge/AeroForge/docs/validation/m8_6_external/caseC_matched_aeroforge_wingbox_6.frd",
+      "raw_solver_dat": "C:/Projects/aeroforge/AeroForge/docs/validation/m8_6_external/caseC_matched_aeroforge_wingbox_6.dat",
+      "frd_expanded_output_nodes": 32,
+      "base_root_nodes": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "base_tip_nodes": [
+        25,
+        26,
+        27,
+        28
+      ],
+      "tip_translation_mm": [
+        0.0005303374999999998,
+        -0.00644720575,
+        0.039062112499999996
+      ],
+      "tip_rotation_rad": [
+        -1.1560375746900821e-06,
+        0.00017954481282142013,
+        1.1803013761295275e-06
+      ],
+      "rotation_fit": {
+        "translation_mm": [
+          0.0005303340625000003,
+          -0.0064472065625,
+          0.0390621125
+        ],
+        "rotation_rad": [
+          -1.1560375746900821e-06,
+          0.00017954481282142013,
+          1.1803013761295275e-06
+        ],
+        "max_residual_mm": 0.0037238297374437394,
+        "rms_residual_mm": 0.002001155027707319,
+        "node_count": 32
+      },
+      "root_reaction_force_n": [
+        109.04999999999927,
+        145.70999999999913,
+        -2564.6800000000003
+      ],
+      "root_reaction_moment_nmm_about_section_centroid": [
+        15097415.671051815,
+        -16225588.288081672,
+        11545548.150000002
+      ],
+      "reference_production_tip_translation_mm": [
+        -2.093878293654773,
+        -0.9890795286930547,
+        40.62126851219614
+      ],
+      "reference_production_tip_rotation_rad": [
+        7.82209400988539e-05,
+        0.012102223707662918,
+        0.00029870899309165146
+      ],
+      "differences": {
+        "tip_translation_relative_norm": 0.9990383276553358,
+        "tip_rotation_relative_norm": 0.9851722302183334
+      },
+      "stress_extraction": "pending: mixed S4R/B31 nodal stress records require element-integration-point filtering before nominal comparison",
+      "extraction_notes": "FRD shell coordinates/displacements are expanded surface nodes; base-node U/RF are read from DAT NSET output."
+    },
+    {
+      "mesh_longitudinal_elements": 12,
+      "solver_output": "C:/Projects/aeroforge/AeroForge/docs/validation/m8_6_external/caseC_matched_aeroforge_wingbox_12.frd",
+      "raw_solver_dat": "C:/Projects/aeroforge/AeroForge/docs/validation/m8_6_external/caseC_matched_aeroforge_wingbox_12.dat",
+      "frd_expanded_output_nodes": 32,
+      "base_root_nodes": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "base_tip_nodes": [
+        49,
+        50,
+        51,
+        52
+      ],
+      "tip_translation_mm": [
+        0.004298502500000001,
+        0.004308425,
+        -1.3221225
+      ],
+      "tip_rotation_rad": [
+        -3.3463203022691725e-06,
+        0.000700081116794088,
+        4.3127732194512974e-06
+      ],
+      "rotation_fit": {
+        "translation_mm": [
+          0.004298503125000002,
+          0.00430842,
+          -1.32212125
+        ],
+        "rotation_rad": [
+          -3.3463203022691725e-06,
+          0.000700081116794088,
+          4.3127732194512974e-06
+        ],
+        "max_residual_mm": 0.00829857111002592,
+        "rms_residual_mm": 0.0051272858584708895,
+        "node_count": 32
+      },
+      "root_reaction_force_n": [
+        109.0160000000078,
+        145.71300000000065,
+        -2564.6799999999985
+      ],
+      "root_reaction_moment_nmm_about_section_centroid": [
+        15100453.59882139,
+        -15753744.587969337,
+        11554158.54
+      ],
+      "reference_production_tip_translation_mm": [
+        -2.093878293654773,
+        -0.9890795286930547,
+        40.62126851219614
+      ],
+      "reference_production_tip_rotation_rad": [
+        7.82209400988539e-05,
+        0.012102223707662918,
+        0.00029870899309165146
+      ],
+      "differences": {
+        "tip_translation_relative_norm": 1.032451536703529,
+        "tip_rotation_relative_norm": 0.9421841492375083
+      },
+      "stress_extraction": "pending: mixed S4R/B31 nodal stress records require element-integration-point filtering before nominal comparison",
+      "extraction_notes": "FRD shell coordinates/displacements are expanded surface nodes; base-node U/RF are read from DAT NSET output.",
+      "mesh_successive_twist_change_relative": 1.8946466581471413
+    }
+  ],
+  "status": "limited_pending_stress_and_variable_section_effects"
+}

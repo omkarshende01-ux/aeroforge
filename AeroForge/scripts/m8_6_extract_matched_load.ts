@@ -1,0 +1,24 @@
+import { writeFileSync } from 'node:fs';
+import { defaultDesign } from '../src/domain/types';
+import { DEFAULT_ANALYSIS_MESH_CONFIGURATION, generateAnalysisMesh } from '../src/engineering/analysisGeometry';
+import { calculateWingReferenceProperties } from '../src/engineering/wingGeometry';
+import { analyzeVlm } from '../src/engineering/vlmAnalysis';
+import { freestreamVelocityAircraftAxes } from '../src/engineering/vortexElements';
+import { transferAerodynamicLoadsToStructure } from '../src/engineering/structuralLoadTransfer';
+import { analyzeStructuralBeam } from '../src/engineering/structuralBeam';
+import { analyzeStructuralStress } from '../src/engineering/structuralStress';
+import { DEFAULT_STRUCTURAL_MATERIAL, createDefaultStructuralModels } from '../src/engineering/structuralDefaults';
+
+const panelsPerDirection = 4;
+const mesh = generateAnalysisMesh(defaultDesign, { ...DEFAULT_ANALYSIS_MESH_CONFIGURATION, chordwisePanels: panelsPerDirection, spanwisePanelsPerSection: panelsPerDirection });
+const wing = calculateWingReferenceProperties(defaultDesign.wing);
+const aerodynamicResult = analyzeVlm(mesh, defaultDesign, { densityKgM3: 1.225, freestreamVelocityMps: freestreamVelocityAircraftAxes(50, 4 * Math.PI / 180, 0)! }, { areaM2: wing.projectedAreaM2, spanM: wing.totalSpanM, meanChordM: wing.meanAerodynamicChordM, momentPointM: [0, 0, 0] });
+const structuralModels = createDefaultStructuralModels(defaultDesign);
+const loadCase = transferAerodynamicLoadsToStructure({ loadCaseId: `m8-6-matched-load-${mesh.panels.length}`, sourceResultId: `m7-vlm-${mesh.panels.length}`, aerodynamicResult, aerodynamicMesh: mesh, design: defaultDesign, structuralModels, structuralMaterials: [DEFAULT_STRUCTURAL_MATERIAL], structuralRevision: 1, loadSelection: 'inviscid-only' });
+const beam = analyzeStructuralBeam({ analysisId: 'm8-6-matched-production-beam', sourceLoadCase: loadCase, sourceLoadCaseRevision: 1, design: defaultDesign, structuralModels, structuralMaterials: [DEFAULT_STRUCTURAL_MATERIAL], structuralRevision: 1, materialRevision: 1 });
+const stress = analyzeStructuralStress({ analysisId: 'm8-6-matched-production-stress', sourceLoadCase: loadCase, sourceBeamAnalysis: beam, design: defaultDesign, structuralModels, structuralMaterials: [DEFAULT_STRUCTURAL_MATERIAL], structuralRevision: 1, materialRevision: 1, requiredSafetyFactor: 1.5 });
+const tipNode = beam.branches.starboard.nodes.at(-1);
+const starboardSamples = stress.branches.starboard.samples;
+const output = { source: 'AeroForge default design, M7 128-panel VLM to M8.2 structural transfer', units: { force: 'N', moment: 'N m', length: 'm', rotation: 'rad' }, aerodynamic: { meshPanels: mesh.panels.length, alphaDeg: 4, betaDeg: 0, speedMps: 50, status: aerodynamicResult.status, totalForceN: aerodynamicResult.totalForceN, totalMomentNm: aerodynamicResult.totalMomentNm }, structural: { loadCaseId: loadCase.loadCaseId, status: loadCase.status, referencePointM: loadCase.referencePointM, diagnostics: loadCase.diagnostics, starboard: loadCase.branches.starboard.stationLoads, limitations: loadCase.limitations, warnings: loadCase.warnings }, productionBeam: { status: beam.status, starboardTipDeflectionM: beam.branches.starboard.tipDeflectionM, starboardTipRotationRad: beam.branches.starboard.tipRotationRad, starboardTipTwistRad: beam.branches.starboard.tipTwistRad, rootReaction: beam.branches.starboard.rootReaction, equilibrium: beam.diagnostics.equilibrium, tipNode: tipNode ? { displacementGlobalM: tipNode.displacementGlobalM, rotationGlobalRad: tipNode.rotationGlobalRad, localRotationRad: tipNode.localRotationRad } : null }, productionStress: { status: stress.status, tipSamples: starboardSamples.filter((sample) => sample.spanPositionM === 6), maximumNominalNormalStressPa: Math.max(...starboardSamples.map((sample) => Math.abs(sample.stressPa.normalPa))), maximumSupportedTorsionalShearPa: Math.max(...starboardSamples.map((sample) => Math.abs(sample.torsionalShear.valuePa ?? Number.NaN)).filter(Number.isFinite)) } };
+writeFileSync('docs/validation/m8_6_external/matched_aeroforge_load_case.json', JSON.stringify(output, null, 2) + '\n');
+console.log(JSON.stringify(output, null, 2));

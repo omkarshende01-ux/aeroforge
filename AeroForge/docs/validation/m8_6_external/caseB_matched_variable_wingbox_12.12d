@@ -1,0 +1,632 @@
+ a KNOT was generated in node            1
+
+ a KNOT was generated in node            2
+
+ a KNOT was generated in node            3
+
+ a KNOT was generated in node            4
+
+ a KNOT was generated in node            5
+
+ a KNOT was generated in node            6
+
+ a KNOT was generated in node            7
+
+ a KNOT was generated in node            8
+
+ a KNOT was generated in node            9
+
+ a KNOT was generated in node           10
+
+ a KNOT was generated in node           11
+
+ a KNOT was generated in node           12
+
+ a KNOT was generated in node           13
+
+ a KNOT was generated in node           14
+
+ a KNOT was generated in node           15
+
+ a KNOT was generated in node           16
+
+ a KNOT was generated in node           17
+
+ a KNOT was generated in node           18
+
+ a KNOT was generated in node           19
+
+ a KNOT was generated in node           20
+
+ a KNOT was generated in node           21
+
+ a KNOT was generated in node           22
+
+ a KNOT was generated in node           23
+
+ a KNOT was generated in node           24
+
+ a KNOT was generated in node           25
+
+ a KNOT was generated in node           26
+
+ a KNOT was generated in node           27
+
+ a KNOT was generated in node           28
+
+ a KNOT was generated in node           29
+
+ a KNOT was generated in node           30
+
+ a KNOT was generated in node           31
+
+ a KNOT was generated in node           32
+
+ a KNOT was generated in node           33
+
+ a KNOT was generated in node           34
+
+ a KNOT was generated in node           35
+
+ a KNOT was generated in node           36
+
+ a KNOT was generated in node           37
+
+ a KNOT was generated in node           38
+
+ a KNOT was generated in node           39
+
+ a KNOT was generated in node           40
+
+ a KNOT was generated in node           41
+
+ a KNOT was generated in node           42
+
+ a KNOT was generated in node           43
+
+ a KNOT was generated in node           44
+
+ a KNOT was generated in node           45
+
+ a KNOT was generated in node           46
+
+ a KNOT was generated in node           47
+
+ a KNOT was generated in node           48
+
+ a KNOT was generated in node           49
+
+ a KNOT was generated in node           50
+
+ a KNOT was generated in node           51
+
+ a KNOT was generated in node           52
+
+ ELEMENT            1 with label "S4R     " and with nodes:
+          1          5          6          2
+  is expanded into a "C3D8R L " element with topology:
+         53        173        203         83         55        175        205         85
+
+ ELEMENT            2 with label "S4R     " and with nodes:
+          2          6          7          3
+  is expanded into a "C3D8R L " element with topology:
+         86        206        233        113         88        208        235        115
+
+ ELEMENT            3 with label "S4R     " and with nodes:
+          3          7          8          4
+  is expanded into a "C3D8R L " element with topology:
+        116        236        263        143        118        238        265        145
+
+ ELEMENT            4 with label "S4R     " and with nodes:
+          4          8          5          1
+  is expanded into a "C3D8R L " element with topology:
+        146        266        176         56        148        268        178         58
+
+ ELEMENT            5 with label "S4R     " and with nodes:
+          5          9         10          6
+  is expanded into a "C3D8R L " element with topology:
+        173        293        323        203        175        295        325        205
+
+ ELEMENT            6 with label "S4R     " and with nodes:
+          6         10         11          7
+  is expanded into a "C3D8R L " element with topology:
+        206        326        353        233        208        328        355        235
+
+ ELEMENT            7 with label "S4R     " and with nodes:
+          7         11         12          8
+  is expanded into a "C3D8R L " element with topology:
+        236        356        383        263        238        358        385        265
+
+ ELEMENT            8 with label "S4R     " and with nodes:
+          8         12          9          5
+  is expanded into a "C3D8R L " element with topology:
+        266        386        296        176        268        388        298        178
+
+ ELEMENT            9 with label "S4R     " and with nodes:
+          9         13         14         10
+  is expanded into a "C3D8R L " element with topology:
+        293        413        443        323        295        415        445        325
+
+ ELEMENT           10 with label "S4R     " and with nodes:
+         10         14         15         11
+  is expanded into a "C3D8R L " element with topology:
+        326        446        473        353        328        448        475        355
+
+ ELEMENT           11 with label "S4R     " and with nodes:
+         11         15         16         12
+  is expanded into a "C3D8R L " element with topology:
+        356        476        503        383        358        478        505        385
+
+ ELEMENT           12 with label "S4R     " and with nodes:
+         12         16         13          9
+  is expanded into a "C3D8R L " element with topology:
+        386        506        416        296        388        508        418        298
+
+ ELEMENT           13 with label "S4R     " and with nodes:
+         13         17         18         14
+  is expanded into a "C3D8R L " element with topology:
+        413        533        563        443        415        535        565        445
+
+ ELEMENT           14 with label "S4R     " and with nodes:
+         14         18         19         15
+  is expanded into a "C3D8R L " element with topology:
+        446        566        593        473        448        568        595        475
+
+ ELEMENT           15 with label "S4R     " and with nodes:
+         15         19         20         16
+  is expanded into a "C3D8R L " element with topology:
+        476        596        623        503        478        598        625        505
+
+ ELEMENT           16 with label "S4R     " and with nodes:
+         16         20         17         13
+  is expanded into a "C3D8R L " element with topology:
+        506        626        536        416        508        628        538        418
+
+ ELEMENT           17 with label "S4R     " and with nodes:
+         17         21         22         18
+  is expanded into a "C3D8R L " element with topology:
+        533        653        683        563        535        655        685        565
+
+ ELEMENT           18 with label "S4R     " and with nodes:
+         18         22         23         19
+  is expanded into a "C3D8R L " element with topology:
+        566        686        713        593        568        688        715        595
+
+ ELEMENT           19 with label "S4R     " and with nodes:
+         19         23         24         20
+  is expanded into a "C3D8R L " element with topology:
+        596        716        743        623        598        718        745        625
+
+ ELEMENT           20 with label "S4R     " and with nodes:
+         20         24         21         17
+  is expanded into a "C3D8R L " element with topology:
+        626        746        656        536        628        748        658        538
+
+ ELEMENT           21 with label "S4R     " and with nodes:
+         21         25         26         22
+  is expanded into a "C3D8R L " element with topology:
+        653        773        803        683        655        775        805        685
+
+ ELEMENT           22 with label "S4R     " and with nodes:
+         22         26         27         23
+  is expanded into a "C3D8R L " element with topology:
+        686        806        833        713        688        808        835        715
+
+ ELEMENT           23 with label "S4R     " and with nodes:
+         23         27         28         24
+  is expanded into a "C3D8R L " element with topology:
+        716        836        863        743        718        838        865        745
+
+ ELEMENT           24 with label "S4R     " and with nodes:
+         24         28         25         21
+  is expanded into a "C3D8R L " element with topology:
+        746        866        776        656        748        868        778        658
+
+ ELEMENT           25 with label "S4R     " and with nodes:
+         25         29         30         26
+  is expanded into a "C3D8R L " element with topology:
+        773        893        923        803        775        895        925        805
+
+ ELEMENT           26 with label "S4R     " and with nodes:
+         26         30         31         27
+  is expanded into a "C3D8R L " element with topology:
+        806        926        953        833        808        928        955        835
+
+ ELEMENT           27 with label "S4R     " and with nodes:
+         27         31         32         28
+  is expanded into a "C3D8R L " element with topology:
+        836        956        983        863        838        958        985        865
+
+ ELEMENT           28 with label "S4R     " and with nodes:
+         28         32         29         25
+  is expanded into a "C3D8R L " element with topology:
+        866        986        896        776        868        988        898        778
+
+ ELEMENT           29 with label "S4R     " and with nodes:
+         29         33         34         30
+  is expanded into a "C3D8R L " element with topology:
+        893       1013       1043        923        895       1015       1045        925
+
+ ELEMENT           30 with label "S4R     " and with nodes:
+         30         34         35         31
+  is expanded into a "C3D8R L " element with topology:
+        926       1046       1073        953        928       1048       1075        955
+
+ ELEMENT           31 with label "S4R     " and with nodes:
+         31         35         36         32
+  is expanded into a "C3D8R L " element with topology:
+        956       1076       1103        983        958       1078       1105        985
+
+ ELEMENT           32 with label "S4R     " and with nodes:
+         32         36         33         29
+  is expanded into a "C3D8R L " element with topology:
+        986       1106       1016        896        988       1108       1018        898
+
+ ELEMENT           33 with label "S4R     " and with nodes:
+         33         37         38         34
+  is expanded into a "C3D8R L " element with topology:
+       1013       1133       1163       1043       1015       1135       1165       1045
+
+ ELEMENT           34 with label "S4R     " and with nodes:
+         34         38         39         35
+  is expanded into a "C3D8R L " element with topology:
+       1046       1166       1193       1073       1048       1168       1195       1075
+
+ ELEMENT           35 with label "S4R     " and with nodes:
+         35         39         40         36
+  is expanded into a "C3D8R L " element with topology:
+       1076       1196       1223       1103       1078       1198       1225       1105
+
+ ELEMENT           36 with label "S4R     " and with nodes:
+         36         40         37         33
+  is expanded into a "C3D8R L " element with topology:
+       1106       1226       1136       1016       1108       1228       1138       1018
+
+ ELEMENT           37 with label "S4R     " and with nodes:
+         37         41         42         38
+  is expanded into a "C3D8R L " element with topology:
+       1133       1253       1283       1163       1135       1255       1285       1165
+
+ ELEMENT           38 with label "S4R     " and with nodes:
+         38         42         43         39
+  is expanded into a "C3D8R L " element with topology:
+       1166       1286       1313       1193       1168       1288       1315       1195
+
+ ELEMENT           39 with label "S4R     " and with nodes:
+         39         43         44         40
+  is expanded into a "C3D8R L " element with topology:
+       1196       1316       1343       1223       1198       1318       1345       1225
+
+ ELEMENT           40 with label "S4R     " and with nodes:
+         40         44         41         37
+  is expanded into a "C3D8R L " element with topology:
+       1226       1346       1256       1136       1228       1348       1258       1138
+
+ ELEMENT           41 with label "S4R     " and with nodes:
+         41         45         46         42
+  is expanded into a "C3D8R L " element with topology:
+       1253       1373       1403       1283       1255       1375       1405       1285
+
+ ELEMENT           42 with label "S4R     " and with nodes:
+         42         46         47         43
+  is expanded into a "C3D8R L " element with topology:
+       1286       1406       1433       1313       1288       1408       1435       1315
+
+ ELEMENT           43 with label "S4R     " and with nodes:
+         43         47         48         44
+  is expanded into a "C3D8R L " element with topology:
+       1316       1436       1463       1343       1318       1438       1465       1345
+
+ ELEMENT           44 with label "S4R     " and with nodes:
+         44         48         45         41
+  is expanded into a "C3D8R L " element with topology:
+       1346       1466       1376       1256       1348       1468       1378       1258
+
+ ELEMENT           45 with label "S4R     " and with nodes:
+         45         49         50         46
+  is expanded into a "C3D8R L " element with topology:
+       1373       1493       1523       1403       1375       1495       1525       1405
+
+ ELEMENT           46 with label "S4R     " and with nodes:
+         46         50         51         47
+  is expanded into a "C3D8R L " element with topology:
+       1406       1526       1553       1433       1408       1528       1555       1435
+
+ ELEMENT           47 with label "S4R     " and with nodes:
+         47         51         52         48
+  is expanded into a "C3D8R L " element with topology:
+       1436       1556       1583       1463       1438       1558       1585       1465
+
+ ELEMENT           48 with label "S4R     " and with nodes:
+         48         52         49         45
+  is expanded into a "C3D8R L " element with topology:
+       1466       1586       1496       1376       1468       1588       1498       1378
+
+ ELEMENT           49 with label "B31    R" and with nodes:
+          1          5
+  is expanded into a "C3D8I BR" element with topology:
+         59        179        180         60         62        182        181         61          0          0
+          0
+
+ ELEMENT           50 with label "B31    R" and with nodes:
+          5          9
+  is expanded into a "C3D8I BR" element with topology:
+        179        299        300        180        182        302        301        181          0          0
+          0
+
+ ELEMENT           51 with label "B31    R" and with nodes:
+          9         13
+  is expanded into a "C3D8I BR" element with topology:
+        299        419        420        300        302        422        421        301          0          0
+          0
+
+ ELEMENT           52 with label "B31    R" and with nodes:
+         13         17
+  is expanded into a "C3D8I BR" element with topology:
+        419        539        540        420        422        542        541        421          0          0
+          0
+
+ ELEMENT           53 with label "B31    R" and with nodes:
+         17         21
+  is expanded into a "C3D8I BR" element with topology:
+        539        659        660        540        542        662        661        541          0          0
+          0
+
+ ELEMENT           54 with label "B31    R" and with nodes:
+         21         25
+  is expanded into a "C3D8I BR" element with topology:
+        659        779        780        660        662        782        781        661          0          0
+          0
+
+ ELEMENT           55 with label "B31    R" and with nodes:
+         25         29
+  is expanded into a "C3D8I BR" element with topology:
+        779        899        900        780        782        902        901        781          0          0
+          0
+
+ ELEMENT           56 with label "B31    R" and with nodes:
+         29         33
+  is expanded into a "C3D8I BR" element with topology:
+        899       1019       1020        900        902       1022       1021        901          0          0
+          0
+
+ ELEMENT           57 with label "B31    R" and with nodes:
+         33         37
+  is expanded into a "C3D8I BR" element with topology:
+       1019       1139       1140       1020       1022       1142       1141       1021          0          0
+          0
+
+ ELEMENT           58 with label "B31    R" and with nodes:
+         37         41
+  is expanded into a "C3D8I BR" element with topology:
+       1139       1259       1260       1140       1142       1262       1261       1141          0          0
+          0
+
+ ELEMENT           59 with label "B31    R" and with nodes:
+         41         45
+  is expanded into a "C3D8I BR" element with topology:
+       1259       1379       1380       1260       1262       1382       1381       1261          0          0
+          0
+
+ ELEMENT           60 with label "B31    R" and with nodes:
+         45         49
+  is expanded into a "C3D8I BR" element with topology:
+       1379       1499       1500       1380       1382       1502       1501       1381          0          0
+          0
+
+ ELEMENT           61 with label "B31    R" and with nodes:
+          2          6
+  is expanded into a "C3D8I BR" element with topology:
+         89        209        210         90         92        212        211         91          0          0
+          0
+
+ ELEMENT           62 with label "B31    R" and with nodes:
+          6         10
+  is expanded into a "C3D8I BR" element with topology:
+        209        329        330        210        212        332        331        211          0          0
+          0
+
+ ELEMENT           63 with label "B31    R" and with nodes:
+         10         14
+  is expanded into a "C3D8I BR" element with topology:
+        329        449        450        330        332        452        451        331          0          0
+          0
+
+ ELEMENT           64 with label "B31    R" and with nodes:
+         14         18
+  is expanded into a "C3D8I BR" element with topology:
+        449        569        570        450        452        572        571        451          0          0
+          0
+
+ ELEMENT           65 with label "B31    R" and with nodes:
+         18         22
+  is expanded into a "C3D8I BR" element with topology:
+        569        689        690        570        572        692        691        571          0          0
+          0
+
+ ELEMENT           66 with label "B31    R" and with nodes:
+         22         26
+  is expanded into a "C3D8I BR" element with topology:
+        689        809        810        690        692        812        811        691          0          0
+          0
+
+ ELEMENT           67 with label "B31    R" and with nodes:
+         26         30
+  is expanded into a "C3D8I BR" element with topology:
+        809        929        930        810        812        932        931        811          0          0
+          0
+
+ ELEMENT           68 with label "B31    R" and with nodes:
+         30         34
+  is expanded into a "C3D8I BR" element with topology:
+        929       1049       1050        930        932       1052       1051        931          0          0
+          0
+
+ ELEMENT           69 with label "B31    R" and with nodes:
+         34         38
+  is expanded into a "C3D8I BR" element with topology:
+       1049       1169       1170       1050       1052       1172       1171       1051          0          0
+          0
+
+ ELEMENT           70 with label "B31    R" and with nodes:
+         38         42
+  is expanded into a "C3D8I BR" element with topology:
+       1169       1289       1290       1170       1172       1292       1291       1171          0          0
+          0
+
+ ELEMENT           71 with label "B31    R" and with nodes:
+         42         46
+  is expanded into a "C3D8I BR" element with topology:
+       1289       1409       1410       1290       1292       1412       1411       1291          0          0
+          0
+
+ ELEMENT           72 with label "B31    R" and with nodes:
+         46         50
+  is expanded into a "C3D8I BR" element with topology:
+       1409       1529       1530       1410       1412       1532       1531       1411          0          0
+          0
+
+ ELEMENT           73 with label "B31    R" and with nodes:
+          3          7
+  is expanded into a "C3D8I BR" element with topology:
+        119        239        240        120        122        242        241        121          0          0
+          0
+
+ ELEMENT           74 with label "B31    R" and with nodes:
+          7         11
+  is expanded into a "C3D8I BR" element with topology:
+        239        359        360        240        242        362        361        241          0          0
+          0
+
+ ELEMENT           75 with label "B31    R" and with nodes:
+         11         15
+  is expanded into a "C3D8I BR" element with topology:
+        359        479        480        360        362        482        481        361          0          0
+          0
+
+ ELEMENT           76 with label "B31    R" and with nodes:
+         15         19
+  is expanded into a "C3D8I BR" element with topology:
+        479        599        600        480        482        602        601        481          0          0
+          0
+
+ ELEMENT           77 with label "B31    R" and with nodes:
+         19         23
+  is expanded into a "C3D8I BR" element with topology:
+        599        719        720        600        602        722        721        601          0          0
+          0
+
+ ELEMENT           78 with label "B31    R" and with nodes:
+         23         27
+  is expanded into a "C3D8I BR" element with topology:
+        719        839        840        720        722        842        841        721          0          0
+          0
+
+ ELEMENT           79 with label "B31    R" and with nodes:
+         27         31
+  is expanded into a "C3D8I BR" element with topology:
+        839        959        960        840        842        962        961        841          0          0
+          0
+
+ ELEMENT           80 with label "B31    R" and with nodes:
+         31         35
+  is expanded into a "C3D8I BR" element with topology:
+        959       1079       1080        960        962       1082       1081        961          0          0
+          0
+
+ ELEMENT           81 with label "B31    R" and with nodes:
+         35         39
+  is expanded into a "C3D8I BR" element with topology:
+       1079       1199       1200       1080       1082       1202       1201       1081          0          0
+          0
+
+ ELEMENT           82 with label "B31    R" and with nodes:
+         39         43
+  is expanded into a "C3D8I BR" element with topology:
+       1199       1319       1320       1200       1202       1322       1321       1201          0          0
+          0
+
+ ELEMENT           83 with label "B31    R" and with nodes:
+         43         47
+  is expanded into a "C3D8I BR" element with topology:
+       1319       1439       1440       1320       1322       1442       1441       1321          0          0
+          0
+
+ ELEMENT           84 with label "B31    R" and with nodes:
+         47         51
+  is expanded into a "C3D8I BR" element with topology:
+       1439       1559       1560       1440       1442       1562       1561       1441          0          0
+          0
+
+ ELEMENT           85 with label "B31    R" and with nodes:
+          4          8
+  is expanded into a "C3D8I BR" element with topology:
+        149        269        270        150        152        272        271        151          0          0
+          0
+
+ ELEMENT           86 with label "B31    R" and with nodes:
+          8         12
+  is expanded into a "C3D8I BR" element with topology:
+        269        389        390        270        272        392        391        271          0          0
+          0
+
+ ELEMENT           87 with label "B31    R" and with nodes:
+         12         16
+  is expanded into a "C3D8I BR" element with topology:
+        389        509        510        390        392        512        511        391          0          0
+          0
+
+ ELEMENT           88 with label "B31    R" and with nodes:
+         16         20
+  is expanded into a "C3D8I BR" element with topology:
+        509        629        630        510        512        632        631        511          0          0
+          0
+
+ ELEMENT           89 with label "B31    R" and with nodes:
+         20         24
+  is expanded into a "C3D8I BR" element with topology:
+        629        749        750        630        632        752        751        631          0          0
+          0
+
+ ELEMENT           90 with label "B31    R" and with nodes:
+         24         28
+  is expanded into a "C3D8I BR" element with topology:
+        749        869        870        750        752        872        871        751          0          0
+          0
+
+ ELEMENT           91 with label "B31    R" and with nodes:
+         28         32
+  is expanded into a "C3D8I BR" element with topology:
+        869        989        990        870        872        992        991        871          0          0
+          0
+
+ ELEMENT           92 with label "B31    R" and with nodes:
+         32         36
+  is expanded into a "C3D8I BR" element with topology:
+        989       1109       1110        990        992       1112       1111        991          0          0
+          0
+
+ ELEMENT           93 with label "B31    R" and with nodes:
+         36         40
+  is expanded into a "C3D8I BR" element with topology:
+       1109       1229       1230       1110       1112       1232       1231       1111          0          0
+          0
+
+ ELEMENT           94 with label "B31    R" and with nodes:
+         40         44
+  is expanded into a "C3D8I BR" element with topology:
+       1229       1349       1350       1230       1232       1352       1351       1231          0          0
+          0
+
+ ELEMENT           95 with label "B31    R" and with nodes:
+         44         48
+  is expanded into a "C3D8I BR" element with topology:
+       1349       1469       1470       1350       1352       1472       1471       1351          0          0
+          0
+
+ ELEMENT           96 with label "B31    R" and with nodes:
+         48         52
+  is expanded into a "C3D8I BR" element with topology:
+       1469       1589       1590       1470       1472       1592       1591       1471          0          0
+          0
+

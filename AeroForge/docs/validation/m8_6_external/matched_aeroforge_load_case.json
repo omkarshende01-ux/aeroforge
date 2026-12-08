@@ -1,0 +1,2596 @@
+{
+  "source": "AeroForge default design, M7 128-panel VLM to M8.2 structural transfer",
+  "units": {
+    "force": "N",
+    "moment": "N m",
+    "length": "m",
+    "rotation": "rad"
+  },
+  "aerodynamic": {
+    "meshPanels": 128,
+    "alphaDeg": 4,
+    "betaDeg": 0,
+    "speedMps": 50,
+    "status": "warning"
+  },
+  "structural": {
+    "loadCaseId": "m8-6-matched-load-128",
+    "status": "valid",
+    "referencePointM": [
+      0,
+      0,
+      0
+    ],
+    "diagnostics": {
+      "source": {
+        "forceN": [
+          -644.6323507813822,
+          -5.284661597215745e-14,
+          11769.873504121166
+        ],
+        "momentNmAboutReference": [
+          -1.0521861160128765e-12,
+          -34166.78516971309,
+          -1.2967404927621828e-13
+        ]
+      },
+      "target": {
+        "forceN": [
+          -644.6323507813821,
+          5.684341886080802e-14,
+          11769.873504121173
+        ],
+        "momentNmAboutReference": [
+          -5.4569682106375694e-12,
+          -34166.78516971308,
+          -3.410605131648481e-13
+        ]
+      },
+      "residualForceN": [
+        1.1368683772161603e-13,
+        1.0969003483296547e-13,
+        7.275957614183426e-12
+      ],
+      "residualMomentNm": [
+        -4.404782094624693e-12,
+        7.275957614183426e-12,
+        -2.113864638886298e-13
+      ],
+      "forceResidualNormN": 7.277672416659503e-12,
+      "momentResidualNormNm": 8.508016733742089e-12,
+      "forceScaleN": 930.1964653951508,
+      "momentScaleNm": 3393.8487664391264,
+      "normalizedForceResidual": 7.823801409058164e-15,
+      "normalizedMomentResidual": 2.5068932999830807e-15,
+      "sourceContributionCount": 68,
+      "transferredContributionCount": 72,
+      "unmappedContributionCount": 0,
+      "rejectedContributionCount": 0,
+      "unsupportedCoverage": false,
+      "mappingValid": true,
+      "port": {
+        "forceN": [
+          -322.31617539069106,
+          270.4881974693218,
+          5884.936752060586
+        ],
+        "momentNmAboutReference": [
+          -15326.001592758277,
+          -17083.39258485654,
+          -79.75416560421087
+        ]
+      },
+      "starboard": {
+        "forceN": [
+          -322.31617539069106,
+          -270.48819746932173,
+          5884.9367520605865
+        ],
+        "momentNmAboutReference": [
+          15326.001592758272,
+          -17083.39258485654,
+          79.75416560421053
+        ]
+      }
+    },
+    "starboard": [
+      {
+        "branchId": "starboard",
+        "stationId": "starboard-root",
+        "spanPositionM": 0,
+        "applicationPositionM": [
+          2.7,
+          0,
+          -0.38
+        ],
+        "frame": {
+          "chordAxisGlobal": [
+            1,
+            0,
+            0
+          ],
+          "geometricSpanAxisGlobal": [
+            0,
+            1,
+            0
+          ],
+          "branchSpanAxisGlobal": [
+            0,
+            1,
+            0
+          ],
+          "normalAxisGlobal": [
+            0,
+            0,
+            1
+          ],
+          "handedness": "right-handed-geometric-frame"
+        },
+        "forceN": [
+          -176.59861135160497,
+          -161.44016551242666,
+          3320.256737878371
+        ],
+        "equivalentCoupleNm": [
+          3.992055490969075,
+          -658.8539547005516,
+          -37.73758033559739
+        ],
+        "momentNmAboutReference": [
+          -57.35520740375307,
+          -9556.439674658543,
+          -473.6260272191494
+        ],
+        "localForceN": {
+          "chordwise": -176.59861135160497,
+          "spanwise": -161.44016551242666,
+          "normal": 3320.256737878371
+        },
+        "localMomentNm": {
+          "chordwise": -57.35520740375307,
+          "spanwise": -9556.439674658543,
+          "normal": -473.6260272191494
+        },
+        "sourceContributionCount": 36
+      },
+      {
+        "branchId": "starboard",
+        "stationId": "starboard-tip",
+        "spanPositionM": 6,
+        "applicationPositionM": [
+          2.7644466756982475,
+          6,
+          -0.06555332430175276
+        ],
+        "frame": {
+          "chordAxisGlobal": [
+            0.9996573249755573,
+            0,
+            0.02617694830787315
+          ],
+          "geometricSpanAxisGlobal": [
+            -0.0013621973196017703,
+            0.998645102853236,
+            0.052020216894129646
+          ],
+          "branchSpanAxisGlobal": [
+            -0.0013621973196017703,
+            0.998645102853236,
+            0.052020216894129646
+          ],
+          "normalAxisGlobal": [
+            -0.026141481235299826,
+            -0.052038049033854276,
+            0.9983028921182062
+          ],
+          "handedness": "right-handed-geometric-frame"
+        },
+        "forceN": [
+          -145.71756403908608,
+          -109.04803195689506,
+          2564.6800141822155
+        ],
+        "equivalentCoupleNm": [
+          2.425176072073313,
+          -446.5840414941542,
+          -19.467721976481762
+        ],
+        "momentNmAboutReference": [
+          15383.356800162024,
+          -7526.952910197998,
+          553.38019282336
+        ],
+        "localForceN": {
+          "chordwise": -78.53213411178402,
+          "spanwise": 24.71342358741485,
+          "normal": 2569.8113953158672
+        },
+        "localMomentNm": {
+          "chordwise": 15392.571112696654,
+          "spanwise": -7508.922872920216,
+          "normal": 541.9852584255289
+        },
+        "sourceContributionCount": 32
+      }
+    ],
+    "limitations": [
+      "Aerodynamic-only lifting-surface load case; aircraft equilibrium is not assumed.",
+      "No gravity, self-weight, fuel, propulsion inertia, gust, maneuver scaling, certification factor, beam response, stress or deflection is included.",
+      "Profile drag, when enabled, remains the M7.6 one-way lifting-surface contribution and is not total-aircraft drag."
+    ],
+    "warnings": [
+      "Aerodynamic source warning: Force recovery near-singular: target horizontal-tail:connector:1:0, source horizontal-tail:connector:1:1: Evaluation is within 4.899e-17 m of the ideal filament; velocity is finite but sensitive to position.",
+      "Aerodynamic source warning: Force recovery extreme-scale-ratio: target horizontal-tail:connector:1:0, source horizontal-tail:connector:1:1: Geometry/evaluation scale ratio 5.319e+15 may amplify IEEE-754 roundoff."
+    ]
+  },
+  "productionBeam": {
+    "status": "valid",
+    "starboardTipDeflectionM": 0.04068722232008985,
+    "starboardTipRotationRad": 0.012106162242772982,
+    "starboardTipTwistRad": -0.00008767594961565634,
+    "rootReaction": {
+      "forceN": [
+        322.31617539069146,
+        270.4881974693652,
+        -5884.936752060584
+      ],
+      "momentNmAboutReference": [
+        -15326.001592758275,
+        17083.392584856534,
+        -79.75416560407552
+      ]
+    },
+    "equilibrium": {
+      "appliedWrench": {
+        "forceN": [
+          -644.6323507813821,
+          5.684341886080802e-14,
+          11769.873504121173
+        ],
+        "momentNmAboutReference": [
+          -1.8189894035458565e-12,
+          -34166.78516971308,
+          0
+        ]
+      },
+      "rootReactionWrench": {
+        "forceN": [
+          644.6323507813822,
+          3.5356606531422585e-11,
+          -11769.873504121166
+        ],
+        "momentNmAboutReference": [
+          1.4551915228366852e-11,
+          34166.78516971307,
+          1.127773430198431e-10
+        ]
+      },
+      "forceResidualN": [
+        1.1368683772161603e-13,
+        3.5413449950283393e-11,
+        7.275957614183426e-12
+      ],
+      "momentResidualNm": [
+        1.2732925824820995e-11,
+        -1.4551915228366852e-11,
+        1.127773430198431e-10
+      ],
+      "forceResidualNormN": 3.6153352835963806e-11,
+      "momentResidualNormNm": 1.1442296419639427e-10,
+      "forceScaleN": 11787.513443075582,
+      "momentScaleNm": 34166.78516971308,
+      "normalizedForceResidual": 3.0670890014722835e-15,
+      "normalizedMomentResidual": 3.3489531902996756e-15,
+      "freeDofResidualNorm": 4.347100457380293e-11,
+      "normalizedFreeDofResidual": 1.6949874578277273e-14,
+      "interfaceEquilibriumResidualNorm": 0,
+      "stiffnessSymmetryError": 2.9967793567063815e-17,
+      "elasticStrainEnergyJ": 104.47465343109897,
+      "externalWorkJ": 208.94930686219791,
+      "energyResidualJ": 2.842170943040401e-14,
+      "energyConsistencyValid": true,
+      "nonnegativeEnergy": true,
+      "numericalSolutionValid": true
+    },
+    "tipNode": {
+      "displacementGlobalM": [
+        -0.0009890795286930547,
+        -0.002093878293654773,
+        0.04062126851219614
+      ],
+      "rotationGlobalRad": [
+        0.012102223707662918,
+        0.0000782209400988539,
+        0.00029870899309165146
+      ],
+      "localRotationRad": {
+        "torsion": -0.00008767594961565634,
+        "aboutNormal": 0.00014055664636424182,
+        "aboutChord": 0.012105028748638478
+      }
+    }
+  },
+  "productionStress": {
+    "status": "incomplete",
+    "tipSamples": [
+      {
+        "id": "starboard:starboard:element:0:end:upper-skin:2.634446676:-0.007093271",
+        "branchId": "starboard",
+        "elementId": "starboard:element:0",
+        "elementEnd": "end",
+        "spanPositionM": 6,
+        "memberId": "upper-skin",
+        "memberRole": "skin",
+        "materialId": "m8-5-illustrative-al",
+        "materialProvenance": {
+          "kind": "illustrative",
+          "sourceName": "AeroForge M8.4/M8.5 analytical benchmark fixture",
+          "notes": "Not a certified design allowable."
+        },
+        "evaluationPointM": [
+          2.6344466756982476,
+          -0.007093271266039201
+        ],
+        "section": {
+          "elasticNeutralAxisM": [
+            2.9207841696835066,
+            -0.057616812286511276
+          ],
+          "axialStiffnessEAN": 582702392.5450885,
+          "bendingStiffness": {
+            "aboutXMNm2": 954286.7805573647,
+            "aboutZNm2": 33058308.919197034,
+            "productXZNm2": 342341.4437102496
+          }
+        },
+        "internalResultant": {
+          "axialForceN": 24.37712254814314,
+          "bendingMomentAboutChordNm": 0.891355761068553,
+          "bendingMomentAboutNormalNm": -0.15421823524411593,
+          "torsionalMomentNm": -44.555790401232485
+        },
+        "generalizedStrain": {
+          "axial": 4.1834601779598635e-8,
+          "curvatureAboutChordPerM": 9.358575718943724e-7,
+          "curvatureAboutNormalPerM": 5.026409470354973e-9
+        },
+        "stressPa": {
+          "axialContributionPa": 2928.4221245719045,
+          "bendingAboutChordContributionPa": -3309.79868960473,
+          "bendingAboutNormalContributionPa": -100.74746440396511,
+          "normalPa": -482.12402943679064
+        },
+        "transverseShear": {
+          "status": "unsupported",
+          "warning": "Transverse shear flow is not recovered for the mixed/asymmetric thin-walled wing-box representation; VQ/It is not applied indiscriminately."
+        },
+        "torsionalShear": {
+          "status": "supported",
+          "valuePa": -154483.30352154534
+        },
+        "maximumPrincipalPa": {
+          "status": "unsupported",
+          "warning": "Combined principal and von-Mises stress is unavailable while transverse shear recovery is incomplete."
+        },
+        "minimumPrincipalPa": {
+          "status": "unsupported",
+          "warning": "Combined principal and von-Mises stress is unavailable while transverse shear recovery is incomplete."
+        },
+        "vonMisesPa": {
+          "status": "unsupported",
+          "warning": "Combined principal and von-Mises stress is unavailable while transverse shear recovery is incomplete."
+        },
+        "allowables": {
+          "tensileYieldPa": 250000000,
+          "compressiveYieldPa": 250000000,
+          "shearAllowablePa": 145000000,
+          "ultimateTensileStrengthPa": 300000000,
+          "ultimateCompressiveStrengthPa": 300000000
+        },
+        "failureChecks": [
+          {
+            "mode": "tensile-yield",
+            "status": "zero-demand",
+            "demand": 0,
+            "allowablePa": 250000000,
+            "requiredSafetyFactor": 1.5,
+            "utilization": 0
+          },
+          {
+            "mode": "compressive-yield",
+            "status": "evaluated",
+            "demand": 482.12402943679064,
+            "allowablePa": 250000000,
+            "utilization": 0.0000019284961177471627,
+            "rawFactorOfSafety": 518538.7674869595,
+            "rawMarginOfSafety": 518537.7674869595,
+            "requiredSafetyFactor": 1.5,
+            "factorOfSafety": 518538.7674869595,
+            "marginOfSafety": 345691.511657973
+          },
+          {
+            "mode": "ultimate-tension",
+            "status": "zero-demand",
+            "demand": 0,
+            "allowablePa": 300000000,
+            "requiredSafetyFactor": 1.5,
+            "utilization": 0
+          },
+          {
+            "mode": "ultimate-compression",
+            "status": "evaluated",
+            "demand": 482.12402943679064,
+            "allowablePa": 300000000,
+            "utilization": 0.0000016070800981226354,
+            "rawFactorOfSafety": 622246.5209843514,
+            "rawMarginOfSafety": 622245.5209843514,
+            "requiredSafetyFactor": 1.5,
+            "factorOfSafety": 622246.5209843514,
+            "marginOfSafety": 414830.0139895676
+          },
+          {
+            "mode": "shear-allowable",
+            "status": "evaluated",
+            "demand": 154483.30352154534,
+            "allowablePa": 145000000,
+            "utilization": 0.0010654020932520368,
+            "rawFactorOfSafety": 938.612760697322,
+            "rawMarginOfSafety": 937.612760697322,
+            "requiredSafetyFactor": 1.5,
+            "factorOfSafety": 938.612760697322,
+            "marginOfSafety": 624.7418404648813
+          },
+          {
+            "mode": "von-Mises-yield",
+            "status": "unavailable",
+            "demand": null,
+            "requiredSafetyFactor": 1.5,
+            "warning": "Combined principal and von-Mises stress is unavailable while transverse shear recovery is incomplete."
+          }
+        ],
+        "governingFailureMode": "shear-allowable",
+        "unavailableQuantities": [
+          "transverse shear stress"
+        ],
+        "warnings": [
+          "Transverse shear flow is not recovered for the mixed/asymmetric thin-walled wing-box representation; VQ/It is not applied indiscriminately."
+        ]
+      },
+      {
+        "id": "starboard:starboard:element:0:end:upper-skin:2.924446676:-0.011263933",
+        "branchId": "starboard",
+        "elementId": "starboard:element:0",
+        "elementEnd": "end",
+        "spanPositionM": 6,
+        "memberId": "upper-skin",
+        "memberRole": "skin",
+        "materialId": "m8-5-illustrative-al",
+        "materialProvenance": {
+          "kind": "illustrative",
+          "sourceName": "AeroForge M8.4/M8.5 analytical benchmark fixture",
+          "notes": "Not a certified design allowable."
+        },
+        "evaluationPointM": [
+          2.9244466756982472,
+          -0.011263933265732063
+        ],
+        "section": {
+          "elasticNeutralAxisM": [
+            2.9207841696835066,
+            -0.057616812286511276
+          ],
+          "axialStiffnessEAN": 582702392.5450885,
+          "bendingStiffness": {
+            "aboutXMNm2": 954286.7805573647,
+            "aboutZNm2": 33058308.919197034,
+            "productXZNm2": 342341.4437102496
+          }
+        },
+        "internalResultant": {
+          "axialForceN": 24.37712254814314,
+          "bendingMomentAboutChordNm": 0.891355761068553,
+          "bendingMomentAboutNormalNm": -0.15421823524411593,
+          "torsionalMomentNm": -44.555790401232485
+        },
+        "generalizedStrain": {
+          "axial": 4.1834601779598635e-8,
+          "curvatureAboutChordPerM": 9.358575718943724e-7,
+          "curvatureAboutNormalPerM": 5.026409470354973e-9
+        },
+        "stressPa": {
+          "axialContributionPa": 2928.4221245719045,
+          "bendingAboutChordContributionPa": -3036.5784967490017,
+          "bendingAboutNormalContributionPa": 1.2886478442406968,
+          "normalPa": -106.86772433285648
+        },
+        "transverseShear": {
+          "status": "unsupported",
+          "warning": "Transverse shear flow is not recovered for the mixed/asymmetric thin-walled wing-box representation; VQ/It is not applied indiscriminately."
+        },
+        "torsionalShear": {
+          "status": "supported",
+          "valuePa": -154483.30352154534
+        },
+        "maximumPrincipalPa": {
+          "status": "unsupported",
+          "warning": "Combined principal and von-Mises stress is unavailable while transverse shear recovery is incomplete."
+        },
+        "minimumPrincipalPa": {
+          "status": "unsupported",
+          "warning": "Combined principal and von-Mises stress is unavailable while transverse shear recovery is incomplete."
+        },
+        "vonMisesPa": {
+          "status": "unsupported",
+          "warning": "Combined principal and von-Mises stress is unavailable while transverse shear recovery is incomplete."
+        },
+        "allowables": {
+          "tensileYieldPa": 250000000,
+          "compressiveYieldPa": 250000000,
+          "shearAllowablePa": 145000000,
+          "ultimateTensileStrengthPa": 300000000,
+          "ultimateCompressiveStrengthPa": 300000000
+        },
+        "failureChecks": [
+          {
+            "mode": "tensile-yield",
+            "status": "zero-demand",
+            "demand": 0,
+            "allowablePa": 250000000,
+            "requiredSafetyFactor": 1.5,
+            "utilization": 0
+          },
+          {
+            "mode": "compressive-yield",
+            "status": "evaluated",
+            "demand": 106.86772433285648,
+            "allowablePa": 250000000,
+            "utilization": 4.274708973314259e-7,
+            "rawFactorOfSafety": 2339340.5404735235,
+            "rawMarginOfSafety": 2339339.5404735235,
+            "requiredSafetyFactor": 1.5,
+            "factorOfSafety": 2339340.5404735235,
+            "marginOfSafety": 1559559.3603156824
+          },
+          {
+            "mode": "ultimate-tension",
+            "status": "zero-demand",
+            "demand": 0,
+            "allowablePa": 300000000,
+            "requiredSafetyFactor": 1.5,
+            "utilization": 0
+          },
+          {
+            "mode": "ultimate-compression",
+            "status": "evaluated",
+            "demand": 106.86772433285648,
+            "allowablePa": 300000000,
+            "utilization": 3.5622574777618826e-7,
+            "rawFactorOfSafety": 2807208.6485682284,
+            "rawMarginOfSafety": 2807207.6485682284,
+            "requiredSafetyFactor": 1.5,
+            "factorOfSafety": 2807208.6485682284,
+            "marginOfSafety": 1871471.432378819
+          },
+          {
+            "mode": "shear-allowable",
+            "status": "evaluated",
+            "demand": 154483.30352154534,
+            "allowablePa": 145000000,
+            "utilization": 0.0010654020932520368,
+            "rawFactorOfSafety": 938.612760697322,
+            "rawMarginOfSafety": 937.612760697322,
+            "requiredSafetyFactor": 1.5,
+            "factorOfSafety": 938.612760697322,
+            "marginOfSafety": 624.7418404648813
+          },
+          {
+            "mode": "von-Mises-yield",
+            "status": "unavailable",
+            "demand": null,
+            "requiredSafetyFactor": 1.5,
+            "warning": "Combined principal and von-Mises stress is unavailable while transverse shear recovery is incomplete."
+          }
+        ],
+        "governingFailureMode": "shear-allowable",
+        "unavailableQuantities": [
+          "transverse shear stress"
+        ],
+        "warnings": [
+          "Transverse shear flow is not recovered for the mixed/asymmetric thin-walled wing-box representation; VQ/It is not applied indiscriminately."
+        ]
+      },
+      {
+        "id": "starboard:starboard:element:0:end:upper-skin:3.214446676:-0.015434595",
+        "branchId": "starboard",
+        "elementId": "starboard:element:0",
+        "elementEnd": "end",
+        "spanPositionM": 6,
+        "memberId": "upper-skin",
+        "memberRole": "skin",
+        "materialId": "m8-5-illustrative-al",
+        "materialProvenance": {
+          "kind": "illustrative",
+          "sourceName": "AeroForge M8.4/M8.5 analytical benchmark fixture",
+          "notes": "Not a certified design allowable."
+        },
+        "evaluationPointM": [
+          3.2144466756982473,
+          -0.015434595265424926
+        ],
+        "section": {
+          "elasticNeutralAxisM": [
+            2.9207841696835066,
+            -0.057616812286511276
+          ],
+          "axialStiffnessEAN": 582702392.5450885,
+          "bendingStiffness": {
+            "aboutXMNm2": 954286.7805573647,
+            "aboutZNm2": 33058308.919197034,
+            "productXZNm2": 342341.4437102496
+          }
+        },
+        "internalResultant": {
+          "axialForceN": 24.37712254814314,
+          "bendingMomentAboutChordNm": 0.891355761068553,
+          "bendingMomentAboutNormalNm": -0.15421823524411593,
+          "torsionalMomentNm": -44.555790401232485
+        },
+        "generalizedStrain": {
+          "axial": 4.1834601779598635e-8,
+          "curvatureAboutChordPerM": 9.358575718943724e-7,
+          "curvatureAboutNormalPerM": 5.026409470354973e-9
+        },
+        "stressPa": {
+          "axialContributionPa": 2928.4221245719045,
+          "bendingAboutChordContributionPa": -2763.3583038932734,
+          "bendingAboutNormalContributionPa": 103.32476009244665,
+          "normalPa": 268.3885807710778
+        },
+        "transverseShear": {
+          "status": "unsupported",
+          "warning": "Transverse shear flow is not recovered for the mixed/asymmetric thin-walled wing-box representation; VQ/It is not applied indiscriminately."
+        },
+        "torsionalShear": {
+          "status": "supported",
+          "valuePa": -154483.30352154534
+        },
+        "maximumPrincipalPa": {
+          "status": "unsupported",
+          "warning": "Combined principal and von-Mises stress is unavailable while transverse shear recovery is incomplete."
+        },
+        "minimumPrincipalPa": {
+          "status": "unsupported",
+          "warning": "Combined principal and von-Mises stress is unavailable while transverse shear recovery is incomplete."
+        },
+        "vonMisesPa": {
+          "status": "unsupported",
+          "warning": "Combined principal and von-Mises stress is unavailable while transverse shear recovery is incomplete."
+        },
+        "allowables": {
+          "tensileYieldPa": 250000000,
+          "compressiveYieldPa": 250000000,
+          "shearAllowablePa": 145000000,
+          "ultimateTensileStrengthPa": 300000000,
+          "ultimateCompressiveStrengthPa": 300000000
+        },
+        "failureChecks": [
+          {
+            "mode": "tensile-yield",
+            "status": "evaluated",
+            "demand": 268.3885807710778,
+            "allowablePa": 250000000,
+            "utilization": 0.000001073554323084311,
+            "rawFactorOfSafety": 931485.2341398149,
+            "rawMarginOfSafety": 931484.2341398149,
+            "requiredSafetyFactor": 1.5,
+            "factorOfSafety": 931485.2341398149,
+            "marginOfSafety": 620989.1560932099
+          },
+          {
+            "mode": "compressive-yield",
+            "status": "zero-demand",
+            "demand": 0,
+            "allowablePa": 250000000,
+            "requiredSafetyFactor": 1.5,
+            "utilization": 0
+          },
+          {
+            "mode": "ultimate-tension",
+            "status": "evaluated",
+            "demand": 268.3885807710778,
+            "allowablePa": 300000000,
+            "utilization": 8.946286025702593e-7,
+            "rawFactorOfSafety": 1117782.2809677778,
+            "rawMarginOfSafety": 1117781.2809677778,
+            "requiredSafetyFactor": 1.5,
+            "factorOfSafety": 1117782.2809677778,
+            "marginOfSafety": 745187.1873118519
+          },
+          {
+            "mode": "ultimate-compression",
+            "status": "zero-demand",
+            "demand": 0,
+            "allowablePa": 300000000,
+            "requiredSafetyFactor": 1.5,
+            "utilization": 0
+          },
+          {
+            "mode": "shear-allowable",
+            "status": "evaluated",
+            "demand": 154483.30352154534,
+            "allowablePa": 145000000,
+            "utilization": 0.0010654020932520368,
+            "rawFactorOfSafety": 938.612760697322,
+            "rawMarginOfSafety": 937.612760697322,
+            "requiredSafetyFactor": 1.5,
+            "factorOfSafety": 938.612760697322,
+            "marginOfSafety": 624.7418404648813
+          },
+          {
+            "mode": "von-Mises-yield",
+            "status": "unavailable",
+            "demand": null,
+            "requiredSafetyFactor": 1.5,
+            "warning": "Combined principal and von-Mises stress is unavailable while transverse shear recovery is incomplete."
+          }
+        ],
+        "governingFailureMode": "shear-allowable",
+        "unavailableQuantities": [
+          "transverse shear stress"
+        ],
+        "warnings": [
+          "Transverse shear flow is not recovered for the mixed/asymmetric thin-walled wing-box representation; VQ/It is not applied indiscriminately."
+        ]
+      },
+      {
+        "id": "starboard:starboard:element:0:end:lower-skin:3.214446676:-0.085172053",
+        "branchId": "starboard",
+        "elementId": "starboard:element:0",
+        "elementEnd": "end",
+        "spanPositionM": 6,
+        "memberId": "lower-skin",
+        "memberRole": "skin",
+        "materialId": "m8-5-illustrative-al",
+        "materialProvenance": {
+          "kind": "illustrative",
+          "sourceName": "AeroForge M8.4/M8.5 analytical benchmark fixture",
+          "notes": "Not a certified design allowable."
+        },
+        "evaluationPointM": [
+          3.2144466756982473,
+          -0.08517205333808059
+        ],
+        "section": {
+          "elasticNeutralAxisM": [
+            2.9207841696835066,
+            -0.057616812286511276
+          ],
+          "axialStiffnessEAN": 582702392.5450885,
+          "bendingStiffness": {
+            "aboutXMNm2": 954286.7805573647,
+            "aboutZNm2": 33058308.919197034,
+            "productXZNm2": 342341.4437102496
+          }
+        },
+        "internalResultant": {
+          "axialForceN": 24.37712254814314,
+          "bendingMomentAboutChordNm": 0.891355761068553,
+          "bendingMomentAboutNormalNm": -0.15421823524411593,
+          "torsionalMomentNm": -44.555790401232485
+        },
+        "generalizedStrain": {
+          "axial": 4.1834601779598635e-8,
+          "curvatureAboutChordPerM": 9.358575718943724e-7,
+          "curvatureAboutNormalPerM": 5.026409470354973e-9
+        },
+        "stressPa": {
+          "axialContributionPa": 2928.4221245719045,
+          "bendingAboutChordContributionPa": 1805.1446688440053,
+          "bendingAboutNormalContributionPa": 103.32476009244665,
+          "normalPa": 4836.891553508357
+        },
+        "transverseShear": {
+          "status": "unsupported",
+          "warning": "Transverse shear flow is not recovered for the mixed/asymmetric thin-walled wing-box representation; VQ/It is not applied indiscriminately."
+        },
+        "torsionalShear": {
+          "status": "supported",
+          "valuePa": -115862.477641159
+        },
+        "maximumPrincipalPa": {
+          "status": "unsupported",
+          "warning": "Combined principal and von-Mises stress is unavailable while transverse shear recovery is incomplete."
+        },
+        "minimumPrincipalPa": {
+          "status": "unsupported",
+          "warning": "Combined principal and von-Mises stress is unavailable while transverse shear recovery is incomplete."
+        },
+        "vonMisesPa": {
+          "status": "unsupported",
+          "warning": "Combined principal and von-Mises stress is unavailable while transverse shear recovery is incomplete."
+        },
+        "allowables": {
+          "tensileYieldPa": 250000000,
+          "compressiveYieldPa": 250000000,
+          "shearAllowablePa": 145000000,
+          "ultimateTensileStrengthPa": 300000000,
+          "ultimateCompressiveStrengthPa": 300000000
+        },
+        "failureChecks": [
+          {
+            "mode": "tensile-yield",
+            "status": "evaluated",
+            "demand": 4836.891553508357,
+            "allowablePa": 250000000,
+            "utilization": 0.00001934756621403343,
+            "rawFactorOfSafety": 51686.08748704873,
+            "rawMarginOfSafety": 51685.08748704873,
+            "requiredSafetyFactor": 1.5,
+            "factorOfSafety": 51686.08748704873,
+            "marginOfSafety": 34456.39165803249
+          },
+          {
+            "mode": "compressive-yield",
+            "status": "zero-demand",
+            "demand": 0,
+            "allowablePa": 250000000,
+            "requiredSafetyFactor": 1.5,
+            "utilization": 0
+          },
+          {
+            "mode": "ultimate-tension",
+            "status": "evaluated",
+            "demand": 4836.891553508357,
+            "allowablePa": 300000000,
+            "utilization": 0.000016122971845027856,
+            "rawFactorOfSafety": 62023.30498445848,
+            "rawMarginOfSafety": 62022.30498445848,
+            "requiredSafetyFactor": 1.5,
+            "factorOfSafety": 62023.30498445848,
+            "marginOfSafety": 41347.86998963899
+          },
+          {
+            "mode": "ultimate-compression",
+            "status": "zero-demand",
+            "demand": 0,
+            "allowablePa": 300000000,
+            "requiredSafetyFactor": 1.5,
+            "utilization": 0
+          },
+          {
+            "mode": "shear-allowable",
+            "status": "evaluated",
+            "demand": 115862.477641159,
+            "allowablePa": 145000000,
+            "utilization": 0.0007990515699390276,
+            "rawFactorOfSafety": 1251.4836809297628,
+            "rawMarginOfSafety": 1250.4836809297628,
+            "requiredSafetyFactor": 1.5,
+            "factorOfSafety": 1251.4836809297628,
+            "marginOfSafety": 833.3224539531752
+          },
+          {
+            "mode": "von-Mises-yield",
+            "status": "unavailable",
+            "demand": null,
+            "requiredSafetyFactor": 1.5,
+            "warning": "Combined principal and von-Mises stress is unavailable while transverse shear recovery is incomplete."
+          }
+        ],
+        "governingFailureMode": "shear-allowable",
+        "unavailableQuantities": [
+          "transverse shear stress"
+        ],
+        "warnings": [
+          "Transverse shear flow is not recovered for the mixed/asymmetric thin-walled wing-box representation; VQ/It is not applied indiscriminately."
+        ]
+      },
+      {
+        "id": "starboard:starboard:element:0:end:lower-skin:2.924446676:-0.094142715",
+        "branchId": "starboard",
+        "elementId": "starboard:element:0",
+        "elementEnd": "end",
+        "spanPositionM": 6,
+        "memberId": "lower-skin",
+        "memberRole": "skin",
+        "materialId": "m8-5-illustrative-al",
+        "materialProvenance": {
+          "kind": "illustrative",
+          "sourceName": "AeroForge M8.4/M8.5 analytical benchmark fixture",
+          "notes": "Not a certified design allowable."
+        },
+        "evaluationPointM": [
+          2.9244466756982472,
+          -0.09414271533777345
+        ],
+        "section": {
+          "elasticNeutralAxisM": [
+            2.9207841696835066,
+            -0.057616812286511276
+          ],
+          "axialStiffnessEAN": 582702392.5450885,
+          "bendingStiffness": {
+            "aboutXMNm2": 954286.7805573647,
+            "aboutZNm2": 33058308.919197034,
+            "productXZNm2": 342341.4437102496
+          }
+        },
+        "internalResultant": {
+          "axialForceN": 24.37712254814314,
+          "bendingMomentAboutChordNm": 0.891355761068553,
+          "bendingMomentAboutNormalNm": -0.15421823524411593,
+          "torsionalMomentNm": -44.555790401232485
+        },
+        "generalizedStrain": {
+          "axial": 4.1834601779598635e-8,
+          "curvatureAboutChordPerM": 9.358575718943724e-7,
+          "curvatureAboutNormalPerM": 5.026409470354973e-9
+        },
+        "stressPa": {
+          "axialContributionPa": 2928.4221245719045,
+          "bendingAboutChordContributionPa": 2392.8130058562424,
+          "bendingAboutNormalContributionPa": 1.2886478442406968,
+          "normalPa": 5322.523778272388
+        },
+        "transverseShear": {
+          "status": "unsupported",
+          "warning": "Transverse shear flow is not recovered for the mixed/asymmetric thin-walled wing-box representation; VQ/It is not applied indiscriminately."
+        },
+        "torsionalShear": {
+          "status": "supported",
+          "valuePa": -115862.477641159
+        },
+        "maximumPrincipalPa": {
+          "status": "unsupported",
+          "warning": "Combined principal and von-Mises stress is unavailable while transverse shear recovery is incomplete."
+        },
+        "minimumPrincipalPa": {
+          "status": "unsupported",
+          "warning": "Combined principal and von-Mises stress is unavailable while transverse shear recovery is incomplete."
+        },
+        "vonMisesPa": {
+          "status": "unsupported",
+          "warning": "Combined principal and von-Mises stress is unavailable while transverse shear recovery is incomplete."
+        },
+        "allowables": {
+          "tensileYieldPa": 250000000,
+          "compressiveYieldPa": 250000000,
+          "shearAllowablePa": 145000000,
+          "ultimateTensileStrengthPa": 300000000,
+          "ultimateCompressiveStrengthPa": 300000000
+        },
+        "failureChecks": [
+          {
+            "mode": "tensile-yield",
+            "status": "evaluated",
+            "demand": 5322.523778272388,
+            "allowablePa": 250000000,
+            "utilization": 0.000021290095113089552,
+            "rawFactorOfSafety": 46970.19880315993,
+            "rawMarginOfSafety": 46969.19880315993,
+            "requiredSafetyFactor": 1.5,
+            "factorOfSafety": 46970.19880315993,
+            "marginOfSafety": 31312.465868773288
+          },
+          {
+            "mode": "compressive-yield",
+            "status": "zero-demand",
+            "demand": 0,
+            "allowablePa": 250000000,
+            "requiredSafetyFactor": 1.5,
+            "utilization": 0
+          },
+          {
+            "mode": "ultimate-tension",
+            "status": "evaluated",
+            "demand": 5322.523778272388,
+            "allowablePa": 300000000,
+            "utilization": 0.000017741745927574626,
+            "rawFactorOfSafety": 56364.23856379192,
+            "rawMarginOfSafety": 56363.23856379192,
+            "requiredSafetyFactor": 1.5,
+            "factorOfSafety": 56364.23856379192,
+            "marginOfSafety": 37575.15904252795
+          },
+          {
+            "mode": "ultimate-compression",
+            "status": "zero-demand",
+            "demand": 0,
+            "allowablePa": 300000000,
+            "requiredSafetyFactor": 1.5,
+            "utilization": 0
+          },
+          {
+            "mode": "shear-allowable",
+            "status": "evaluated",
+            "demand": 115862.477641159,
+            "allowablePa": 145000000,
+            "utilization": 0.0007990515699390276,
+            "rawFactorOfSafety": 1251.4836809297628,
+            "rawMarginOfSafety": 1250.4836809297628,
+            "requiredSafetyFactor": 1.5,
+            "factorOfSafety": 1251.4836809297628,
+            "marginOfSafety": 833.3224539531752
+          },
+          {
+            "mode": "von-Mises-yield",
+            "status": "unavailable",
+            "demand": null,
+            "requiredSafetyFactor": 1.5,
+            "warning": "Combined principal and von-Mises stress is unavailable while transverse shear recovery is incomplete."
+          }
+        ],
+        "governingFailureMode": "shear-allowable",
+        "unavailableQuantities": [
+          "transverse shear stress"
+        ],
+        "warnings": [
+          "Transverse shear flow is not recovered for the mixed/asymmetric thin-walled wing-box representation; VQ/It is not applied indiscriminately."
+        ]
+      },
+      {
+        "id": "starboard:starboard:element:0:end:lower-skin:2.634446676:-0.103113377",
+        "branchId": "starboard",
+        "elementId": "starboard:element:0",
+        "elementEnd": "end",
+        "spanPositionM": 6,
+        "memberId": "lower-skin",
+        "memberRole": "skin",
+        "materialId": "m8-5-illustrative-al",
+        "materialProvenance": {
+          "kind": "illustrative",
+          "sourceName": "AeroForge M8.4/M8.5 analytical benchmark fixture",
+          "notes": "Not a certified design allowable."
+        },
+        "evaluationPointM": [
+          2.6344466756982476,
+          -0.10311337733746631
+        ],
+        "section": {
+          "elasticNeutralAxisM": [
+            2.9207841696835066,
+            -0.057616812286511276
+          ],
+          "axialStiffnessEAN": 582702392.5450885,
+          "bendingStiffness": {
+            "aboutXMNm2": 954286.7805573647,
+            "aboutZNm2": 33058308.919197034,
+            "productXZNm2": 342341.4437102496
+          }
+        },
+        "internalResultant": {
+          "axialForceN": 24.37712254814314,
+          "bendingMomentAboutChordNm": 0.891355761068553,
+          "bendingMomentAboutNormalNm": -0.15421823524411593,
+          "torsionalMomentNm": -44.555790401232485
+        },
+        "generalizedStrain": {
+          "axial": 4.1834601779598635e-8,
+          "curvatureAboutChordPerM": 9.358575718943724e-7,
+          "curvatureAboutNormalPerM": 5.026409470354973e-9
+        },
+        "stressPa": {
+          "axialContributionPa": 2928.4221245719045,
+          "bendingAboutChordContributionPa": 2980.4813428684797,
+          "bendingAboutNormalContributionPa": -100.74746440396511,
+          "normalPa": 5808.15600303642
+        },
+        "transverseShear": {
+          "status": "unsupported",
+          "warning": "Transverse shear flow is not recovered for the mixed/asymmetric thin-walled wing-box representation; VQ/It is not applied indiscriminately."
+        },
+        "torsionalShear": {
+          "status": "supported",
+          "valuePa": -115862.477641159
+        },
+        "maximumPrincipalPa": {
+          "status": "unsupported",
+          "warning": "Combined principal and von-Mises stress is unavailable while transverse shear recovery is incomplete."
+        },
+        "minimumPrincipalPa": {
+          "status": "unsupported",
+          "warning": "Combined principal and von-Mises stress is unavailable while transverse shear recovery is incomplete."
+        },
+        "vonMisesPa": {
+          "status": "unsupported",
+          "warning": "Combined principal and von-Mises stress is unavailable while transverse shear recovery is incomplete."
+        },
+        "allowables": {
+          "tensileYieldPa": 250000000,
+          "compressiveYieldPa": 250000000,
+          "shearAllowablePa": 145000000,
+          "ultimateTensileStrengthPa": 300000000,
+          "ultimateCompressiveStrengthPa": 300000000
+        },
+        "failureChecks": [
+          {
+            "mode": "tensile-yield",
+            "status": "evaluated",
+            "demand": 5808.15600303642,
+            "allowablePa": 250000000,
+            "utilization": 0.00002323262401214568,
+            "rawFactorOfSafety": 43042.92100096892,
+            "rawMarginOfSafety": 43041.92100096892,
+            "requiredSafetyFactor": 1.5,
+            "factorOfSafety": 43042.92100096892,
+            "marginOfSafety": 28694.280667312614
+          },
+          {
+            "mode": "compressive-yield",
+            "status": "zero-demand",
+            "demand": 0,
+            "allowablePa": 250000000,
+            "requiredSafetyFactor": 1.5,
+            "utilization": 0
+          },
+          {
+            "mode": "ultimate-tension",
+            "status": "evaluated",
+            "demand": 5808.15600303642,
+            "allowablePa": 300000000,
+            "utilization": 0.0000193605200101214,
+            "rawFactorOfSafety": 51651.5052011627,
+            "rawMarginOfSafety": 51650.5052011627,
+            "requiredSafetyFactor": 1.5,
+            "factorOfSafety": 51651.5052011627,
+            "marginOfSafety": 34433.336800775134
+          },
+          {
+            "mode": "ultimate-compression",
+            "status": "zero-demand",
+            "demand": 0,
+            "allowablePa": 300000000,
+            "requiredSafetyFactor": 1.5,
+            "utilization": 0
+          },
+          {
+            "mode": "shear-allowable",
+            "status": "evaluated",
+            "demand": 115862.477641159,
+            "allowablePa": 145000000,
+            "utilization": 0.0007990515699390276,
+            "rawFactorOfSafety": 1251.4836809297628,
+            "rawMarginOfSafety": 1250.4836809297628,
+            "requiredSafetyFactor": 1.5,
+            "factorOfSafety": 1251.4836809297628,
+            "marginOfSafety": 833.3224539531752
+          },
+          {
+            "mode": "von-Mises-yield",
+            "status": "unavailable",
+            "demand": null,
+            "requiredSafetyFactor": 1.5,
+            "warning": "Combined principal and von-Mises stress is unavailable while transverse shear recovery is incomplete."
+          }
+        ],
+        "governingFailureMode": "shear-allowable",
+        "unavailableQuantities": [
+          "transverse shear stress"
+        ],
+        "warnings": [
+          "Transverse shear flow is not recovered for the mixed/asymmetric thin-walled wing-box representation; VQ/It is not applied indiscriminately."
+        ]
+      },
+      {
+        "id": "starboard:starboard:element:0:end:front-spar-web:2.634446676:-0.103113377",
+        "branchId": "starboard",
+        "elementId": "starboard:element:0",
+        "elementEnd": "end",
+        "spanPositionM": 6,
+        "memberId": "front-spar-web",
+        "memberRole": "spar-web",
+        "materialId": "m8-5-illustrative-al",
+        "materialProvenance": {
+          "kind": "illustrative",
+          "sourceName": "AeroForge M8.4/M8.5 analytical benchmark fixture",
+          "notes": "Not a certified design allowable."
+        },
+        "evaluationPointM": [
+          2.6344466756982476,
+          -0.10311337733746631
+        ],
+        "section": {
+          "elasticNeutralAxisM": [
+            2.9207841696835066,
+            -0.057616812286511276
+          ],
+          "axialStiffnessEAN": 582702392.5450885,
+          "bendingStiffness": {
+            "aboutXMNm2": 954286.7805573647,
+            "aboutZNm2": 33058308.919197034,
+            "productXZNm2": 342341.4437102496
+          }
+        },
+        "internalResultant": {
+          "axialForceN": 24.37712254814314,
+          "bendingMomentAboutChordNm": 0.891355761068553,
+          "bendingMomentAboutNormalNm": -0.15421823524411593,
+          "torsionalMomentNm": -44.555790401232485
+        },
+        "generalizedStrain": {
+          "axial": 4.1834601779598635e-8,
+          "curvatureAboutChordPerM": 9.358575718943724e-7,
+          "curvatureAboutNormalPerM": 5.026409470354973e-9
+        },
+        "stressPa": {
+          "axialContributionPa": 2928.4221245719045,
+          "bendingAboutChordContributionPa": 2980.4813428684797,
+          "bendingAboutNormalContributionPa": -100.74746440396511,
+          "normalPa": 5808.15600303642
+        },
+        "transverseShear": {
+          "status": "unsupported",
+          "warning": "Transverse shear flow is not recovered for the mixed/asymmetric thin-walled wing-box representation; VQ/It is not applied indiscriminately."
+        },
+        "torsionalShear": {
+          "status": "supported",
+          "valuePa": -115862.477641159
+        },
+        "maximumPrincipalPa": {
+          "status": "unsupported",
+          "warning": "Combined principal and von-Mises stress is unavailable while transverse shear recovery is incomplete."
+        },
+        "minimumPrincipalPa": {
+          "status": "unsupported",
+          "warning": "Combined principal and von-Mises stress is unavailable while transverse shear recovery is incomplete."
+        },
+        "vonMisesPa": {
+          "status": "unsupported",
+          "warning": "Combined principal and von-Mises stress is unavailable while transverse shear recovery is incomplete."
+        },
+        "allowables": {
+          "tensileYieldPa": 250000000,
+          "compressiveYieldPa": 250000000,
+          "shearAllowablePa": 145000000,
+          "ultimateTensileStrengthPa": 300000000,
+          "ultimateCompressiveStrengthPa": 300000000
+        },
+        "failureChecks": [
+          {
+            "mode": "tensile-yield",
+            "status": "evaluated",
+            "demand": 5808.15600303642,
+            "allowablePa": 250000000,
+            "utilization": 0.00002323262401214568,
+            "rawFactorOfSafety": 43042.92100096892,
+            "rawMarginOfSafety": 43041.92100096892,
+            "requiredSafetyFactor": 1.5,
+            "factorOfSafety": 43042.92100096892,
+            "marginOfSafety": 28694.280667312614
+          },
+          {
+            "mode": "compressive-yield",
+            "status": "zero-demand",
+            "demand": 0,
+            "allowablePa": 250000000,
+            "requiredSafetyFactor": 1.5,
+            "utilization": 0
+          },
+          {
+            "mode": "ultimate-tension",
+            "status": "evaluated",
+            "demand": 5808.15600303642,
+            "allowablePa": 300000000,
+            "utilization": 0.0000193605200101214,
+            "rawFactorOfSafety": 51651.5052011627,
+            "rawMarginOfSafety": 51650.5052011627,
+            "requiredSafetyFactor": 1.5,
+            "factorOfSafety": 51651.5052011627,
+            "marginOfSafety": 34433.336800775134
+          },
+          {
+            "mode": "ultimate-compression",
+            "status": "zero-demand",
+            "demand": 0,
+            "allowablePa": 300000000,
+            "requiredSafetyFactor": 1.5,
+            "utilization": 0
+          },
+          {
+            "mode": "shear-allowable",
+            "status": "evaluated",
+            "demand": 115862.477641159,
+            "allowablePa": 145000000,
+            "utilization": 0.0007990515699390276,
+            "rawFactorOfSafety": 1251.4836809297628,
+            "rawMarginOfSafety": 1250.4836809297628,
+            "requiredSafetyFactor": 1.5,
+            "factorOfSafety": 1251.4836809297628,
+            "marginOfSafety": 833.3224539531752
+          },
+          {
+            "mode": "von-Mises-yield",
+            "status": "unavailable",
+            "demand": null,
+            "requiredSafetyFactor": 1.5,
+            "warning": "Combined principal and von-Mises stress is unavailable while transverse shear recovery is incomplete."
+          }
+        ],
+        "governingFailureMode": "shear-allowable",
+        "unavailableQuantities": [
+          "transverse shear stress"
+        ],
+        "warnings": [
+          "Transverse shear flow is not recovered for the mixed/asymmetric thin-walled wing-box representation; VQ/It is not applied indiscriminately."
+        ]
+      },
+      {
+        "id": "starboard:starboard:element:0:end:front-spar-web:2.634446676:-0.055103324",
+        "branchId": "starboard",
+        "elementId": "starboard:element:0",
+        "elementEnd": "end",
+        "spanPositionM": 6,
+        "memberId": "front-spar-web",
+        "memberRole": "spar-web",
+        "materialId": "m8-5-illustrative-al",
+        "materialProvenance": {
+          "kind": "illustrative",
+          "sourceName": "AeroForge M8.4/M8.5 analytical benchmark fixture",
+          "notes": "Not a certified design allowable."
+        },
+        "evaluationPointM": [
+          2.6344466756982476,
+          -0.05510332430175276
+        ],
+        "section": {
+          "elasticNeutralAxisM": [
+            2.9207841696835066,
+            -0.057616812286511276
+          ],
+          "axialStiffnessEAN": 582702392.5450885,
+          "bendingStiffness": {
+            "aboutXMNm2": 954286.7805573647,
+            "aboutZNm2": 33058308.919197034,
+            "productXZNm2": 342341.4437102496
+          }
+        },
+        "internalResultant": {
+          "axialForceN": 24.37712254814314,
+          "bendingMomentAboutChordNm": 0.891355761068553,
+          "bendingMomentAboutNormalNm": -0.15421823524411593,
+          "torsionalMomentNm": -44.555790401232485
+        },
+        "generalizedStrain": {
+          "axial": 4.1834601779598635e-8,
+          "curvatureAboutChordPerM": 9.358575718943724e-7,
+          "curvatureAboutNormalPerM": 5.026409470354973e-9
+        },
+        "stressPa": {
+          "axialContributionPa": 2928.4221245719045,
+          "bendingAboutChordContributionPa": -164.6586733681251,
+          "bendingAboutNormalContributionPa": -100.74746440396511,
+          "normalPa": 2663.015986799814
+        },
+        "transverseShear": {
+          "status": "unsupported",
+          "warning": "Transverse shear flow is not recovered for the mixed/asymmetric thin-walled wing-box representation; VQ/It is not applied indiscriminately."
+        },
+        "torsionalShear": {
+          "status": "supported",
+          "valuePa": -115862.477641159
+        },
+        "maximumPrincipalPa": {
+          "status": "unsupported",
+          "warning": "Combined principal and von-Mises stress is unavailable while transverse shear recovery is incomplete."
+        },
+        "minimumPrincipalPa": {
+          "status": "unsupported",
+          "warning": "Combined principal and von-Mises stress is unavailable while transverse shear recovery is incomplete."
+        },
+        "vonMisesPa": {
+          "status": "unsupported",
+          "warning": "Combined principal and von-Mises stress is unavailable while transverse shear recovery is incomplete."
+        },
+        "allowables": {
+          "tensileYieldPa": 250000000,
+          "compressiveYieldPa": 250000000,
+          "shearAllowablePa": 145000000,
+          "ultimateTensileStrengthPa": 300000000,
+          "ultimateCompressiveStrengthPa": 300000000
+        },
+        "failureChecks": [
+          {
+            "mode": "tensile-yield",
+            "status": "evaluated",
+            "demand": 2663.015986799814,
+            "allowablePa": 250000000,
+            "utilization": 0.000010652063947199257,
+            "rawFactorOfSafety": 93878.52015880262,
+            "rawMarginOfSafety": 93877.52015880262,
+            "requiredSafetyFactor": 1.5,
+            "factorOfSafety": 93878.52015880262,
+            "marginOfSafety": 62584.680105868414
+          },
+          {
+            "mode": "compressive-yield",
+            "status": "zero-demand",
+            "demand": 0,
+            "allowablePa": 250000000,
+            "requiredSafetyFactor": 1.5,
+            "utilization": 0
+          },
+          {
+            "mode": "ultimate-tension",
+            "status": "evaluated",
+            "demand": 2663.015986799814,
+            "allowablePa": 300000000,
+            "utilization": 0.00000887671995599938,
+            "rawFactorOfSafety": 112654.22419056314,
+            "rawMarginOfSafety": 112653.22419056314,
+            "requiredSafetyFactor": 1.5,
+            "factorOfSafety": 112654.22419056314,
+            "marginOfSafety": 75101.8161270421
+          },
+          {
+            "mode": "ultimate-compression",
+            "status": "zero-demand",
+            "demand": 0,
+            "allowablePa": 300000000,
+            "requiredSafetyFactor": 1.5,
+            "utilization": 0
+          },
+          {
+            "mode": "shear-allowable",
+            "status": "evaluated",
+            "demand": 115862.477641159,
+            "allowablePa": 145000000,
+            "utilization": 0.0007990515699390276,
+            "rawFactorOfSafety": 1251.4836809297628,
+            "rawMarginOfSafety": 1250.4836809297628,
+            "requiredSafetyFactor": 1.5,
+            "factorOfSafety": 1251.4836809297628,
+            "marginOfSafety": 833.3224539531752
+          },
+          {
+            "mode": "von-Mises-yield",
+            "status": "unavailable",
+            "demand": null,
+            "requiredSafetyFactor": 1.5,
+            "warning": "Combined principal and von-Mises stress is unavailable while transverse shear recovery is incomplete."
+          }
+        ],
+        "governingFailureMode": "shear-allowable",
+        "unavailableQuantities": [
+          "transverse shear stress"
+        ],
+        "warnings": [
+          "Transverse shear flow is not recovered for the mixed/asymmetric thin-walled wing-box representation; VQ/It is not applied indiscriminately."
+        ]
+      },
+      {
+        "id": "starboard:starboard:element:0:end:front-spar-web:2.634446676:-0.007093271",
+        "branchId": "starboard",
+        "elementId": "starboard:element:0",
+        "elementEnd": "end",
+        "spanPositionM": 6,
+        "memberId": "front-spar-web",
+        "memberRole": "spar-web",
+        "materialId": "m8-5-illustrative-al",
+        "materialProvenance": {
+          "kind": "illustrative",
+          "sourceName": "AeroForge M8.4/M8.5 analytical benchmark fixture",
+          "notes": "Not a certified design allowable."
+        },
+        "evaluationPointM": [
+          2.6344466756982476,
+          -0.007093271266039201
+        ],
+        "section": {
+          "elasticNeutralAxisM": [
+            2.9207841696835066,
+            -0.057616812286511276
+          ],
+          "axialStiffnessEAN": 582702392.5450885,
+          "bendingStiffness": {
+            "aboutXMNm2": 954286.7805573647,
+            "aboutZNm2": 33058308.919197034,
+            "productXZNm2": 342341.4437102496
+          }
+        },
+        "internalResultant": {
+          "axialForceN": 24.37712254814314,
+          "bendingMomentAboutChordNm": 0.891355761068553,
+          "bendingMomentAboutNormalNm": -0.15421823524411593,
+          "torsionalMomentNm": -44.555790401232485
+        },
+        "generalizedStrain": {
+          "axial": 4.1834601779598635e-8,
+          "curvatureAboutChordPerM": 9.358575718943724e-7,
+          "curvatureAboutNormalPerM": 5.026409470354973e-9
+        },
+        "stressPa": {
+          "axialContributionPa": 2928.4221245719045,
+          "bendingAboutChordContributionPa": -3309.79868960473,
+          "bendingAboutNormalContributionPa": -100.74746440396511,
+          "normalPa": -482.12402943679064
+        },
+        "transverseShear": {
+          "status": "unsupported",
+          "warning": "Transverse shear flow is not recovered for the mixed/asymmetric thin-walled wing-box representation; VQ/It is not applied indiscriminately."
+        },
+        "torsionalShear": {
+          "status": "supported",
+          "valuePa": -115862.477641159
+        },
+        "maximumPrincipalPa": {
+          "status": "unsupported",
+          "warning": "Combined principal and von-Mises stress is unavailable while transverse shear recovery is incomplete."
+        },
+        "minimumPrincipalPa": {
+          "status": "unsupported",
+          "warning": "Combined principal and von-Mises stress is unavailable while transverse shear recovery is incomplete."
+        },
+        "vonMisesPa": {
+          "status": "unsupported",
+          "warning": "Combined principal and von-Mises stress is unavailable while transverse shear recovery is incomplete."
+        },
+        "allowables": {
+          "tensileYieldPa": 250000000,
+          "compressiveYieldPa": 250000000,
+          "shearAllowablePa": 145000000,
+          "ultimateTensileStrengthPa": 300000000,
+          "ultimateCompressiveStrengthPa": 300000000
+        },
+        "failureChecks": [
+          {
+            "mode": "tensile-yield",
+            "status": "zero-demand",
+            "demand": 0,
+            "allowablePa": 250000000,
+            "requiredSafetyFactor": 1.5,
+            "utilization": 0
+          },
+          {
+            "mode": "compressive-yield",
+            "status": "evaluated",
+            "demand": 482.12402943679064,
+            "allowablePa": 250000000,
+            "utilization": 0.0000019284961177471627,
+            "rawFactorOfSafety": 518538.7674869595,
+            "rawMarginOfSafety": 518537.7674869595,
+            "requiredSafetyFactor": 1.5,
+            "factorOfSafety": 518538.7674869595,
+            "marginOfSafety": 345691.511657973
+          },
+          {
+            "mode": "ultimate-tension",
+            "status": "zero-demand",
+            "demand": 0,
+            "allowablePa": 300000000,
+            "requiredSafetyFactor": 1.5,
+            "utilization": 0
+          },
+          {
+            "mode": "ultimate-compression",
+            "status": "evaluated",
+            "demand": 482.12402943679064,
+            "allowablePa": 300000000,
+            "utilization": 0.0000016070800981226354,
+            "rawFactorOfSafety": 622246.5209843514,
+            "rawMarginOfSafety": 622245.5209843514,
+            "requiredSafetyFactor": 1.5,
+            "factorOfSafety": 622246.5209843514,
+            "marginOfSafety": 414830.0139895676
+          },
+          {
+            "mode": "shear-allowable",
+            "status": "evaluated",
+            "demand": 115862.477641159,
+            "allowablePa": 145000000,
+            "utilization": 0.0007990515699390276,
+            "rawFactorOfSafety": 1251.4836809297628,
+            "rawMarginOfSafety": 1250.4836809297628,
+            "requiredSafetyFactor": 1.5,
+            "factorOfSafety": 1251.4836809297628,
+            "marginOfSafety": 833.3224539531752
+          },
+          {
+            "mode": "von-Mises-yield",
+            "status": "unavailable",
+            "demand": null,
+            "requiredSafetyFactor": 1.5,
+            "warning": "Combined principal and von-Mises stress is unavailable while transverse shear recovery is incomplete."
+          }
+        ],
+        "governingFailureMode": "shear-allowable",
+        "unavailableQuantities": [
+          "transverse shear stress"
+        ],
+        "warnings": [
+          "Transverse shear flow is not recovered for the mixed/asymmetric thin-walled wing-box representation; VQ/It is not applied indiscriminately."
+        ]
+      },
+      {
+        "id": "starboard:starboard:element:0:end:rear-spar-web:3.214446676:-0.015434595",
+        "branchId": "starboard",
+        "elementId": "starboard:element:0",
+        "elementEnd": "end",
+        "spanPositionM": 6,
+        "memberId": "rear-spar-web",
+        "memberRole": "spar-web",
+        "materialId": "m8-5-illustrative-al",
+        "materialProvenance": {
+          "kind": "illustrative",
+          "sourceName": "AeroForge M8.4/M8.5 analytical benchmark fixture",
+          "notes": "Not a certified design allowable."
+        },
+        "evaluationPointM": [
+          3.2144466756982473,
+          -0.015434595265424926
+        ],
+        "section": {
+          "elasticNeutralAxisM": [
+            2.9207841696835066,
+            -0.057616812286511276
+          ],
+          "axialStiffnessEAN": 582702392.5450885,
+          "bendingStiffness": {
+            "aboutXMNm2": 954286.7805573647,
+            "aboutZNm2": 33058308.919197034,
+            "productXZNm2": 342341.4437102496
+          }
+        },
+        "internalResultant": {
+          "axialForceN": 24.37712254814314,
+          "bendingMomentAboutChordNm": 0.891355761068553,
+          "bendingMomentAboutNormalNm": -0.15421823524411593,
+          "torsionalMomentNm": -44.555790401232485
+        },
+        "generalizedStrain": {
+          "axial": 4.1834601779598635e-8,
+          "curvatureAboutChordPerM": 9.358575718943724e-7,
+          "curvatureAboutNormalPerM": 5.026409470354973e-9
+        },
+        "stressPa": {
+          "axialContributionPa": 2928.4221245719045,
+          "bendingAboutChordContributionPa": -2763.3583038932734,
+          "bendingAboutNormalContributionPa": 103.32476009244665,
+          "normalPa": 268.3885807710778
+        },
+        "transverseShear": {
+          "status": "unsupported",
+          "warning": "Transverse shear flow is not recovered for the mixed/asymmetric thin-walled wing-box representation; VQ/It is not applied indiscriminately."
+        },
+        "torsionalShear": {
+          "status": "supported",
+          "valuePa": -115862.477641159
+        },
+        "maximumPrincipalPa": {
+          "status": "unsupported",
+          "warning": "Combined principal and von-Mises stress is unavailable while transverse shear recovery is incomplete."
+        },
+        "minimumPrincipalPa": {
+          "status": "unsupported",
+          "warning": "Combined principal and von-Mises stress is unavailable while transverse shear recovery is incomplete."
+        },
+        "vonMisesPa": {
+          "status": "unsupported",
+          "warning": "Combined principal and von-Mises stress is unavailable while transverse shear recovery is incomplete."
+        },
+        "allowables": {
+          "tensileYieldPa": 250000000,
+          "compressiveYieldPa": 250000000,
+          "shearAllowablePa": 145000000,
+          "ultimateTensileStrengthPa": 300000000,
+          "ultimateCompressiveStrengthPa": 300000000
+        },
+        "failureChecks": [
+          {
+            "mode": "tensile-yield",
+            "status": "evaluated",
+            "demand": 268.3885807710778,
+            "allowablePa": 250000000,
+            "utilization": 0.000001073554323084311,
+            "rawFactorOfSafety": 931485.2341398149,
+            "rawMarginOfSafety": 931484.2341398149,
+            "requiredSafetyFactor": 1.5,
+            "factorOfSafety": 931485.2341398149,
+            "marginOfSafety": 620989.1560932099
+          },
+          {
+            "mode": "compressive-yield",
+            "status": "zero-demand",
+            "demand": 0,
+            "allowablePa": 250000000,
+            "requiredSafetyFactor": 1.5,
+            "utilization": 0
+          },
+          {
+            "mode": "ultimate-tension",
+            "status": "evaluated",
+            "demand": 268.3885807710778,
+            "allowablePa": 300000000,
+            "utilization": 8.946286025702593e-7,
+            "rawFactorOfSafety": 1117782.2809677778,
+            "rawMarginOfSafety": 1117781.2809677778,
+            "requiredSafetyFactor": 1.5,
+            "factorOfSafety": 1117782.2809677778,
+            "marginOfSafety": 745187.1873118519
+          },
+          {
+            "mode": "ultimate-compression",
+            "status": "zero-demand",
+            "demand": 0,
+            "allowablePa": 300000000,
+            "requiredSafetyFactor": 1.5,
+            "utilization": 0
+          },
+          {
+            "mode": "shear-allowable",
+            "status": "evaluated",
+            "demand": 115862.477641159,
+            "allowablePa": 145000000,
+            "utilization": 0.0007990515699390276,
+            "rawFactorOfSafety": 1251.4836809297628,
+            "rawMarginOfSafety": 1250.4836809297628,
+            "requiredSafetyFactor": 1.5,
+            "factorOfSafety": 1251.4836809297628,
+            "marginOfSafety": 833.3224539531752
+          },
+          {
+            "mode": "von-Mises-yield",
+            "status": "unavailable",
+            "demand": null,
+            "requiredSafetyFactor": 1.5,
+            "warning": "Combined principal and von-Mises stress is unavailable while transverse shear recovery is incomplete."
+          }
+        ],
+        "governingFailureMode": "shear-allowable",
+        "unavailableQuantities": [
+          "transverse shear stress"
+        ],
+        "warnings": [
+          "Transverse shear flow is not recovered for the mixed/asymmetric thin-walled wing-box representation; VQ/It is not applied indiscriminately."
+        ]
+      },
+      {
+        "id": "starboard:starboard:element:0:end:rear-spar-web:3.214446676:-0.050303324",
+        "branchId": "starboard",
+        "elementId": "starboard:element:0",
+        "elementEnd": "end",
+        "spanPositionM": 6,
+        "memberId": "rear-spar-web",
+        "memberRole": "spar-web",
+        "materialId": "m8-5-illustrative-al",
+        "materialProvenance": {
+          "kind": "illustrative",
+          "sourceName": "AeroForge M8.4/M8.5 analytical benchmark fixture",
+          "notes": "Not a certified design allowable."
+        },
+        "evaluationPointM": [
+          3.2144466756982473,
+          -0.05030332430175276
+        ],
+        "section": {
+          "elasticNeutralAxisM": [
+            2.9207841696835066,
+            -0.057616812286511276
+          ],
+          "axialStiffnessEAN": 582702392.5450885,
+          "bendingStiffness": {
+            "aboutXMNm2": 954286.7805573647,
+            "aboutZNm2": 33058308.919197034,
+            "productXZNm2": 342341.4437102496
+          }
+        },
+        "internalResultant": {
+          "axialForceN": 24.37712254814314,
+          "bendingMomentAboutChordNm": 0.891355761068553,
+          "bendingMomentAboutNormalNm": -0.15421823524411593,
+          "torsionalMomentNm": -44.555790401232485
+        },
+        "generalizedStrain": {
+          "axial": 4.1834601779598635e-8,
+          "curvatureAboutChordPerM": 9.358575718943724e-7,
+          "curvatureAboutNormalPerM": 5.026409470354973e-9
+        },
+        "stressPa": {
+          "axialContributionPa": 2928.4221245719045,
+          "bendingAboutChordContributionPa": -479.10681752463415,
+          "bendingAboutNormalContributionPa": 103.32476009244665,
+          "normalPa": 2552.640067139717
+        },
+        "transverseShear": {
+          "status": "unsupported",
+          "warning": "Transverse shear flow is not recovered for the mixed/asymmetric thin-walled wing-box representation; VQ/It is not applied indiscriminately."
+        },
+        "torsionalShear": {
+          "status": "supported",
+          "valuePa": -115862.477641159
+        },
+        "maximumPrincipalPa": {
+          "status": "unsupported",
+          "warning": "Combined principal and von-Mises stress is unavailable while transverse shear recovery is incomplete."
+        },
+        "minimumPrincipalPa": {
+          "status": "unsupported",
+          "warning": "Combined principal and von-Mises stress is unavailable while transverse shear recovery is incomplete."
+        },
+        "vonMisesPa": {
+          "status": "unsupported",
+          "warning": "Combined principal and von-Mises stress is unavailable while transverse shear recovery is incomplete."
+        },
+        "allowables": {
+          "tensileYieldPa": 250000000,
+          "compressiveYieldPa": 250000000,
+          "shearAllowablePa": 145000000,
+          "ultimateTensileStrengthPa": 300000000,
+          "ultimateCompressiveStrengthPa": 300000000
+        },
+        "failureChecks": [
+          {
+            "mode": "tensile-yield",
+            "status": "evaluated",
+            "demand": 2552.640067139717,
+            "allowablePa": 250000000,
+            "utilization": 0.000010210560268558868,
+            "rawFactorOfSafety": 97937.81866008625,
+            "rawMarginOfSafety": 97936.81866008625,
+            "requiredSafetyFactor": 1.5,
+            "factorOfSafety": 97937.81866008625,
+            "marginOfSafety": 65290.87910672417
+          },
+          {
+            "mode": "compressive-yield",
+            "status": "zero-demand",
+            "demand": 0,
+            "allowablePa": 250000000,
+            "requiredSafetyFactor": 1.5,
+            "utilization": 0
+          },
+          {
+            "mode": "ultimate-tension",
+            "status": "evaluated",
+            "demand": 2552.640067139717,
+            "allowablePa": 300000000,
+            "utilization": 0.000008508800223799056,
+            "rawFactorOfSafety": 117525.38239210351,
+            "rawMarginOfSafety": 117524.38239210351,
+            "requiredSafetyFactor": 1.5,
+            "factorOfSafety": 117525.38239210351,
+            "marginOfSafety": 78349.254928069
+          },
+          {
+            "mode": "ultimate-compression",
+            "status": "zero-demand",
+            "demand": 0,
+            "allowablePa": 300000000,
+            "requiredSafetyFactor": 1.5,
+            "utilization": 0
+          },
+          {
+            "mode": "shear-allowable",
+            "status": "evaluated",
+            "demand": 115862.477641159,
+            "allowablePa": 145000000,
+            "utilization": 0.0007990515699390276,
+            "rawFactorOfSafety": 1251.4836809297628,
+            "rawMarginOfSafety": 1250.4836809297628,
+            "requiredSafetyFactor": 1.5,
+            "factorOfSafety": 1251.4836809297628,
+            "marginOfSafety": 833.3224539531752
+          },
+          {
+            "mode": "von-Mises-yield",
+            "status": "unavailable",
+            "demand": null,
+            "requiredSafetyFactor": 1.5,
+            "warning": "Combined principal and von-Mises stress is unavailable while transverse shear recovery is incomplete."
+          }
+        ],
+        "governingFailureMode": "shear-allowable",
+        "unavailableQuantities": [
+          "transverse shear stress"
+        ],
+        "warnings": [
+          "Transverse shear flow is not recovered for the mixed/asymmetric thin-walled wing-box representation; VQ/It is not applied indiscriminately."
+        ]
+      },
+      {
+        "id": "starboard:starboard:element:0:end:rear-spar-web:3.214446676:-0.085172053",
+        "branchId": "starboard",
+        "elementId": "starboard:element:0",
+        "elementEnd": "end",
+        "spanPositionM": 6,
+        "memberId": "rear-spar-web",
+        "memberRole": "spar-web",
+        "materialId": "m8-5-illustrative-al",
+        "materialProvenance": {
+          "kind": "illustrative",
+          "sourceName": "AeroForge M8.4/M8.5 analytical benchmark fixture",
+          "notes": "Not a certified design allowable."
+        },
+        "evaluationPointM": [
+          3.2144466756982473,
+          -0.08517205333808059
+        ],
+        "section": {
+          "elasticNeutralAxisM": [
+            2.9207841696835066,
+            -0.057616812286511276
+          ],
+          "axialStiffnessEAN": 582702392.5450885,
+          "bendingStiffness": {
+            "aboutXMNm2": 954286.7805573647,
+            "aboutZNm2": 33058308.919197034,
+            "productXZNm2": 342341.4437102496
+          }
+        },
+        "internalResultant": {
+          "axialForceN": 24.37712254814314,
+          "bendingMomentAboutChordNm": 0.891355761068553,
+          "bendingMomentAboutNormalNm": -0.15421823524411593,
+          "torsionalMomentNm": -44.555790401232485
+        },
+        "generalizedStrain": {
+          "axial": 4.1834601779598635e-8,
+          "curvatureAboutChordPerM": 9.358575718943724e-7,
+          "curvatureAboutNormalPerM": 5.026409470354973e-9
+        },
+        "stressPa": {
+          "axialContributionPa": 2928.4221245719045,
+          "bendingAboutChordContributionPa": 1805.1446688440053,
+          "bendingAboutNormalContributionPa": 103.32476009244665,
+          "normalPa": 4836.891553508357
+        },
+        "transverseShear": {
+          "status": "unsupported",
+          "warning": "Transverse shear flow is not recovered for the mixed/asymmetric thin-walled wing-box representation; VQ/It is not applied indiscriminately."
+        },
+        "torsionalShear": {
+          "status": "supported",
+          "valuePa": -115862.477641159
+        },
+        "maximumPrincipalPa": {
+          "status": "unsupported",
+          "warning": "Combined principal and von-Mises stress is unavailable while transverse shear recovery is incomplete."
+        },
+        "minimumPrincipalPa": {
+          "status": "unsupported",
+          "warning": "Combined principal and von-Mises stress is unavailable while transverse shear recovery is incomplete."
+        },
+        "vonMisesPa": {
+          "status": "unsupported",
+          "warning": "Combined principal and von-Mises stress is unavailable while transverse shear recovery is incomplete."
+        },
+        "allowables": {
+          "tensileYieldPa": 250000000,
+          "compressiveYieldPa": 250000000,
+          "shearAllowablePa": 145000000,
+          "ultimateTensileStrengthPa": 300000000,
+          "ultimateCompressiveStrengthPa": 300000000
+        },
+        "failureChecks": [
+          {
+            "mode": "tensile-yield",
+            "status": "evaluated",
+            "demand": 4836.891553508357,
+            "allowablePa": 250000000,
+            "utilization": 0.00001934756621403343,
+            "rawFactorOfSafety": 51686.08748704873,
+            "rawMarginOfSafety": 51685.08748704873,
+            "requiredSafetyFactor": 1.5,
+            "factorOfSafety": 51686.08748704873,
+            "marginOfSafety": 34456.39165803249
+          },
+          {
+            "mode": "compressive-yield",
+            "status": "zero-demand",
+            "demand": 0,
+            "allowablePa": 250000000,
+            "requiredSafetyFactor": 1.5,
+            "utilization": 0
+          },
+          {
+            "mode": "ultimate-tension",
+            "status": "evaluated",
+            "demand": 4836.891553508357,
+            "allowablePa": 300000000,
+            "utilization": 0.000016122971845027856,
+            "rawFactorOfSafety": 62023.30498445848,
+            "rawMarginOfSafety": 62022.30498445848,
+            "requiredSafetyFactor": 1.5,
+            "factorOfSafety": 62023.30498445848,
+            "marginOfSafety": 41347.86998963899
+          },
+          {
+            "mode": "ultimate-compression",
+            "status": "zero-demand",
+            "demand": 0,
+            "allowablePa": 300000000,
+            "requiredSafetyFactor": 1.5,
+            "utilization": 0
+          },
+          {
+            "mode": "shear-allowable",
+            "status": "evaluated",
+            "demand": 115862.477641159,
+            "allowablePa": 145000000,
+            "utilization": 0.0007990515699390276,
+            "rawFactorOfSafety": 1251.4836809297628,
+            "rawMarginOfSafety": 1250.4836809297628,
+            "requiredSafetyFactor": 1.5,
+            "factorOfSafety": 1251.4836809297628,
+            "marginOfSafety": 833.3224539531752
+          },
+          {
+            "mode": "von-Mises-yield",
+            "status": "unavailable",
+            "demand": null,
+            "requiredSafetyFactor": 1.5,
+            "warning": "Combined principal and von-Mises stress is unavailable while transverse shear recovery is incomplete."
+          }
+        ],
+        "governingFailureMode": "shear-allowable",
+        "unavailableQuantities": [
+          "transverse shear stress"
+        ],
+        "warnings": [
+          "Transverse shear flow is not recovered for the mixed/asymmetric thin-walled wing-box representation; VQ/It is not applied indiscriminately."
+        ]
+      },
+      {
+        "id": "starboard:starboard:element:0:end:upper-front-spar-cap:2.634446676:-0.007093271",
+        "branchId": "starboard",
+        "elementId": "starboard:element:0",
+        "elementEnd": "end",
+        "spanPositionM": 6,
+        "memberId": "upper-front-spar-cap",
+        "memberRole": "spar-cap",
+        "materialId": "m8-5-illustrative-al",
+        "materialProvenance": {
+          "kind": "illustrative",
+          "sourceName": "AeroForge M8.4/M8.5 analytical benchmark fixture",
+          "notes": "Not a certified design allowable."
+        },
+        "evaluationPointM": [
+          2.6344466756982476,
+          -0.007093271266039201
+        ],
+        "section": {
+          "elasticNeutralAxisM": [
+            2.9207841696835066,
+            -0.057616812286511276
+          ],
+          "axialStiffnessEAN": 582702392.5450885,
+          "bendingStiffness": {
+            "aboutXMNm2": 954286.7805573647,
+            "aboutZNm2": 33058308.919197034,
+            "productXZNm2": 342341.4437102496
+          }
+        },
+        "internalResultant": {
+          "axialForceN": 24.37712254814314,
+          "bendingMomentAboutChordNm": 0.891355761068553,
+          "bendingMomentAboutNormalNm": -0.15421823524411593,
+          "torsionalMomentNm": -44.555790401232485
+        },
+        "generalizedStrain": {
+          "axial": 4.1834601779598635e-8,
+          "curvatureAboutChordPerM": 9.358575718943724e-7,
+          "curvatureAboutNormalPerM": 5.026409470354973e-9
+        },
+        "stressPa": {
+          "axialContributionPa": 2928.4221245719045,
+          "bendingAboutChordContributionPa": -3309.79868960473,
+          "bendingAboutNormalContributionPa": -100.74746440396511,
+          "normalPa": -482.12402943679064
+        },
+        "transverseShear": {
+          "status": "unsupported",
+          "warning": "Transverse shear flow is not recovered for the mixed/asymmetric thin-walled wing-box representation; VQ/It is not applied indiscriminately."
+        },
+        "torsionalShear": {
+          "status": "unsupported",
+          "warning": "Saint-Venant wall shear is unavailable at boom members or without a valid single-cell median area."
+        },
+        "maximumPrincipalPa": {
+          "status": "unsupported",
+          "warning": "Combined principal and von-Mises stress is unavailable while transverse shear recovery is incomplete."
+        },
+        "minimumPrincipalPa": {
+          "status": "unsupported",
+          "warning": "Combined principal and von-Mises stress is unavailable while transverse shear recovery is incomplete."
+        },
+        "vonMisesPa": {
+          "status": "unsupported",
+          "warning": "Combined principal and von-Mises stress is unavailable while transverse shear recovery is incomplete."
+        },
+        "allowables": {
+          "tensileYieldPa": 250000000,
+          "compressiveYieldPa": 250000000,
+          "shearAllowablePa": 145000000,
+          "ultimateTensileStrengthPa": 300000000,
+          "ultimateCompressiveStrengthPa": 300000000
+        },
+        "failureChecks": [
+          {
+            "mode": "tensile-yield",
+            "status": "zero-demand",
+            "demand": 0,
+            "allowablePa": 250000000,
+            "requiredSafetyFactor": 1.5,
+            "utilization": 0
+          },
+          {
+            "mode": "compressive-yield",
+            "status": "evaluated",
+            "demand": 482.12402943679064,
+            "allowablePa": 250000000,
+            "utilization": 0.0000019284961177471627,
+            "rawFactorOfSafety": 518538.7674869595,
+            "rawMarginOfSafety": 518537.7674869595,
+            "requiredSafetyFactor": 1.5,
+            "factorOfSafety": 518538.7674869595,
+            "marginOfSafety": 345691.511657973
+          },
+          {
+            "mode": "ultimate-tension",
+            "status": "zero-demand",
+            "demand": 0,
+            "allowablePa": 300000000,
+            "requiredSafetyFactor": 1.5,
+            "utilization": 0
+          },
+          {
+            "mode": "ultimate-compression",
+            "status": "evaluated",
+            "demand": 482.12402943679064,
+            "allowablePa": 300000000,
+            "utilization": 0.0000016070800981226354,
+            "rawFactorOfSafety": 622246.5209843514,
+            "rawMarginOfSafety": 622245.5209843514,
+            "requiredSafetyFactor": 1.5,
+            "factorOfSafety": 622246.5209843514,
+            "marginOfSafety": 414830.0139895676
+          },
+          {
+            "mode": "shear-allowable",
+            "status": "unavailable",
+            "demand": null,
+            "requiredSafetyFactor": 1.5,
+            "warning": "Saint-Venant wall shear is unavailable at boom members or without a valid single-cell median area."
+          },
+          {
+            "mode": "von-Mises-yield",
+            "status": "unavailable",
+            "demand": null,
+            "requiredSafetyFactor": 1.5,
+            "warning": "Combined principal and von-Mises stress is unavailable while transverse shear recovery is incomplete."
+          }
+        ],
+        "governingFailureMode": "compressive-yield",
+        "unavailableQuantities": [
+          "transverse shear stress",
+          "torsional shear stress at this member"
+        ],
+        "warnings": [
+          "Transverse shear flow is not recovered for the mixed/asymmetric thin-walled wing-box representation; VQ/It is not applied indiscriminately.",
+          "Saint-Venant wall shear is unavailable at boom members or without a valid single-cell median area."
+        ]
+      },
+      {
+        "id": "starboard:starboard:element:0:end:lower-front-spar-cap:2.634446676:-0.103113377",
+        "branchId": "starboard",
+        "elementId": "starboard:element:0",
+        "elementEnd": "end",
+        "spanPositionM": 6,
+        "memberId": "lower-front-spar-cap",
+        "memberRole": "spar-cap",
+        "materialId": "m8-5-illustrative-al",
+        "materialProvenance": {
+          "kind": "illustrative",
+          "sourceName": "AeroForge M8.4/M8.5 analytical benchmark fixture",
+          "notes": "Not a certified design allowable."
+        },
+        "evaluationPointM": [
+          2.6344466756982476,
+          -0.10311337733746631
+        ],
+        "section": {
+          "elasticNeutralAxisM": [
+            2.9207841696835066,
+            -0.057616812286511276
+          ],
+          "axialStiffnessEAN": 582702392.5450885,
+          "bendingStiffness": {
+            "aboutXMNm2": 954286.7805573647,
+            "aboutZNm2": 33058308.919197034,
+            "productXZNm2": 342341.4437102496
+          }
+        },
+        "internalResultant": {
+          "axialForceN": 24.37712254814314,
+          "bendingMomentAboutChordNm": 0.891355761068553,
+          "bendingMomentAboutNormalNm": -0.15421823524411593,
+          "torsionalMomentNm": -44.555790401232485
+        },
+        "generalizedStrain": {
+          "axial": 4.1834601779598635e-8,
+          "curvatureAboutChordPerM": 9.358575718943724e-7,
+          "curvatureAboutNormalPerM": 5.026409470354973e-9
+        },
+        "stressPa": {
+          "axialContributionPa": 2928.4221245719045,
+          "bendingAboutChordContributionPa": 2980.4813428684797,
+          "bendingAboutNormalContributionPa": -100.74746440396511,
+          "normalPa": 5808.15600303642
+        },
+        "transverseShear": {
+          "status": "unsupported",
+          "warning": "Transverse shear flow is not recovered for the mixed/asymmetric thin-walled wing-box representation; VQ/It is not applied indiscriminately."
+        },
+        "torsionalShear": {
+          "status": "unsupported",
+          "warning": "Saint-Venant wall shear is unavailable at boom members or without a valid single-cell median area."
+        },
+        "maximumPrincipalPa": {
+          "status": "unsupported",
+          "warning": "Combined principal and von-Mises stress is unavailable while transverse shear recovery is incomplete."
+        },
+        "minimumPrincipalPa": {
+          "status": "unsupported",
+          "warning": "Combined principal and von-Mises stress is unavailable while transverse shear recovery is incomplete."
+        },
+        "vonMisesPa": {
+          "status": "unsupported",
+          "warning": "Combined principal and von-Mises stress is unavailable while transverse shear recovery is incomplete."
+        },
+        "allowables": {
+          "tensileYieldPa": 250000000,
+          "compressiveYieldPa": 250000000,
+          "shearAllowablePa": 145000000,
+          "ultimateTensileStrengthPa": 300000000,
+          "ultimateCompressiveStrengthPa": 300000000
+        },
+        "failureChecks": [
+          {
+            "mode": "tensile-yield",
+            "status": "evaluated",
+            "demand": 5808.15600303642,
+            "allowablePa": 250000000,
+            "utilization": 0.00002323262401214568,
+            "rawFactorOfSafety": 43042.92100096892,
+            "rawMarginOfSafety": 43041.92100096892,
+            "requiredSafetyFactor": 1.5,
+            "factorOfSafety": 43042.92100096892,
+            "marginOfSafety": 28694.280667312614
+          },
+          {
+            "mode": "compressive-yield",
+            "status": "zero-demand",
+            "demand": 0,
+            "allowablePa": 250000000,
+            "requiredSafetyFactor": 1.5,
+            "utilization": 0
+          },
+          {
+            "mode": "ultimate-tension",
+            "status": "evaluated",
+            "demand": 5808.15600303642,
+            "allowablePa": 300000000,
+            "utilization": 0.0000193605200101214,
+            "rawFactorOfSafety": 51651.5052011627,
+            "rawMarginOfSafety": 51650.5052011627,
+            "requiredSafetyFactor": 1.5,
+            "factorOfSafety": 51651.5052011627,
+            "marginOfSafety": 34433.336800775134
+          },
+          {
+            "mode": "ultimate-compression",
+            "status": "zero-demand",
+            "demand": 0,
+            "allowablePa": 300000000,
+            "requiredSafetyFactor": 1.5,
+            "utilization": 0
+          },
+          {
+            "mode": "shear-allowable",
+            "status": "unavailable",
+            "demand": null,
+            "requiredSafetyFactor": 1.5,
+            "warning": "Saint-Venant wall shear is unavailable at boom members or without a valid single-cell median area."
+          },
+          {
+            "mode": "von-Mises-yield",
+            "status": "unavailable",
+            "demand": null,
+            "requiredSafetyFactor": 1.5,
+            "warning": "Combined principal and von-Mises stress is unavailable while transverse shear recovery is incomplete."
+          }
+        ],
+        "governingFailureMode": "tensile-yield",
+        "unavailableQuantities": [
+          "transverse shear stress",
+          "torsional shear stress at this member"
+        ],
+        "warnings": [
+          "Transverse shear flow is not recovered for the mixed/asymmetric thin-walled wing-box representation; VQ/It is not applied indiscriminately.",
+          "Saint-Venant wall shear is unavailable at boom members or without a valid single-cell median area."
+        ]
+      },
+      {
+        "id": "starboard:starboard:element:0:end:upper-rear-spar-cap:3.214446676:-0.015434595",
+        "branchId": "starboard",
+        "elementId": "starboard:element:0",
+        "elementEnd": "end",
+        "spanPositionM": 6,
+        "memberId": "upper-rear-spar-cap",
+        "memberRole": "spar-cap",
+        "materialId": "m8-5-illustrative-al",
+        "materialProvenance": {
+          "kind": "illustrative",
+          "sourceName": "AeroForge M8.4/M8.5 analytical benchmark fixture",
+          "notes": "Not a certified design allowable."
+        },
+        "evaluationPointM": [
+          3.2144466756982473,
+          -0.015434595265424926
+        ],
+        "section": {
+          "elasticNeutralAxisM": [
+            2.9207841696835066,
+            -0.057616812286511276
+          ],
+          "axialStiffnessEAN": 582702392.5450885,
+          "bendingStiffness": {
+            "aboutXMNm2": 954286.7805573647,
+            "aboutZNm2": 33058308.919197034,
+            "productXZNm2": 342341.4437102496
+          }
+        },
+        "internalResultant": {
+          "axialForceN": 24.37712254814314,
+          "bendingMomentAboutChordNm": 0.891355761068553,
+          "bendingMomentAboutNormalNm": -0.15421823524411593,
+          "torsionalMomentNm": -44.555790401232485
+        },
+        "generalizedStrain": {
+          "axial": 4.1834601779598635e-8,
+          "curvatureAboutChordPerM": 9.358575718943724e-7,
+          "curvatureAboutNormalPerM": 5.026409470354973e-9
+        },
+        "stressPa": {
+          "axialContributionPa": 2928.4221245719045,
+          "bendingAboutChordContributionPa": -2763.3583038932734,
+          "bendingAboutNormalContributionPa": 103.32476009244665,
+          "normalPa": 268.3885807710778
+        },
+        "transverseShear": {
+          "status": "unsupported",
+          "warning": "Transverse shear flow is not recovered for the mixed/asymmetric thin-walled wing-box representation; VQ/It is not applied indiscriminately."
+        },
+        "torsionalShear": {
+          "status": "unsupported",
+          "warning": "Saint-Venant wall shear is unavailable at boom members or without a valid single-cell median area."
+        },
+        "maximumPrincipalPa": {
+          "status": "unsupported",
+          "warning": "Combined principal and von-Mises stress is unavailable while transverse shear recovery is incomplete."
+        },
+        "minimumPrincipalPa": {
+          "status": "unsupported",
+          "warning": "Combined principal and von-Mises stress is unavailable while transverse shear recovery is incomplete."
+        },
+        "vonMisesPa": {
+          "status": "unsupported",
+          "warning": "Combined principal and von-Mises stress is unavailable while transverse shear recovery is incomplete."
+        },
+        "allowables": {
+          "tensileYieldPa": 250000000,
+          "compressiveYieldPa": 250000000,
+          "shearAllowablePa": 145000000,
+          "ultimateTensileStrengthPa": 300000000,
+          "ultimateCompressiveStrengthPa": 300000000
+        },
+        "failureChecks": [
+          {
+            "mode": "tensile-yield",
+            "status": "evaluated",
+            "demand": 268.3885807710778,
+            "allowablePa": 250000000,
+            "utilization": 0.000001073554323084311,
+            "rawFactorOfSafety": 931485.2341398149,
+            "rawMarginOfSafety": 931484.2341398149,
+            "requiredSafetyFactor": 1.5,
+            "factorOfSafety": 931485.2341398149,
+            "marginOfSafety": 620989.1560932099
+          },
+          {
+            "mode": "compressive-yield",
+            "status": "zero-demand",
+            "demand": 0,
+            "allowablePa": 250000000,
+            "requiredSafetyFactor": 1.5,
+            "utilization": 0
+          },
+          {
+            "mode": "ultimate-tension",
+            "status": "evaluated",
+            "demand": 268.3885807710778,
+            "allowablePa": 300000000,
+            "utilization": 8.946286025702593e-7,
+            "rawFactorOfSafety": 1117782.2809677778,
+            "rawMarginOfSafety": 1117781.2809677778,
+            "requiredSafetyFactor": 1.5,
+            "factorOfSafety": 1117782.2809677778,
+            "marginOfSafety": 745187.1873118519
+          },
+          {
+            "mode": "ultimate-compression",
+            "status": "zero-demand",
+            "demand": 0,
+            "allowablePa": 300000000,
+            "requiredSafetyFactor": 1.5,
+            "utilization": 0
+          },
+          {
+            "mode": "shear-allowable",
+            "status": "unavailable",
+            "demand": null,
+            "requiredSafetyFactor": 1.5,
+            "warning": "Saint-Venant wall shear is unavailable at boom members or without a valid single-cell median area."
+          },
+          {
+            "mode": "von-Mises-yield",
+            "status": "unavailable",
+            "demand": null,
+            "requiredSafetyFactor": 1.5,
+            "warning": "Combined principal and von-Mises stress is unavailable while transverse shear recovery is incomplete."
+          }
+        ],
+        "governingFailureMode": "tensile-yield",
+        "unavailableQuantities": [
+          "transverse shear stress",
+          "torsional shear stress at this member"
+        ],
+        "warnings": [
+          "Transverse shear flow is not recovered for the mixed/asymmetric thin-walled wing-box representation; VQ/It is not applied indiscriminately.",
+          "Saint-Venant wall shear is unavailable at boom members or without a valid single-cell median area."
+        ]
+      },
+      {
+        "id": "starboard:starboard:element:0:end:lower-rear-spar-cap:3.214446676:-0.085172053",
+        "branchId": "starboard",
+        "elementId": "starboard:element:0",
+        "elementEnd": "end",
+        "spanPositionM": 6,
+        "memberId": "lower-rear-spar-cap",
+        "memberRole": "spar-cap",
+        "materialId": "m8-5-illustrative-al",
+        "materialProvenance": {
+          "kind": "illustrative",
+          "sourceName": "AeroForge M8.4/M8.5 analytical benchmark fixture",
+          "notes": "Not a certified design allowable."
+        },
+        "evaluationPointM": [
+          3.2144466756982473,
+          -0.08517205333808059
+        ],
+        "section": {
+          "elasticNeutralAxisM": [
+            2.9207841696835066,
+            -0.057616812286511276
+          ],
+          "axialStiffnessEAN": 582702392.5450885,
+          "bendingStiffness": {
+            "aboutXMNm2": 954286.7805573647,
+            "aboutZNm2": 33058308.919197034,
+            "productXZNm2": 342341.4437102496
+          }
+        },
+        "internalResultant": {
+          "axialForceN": 24.37712254814314,
+          "bendingMomentAboutChordNm": 0.891355761068553,
+          "bendingMomentAboutNormalNm": -0.15421823524411593,
+          "torsionalMomentNm": -44.555790401232485
+        },
+        "generalizedStrain": {
+          "axial": 4.1834601779598635e-8,
+          "curvatureAboutChordPerM": 9.358575718943724e-7,
+          "curvatureAboutNormalPerM": 5.026409470354973e-9
+        },
+        "stressPa": {
+          "axialContributionPa": 2928.4221245719045,
+          "bendingAboutChordContributionPa": 1805.1446688440053,
+          "bendingAboutNormalContributionPa": 103.32476009244665,
+          "normalPa": 4836.891553508357
+        },
+        "transverseShear": {
+          "status": "unsupported",
+          "warning": "Transverse shear flow is not recovered for the mixed/asymmetric thin-walled wing-box representation; VQ/It is not applied indiscriminately."
+        },
+        "torsionalShear": {
+          "status": "unsupported",
+          "warning": "Saint-Venant wall shear is unavailable at boom members or without a valid single-cell median area."
+        },
+        "maximumPrincipalPa": {
+          "status": "unsupported",
+          "warning": "Combined principal and von-Mises stress is unavailable while transverse shear recovery is incomplete."
+        },
+        "minimumPrincipalPa": {
+          "status": "unsupported",
+          "warning": "Combined principal and von-Mises stress is unavailable while transverse shear recovery is incomplete."
+        },
+        "vonMisesPa": {
+          "status": "unsupported",
+          "warning": "Combined principal and von-Mises stress is unavailable while transverse shear recovery is incomplete."
+        },
+        "allowables": {
+          "tensileYieldPa": 250000000,
+          "compressiveYieldPa": 250000000,
+          "shearAllowablePa": 145000000,
+          "ultimateTensileStrengthPa": 300000000,
+          "ultimateCompressiveStrengthPa": 300000000
+        },
+        "failureChecks": [
+          {
+            "mode": "tensile-yield",
+            "status": "evaluated",
+            "demand": 4836.891553508357,
+            "allowablePa": 250000000,
+            "utilization": 0.00001934756621403343,
+            "rawFactorOfSafety": 51686.08748704873,
+            "rawMarginOfSafety": 51685.08748704873,
+            "requiredSafetyFactor": 1.5,
+            "factorOfSafety": 51686.08748704873,
+            "marginOfSafety": 34456.39165803249
+          },
+          {
+            "mode": "compressive-yield",
+            "status": "zero-demand",
+            "demand": 0,
+            "allowablePa": 250000000,
+            "requiredSafetyFactor": 1.5,
+            "utilization": 0
+          },
+          {
+            "mode": "ultimate-tension",
+            "status": "evaluated",
+            "demand": 4836.891553508357,
+            "allowablePa": 300000000,
+            "utilization": 0.000016122971845027856,
+            "rawFactorOfSafety": 62023.30498445848,
+            "rawMarginOfSafety": 62022.30498445848,
+            "requiredSafetyFactor": 1.5,
+            "factorOfSafety": 62023.30498445848,
+            "marginOfSafety": 41347.86998963899
+          },
+          {
+            "mode": "ultimate-compression",
+            "status": "zero-demand",
+            "demand": 0,
+            "allowablePa": 300000000,
+            "requiredSafetyFactor": 1.5,
+            "utilization": 0
+          },
+          {
+            "mode": "shear-allowable",
+            "status": "unavailable",
+            "demand": null,
+            "requiredSafetyFactor": 1.5,
+            "warning": "Saint-Venant wall shear is unavailable at boom members or without a valid single-cell median area."
+          },
+          {
+            "mode": "von-Mises-yield",
+            "status": "unavailable",
+            "demand": null,
+            "requiredSafetyFactor": 1.5,
+            "warning": "Combined principal and von-Mises stress is unavailable while transverse shear recovery is incomplete."
+          }
+        ],
+        "governingFailureMode": "tensile-yield",
+        "unavailableQuantities": [
+          "transverse shear stress",
+          "torsional shear stress at this member"
+        ],
+        "warnings": [
+          "Transverse shear flow is not recovered for the mixed/asymmetric thin-walled wing-box representation; VQ/It is not applied indiscriminately.",
+          "Saint-Venant wall shear is unavailable at boom members or without a valid single-cell median area."
+        ]
+      }
+    ],
+    "maximumNominalNormalStressPa": 19442708.600331917,
+    "maximumSupportedTorsionalShearPa": 154483.30352154534
+  }
+}

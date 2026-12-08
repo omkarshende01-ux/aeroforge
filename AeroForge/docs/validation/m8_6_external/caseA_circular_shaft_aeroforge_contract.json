@@ -1,0 +1,35 @@
+{
+  "model": "AeroForge M8.3 beam torsion stiffness contract",
+  "units": {
+    "length": "m",
+    "torque": "N m",
+    "stiffness": "N m^2",
+    "rotation": "rad"
+  },
+  "input": {
+    "diameterM": 0.1,
+    "lengthM": 1,
+    "torqueNm": 100,
+    "youngsModulusPa": 70000000000,
+    "poissonRatio": 0.3,
+    "shearModulusPa": 26923076923.076923,
+    "torsionConstantM4": 0.000009817477042468105,
+    "torsionalStiffnessNm2": 264316.6896049105
+  },
+  "expected": {
+    "twistRad": 0.0003783340361498769,
+    "localTorsionDiagonalNm": 264316.6896049105,
+    "localTorsionOffDiagonalNm": -264316.6896049105
+  },
+  "extracted": {
+    "torsionBlock": {
+      "k11": 264316.6896049105,
+      "k12": -264316.6896049105,
+      "k21": -264316.6896049105,
+      "k22": 264316.6896049105
+    },
+    "matrixRelativeError": 0
+  },
+  "status": "stiffness_contract_pass; full_production_beam_run_not_applicable",
+  "limitation": "analyzeStructuralBeam evaluates StructuralGeometryModel wing-box stations and does not accept a standalone circular section; this fixture verifies the existing element stiffness contract only."
+}

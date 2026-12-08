@@ -1,0 +1,122 @@
+{
+  "solver": {
+    "name": "CalculiX CCX",
+    "version": "2.24",
+    "executable": "C:\\Tools\\CalculiX\\CalculiX-2.24.0-win-x64\\bin\\ccx.exe",
+    "units": "mm-N-MPa"
+  },
+  "model": {
+    "source_sections": "C:/Projects/aeroforge/AeroForge/docs/validation/m8_6_external/default_aeroforge_sections.json",
+    "source_load_case": "C:/Projects/aeroforge/AeroForge/docs/validation/m8_6_external/matched_aeroforge_load_case.json",
+    "geometry": "independently constructed four-wall S4R box with B31 caps; root/mid/tip physical section geometry varies with the supported AeroForge stations",
+    "load_application": "root and tip six-component station wrenches; root fixed; no EI/GJ imported"
+  },
+  "acceptance_thresholds": {
+    "global_response_relative": 0.05,
+    "nominal_stress_relative": 0.1
+  },
+  "meshes": [
+    {
+      "mesh_longitudinal_elements": 6,
+      "solver_output": "C:/Projects/aeroforge/AeroForge/docs/validation/m8_6_external/caseB_matched_variable_wingbox_6.frd",
+      "raw_solver_dat": "C:/Projects/aeroforge/AeroForge/docs/validation/m8_6_external/caseB_matched_variable_wingbox_6.dat",
+      "tip_translation_mm": [
+        0.0004160600000000002,
+        -0.00722580125,
+        0.108038675
+      ],
+      "tip_rotation_rad": [
+        -1.591916744009339e-06,
+        0.0002511445559471612,
+        1.7044491394794734e-06
+      ],
+      "rotation_fit": {
+        "translation_mm": [
+          0.00041606906250000027,
+          -0.0072258015625,
+          0.1080386875
+        ],
+        "rotation_rad": [
+          -1.591916744009339e-06,
+          0.0002511445559471612,
+          1.7044491394794734e-06
+        ],
+        "max_residual_mm": 0.00499948377556021,
+        "rms_residual_mm": 0.0021258449136451222,
+        "node_count": 32
+      },
+      "reference_production_tip_translation_mm": [
+        -2.093878293654773,
+        -0.9890795286930547,
+        40.62126851219614
+      ],
+      "reference_production_tip_rotation_rad": [
+        7.82209400988539e-05,
+        0.012102223707662918,
+        0.00029870899309165146
+      ],
+      "differences": {
+        "tip_translation_relative_norm": 0.9973451840554292,
+        "tip_rotation_relative_norm": 0.9792590477367744
+      },
+      "root_rf_base_nodes_n": [
+        109.05000000000291,
+        145.71299999999974,
+        -2564.6800000000007
+      ],
+      "status": "limited_pending_nominal_stress_extraction"
+    },
+    {
+      "mesh_longitudinal_elements": 12,
+      "solver_output": "C:/Projects/aeroforge/AeroForge/docs/validation/m8_6_external/caseB_matched_variable_wingbox_12.frd",
+      "raw_solver_dat": "C:/Projects/aeroforge/AeroForge/docs/validation/m8_6_external/caseB_matched_variable_wingbox_12.dat",
+      "tip_translation_mm": [
+        0.004039992499999999,
+        0.00400615175,
+        -1.167203
+      ],
+      "tip_rotation_rad": [
+        -5.0502529081977725e-06,
+        0.0010035261587474237,
+        6.582272486526883e-06
+      ],
+      "rotation_fit": {
+        "translation_mm": [
+          0.004039993750000001,
+          0.0040061434375,
+          -1.1672034375
+        ],
+        "rotation_rad": [
+          -5.0502529081977725e-06,
+          0.0010035261587474237,
+          6.582272486526883e-06
+        ],
+        "max_residual_mm": 0.010774740764841004,
+        "rms_residual_mm": 0.005768618038057033,
+        "node_count": 32
+      },
+      "reference_production_tip_translation_mm": [
+        -2.093878293654773,
+        -0.9890795286930547,
+        40.62126851219614
+      ],
+      "reference_production_tip_rotation_rad": [
+        7.82209400988539e-05,
+        0.012102223707662918,
+        0.00029870899309165146
+      ],
+      "differences": {
+        "tip_translation_relative_norm": 1.0286493106854726,
+        "tip_rotation_relative_norm": 0.9171241420129835
+      },
+      "root_rf_base_nodes_n": [
+        109.04999999999654,
+        145.71739999999954,
+        -2564.6810000000005
+      ],
+      "status": "limited_pending_nominal_stress_extraction",
+      "mesh_successive_twist_change_relative": 2.1724353218864976
+    }
+  ],
+  "status": "limited_pending_nominal_stress_extraction_and_reference_axis_review"
+}

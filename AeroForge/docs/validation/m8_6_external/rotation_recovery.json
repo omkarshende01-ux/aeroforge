@@ -1,5 +1,5 @@
 {
-  "manufactured_translation_m": [
+  "manufactured_translation_mm": [
     0.4,
     -0.2,
     0.7
@@ -10,7 +10,7 @@
     0.03
   ],
   "recovered": {
-    "translation_m": [
+    "translation_mm": [
       0.4,
       -0.2,
       0.7
@@ -20,8 +20,8 @@
       -0.01999999999999999,
       0.02999999999999997
     ],
-    "max_residual_m": 0.0,
-    "rms_residual_m": 0.0,
+    "max_residual_mm": 0.0,
+    "rms_residual_mm": 0.0,
     "node_count": 4
   },
   "maximum_parameter_error": 2.7755575615628914e-17,

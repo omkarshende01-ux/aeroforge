@@ -1,0 +1,78 @@
+{
+  "units": {
+    "torque": "N mm",
+    "length": "mm",
+    "stress": "MPa",
+    "rotation": "rad"
+  },
+  "acceptance_thresholds": {
+    "global_response_relative": 0.05,
+    "nominal_stress_relative": 0.1
+  },
+  "rows": [
+    {
+      "case": "A_rectangular_B31_original",
+      "applied_torque_Nmm": 420000.0,
+      "length_mm": 6000.0,
+      "cross_section": "200 x 100 mm solid rectangle",
+      "wall_thickness_mm": null,
+      "youngs_modulus_MPa": 70000.0,
+      "shear_modulus_MPa": 26923.076923076922,
+      "poisson_ratio": 0.3,
+      "aeroForge_GJ_Nmm2": 1232431891025.6409,
+      "independent_GJ_Nmm2": 1232431891025.6409,
+      "analytical_twist_rad": 0.002044737740357265,
+      "aeroForge_twist_rad": 0.002044737740357265,
+      "calculix_twist_rad": 0.0017554875999999998,
+      "root_reaction_torque_Nmm": -420000.0,
+      "rotation_extraction_residual_mm": 0.000880579,
+      "percent_difference": 14.146075296029226,
+      "status": "limited_fail_preserved",
+      "cause_assessment": "B31 rectangular beam result is in equilibrium but differs from the Saint-Venant rectangular reference; the original model uses a beam section formulation and cannot isolate warping/section treatment from the reference with the current output alone."
+    },
+    {
+      "case": "A_thinwall_S4R_original",
+      "applied_torque_Nmm": 420000.0,
+      "length_mm": 6000.0,
+      "cross_section": "200 x 100 mm outer rectangle; 196 x 96 mm median cell",
+      "wall_thickness_mm": 2.0,
+      "youngs_modulus_MPa": 70000.0,
+      "shear_modulus_MPa": 26923.076923076922,
+      "poisson_ratio": 0.3,
+      "aeroForge_GJ_Nmm2": 130573919494.20444,
+      "independent_GJ_Nmm2": 130573919494.20444,
+      "analytical_twist_rad": 0.019299413004997917,
+      "aeroForge_twist_rad": 0.019299413004997917,
+      "calculix_twist_rad": 3.646236891048716e-07,
+      "root_reaction_torque_Nmm": -420000.0,
+      "rotation_extraction_residual_mm": 1.593683814434845e-05,
+      "percent_difference": 99.99811070062592,
+      "status": "fail_model_or_mesh_review_preserved",
+      "cause_assessment": "The shell force couple and root reaction balance, but the extracted interior response is nearly rigid. The original one-element-across-wall shell construction is not sufficient evidence of a valid Saint-Venant shell torsion solution; the corrected circular solid benchmark separates this from parser, axis and force-couple defects."
+    },
+    {
+      "case": "A_circular_C3D4_C3D8_isolation",
+      "applied_torque_Nmm": 100000.0,
+      "length_mm": 1000.0,
+      "cross_section": "100 mm diameter solid circular shaft",
+      "wall_thickness_mm": null,
+      "youngs_modulus_MPa": 70000.0,
+      "shear_modulus_MPa": 26923.076923076922,
+      "poisson_ratio": 0.3,
+      "aeroForge_GJ_Nmm2": 264316689604.9105,
+      "independent_GJ_Nmm2": 264316689604.91043,
+      "analytical_twist_rad": 0.000378334036149877,
+      "aeroForge_twist_rad": 0.0003783340361498769,
+      "calculix_twist_rad": 0.0003812872588047114,
+      "root_reaction_torque_Nmm": -99999.99015234938,
+      "rotation_extraction_residual_mm": 8.013705980004088e-05,
+      "percent_difference": 0.7805860357920499,
+      "nominal_tau_reference_MPa": 0.5092958178940651,
+      "nominal_tau_external_MPa": 0.5129770333364779,
+      "nominal_tau_percent_difference": 0.7228049618853433,
+      "status": "pass",
+      "cause_assessment": "Circular solid model independently passes twist, torque equilibrium and interior nominal shear checks; no general unit, axis, couple or rigid-section extraction defect is indicated."
+    }
+  ],
+  "interpretation": "AeroForge twist/GJ for the circular row is verified at the existing element-stiffness contract level; the full production beam solver accepts wing-box StructuralGeometryModel stations, not standalone circular sections."
+}

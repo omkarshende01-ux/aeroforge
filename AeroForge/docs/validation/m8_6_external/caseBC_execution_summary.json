@@ -26,7 +26,7 @@
         4.42646
       ],
       "tip_rigid_section_fit": {
-        "translation_m": [
+        "translation_mm": [
           0.0015129249999999983,
           2.4999999997249445e-08,
           4.42646
@@ -36,8 +36,8 @@
           -0.0011732467857142857,
           7.142857143855557e-10
         ],
-        "max_residual_m": 0.001172775000000001,
-        "rms_residual_m": 0.0006776337821173501,
+        "max_residual_mm": 0.001172775000000001,
+        "rms_residual_mm": 0.0006776337821173501,
         "node_count": 4
       },
       "root_force_N": [
@@ -98,7 +98,7 @@
         0.1912325
       ],
       "tip_rigid_section_fit": {
-        "translation_m": [
+        "translation_mm": [
           -2.4642374999999998e-05,
           -1.0624999999933466e-13,
           0.1912325
@@ -108,8 +108,8 @@
           -1.623072308884556e-06,
           0.0
         ],
-        "max_residual_m": 7.207533579571058e-06,
-        "rms_residual_m": 4.759819276043418e-06,
+        "max_residual_mm": 7.207533579571058e-06,
+        "rms_residual_mm": 4.759819276043418e-06,
         "node_count": 16
       },
       "root_force_N": [

@@ -96,7 +96,7 @@ def fit_rigid_section(coordinates: dict[int, tuple[float, float, float]], displa
     residuals = []
     for row, value in zip(rows, values):
         residuals.append(sum(coefficient * unknown for coefficient, unknown in zip(row, solution)) - value)
-    return {"translation_m": solution[:3], "rotation_rad": solution[3:], "max_residual_m": max(abs(value) for value in residuals), "rms_residual_m": math.sqrt(sum(value * value for value in residuals) / len(residuals)), "node_count": len(nodes)}
+    return {"translation_mm": solution[:3], "rotation_rad": solution[3:], "max_residual_mm": max(abs(value) for value in residuals), "rms_residual_mm": math.sqrt(sum(value * value for value in residuals) / len(residuals)), "node_count": len(nodes)}
 
 
 def reference(case: str) -> dict[str, float | list[float]]:

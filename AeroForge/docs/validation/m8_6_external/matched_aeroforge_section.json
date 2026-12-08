@@ -1,0 +1,323 @@
+{
+  "source": "AeroForge default M8.5 starboard wing-box at span 3 m",
+  "units": {
+    "length": "m",
+    "area": "m^2",
+    "inertia": "m^4",
+    "stiffness": "N",
+    "bendingStiffness": "N m^2",
+    "torsionalStiffness": "N m^2",
+    "materialModulus": "Pa"
+  },
+  "material": {
+    "modelVersion": 1,
+    "id": "m8-5-illustrative-al",
+    "name": "Illustrative aluminum screening material",
+    "classification": "metal",
+    "densityKgM3": 2700,
+    "youngsModulusPa": 70000000000,
+    "poissonRatio": 0.3,
+    "tensileYieldStrengthPa": 250000000,
+    "compressiveYieldStrengthPa": 250000000,
+    "ultimateTensileStrengthPa": 300000000,
+    "ultimateCompressiveStrengthPa": 300000000,
+    "shearAllowablePa": 145000000,
+    "provenance": {
+      "kind": "illustrative",
+      "sourceName": "AeroForge M8.4/M8.5 analytical benchmark fixture",
+      "notes": "Not a certified design allowable."
+    },
+    "validityStatus": "illustrative",
+    "assumptions": [
+      "Homogeneous isotropic linear elasticity.",
+      "Strength values are illustrative screening inputs."
+    ],
+    "warnings": [
+      "Not a certified design allowable."
+    ]
+  },
+  "station": {
+    "spanPositionM": 3,
+    "structuralWidthM": 0.8699999999999997,
+    "structuralDepthM": 0.14928015910714068,
+    "enclosedMedianAreaM2": 0.10967931060401409,
+    "memberAreasM2": {
+      "upper-skin": 0.0026102698994821903,
+      "lower-skin": 0.0034816645559052097,
+      "front-spar-web": 0.0005831206364285628,
+      "rear-spar-web": 0.00042542474843593414,
+      "upper-front-spar-cap": 0.0008,
+      "lower-front-spar-cap": 0.001,
+      "upper-rear-spar-cap": 0.0008,
+      "lower-rear-spar-cap": 0.001
+    },
+    "members": [
+      {
+        "id": "upper-skin",
+        "kind": "thin-wall",
+        "role": "skin",
+        "centerM": [
+          2.9722233378491243,
+          -0.14059257559684535
+        ],
+        "areaM2": 0.0026102698994821903,
+        "materialId": "m8-5-illustrative-al",
+        "centroidalInertiaM4": {
+          "IxxM4": 3.60103987722865e-8,
+          "IzzM4": 0.00016464277431466732,
+          "IxzM4": -0.00000236779723256235
+        },
+        "startM": [
+          2.5372233378491242,
+          -0.13433658259730605
+        ],
+        "endM": [
+          3.407223337849124,
+          -0.14684856859638462
+        ],
+        "thicknessM": 0.003
+      },
+      {
+        "id": "lower-skin",
+        "kind": "thin-wall",
+        "role": "skin",
+        "centerM": [
+          2.9722233378491243,
+          -0.2666607487049074
+        ],
+        "areaM2": 0.0034816645559052097,
+        "materialId": "m8-5-illustrative-al",
+        "centroidalInertiaM4": {
+          "IxxM4": 2.147721924502061e-7,
+          "IzzM4": 0.00021960599630147561,
+          "IxzM4": 0.000006792998352224488
+        },
+        "startM": [
+          3.407223337849124,
+          -0.25320475570536816
+        ],
+        "endM": [
+          2.5372233378491242,
+          -0.2801167417044467
+        ],
+        "thicknessM": 0.004
+      },
+      {
+        "id": "front-spar-web",
+        "kind": "thin-wall",
+        "role": "spar-web",
+        "centerM": [
+          2.5372233378491242,
+          -0.20722666215087637
+        ],
+        "areaM2": 0.0005831206364285628,
+        "materialId": "m8-5-illustrative-al",
+        "centroidalInertiaM4": {
+          "IxxM4": 0.0000010326995908354926,
+          "IzzM4": 7.774941819047503e-10,
+          "IxzM4": 0
+        },
+        "startM": [
+          2.5372233378491242,
+          -0.2801167417044467
+        ],
+        "endM": [
+          2.5372233378491242,
+          -0.13433658259730605
+        ],
+        "thicknessM": 0.004
+      },
+      {
+        "id": "rear-spar-web",
+        "kind": "thin-wall",
+        "role": "spar-web",
+        "centerM": [
+          3.407223337849124,
+          -0.2000266621508764
+        ],
+        "areaM2": 0.00042542474843593414,
+        "materialId": "m8-5-illustrative-al",
+        "centroidalInertiaM4": {
+          "IxxM4": 4.0102091489413714e-7,
+          "IzzM4": 5.672329979145789e-10,
+          "IxzM4": 0
+        },
+        "startM": [
+          3.407223337849124,
+          -0.14684856859638462
+        ],
+        "endM": [
+          3.407223337849124,
+          -0.25320475570536816
+        ],
+        "thicknessM": 0.004
+      },
+      {
+        "id": "upper-front-spar-cap",
+        "kind": "boom",
+        "role": "spar-cap",
+        "centerM": [
+          2.5372233378491242,
+          -0.13433658259730605
+        ],
+        "areaM2": 0.0008,
+        "materialId": "m8-5-illustrative-al",
+        "centroidalInertiaM4": {
+          "IxxM4": 0,
+          "IzzM4": 0,
+          "IxzM4": 0
+        }
+      },
+      {
+        "id": "lower-front-spar-cap",
+        "kind": "boom",
+        "role": "spar-cap",
+        "centerM": [
+          2.5372233378491242,
+          -0.2801167417044467
+        ],
+        "areaM2": 0.001,
+        "materialId": "m8-5-illustrative-al",
+        "centroidalInertiaM4": {
+          "IxxM4": 0,
+          "IzzM4": 0,
+          "IxzM4": 0
+        }
+      },
+      {
+        "id": "upper-rear-spar-cap",
+        "kind": "boom",
+        "role": "spar-cap",
+        "centerM": [
+          3.407223337849124,
+          -0.14684856859638462
+        ],
+        "areaM2": 0.0008,
+        "materialId": "m8-5-illustrative-al",
+        "centroidalInertiaM4": {
+          "IxxM4": 0,
+          "IzzM4": 0,
+          "IxzM4": 0
+        }
+      },
+      {
+        "id": "lower-rear-spar-cap",
+        "kind": "boom",
+        "role": "spar-cap",
+        "centerM": [
+          3.407223337849124,
+          -0.25320475570536816
+        ],
+        "areaM2": 0.001,
+        "materialId": "m8-5-illustrative-al",
+        "centroidalInertiaM4": {
+          "IxxM4": 0,
+          "IzzM4": 0,
+          "IxzM4": 0
+        }
+      }
+    ],
+    "walls": [
+      {
+        "id": "upper-skin",
+        "startM": [
+          2.5372233378491242,
+          -0.13433658259730605
+        ],
+        "endM": [
+          3.407223337849124,
+          -0.14684856859638462
+        ],
+        "thicknessM": 0.003,
+        "materialId": "m8-5-illustrative-al"
+      },
+      {
+        "id": "rear-spar-web",
+        "startM": [
+          3.407223337849124,
+          -0.14684856859638462
+        ],
+        "endM": [
+          3.407223337849124,
+          -0.25320475570536816
+        ],
+        "thicknessM": 0.004,
+        "materialId": "m8-5-illustrative-al"
+      },
+      {
+        "id": "lower-skin",
+        "startM": [
+          3.407223337849124,
+          -0.25320475570536816
+        ],
+        "endM": [
+          2.5372233378491242,
+          -0.2801167417044467
+        ],
+        "thicknessM": 0.004,
+        "materialId": "m8-5-illustrative-al"
+      },
+      {
+        "id": "front-spar-web",
+        "startM": [
+          2.5372233378491242,
+          -0.2801167417044467
+        ],
+        "endM": [
+          2.5372233378491242,
+          -0.13433658259730605
+        ],
+        "thicknessM": 0.004,
+        "materialId": "m8-5-illustrative-al"
+      }
+    ],
+    "section": {
+      "valid": true,
+      "areaM2": 0.010700479840251898,
+      "centroidM": [
+        2.9658126242829197,
+        -0.2111692123186242
+      ],
+      "firstMomentOfArea": {
+        "QxM3": -0.002259611899297311,
+        "QzM3": 0.03173561819610396
+      },
+      "secondMomentOfArea": {
+        "IxxM4": 0.0005171829602656194,
+        "IzzM4": 0.09537775944094387,
+        "IxzM4": -0.006688745772620289
+      },
+      "centroidalInertia": {
+        "IxxM4": 0.000040022495345215845,
+        "IzzM4": 0.0012558623555160137,
+        "IxzM4": 0.000012839724295581851
+      },
+      "principalMomentsM4": {
+        "majorM4": 0.0012559979326953897,
+        "minorM4": 0.000039886918165839736
+      },
+      "principalAxisAngleRad": -1.560237522120276,
+      "massPerUnitLengthKgM": 28.891295568680118,
+      "axialStiffnessEAN": 749033588.8176328,
+      "bendingStiffness": {
+        "aboutXMNm2": 2801574.6741651096,
+        "aboutZNm2": 87910364.88612096,
+        "productXZNm2": 898780.70069073
+      },
+      "elasticNeutralAxisM": [
+        2.9658126242829206,
+        -0.21116921231862426
+      ],
+      "torsionConstantM4": 0.00008431907065451958,
+      "torsionalStiffnessNm2": 2270128.825313988,
+      "torsionMethod": "bredt-batho-single-cell",
+      "warnings": [],
+      "errors": [],
+      "assumptions": [
+        "Thin-wall, single-cell, closed median-line path.",
+        "Uniform shear flow around the cell and Saint-Venant torsion are assumed.",
+        "Local wall thickness and shear modulus may vary by wall; no shear-center inference is made."
+      ]
+    }
+  }
+}

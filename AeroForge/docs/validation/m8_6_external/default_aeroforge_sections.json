@@ -1,0 +1,360 @@
+{
+  "source": "AeroForge default starboard structural stations",
+  "units": {
+    "length": "m",
+    "stiffness": "N m^2"
+  },
+  "stations": [
+    {
+      "spanPositionM": 0,
+      "structuralWidthM": 1.1599999999999997,
+      "structuralDepthM": 0.19904021214285422,
+      "memberAreasM2": {
+        "upper-skin": 0.003480359865976254,
+        "lower-skin": 0.004642219407873614,
+        "front-spar-web": 0.0007821608485714169,
+        "rear-spar-web": 0.0005718996645812453,
+        "upper-front-spar-cap": 0.0008,
+        "lower-front-spar-cap": 0.001,
+        "upper-rear-spar-cap": 0.0008,
+        "lower-rear-spar-cap": 0.001
+      },
+      "walls": [
+        {
+          "id": "upper-skin",
+          "startM": [
+            2.4400000000000004,
+            -0.2615798939285729
+          ],
+          "endM": [
+            3.6,
+            -0.27826254192734434
+          ],
+          "thicknessM": 0.003,
+          "materialId": "m8-5-illustrative-al"
+        },
+        {
+          "id": "rear-spar-web",
+          "startM": [
+            3.6,
+            -0.27826254192734434
+          ],
+          "endM": [
+            3.6,
+            -0.42123745807265567
+          ],
+          "thicknessM": 0.004,
+          "materialId": "m8-5-illustrative-al"
+        },
+        {
+          "id": "lower-skin",
+          "startM": [
+            3.6,
+            -0.42123745807265567
+          ],
+          "endM": [
+            2.4400000000000004,
+            -0.4571201060714271
+          ],
+          "thicknessM": 0.004,
+          "materialId": "m8-5-illustrative-al"
+        },
+        {
+          "id": "front-spar-web",
+          "startM": [
+            2.4400000000000004,
+            -0.4571201060714271
+          ],
+          "endM": [
+            2.4400000000000004,
+            -0.2615798939285729
+          ],
+          "thicknessM": 0.004,
+          "materialId": "m8-5-illustrative-al"
+        }
+      ],
+      "section": {
+        "valid": true,
+        "areaM2": 0.01307663978700253,
+        "centroidM": [
+          3.0106740960444967,
+          -0.3647351489871201
+        ],
+        "firstMomentOfArea": {
+          "QxM3": -0.004769510160963271,
+          "QzM3": 0.03936950067003334
+        },
+        "secondMomentOfArea": {
+          "IxxM4": 0.001827049296352336,
+          "IzzM4": 0.12110495819135988,
+          "IxzM4": -0.014333352409657309
+        },
+        "centroidalInertia": {
+          "IxxM4": 0.00008744129719781424,
+          "IzzM4": 0.002576222349884052,
+          "IxzM4": 0.000026088282775827654
+        },
+        "principalMomentsM4": {
+          "majorM4": 0.0025764957864444532,
+          "minorM4": 0.00008716786063741287
+        },
+        "principalAxisAngleRad": -1.5603155086220157,
+        "massPerUnitLengthKgM": 35.30692742490684,
+        "axialStiffnessEAN": 915364785.090177,
+        "bendingStiffness": {
+          "aboutXMNm2": 6120890.803846996,
+          "aboutZNm2": 180335564.4918837,
+          "productXZNm2": 1826179.7943079355
+        },
+        "elasticNeutralAxisM": [
+          3.010674096044497,
+          -0.3647351489871201
+        ],
+        "torsionConstantM4": 0.00020249624755196009,
+        "torsionalStiffnessNm2": 5451822.049475849,
+        "torsionMethod": "bredt-batho-single-cell",
+        "warnings": [],
+        "errors": [],
+        "assumptions": [
+          "Thin-wall, single-cell, closed median-line path.",
+          "Uniform shear flow around the cell and Saint-Venant torsion are assumed.",
+          "Local wall thickness and shear modulus may vary by wall; no shear-center inference is made."
+        ]
+      }
+    },
+    {
+      "spanPositionM": 3,
+      "structuralWidthM": 0.8699999999999997,
+      "structuralDepthM": 0.14928015910714068,
+      "memberAreasM2": {
+        "upper-skin": 0.0026102698994821903,
+        "lower-skin": 0.0034816645559052097,
+        "front-spar-web": 0.0005831206364285628,
+        "rear-spar-web": 0.00042542474843593414,
+        "upper-front-spar-cap": 0.0008,
+        "lower-front-spar-cap": 0.001,
+        "upper-rear-spar-cap": 0.0008,
+        "lower-rear-spar-cap": 0.001
+      },
+      "walls": [
+        {
+          "id": "upper-skin",
+          "startM": [
+            2.5372233378491242,
+            -0.13433658259730605
+          ],
+          "endM": [
+            3.407223337849124,
+            -0.14684856859638462
+          ],
+          "thicknessM": 0.003,
+          "materialId": "m8-5-illustrative-al"
+        },
+        {
+          "id": "rear-spar-web",
+          "startM": [
+            3.407223337849124,
+            -0.14684856859638462
+          ],
+          "endM": [
+            3.407223337849124,
+            -0.25320475570536816
+          ],
+          "thicknessM": 0.004,
+          "materialId": "m8-5-illustrative-al"
+        },
+        {
+          "id": "lower-skin",
+          "startM": [
+            3.407223337849124,
+            -0.25320475570536816
+          ],
+          "endM": [
+            2.5372233378491242,
+            -0.2801167417044467
+          ],
+          "thicknessM": 0.004,
+          "materialId": "m8-5-illustrative-al"
+        },
+        {
+          "id": "front-spar-web",
+          "startM": [
+            2.5372233378491242,
+            -0.2801167417044467
+          ],
+          "endM": [
+            2.5372233378491242,
+            -0.13433658259730605
+          ],
+          "thicknessM": 0.004,
+          "materialId": "m8-5-illustrative-al"
+        }
+      ],
+      "section": {
+        "valid": true,
+        "areaM2": 0.010700479840251898,
+        "centroidM": [
+          2.9658126242829197,
+          -0.2111692123186242
+        ],
+        "firstMomentOfArea": {
+          "QxM3": -0.002259611899297311,
+          "QzM3": 0.03173561819610396
+        },
+        "secondMomentOfArea": {
+          "IxxM4": 0.0005171829602656194,
+          "IzzM4": 0.09537775944094387,
+          "IxzM4": -0.006688745772620289
+        },
+        "centroidalInertia": {
+          "IxxM4": 0.000040022495345215845,
+          "IzzM4": 0.0012558623555160137,
+          "IxzM4": 0.000012839724295581851
+        },
+        "principalMomentsM4": {
+          "majorM4": 0.0012559979326953897,
+          "minorM4": 0.000039886918165839736
+        },
+        "principalAxisAngleRad": -1.560237522120276,
+        "massPerUnitLengthKgM": 28.891295568680118,
+        "axialStiffnessEAN": 749033588.8176328,
+        "bendingStiffness": {
+          "aboutXMNm2": 2801574.6741651096,
+          "aboutZNm2": 87910364.88612096,
+          "productXZNm2": 898780.70069073
+        },
+        "elasticNeutralAxisM": [
+          2.9658126242829206,
+          -0.21116921231862426
+        ],
+        "torsionConstantM4": 0.00008431907065451958,
+        "torsionalStiffnessNm2": 2270128.825313988,
+        "torsionMethod": "bredt-batho-single-cell",
+        "warnings": [],
+        "errors": [],
+        "assumptions": [
+          "Thin-wall, single-cell, closed median-line path.",
+          "Uniform shear flow around the cell and Saint-Venant torsion are assumed.",
+          "Local wall thickness and shear modulus may vary by wall; no shear-center inference is made."
+        ]
+      }
+    },
+    {
+      "spanPositionM": 6,
+      "structuralWidthM": 0.5799999999999996,
+      "structuralDepthM": 0.09952010607142711,
+      "memberAreasM2": {
+        "upper-skin": 0.0017401799329881263,
+        "lower-skin": 0.002321109703936806,
+        "front-spar-web": 0.0003840804242857084,
+        "rear-spar-web": 0.00027894983229062267,
+        "upper-front-spar-cap": 0.0008,
+        "lower-front-spar-cap": 0.001,
+        "upper-rear-spar-cap": 0.0008,
+        "lower-rear-spar-cap": 0.001
+      },
+      "walls": [
+        {
+          "id": "upper-skin",
+          "startM": [
+            2.6344466756982476,
+            -0.007093271266039201
+          ],
+          "endM": [
+            3.2144466756982473,
+            -0.015434595265424926
+          ],
+          "thicknessM": 0.003,
+          "materialId": "m8-5-illustrative-al"
+        },
+        {
+          "id": "rear-spar-web",
+          "startM": [
+            3.2144466756982473,
+            -0.015434595265424926
+          ],
+          "endM": [
+            3.2144466756982473,
+            -0.08517205333808059
+          ],
+          "thicknessM": 0.004,
+          "materialId": "m8-5-illustrative-al"
+        },
+        {
+          "id": "lower-skin",
+          "startM": [
+            3.2144466756982473,
+            -0.08517205333808059
+          ],
+          "endM": [
+            2.6344466756982476,
+            -0.10311337733746631
+          ],
+          "thicknessM": 0.004,
+          "materialId": "m8-5-illustrative-al"
+        },
+        {
+          "id": "front-spar-web",
+          "startM": [
+            2.6344466756982476,
+            -0.10311337733746631
+          ],
+          "endM": [
+            2.6344466756982476,
+            -0.007093271266039201
+          ],
+          "thicknessM": 0.004,
+          "materialId": "m8-5-illustrative-al"
+        }
+      ],
+      "section": {
+        "valid": true,
+        "areaM2": 0.008324319893501263,
+        "centroidM": [
+          2.9207841696835066,
+          -0.05761681228651127
+        ],
+        "firstMomentOfArea": {
+          "QxM3": -0.00047962077671673373,
+          "QzM3": 0.02431354176831998
+        },
+        "secondMomentOfArea": {
+          "IxxM4": 0.00004126688855447542,
+          "IzzM4": 0.07148686946183627,
+          "IxzM4": -0.00139597818003254
+        },
+        "centroidalInertia": {
+          "IxxM4": 0.000013632668293676636,
+          "IzzM4": 0.00047226155598852906,
+          "IxzM4": 0.000004890592053003566
+        },
+        "principalMomentsM4": {
+          "majorM4": 0.00047231370091916193,
+          "minorM4": 0.000013580523363043755
+        },
+        "principalAxisAngleRad": -1.5601344367458216,
+        "massPerUnitLengthKgM": 22.47566371245341,
+        "axialStiffnessEAN": 582702392.5450885,
+        "bendingStiffness": {
+          "aboutXMNm2": 954286.7805573647,
+          "aboutZNm2": 33058308.919197034,
+          "productXZNm2": 342341.4437102496
+        },
+        "elasticNeutralAxisM": [
+          2.9207841696835066,
+          -0.057616812286511276
+        ],
+        "torsionConstantM4": 0.000024331941561501707,
+        "torsionalStiffnessNm2": 655090.7343481228,
+        "torsionMethod": "bredt-batho-single-cell",
+        "warnings": [],
+        "errors": [],
+        "assumptions": [
+          "Thin-wall, single-cell, closed median-line path.",
+          "Uniform shear flow around the cell and Saint-Venant torsion are assumed.",
+          "Local wall thickness and shear modulus may vary by wall; no shear-center inference is made."
+        ]
+      }
+    }
+  ]
+}

@@ -135,6 +135,12 @@ All 15 focused M8.1/M7.6 tests pass at the current checkpoint. The fixtures are 
 
 M8.1 does not provide distributed aerodynamic/inertial load mapping, reactions, shear/moment diagrams, torsional loads from aerodynamics, deflection, stress recovery, buckling, fatigue, joints, failure criteria, self-weight iteration, aeroelasticity, or structural optimization. It does not support arbitrary topology, multi-cell torsion, open-section torsion, shells/solids/FEA, composites, fuselage structure, or full-aircraft structural mass.
 
+## M8.6 external torsion and matched-model method
+
+The M8.6 external comparison package uses CalculiX CCX 2.24 in `mm-N-MPa` units. CalculiX FRD shell output can contain expanded surface nodes; those nodes are appropriate for displacement-field fitting but are not interchangeable with base support nodes for reaction summation. Targeted models therefore request base-node displacement/reaction print data in DAT output and retain the FRD rigid-section fit separately. Translation and fit residuals are reported in millimetres and rotations in radians.
+
+The independent circular shaft benchmark is the clean torsion reference: a solid circular shaft is meshed with C3D4/C3D8 elements, loaded by a zero-resultant tangential nodal force couple, and checked against `J=pi*d^4/32`, `theta=TL/(GJ)` and `tau=Tr/J`. The rectangular B31 and thin-wall shell discrepancies remain failed evidence; they are not used to alter Saint-Venant or Bredt-Batho production equations. The matched variable wingbox comparison independently constructs physical S4R walls and B31 cap members from exported supported AeroForge root/mid/tip sections and preserves the six-component transferred wrench. It remains limited by external shell/beam idealisation, end effects, mesh convergence and nominal mixed-element stress extraction.
+
 ## M8.2 aerodynamic-to-structural load transfer
 
 [`src/domain/structuralLoads.ts`](../src/domain/structuralLoads.ts) defines a model-version-1 load case. It records source result/mesh/design revisions, structural revision, conditions, reference point, selection, provenance, independent branches, station and interval loads, units, coverage/status, warnings, limitations, and scale-normalized conservation diagnostics. Forces are `N`, force densities are `N/m`, moments/equivalent couples are `N m`, and couple densities are `N m/m`.

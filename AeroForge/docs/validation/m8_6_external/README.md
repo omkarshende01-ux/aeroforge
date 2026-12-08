@@ -29,6 +29,27 @@ The rigid-section rotation extraction is independently checked by [rotation_reco
 
 The representative pass-only comparison plot is [caseA_comparison.svg](caseA_comparison.svg); the torque-twist failure is reported numerically rather than visually normalized into a pass.
 
+### Targeted torsion and matched production-section evidence
+
+The targeted runners are:
+
+```powershell
+python scripts/m8_6_circular_shaft.py
+node_modules/.bin/vite-node.cmd scripts/m8_6_aeroforge_circular_contract.ts
+node_modules/.bin/vite-node.cmd scripts/m8_6_extract_default_section.ts
+node_modules/.bin/vite-node.cmd scripts/m8_6_extract_default_sections.ts
+node_modules/.bin/vite-node.cmd scripts/m8_6_extract_matched_load.ts
+python scripts/m8_6_torsion_investigation.py
+python scripts/m8_6_matched_variable_wingbox.py
+python scripts/m8_6_matched_wingbox.py
+```
+
+The circular shaft uses `d=100 mm`, `L=1000 mm`, `E=70000 MPa`, `nu=0.3`, `T=100000 N mm`, 64 circumferential sectors, four radial rings and 4/8/16 axial elements. Its 16-element twist difference is `0.7806%`, nominal torsional-stress difference is `0.7228%`, root torque residual is below `1e-7` relative, and the rigid-fit residual remains below `0.000081 mm`. The original rectangular and thin-wall results remain failed in [torsion_diagnosis_comparison.json](torsion_diagnosis_comparison.json).
+
+The matched section/load snapshots are [matched_aeroforge_section.json](matched_aeroforge_section.json), [default_aeroforge_sections.json](default_aeroforge_sections.json), and [matched_aeroforge_load_case.json](matched_aeroforge_load_case.json). Case B and Case C raw inputs, `.frd`, `.dat`, `.sta`, `.cvg` and comparison JSON/CSV files are retained under this directory. The independent models use physical walls and cap areas from the supported AeroForge configuration and six-component transferred station wrenches; they do not import production `EI` or `GJ`. Their current status is limited/pending rather than passed because global response exceeds the unchanged 5% threshold, the retained external mesh refinement is not converged, and mixed S4R/B31 nominal stress filtering remains incomplete.
+
+FRD shell coordinates/displacements may be expanded surface output. Use FRD for section-fit rotation diagnostics, and use the requested base-node DAT sets for base-node translation/reaction inspection. Do not sum expanded shell forces as support reactions. CalculiX remains an independent numerical comparison, not experimental validation.
+
 ### Current closeout interpretation
 
 The current comparison JSON supersedes earlier pending-rotation wording. Transverse and end-moment rotations are recovered by least-squares fitting the tip-node displacement field to a rigid section; the manufactured [rotation_recovery.json](rotation_recovery.json) result has zero residual and machine-precision parameter error, and both fitted rotations pass. Pure rectangular-solid torque twist differs by 14.1461% and remains limited because the B31 section/warping response is not a matched thin-wall torsion field. The supplemental explicit S4R thin-wall shell torque case balances the applied 420,000 N mm root reaction but reports a 99.9981% twist discrepancy against the Bredt-Batho reference; it is retained as `fail_model_or_mesh_review`, not promoted to acceptance.

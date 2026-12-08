@@ -1,0 +1,285 @@
+{
+  "solver": {
+    "name": "CalculiX CCX",
+    "version": "2.24",
+    "executable": "C:\\Tools\\CalculiX\\CalculiX-2.24.0-win-x64\\bin\\ccx.exe",
+    "units": "mm-N-MPa"
+  },
+  "acceptance_thresholds": {
+    "global_response_relative": 0.05,
+    "nominal_stress_relative": 0.1
+  },
+  "reference": {
+    "formula": "J=pi*d^4/32; theta=T*L/(GJ); tau=Tr/J",
+    "torsion_constant_mm4": 9817477.042468103,
+    "torsional_rigidity_nmm2": 264316689604.91043,
+    "twist_rad": 0.000378334036149877,
+    "tau_max_mpa": 0.5092958178940651
+  },
+  "mesh_convergence": {
+    "interpretation": "64-sector, four-radial-ring cross-section held fixed while axial elements are refined from 4 to 16; both successive twist changes are below 1%.",
+    "successive_twist_changes_relative": [
+      0.00016451470606108204,
+      0.0003173733889119882
+    ]
+  },
+  "meshes": [
+    {
+      "elements_axial": 4,
+      "elements_cross_section": {
+        "sectors": 64,
+        "radial_rings": [
+          12.5,
+          25.0,
+          37.5,
+          50.0
+        ]
+      },
+      "geometry_mm": {
+        "length": 1000.0,
+        "diameter": 100.0,
+        "radius": 50.0,
+        "radial_rings": [
+          12.5,
+          25.0,
+          37.5,
+          50.0
+        ]
+      },
+      "material": {
+        "youngs_modulus_mpa": 70000.0,
+        "poisson_ratio": 0.3,
+        "shear_modulus_mpa": 26923.076923076922
+      },
+      "applied_torque_nmm": 100000.0,
+      "analytical": {
+        "torsion_constant_mm4": 9817477.042468103,
+        "torsional_rigidity_nmm2": 264316689604.91043,
+        "twist_rad": 0.000378334036149877,
+        "tau_max_mpa": 0.5092958178940651
+      },
+      "external": {
+        "tip_twist_rad": 0.00038110358962351493,
+        "applied_force_n": [
+          0.0,
+          8.881784197001252e-15,
+          -1.7053025658242404e-13
+        ],
+        "applied_moment_nmm": [
+          100000.0,
+          0.0,
+          0.0
+        ],
+        "root_force_n": [
+          1.4355870999998584e-11,
+          -6.006776e-10,
+          -3.3027600000000004e-10
+        ],
+        "root_moment_nmm": [
+          -99999.98744215463,
+          4.359904686195006e-07,
+          -7.842295098371591e-07
+        ],
+        "rotation_fit": {
+          "translation_mm": [
+            -1.0733543968871553e-17,
+            4.6771284046692604e-15,
+            2.431247859922179e-15
+          ],
+          "rotation_rad": [
+            0.00038110358962351493,
+            -9.469925800071659e-17,
+            1.8794797290027125e-16
+          ],
+          "max_residual_mm": 2.162051882893118e-05,
+          "rms_residual_mm": 9.883426451251799e-06,
+          "node_count": 257
+        },
+        "interior_nominal_tau_mpa": 0.5126051655199554,
+        "interior_tau_location": {
+          "node": 756,
+          "x_mm": 500.0,
+          "radial_mm": 50.0
+        },
+        "frd": "docs/validation/m8_6_external/caseA_circular_shaft_4.frd"
+      },
+      "differences": {
+        "twist_relative": 0.007320392058357555,
+        "root_torque_relative": 1.255784537352156e-07,
+        "nominal_tau_relative": 0.006497888868544873
+      }
+    },
+    {
+      "elements_axial": 8,
+      "elements_cross_section": {
+        "sectors": 64,
+        "radial_rings": [
+          12.5,
+          25.0,
+          37.5,
+          50.0
+        ]
+      },
+      "geometry_mm": {
+        "length": 1000.0,
+        "diameter": 100.0,
+        "radius": 50.0,
+        "radial_rings": [
+          12.5,
+          25.0,
+          37.5,
+          50.0
+        ]
+      },
+      "material": {
+        "youngs_modulus_mpa": 70000.0,
+        "poisson_ratio": 0.3,
+        "shear_modulus_mpa": 26923.076923076922
+      },
+      "applied_torque_nmm": 100000.0,
+      "analytical": {
+        "torsion_constant_mm4": 9817477.042468103,
+        "torsional_rigidity_nmm2": 264316689604.91043,
+        "twist_rad": 0.000378334036149877,
+        "tau_max_mpa": 0.5092958178940651
+      },
+      "external": {
+        "tip_twist_rad": 0.00038116628676854067,
+        "applied_force_n": [
+          0.0,
+          8.881784197001252e-15,
+          -1.7053025658242404e-13
+        ],
+        "applied_moment_nmm": [
+          100000.0,
+          0.0,
+          0.0
+        ],
+        "root_force_n": [
+          2.4639082000000977e-11,
+          1.3088307e-09,
+          -4.2609180000000003e-10
+        ],
+        "root_moment_nmm": [
+          -99999.95389619231,
+          4.601750110336879e-07,
+          1.4060402712157283e-06
+        ],
+        "rotation_fit": {
+          "translation_mm": [
+            1.1586873929960975e-17,
+            -2.428193774319066e-14,
+            6.349817120622568e-15
+          ],
+          "rotation_rad": [
+            0.00038116628676854067,
+            -2.449693864744794e-16,
+            -9.913992659697974e-16
+          ],
+          "max_residual_mm": 4.258566159725044e-05,
+          "rms_residual_mm": 1.9382044437383957e-05,
+          "node_count": 257
+        },
+        "interior_nominal_tau_mpa": 0.5132519782889029,
+        "interior_tau_location": {
+          "node": 1527,
+          "x_mm": 625.0,
+          "radial_mm": 50.0
+        },
+        "frd": "docs/validation/m8_6_external/caseA_circular_shaft_8.frd"
+      },
+      "differences": {
+        "twist_relative": 0.00748611107656637,
+        "root_torque_relative": 4.6103807690087704e-07,
+        "nominal_tau_relative": 0.00776790277052836
+      },
+      "mesh_change_from_previous": 0.00016451470606108204
+    },
+    {
+      "elements_axial": 16,
+      "elements_cross_section": {
+        "sectors": 64,
+        "radial_rings": [
+          12.5,
+          25.0,
+          37.5,
+          50.0
+        ]
+      },
+      "geometry_mm": {
+        "length": 1000.0,
+        "diameter": 100.0,
+        "radius": 50.0,
+        "radial_rings": [
+          12.5,
+          25.0,
+          37.5,
+          50.0
+        ]
+      },
+      "material": {
+        "youngs_modulus_mpa": 70000.0,
+        "poisson_ratio": 0.3,
+        "shear_modulus_mpa": 26923.076923076922
+      },
+      "applied_torque_nmm": 100000.0,
+      "analytical": {
+        "torsion_constant_mm4": 9817477.042468103,
+        "torsional_rigidity_nmm2": 264316689604.91043,
+        "twist_rad": 0.000378334036149877,
+        "tau_max_mpa": 0.5092958178940651
+      },
+      "external": {
+        "tip_twist_rad": 0.0003812872588047114,
+        "applied_force_n": [
+          0.0,
+          8.881784197001252e-15,
+          -1.7053025658242404e-13
+        ],
+        "applied_moment_nmm": [
+          100000.0,
+          0.0,
+          0.0
+        ],
+        "root_force_n": [
+          2.3903011999998297e-11,
+          1.2079169e-10,
+          -1.0834356e-09
+        ],
+        "root_moment_nmm": [
+          -99999.99015234938,
+          1.441591835236242e-06,
+          1.5669799591042105e-07
+        ],
+        "rotation_fit": {
+          "translation_mm": [
+            -2.1150514396887136e-17,
+            -1.8454007782101166e-15,
+            3.561342412451362e-14
+          ],
+          "rotation_rad": [
+            0.0003812872588047114,
+            -1.444792219444506e-15,
+            -2.3052091329806845e-17
+          ],
+          "max_residual_mm": 8.013705980004088e-05,
+          "rms_residual_mm": 3.613977996929563e-05,
+          "node_count": 257
+        },
+        "interior_nominal_tau_mpa": 0.5129770333364779,
+        "interior_tau_location": {
+          "node": 3069,
+          "x_mm": 687.5,
+          "radial_mm": 50.0
+        },
+        "frd": "docs/validation/m8_6_external/caseA_circular_shaft_16.frd"
+      },
+      "differences": {
+        "twist_relative": 0.007805860357920499,
+        "root_torque_relative": 9.847650624578819e-08,
+        "nominal_tau_relative": 0.007228049618853432
+      },
+      "mesh_change_from_previous": 0.0003173733889119882
+    }
+  ]
+}
