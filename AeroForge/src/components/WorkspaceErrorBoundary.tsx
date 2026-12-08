@@ -14,6 +14,6 @@ export class WorkspaceErrorBoundary extends Component<Props, State> {
 
   render() {
     if (!this.state.error) return this.props.children;
-    return <section className="workspace-error" role="alert"><div><small>WORKSPACE ERROR</small><h2>{this.props.workspaceName} could not render</h2><p>Your aircraft design and previously imported library data remain in memory. The unexpected error was contained instead of blanking the application.</p><pre>{this.state.error.message || 'Unexpected rendering error.'}</pre><button type="button" onClick={this.retry}>Return to workspace</button></div></section>;
+    return <section className="workspace-error" role="alert"><div><small>WORKSPACE ERROR</small><h2>{this.props.workspaceName} could not render</h2><p>Your aircraft design and previously imported library data remain in memory. The unexpected error was contained instead of blanking the application.</p><pre>{this.state.error.message || 'Unexpected rendering error.'}</pre><button type="button" onClick={this.retry}>Retry workspace</button></div></section>;
   }
 }
