@@ -25,6 +25,21 @@
         2.4999999997249445e-08,
         4.42646
       ],
+      "tip_rigid_section_fit": {
+        "translation_m": [
+          0.0015129249999999983,
+          2.4999999997249445e-08,
+          4.42646
+        ],
+        "rotation_rad": [
+          0.0011237894285714282,
+          -0.0011732467857142857,
+          7.142857143855557e-10
+        ],
+        "max_residual_m": 0.001172775000000001,
+        "rms_residual_m": 0.0006776337821173501,
+        "node_count": 4
+      },
       "root_force_N": [
         -600.0,
         0.0,
@@ -36,7 +51,7 @@
         0.0
       ],
       "reported_force_records": 48,
-      "comparison_status": "external_execution_and_equilibrium_recorded; AeroForge_global_response_match_pending"
+      "comparison_status": "external_execution_and_equilibrium_recorded; no_mathematically_identical_AeroForge_production_model_for_direct_match"
     },
     {
       "case": "conventional_wing_box_shell",
@@ -82,6 +97,21 @@
         -1.0624999999933466e-13,
         0.1912325
       ],
+      "tip_rigid_section_fit": {
+        "translation_m": [
+          -2.4642374999999998e-05,
+          -1.0624999999933466e-13,
+          0.1912325
+        ],
+        "rotation_rad": [
+          1.249975000534494e-17,
+          -1.623072308884556e-06,
+          0.0
+        ],
+        "max_residual_m": 7.207533579571058e-06,
+        "rms_residual_m": 4.759819276043418e-06,
+        "node_count": 16
+      },
       "root_force_N": [
         3.637978807091713e-12,
         0.0,
@@ -93,7 +123,7 @@
         1.1641532182693481e-10
       ],
       "reported_force_records": 112,
-      "comparison_status": "external_execution_and_equilibrium_recorded; AeroForge_global_response_match_pending"
+      "comparison_status": "external_execution_and_equilibrium_recorded; no_mathematically_identical_AeroForge_production_model_for_direct_match"
     }
   ]
 }

@@ -23,10 +23,18 @@ M8.6 Case A - constant rectangular cantilever, transverse tip load
 0.,0.,1.
 *BOUNDARY
 1,1,6
+*NSET,NSET=NALL
+1,2,3,4,5,6,7
+*ELSET,ELSET=ALLBEAM
+1,2,3,4,5,6
 *STEP
 *STATIC
 *CLOAD
 7,3,1200.
+*NODE PRINT,NSET=NALL
+U,RF
+*EL PRINT,ELSET=ALLBEAM
+S
 *NODE FILE
 U,RF
 *EL FILE

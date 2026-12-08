@@ -17,7 +17,7 @@ def main() -> None:
         result.pop("comparisons", None)
         result["case"] = case
         result["reported_force_records"] = len(blocks.get("FORC", {}))
-        result["comparison_status"] = "external_execution_and_equilibrium_recorded; AeroForge_global_response_match_pending"
+        result["comparison_status"] = "external_execution_and_equilibrium_recorded; no_mathematically_identical_AeroForge_production_model_for_direct_match"
         summaries.append(result)
     output = directory / "caseBC_execution_summary.json"
     output.write_text(json.dumps({"solver": {"name": "CalculiX CCX", "version": "2.24", "units": "mm-N-MPa"}, "cases": summaries}, indent=2) + "\n")

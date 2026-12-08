@@ -25,6 +25,16 @@ python scripts/m8_6_external_structural_summary.py
 
 The raw solver files are retained alongside the inputs: `.frd`, `.sta`, `.cvg`, `.12d`, and captured solver logs. The machine-readable outputs are [caseA_comparison.json](caseA_comparison.json), [caseA_comparison.csv](caseA_comparison.csv), [caseBC_execution_summary.json](caseBC_execution_summary.json), [external_mesh_convergence.json](external_mesh_convergence.json), and [external_mesh_convergence.csv](external_mesh_convergence.csv).
 
+The rigid-section rotation extraction is independently checked by [rotation_recovery.json](rotation_recovery.json). The supplemental explicit thin-wall shell torsion attempt is retained in [caseA_thinwall_torsion.inp](caseA_thinwall_torsion.inp), its raw CalculiX outputs, and [caseA_thinwall_torsion_comparison.json](caseA_thinwall_torsion_comparison.json).
+
+The representative pass-only comparison plot is [caseA_comparison.svg](caseA_comparison.svg); the torque-twist failure is reported numerically rather than visually normalized into a pass.
+
+### Current closeout interpretation
+
+The current comparison JSON supersedes earlier pending-rotation wording. Transverse and end-moment rotations are recovered by least-squares fitting the tip-node displacement field to a rigid section; the manufactured [rotation_recovery.json](rotation_recovery.json) result has zero residual and machine-precision parameter error, and both fitted rotations pass. Pure rectangular-solid torque twist differs by 14.1461% and remains limited because the B31 section/warping response is not a matched thin-wall torsion field. The supplemental explicit S4R thin-wall shell torque case balances the applied 420,000 N mm root reaction but reports a 99.9981% twist discrepancy against the Bredt-Batho reference; it is retained as `fail_model_or_mesh_review`, not promoted to acceptance.
+
+CalculiX FRD provides translational `D1`-`D3` and force resultants for these requests, not direct beam nodal rotations/twist or shell rotational reactions. The transverse input also requests DAT node and element print output so the available translational/stress print path is preserved. Case B and Case C remain execution/equilibrium evidence only: no mathematically identical AeroForge production rectangular-section/explicit-shell model exists for a direct matched acceptance ledger, and unsupported shell rotational/nominal-stress quantities are not fabricated.
+
 Owner reproduction, after installing a compatible CalculiX distribution:
 
 ```text

@@ -1,0 +1,66 @@
+{
+  "case": "supplemental_thinwall_torsion",
+  "geometry_mm": {
+    "outer_width": 200,
+    "outer_depth": 100,
+    "wall_thickness": 2,
+    "median_area": 18816.0
+  },
+  "tip_rigid_section_fit": {
+    "translation_m": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "rotation_rad": [
+      3.646236891048716e-07,
+      0.0,
+      0.0
+    ],
+    "max_residual_m": 1.593683814434845e-05,
+    "rms_residual_m": 1.0248044162063196e-05,
+    "node_count": 16
+  },
+  "reference_twist_rad": 0.019299413004997917,
+  "external_twist_rad": 3.646236891048716e-07,
+  "absolute_difference_rad": 0.01929904838130881,
+  "relative_difference": 0.9999811070062591,
+  "acceptance_threshold": 0.05,
+  "root_nodes": [
+    29,
+    31,
+    32,
+    34,
+    43,
+    45,
+    46,
+    48,
+    57,
+    59,
+    60,
+    62,
+    71,
+    73,
+    74,
+    76
+  ],
+  "tip_nodes": [
+    365,
+    367,
+    368,
+    370,
+    379,
+    381,
+    382,
+    384,
+    393,
+    395,
+    396,
+    398,
+    407,
+    409,
+    410,
+    412
+  ],
+  "status": "fail_model_or_mesh_review"
+}

@@ -2,6 +2,8 @@
 
 Date: 2026-12-07. Browser: shared Chromium page at `http://127.0.0.1:5173/`.
 
+Closeout addendum: the fresh fine run completed without the prior Three.js visualization crash. In this fresh session no compatible current M8.2/VLM result was available, so the UI reported `COMPLETE · Completed with limitations` with result `INVALID`; expanded diagnostics state that structural stress recovery requires a valid M8.2 load case and valid M8.3 beam result. This is a reproducible input-state limitation, not a claim of a valid structural solution. The deformation control now provides 1x/5x/10x/25x/50x/100x display-only amplification; `TRUE SCALE` changes to `EXAGGERATED DISPLAY`, and the transformation is covered by `structuralVisualization.test.ts`.
+
 | Check | Status | Evidence/limitation |
 |---|---|---|
 | Existing structural result visible | pass | UI showed `COMPLETE · Completed with limitations`, actual deflections/stresses, plots and explicit `INCOMPLETE`/`UNAVAILABLE` fields. |

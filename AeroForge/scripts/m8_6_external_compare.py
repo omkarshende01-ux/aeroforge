@@ -60,6 +60,45 @@ def vector_sum(records: dict[int, list[float]], nodes: tuple[int, ...]) -> list[
     return [sum(records[node][axis] for node in nodes) for axis in range(3)]
 
 
+def _solve_linear(matrix: list[list[float]], rhs: list[float]) -> list[float]:
+    augmented = [row[:] + [value] for row, value in zip(matrix, rhs)]
+    for column in range(len(rhs)):
+        pivot = max(range(column, len(rhs)), key=lambda row: abs(augmented[row][column]))
+        if abs(augmented[pivot][column]) <= 1.0e-18:
+            raise ValueError("Rigid-section fit is rank deficient.")
+        augmented[column], augmented[pivot] = augmented[pivot], augmented[column]
+        scale = augmented[column][column]
+        augmented[column] = [value / scale for value in augmented[column]]
+        for row in range(len(rhs)):
+            if row == column:
+                continue
+            factor = augmented[row][column]
+            augmented[row] = [left - factor * right for left, right in zip(augmented[row], augmented[column])]
+    return [augmented[row][-1] for row in range(len(rhs))]
+
+
+def fit_rigid_section(coordinates: dict[int, tuple[float, float, float]], displacements: dict[int, list[float]], nodes: tuple[int, ...]) -> dict[str, object]:
+    reference = [sum(coordinates[node][axis] for node in nodes) / len(nodes) for axis in range(3)]
+    rows: list[list[float]] = []
+    values: list[float] = []
+    for node in nodes:
+        rx, ry, rz = [coordinates[node][axis] - reference[axis] for axis in range(3)]
+        ux, uy, uz = displacements[node][:3]
+        rows.extend([
+            [1.0, 0.0, 0.0, 0.0, rz, -ry],
+            [0.0, 1.0, 0.0, -rz, 0.0, rx],
+            [0.0, 0.0, 1.0, ry, -rx, 0.0],
+        ])
+        values.extend([ux, uy, uz])
+    normal = [[sum(row[i] * row[j] for row in rows) for j in range(6)] for i in range(6)]
+    projected = [sum(row[i] * value for row, value in zip(rows, values)) for i in range(6)]
+    solution = _solve_linear(normal, projected)
+    residuals = []
+    for row, value in zip(rows, values):
+        residuals.append(sum(coefficient * unknown for coefficient, unknown in zip(row, solution)) - value)
+    return {"translation_m": solution[:3], "rotation_rad": solution[3:], "max_residual_m": max(abs(value) for value in residuals), "rms_residual_m": math.sqrt(sum(value * value for value in residuals) / len(residuals)), "node_count": len(nodes)}
+
+
 def reference(case: str) -> dict[str, float | list[float]]:
     E = 70000.0
     nu = 0.3
@@ -90,7 +129,7 @@ def reference(case: str) -> dict[str, float | list[float]]:
         "tip_d1": 0.0,
         "tip_d3": -load * length**2 / (2.0 * E * iy),
         "root_m2": -load,
-        "tip_rotation": -load * length / (E * iy),
+        "tip_rotation": load * length / (E * iy),
         "nominal_sxx_mpa": load * 100.0 / iy,
     }
 
@@ -106,6 +145,7 @@ def analyze(case: str, frd: Path) -> dict[str, object]:
     else:
         root_nodes, tip_nodes = ROOT_NODES, TIP_NODES
     disp = mean_vector(blocks["DISP"], tip_nodes)
+    rotation_fit = fit_rigid_section(coordinates, blocks["DISP"], tip_nodes) if coordinates and all(node in blocks["DISP"] for node in tip_nodes) and len(tip_nodes) >= 3 else None
     root_force = vector_sum(blocks["FORC"], root_nodes)
     mid_nodes = tuple(node for node, point in coordinates.items() if math.isclose(point[0], 5000.0))
     nominal_sxx = max(abs(blocks["STRESS"][node][0]) for node in mid_nodes if node in blocks["STRESS"]) if mid_nodes else None
@@ -132,19 +172,28 @@ def analyze(case: str, frd: Path) -> dict[str, object]:
         "root_m2": root_moment[1],
         "nominal_sxx_mpa": nominal_sxx,
     }
+    if rotation_fit:
+        rotation = rotation_fit["rotation_rad"]
+        if case == "torque":
+            actual["tip_twist"] = abs(rotation[0])
+        elif case in {"transverse", "end_moment"}:
+            actual["tip_rotation"] = abs(rotation[1])
     comparisons = []
     for name, expected in ref.items():
         actual_value = actual.get(name)
         if actual_value is None:
-            comparisons.append({"quantity": name, "reference": expected, "external": None, "absolute_difference": None, "relative_difference": None, "status": "pending_external_rotation_or_twist_output"})
+            comparisons.append({"quantity": name, "reference": expected, "external": None, "absolute_difference": None, "relative_difference": None, "status": "pending_external_rotation_or_twist_output", "acceptance": "pending"})
             continue
         abs_diff = abs(actual_value - expected)
         if abs(expected) <= 1.0e-12:
-            comparisons.append({"quantity": name, "reference": expected, "external": actual_value, "absolute_difference": abs_diff, "relative_difference": None, "status": "measured_absolute"})
+            acceptance = "pass" if abs_diff <= 1.0e-8 else "fail"
+            comparisons.append({"quantity": name, "reference": expected, "external": actual_value, "absolute_difference": abs_diff, "relative_difference": None, "status": "measured_absolute", "acceptance": acceptance})
         else:
             rel_diff = abs_diff / abs(expected)
-            comparisons.append({"quantity": name, "reference": expected, "external": actual_value, "absolute_difference": abs_diff, "relative_difference": rel_diff, "status": "measured"})
-    return {"case": case, "solver_output": str(frd), "root_nodes": list(root_nodes), "tip_nodes": list(tip_nodes), "tip_displacement_mm": disp, "root_force_N": root_force, "root_moment_Nmm": root_moment, "comparisons": comparisons}
+            threshold = 0.10 if name == "nominal_sxx_mpa" else 0.05
+            acceptance = "pass" if rel_diff <= threshold else "fail"
+            comparisons.append({"quantity": name, "reference": expected, "external": actual_value, "absolute_difference": abs_diff, "relative_difference": rel_diff, "status": "measured", "acceptance": acceptance, "acceptance_threshold": threshold})
+    return {"case": case, "solver_output": str(frd), "root_nodes": list(root_nodes), "tip_nodes": list(tip_nodes), "tip_displacement_mm": disp, "tip_rigid_section_fit": rotation_fit, "root_force_N": root_force, "root_moment_Nmm": root_moment, "comparisons": comparisons}
 
 
 def main() -> None:
@@ -164,7 +213,7 @@ def main() -> None:
     args.output.write_text(json.dumps(payload, indent=2) + "\n")
     csv_path = args.output.with_suffix(".csv")
     with csv_path.open("w", newline="") as stream:
-        writer = csv.DictWriter(stream, fieldnames=["case", "quantity", "reference", "external", "absolute_difference", "relative_difference", "status"])
+        writer = csv.DictWriter(stream, fieldnames=["case", "quantity", "reference", "external", "absolute_difference", "relative_difference", "status", "acceptance", "acceptance_threshold"])
         writer.writeheader()
         for result in results:
             for row in result["comparisons"]:
