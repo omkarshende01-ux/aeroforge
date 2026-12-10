@@ -27,6 +27,14 @@ These are manufactured numerical verification cases. They verify the declared eq
 
 The legacy case confirms that the existing aggregate shaft power and effective shaft-deliverable energy remain unchanged. M4 sizing and performance behavior are not replaced by incomplete component data, and no motor/controller efficiency is applied twice.
 
+# M9.2 electric propulsion benchmark ledger
+
+The dedicated runner is [`src/validation/m9_2Benchmarks.ts`](../src/validation/m9_2Benchmarks.ts), executed by `npm.cmd run benchmark:m9.2`. Cases A-J independently derive KV conversion, non-ideal motor current, invalid operating-point guards, bounded motor-map interpolation, ESC input power, series/parallel battery scaling, current sag, constant-power solution, integrated power conservation, and shared-battery demand summation.
+
+The JSON, CSV, and SVG artifacts are [`m9_2_electric_propulsion_benchmarks.json`](validation/m9_2_electric_propulsion_benchmarks.json), [`m9_2_electric_propulsion_benchmarks.csv`](validation/m9_2_electric_propulsion_benchmarks.csv), and [`m9_2_electric_propulsion_benchmarks.svg`](validation/m9_2_electric_propulsion_benchmarks.svg). All 10 of 10 cases passed; maximum absolute error is `4.547473508864641e-13` and maximum relative error is `1.885927934327858e-16`.
+
+These are manufactured numerical verification cases. Physical manufacturer references are recorded separately in [`m9_2_physical_reference_sources.md`](validation/m9_2_physical_reference_sources.md) as applicability/specification evidence only. No physical motor-efficiency, ESC-loss, battery-endurance, thermal, aging, balancing, electrochemical, propeller-matching, or flightworthiness validation is claimed.
+
 ## Required future evidence
 
 M9.2–M9.4 require component-level maps or published datasets with source metadata, validity bounds, uncertainty, and independent cases. M9.3 requires operating-point matching and map coverage. M9.5 requires an independent aircraft mass/CG/inertia hierarchy. M9.7 must verify integrated sizing against independent equations without reusing production outputs as expected values.

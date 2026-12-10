@@ -1,0 +1,20 @@
+{
+  "milestone": "M9.2",
+  "title": "Electric motor, ESC, battery and shared-powertrain benchmarks",
+  "generatedBy": "src/validation/m9_2Benchmarks.ts",
+  "classification": "manufactured-verification",
+  "summary": { "total": 10, "passed": 10, "maxAbsoluteError": 4.547473508864641e-13, "maxRelativeError": 1.885927934327858e-16 },
+  "limitations": ["Cases A-I are deterministic numerical fixtures with independently derived expectations.", "Case J verifies shared-battery bookkeeping; manufacturer references are applicability/specification evidence only, not a measured motor or cell validation dataset.", "No thermal, aging, balancing, regeneration, phase-current, propeller-matching or electrochemical model is claimed."],
+  "cases": [
+    { "id": "A", "description": "KV to SI motor constant conversion", "actual": 0.0954929658551372, "expected": 0.0954929658551372, "absoluteError": 0, "relativeError": 0, "passed": true },
+    { "id": "B", "description": "Non-ideal equivalent-circuit current", "actual": 54.35987755982989, "expected": 54.35987755982989, "absoluteError": 0, "relativeError": 0, "passed": true },
+    { "id": "C", "description": "Zero-speed nonzero-power rejection", "actual": 1, "expected": 1, "absoluteError": 0, "relativeError": 0, "passed": true },
+    { "id": "D", "description": "Bounded map bilinear interpolation", "actual": 0.8300000000000001, "expected": 0.83, "absoluteError": 1.1102230246251565e-16, "relativeError": 1.33761810195802e-16, "passed": true },
+    { "id": "E", "description": "ESC input power at declared efficiency", "actual": 3157.8947368421054, "expected": 3157.8947368421054, "absoluteError": 0, "relativeError": 0, "passed": true },
+    { "id": "F", "description": "Series-parallel battery nominal energy", "actual": 604.8000000000001, "expected": 604.8000000000001, "absoluteError": 0, "relativeError": 0, "passed": true },
+    { "id": "G", "description": "Battery terminal power under current sag", "actual": 344, "expected": 344, "absoluteError": 0, "relativeError": 0, "passed": true },
+    { "id": "H", "description": "Stable constant-power current branch", "actual": 10, "expected": 10, "absoluteError": 0, "relativeError": 0, "passed": true },
+    { "id": "I", "description": "Integrated terminal power conservation", "actual": 2411.265789159305, "expected": 2411.2657891593053, "absoluteError": 4.547473508864641e-13, "relativeError": 1.885927934327858e-16, "passed": true },
+    { "id": "J", "description": "Shared-battery sum of unit ESC demands", "actual": 3283.2587398484925, "expected": 3283.2587398484925, "absoluteError": 0, "relativeError": 0, "passed": true }
+  ]
+}

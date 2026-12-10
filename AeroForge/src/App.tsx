@@ -14,6 +14,7 @@ import { AirfoilAnalysisWorkspace } from './components/AirfoilAnalysisWorkspace'
 import { WorkspaceErrorBoundary } from './components/WorkspaceErrorBoundary';
 import { VlmWorkspace } from './components/VlmWorkspace';
 import { StructuralWorkspace } from './components/StructuralWorkspace';
+import { ElectricPropulsionWorkspace } from './components/ElectricPropulsionWorkspace';
 import { WORKSPACE_NAVIGATION_ORDER } from './appNavigation';
 import './styles.css';
 
@@ -26,7 +27,7 @@ type ActiveModule = 'mission' | 'constraints' | 'sizing' | 'geometry' | 'airfoil
 const enabledModules = new Set<ActiveModule>(['mission', 'constraints', 'sizing', 'geometry', 'airfoils', 'mesh', 'vlm', 'structural', 'aerodynamics', 'performance']);
 
 function moduleTitle(activeModule: ActiveModule) {
-  return activeModule === 'mission' ? 'MISSION REQUIREMENTS & FEASIBILITY' : activeModule === 'constraints' ? 'AIRCRAFT CONSTRAINT ANALYSIS' : activeModule === 'sizing' ? 'ITERATIVE PRELIMINARY AIRCRAFT SIZING' : activeModule === 'geometry' ? 'GEOMETRY EDITOR' : activeModule === 'airfoils' ? 'AIRFOIL DATA LIBRARY' : activeModule === 'mesh' ? 'ANALYSIS-READY GEOMETRY' : activeModule === 'vlm' ? 'VORTEX LATTICE ANALYSIS' : activeModule === 'structural' ? 'INTERACTIVE STRUCTURAL ANALYSIS' : activeModule === 'aerodynamics' ? 'AERODYNAMIC ESTIMATES' : 'PRELIMINARY PERFORMANCE';
+  return activeModule === 'mission' ? 'MISSION REQUIREMENTS & FEASIBILITY' : activeModule === 'constraints' ? 'AIRCRAFT CONSTRAINT ANALYSIS' : activeModule === 'sizing' ? 'ITERATIVE PRELIMINARY AIRCRAFT SIZING' : activeModule === 'geometry' ? 'GEOMETRY EDITOR' : activeModule === 'airfoils' ? 'AIRFOIL DATA LIBRARY' : activeModule === 'mesh' ? 'ANALYSIS-READY GEOMETRY' : activeModule === 'vlm' ? 'VORTEX LATTICE ANALYSIS' : activeModule === 'structural' ? 'INTERACTIVE STRUCTURAL ANALYSIS' : activeModule === 'aerodynamics' ? 'AERODYNAMIC ESTIMATES' : 'PRELIMINARY PERFORMANCE & ELECTRIC POWERTRAIN';
 }
 
 export function App() {
@@ -45,7 +46,7 @@ export function App() {
     if (activeModule === 'mesh') return <AnalysisMeshWorkspace />;
     if (activeModule === 'structural') return <StructuralWorkspace onNavigateToVlm={navigateToVlm} />;
     if (activeModule === 'vlm') return null;
-    return <><Viewport />{activeModule === 'aerodynamics' ? <AerodynamicsPanel /> : <MultidisciplinaryPanel />}</>;
+    return <><Viewport />{activeModule === 'aerodynamics' ? <AerodynamicsPanel /> : <><MultidisciplinaryPanel />{activeModule === 'performance' ? <ElectricPropulsionWorkspace /> : null}</>}</>;
   };
 
   return <main className="app-shell">

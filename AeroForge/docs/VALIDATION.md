@@ -27,6 +27,7 @@ The portfolio MVP requires V2 for its primary reference workflow and at least V1
 | Mission constraints/performance | Independent stall, cruise, climb, and service-ceiling values plus exact boundaries and failure cases | V2 | No takeoff, changing mass, wind, or segment mission integration |
 | Preliminary sizing | Closed-form electric/fuel mass, energy, reserve, wing, and power benchmarks; convergence matrix; NASA TERA direct sizing sanity check | V2 for declared equations | Published full-aircraft mass/battery closure not reproduced; NASA case has a higher-fidelity battery/mission model |
 | Propulsion M9.1 foundation | 8 manufactured electrical, shaft, propeller-coefficient, actuator-disk, installation-moment, interpolation, and legacy-regression cases | V2 for declared equations | No physical propeller, motor, battery, engine, map, takeoff, mission, or aircraft-mass validation claimed |
+| Propulsion M9.2 electric modeling | 10 manufactured motor, map, ESC, battery, endurance, integrated, and shared-battery cases | V2 for declared equations and conservation bookkeeping | Manufacturer references are applicability evidence only; no physical motor/ESC/battery validation claimed |
 | Static stability | Independent tail-volume/neutral-point/static-margin calculation | V1 | Relies on supplied derivatives; no trim or lateral/dynamic modes |
 | Structures | Elliptical-load root shear/moment compared with analytical values | V1/V2 | Constant EI; no self-weight/torsion/buckling/material library/load-transfer evidence |
 | Build quality | Typecheck, 200 tests across 29 files, production build, M5.7 independent geometry audit, and M7.3 circulation/load audit complete successfully on Windows | V1/V2 geometry and bounded analytical checks | Existing Vite main-chunk warning remains; CI/clean-clone evidence is still planned |
@@ -46,6 +47,10 @@ The current suite contains 246 passing tests across 40 test files. Detailed M4.5
 ## M9.1 current checkpoint addendum
 
 The full regression suite currently passes 274 tests across 48 files. M9.1 adds 8 manufactured propulsion benchmark cases and 12 focused propulsion numerical/contract tests. The benchmark ledger is [`PROPULSION_BENCHMARKS.md`](PROPULSION_BENCHMARKS.md), with JSON/CSV/SVG evidence under [`docs/validation/`](validation/). Maximum absolute difference is `7.275957614183426e-12` and maximum relative difference is `2.8848584951120767e-16`. These are analytical verification results, not physical propulsion validation. The existing M8.6 external restrictions, M8.8 usability findings, and mandatory M10.5/M11.5 gates remain unchanged.
+
+## M9.2 current checkpoint addendum
+
+M9.2 adds 15 focused electric propulsion tests and 10 standalone benchmark cases A-J. The benchmark runner passes all 10 cases with maximum absolute error `4.547473508864641e-13` and maximum relative error `1.885927934327858e-16`. Evidence is stored in [`docs/validation/m9_2_electric_propulsion_benchmarks.json`](validation/m9_2_electric_propulsion_benchmarks.json), [`docs/validation/m9_2_electric_propulsion_benchmarks.csv`](validation/m9_2_electric_propulsion_benchmarks.csv), and [`docs/validation/m9_2_electric_propulsion_benchmarks.svg`](validation/m9_2_electric_propulsion_benchmarks.svg). The physical source boundary is [`docs/validation/m9_2_physical_reference_sources.md`](validation/m9_2_physical_reference_sources.md). These remain manufactured numerical verification results; no physical performance validation is claimed.
 
 ## Test layers
 

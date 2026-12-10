@@ -1,0 +1,11 @@
+id,description,actual,expected,absoluteError,relativeError,passed
+A,KV to SI motor constant conversion,0.0954929658551372,0.0954929658551372,0,0,true
+B,Non-ideal equivalent-circuit current,54.35987755982989,54.35987755982989,0,0,true
+C,Zero-speed nonzero-power rejection,1,1,0,0,true
+D,Bounded map bilinear interpolation,0.8300000000000001,0.83,1.1102230246251565e-16,1.33761810195802e-16,true
+E,ESC input power at declared efficiency,3157.8947368421054,3157.8947368421054,0,0,true
+F,Series-parallel battery nominal energy,604.8000000000001,604.8000000000001,0,0,true
+G,Battery terminal power under current sag,344,344,0,0,true
+H,Stable constant-power current branch,10,10,0,0,true
+I,Integrated terminal power conservation,2411.265789159305,2411.2657891593053,4.547473508864641e-13,1.885927934327858e-16,true
+J,Shared-battery sum of unit ESC demands,3283.2587398484925,3283.2587398484925,0,0,true

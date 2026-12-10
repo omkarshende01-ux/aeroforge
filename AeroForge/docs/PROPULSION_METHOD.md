@@ -19,7 +19,7 @@ The new contracts live in [`src/domain/propulsion.ts`](../src/domain/propulsion.
 | [`src/engineering/massProperties.ts`](../src/engineering/massProperties.ts) | Four lumped masses provide longitudinal CG and mismatch warning; no hierarchy or inertia. | Preserve; M9.1 supplies a separate partial propulsion mass ledger. |
 | [`src/engineering/atmosphere.ts`](../src/engineering/atmosphere.ts) | ISA-1976 troposphere values already provide temperature, pressure, density, and speed of sound. | Reuse; no duplicate atmosphere is introduced. |
 | [`src/engineering/structuralMass.ts`](../src/engineering/structuralMass.ts) | M8.7 models main-wing structural mass separately from the aircraft component mass assumptions. | Preserve and do not replace with incomplete propulsion mass records. |
-| UI/state search | No separate component-based propulsion workspace or operating-point UI is implemented; existing performance/sizing flows use aggregate inputs. | Interactive integration is reserved for M9.6. |
+| UI/state search | A focused M9.2 electric-powertrain inspector is available inside the existing Performance workspace; authoritative aircraft/store sizing remains aggregate. | Full sizing/workflow integration remains M9.6. |
 
 ## Coordinates and installation
 
@@ -114,8 +114,43 @@ The result is intentionally incomplete when component categories are missing. It
 
 The formulations are standard SI-unit shaft mechanics, propeller coefficient definitions, and ideal actuator-disk momentum theory. Method references include J. D. Anderson, *Introduction to Flight*; G. A. McCormick, *Aerodynamics, Aeronautics, and Flight Mechanics*; and the NASA/ODU parametric electric-aircraft battery-model reference already recorded in [`docs/BENCHMARKS.md`](BENCHMARKS.md). These references establish formulation context only; they do not validate AeroForge aircraft predictions.
 
+## M9.2 electric motor, ESC, and battery models
+
+M9.2 is implemented in [`src/engineering/electricPropulsion.ts`](../src/engineering/electricPropulsion.ts) with versioned contracts in [`src/domain/propulsion.ts`](../src/domain/propulsion.ts). The motor model accepts compatible mechanical KV in rpm/V or a compatible SI torque constant, derives `Ke = 60/(2 pi KV)` and `Kt = Ke`, and rejects ambiguous current/resistance conventions. The analytical equivalent circuit uses:
+
+```text
+omega = 2 pi RPM / 60
+E = Ke omega
+I = Qshaft / Kt + I0
+Vmotor = E + I R
+Pshaft = Qshaft omega
+Pin,motor = Vmotor I
+Pcopper = I^2 R
+```
+
+An alternative bounded motor-map path interpolates supplied efficiency, electrical-input-power, current, and voltage fields on a shared RPM/torque grid. It rejects extrapolation, incomplete cells, incompatible axes, and missing fields needed by downstream integration; map fields are not analytically corrected or combined with equivalent-circuit losses.
+
+The ESC model keeps motor-side current distinct from battery-side current. With declared efficiency, `Pesc,in = Pmotor,in / etaesc`, controller loss is `Pesc,in - Pmotor,in`, and battery-side current is solved from the available bus voltage. Voltage, continuous/peak current, power, and motor-voltage compatibility limits remain explicit diagnostics.
+
+The cell/pack model scales series and parallel counts explicitly:
+
+```text
+Voc,pack = Ns Voc,cell(SOC)
+Rpack = Ns Rcell(SOC) / Np + Raddition
+Cpack = Np Ccell
+Vterminal = Voc,pack - I Rpack
+Pterminal = I Vterminal
+Ploss,internal = I^2 Rpack
+```
+
+Pack mass supports either cells-plus-additions or complete-pack mass, preventing cell mass from being added twice. Constant-power discharge uses the stable lower-current root of `P = I(Voc - I R)` and rejects infeasible maximum-power conditions. Endurance uses discharge-only coulomb counting with explicit SOC reserve and voltage/current-limit termination. It does not infer charging, regeneration, aging, balancing, temperature, electrochemistry, or usable-energy curves.
+
+Single-unit and shared-battery evaluation sum component losses and solve the shared battery as one electrical source. The supplied motor operating point is evaluated directly; propeller matching, takeoff, mission segments, aircraft mass closure, and sizing feedback remain outside M9.2. Component mass entries retain installation positions and ownership through the M9.1 mass ledger.
+
+The focused inspector is rendered inside the existing Performance workspace and labels its default values as a manufactured compatibility fixture. Physical applicability references and evidence boundaries are recorded in [`docs/validation/m9_2_physical_reference_sources.md`](validation/m9_2_physical_reference_sources.md). The M9.2 benchmark artifacts are [`m9_2_electric_propulsion_benchmarks.json`](validation/m9_2_electric_propulsion_benchmarks.json), [`m9_2_electric_propulsion_benchmarks.csv`](validation/m9_2_electric_propulsion_benchmarks.csv), and [`m9_2_electric_propulsion_benchmarks.svg`](validation/m9_2_electric_propulsion_benchmarks.svg).
+
 ## Future boundaries
 
-M9.2 adds component-level electric motor, controller, and battery models. M9.3 adds actual propeller maps and operating-point matching. M9.4 adds conventional piston-engine/fuel-consumption modeling. M9.5 adds aircraft mass hierarchy, loading/CG envelopes, and inertia. M9.6 integrates sizing and workspace behavior. M9.7 independently verifies the integrated result. M9.1 does not begin any of those milestones.
+M9.3 adds actual propeller maps and operating-point matching. M9.4 adds conventional piston-engine/fuel-consumption modeling. M9.5 adds aircraft mass hierarchy, loading/CG envelopes, and inertia. M9.6 integrates sizing and workspace behavior. M9.7 independently verifies the integrated result. M9.2 does not begin any of those milestones.
 
 M8.6 structural restrictions remain unchanged: the rectangular/closed-shell torsion failures and unresolved Case B/C comparisons are not reopened. M8.8 usability findings remain unchanged, including the phone-width camera-control overlap deferral. M10.5 and M11.5 remain mandatory public-release gates.

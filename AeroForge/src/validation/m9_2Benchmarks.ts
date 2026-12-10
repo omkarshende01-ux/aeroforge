@@ -1,0 +1,39 @@
+import type { BatteryPackSpecification, ElectricMotorSpecification, ElectronicSpeedControllerSpecification, MotorPerformanceMap } from '../domain/propulsion';
+import { batteryStateAtCurrent, deriveMotorConstants, evaluateElectricMotor, evaluateElectricPowertrain, evaluateElectronicSpeedController, evaluateSharedElectricPowertrain, scaleBatteryPack, solveBatteryConstantPower } from '../engineering/electricPropulsion';
+
+export type M92BenchmarkResult = { id: string; description: string; actual: number; expected: number; absoluteError: number; relativeError: number; passed: boolean; evidence: string };
+
+const provenance = { classification: 'manufactured-verification' as const, sourceName: 'M9.2 manufactured benchmark fixture', limitations: ['Benchmark fixture is deterministic and not a physical qualification dataset.'] };
+const motor = (overrides: Partial<ElectricMotorSpecification> = {}): ElectricMotorSpecification => ({ modelVersion: '1.0.0', id: 'm9.2-benchmark-motor', manufacturerOrModel: 'M9.2 benchmark motor', provenance, ratedVoltageV: 80, kvRpmPerV: 100, effectiveWindingResistanceOhm: 0.05, noLoadCurrentA: 2, maximumCurrentA: 100, maximumRotationalSpeedRpm: 8000, continuousPowerW: 5000, peakPowerW: 7000, maximumTorqueNm: 12, continuousOperatingDurationS: 30, peakOperatingDurationS: 30, massKg: 8, installationPositionM: [1, 2, 3], convention: { kvDefinition: 'mechanical-rpm-per-volt', currentDefinition: 'compatible-effective-motor-current', resistanceDefinition: 'compatible-effective-winding', compatibility: 'compatible-si', notes: [] }, validityBounds: { rpm: { minimum: 0, maximum: 8000, unit: 'rpm' } }, ...overrides });
+const esc = (overrides: Partial<ElectronicSpeedControllerSpecification> = {}): ElectronicSpeedControllerSpecification => ({ modelVersion: '1.0.0', id: 'm9.2-benchmark-esc', manufacturerOrModel: 'M9.2 benchmark ESC', provenance, minimumInputVoltageV: 20, maximumInputVoltageV: 80, maximumContinuousInputCurrentA: 120, maximumPeakInputCurrentA: 150, motorSideCurrentLimitA: 110, continuousPowerW: 6000, peakPowerW: 7000, efficiency: 0.95, massKg: 0.8, installationPositionM: [0, 0, 0], ...overrides });
+const battery = (overrides: Partial<BatteryPackSpecification> = {}): BatteryPackSpecification => ({ modelVersion: '1.0.0', id: 'm9.2-benchmark-battery', cell: { modelVersion: '1.0.0', chemistry: 'lithium-ion', manufacturerOrModel: 'M9.2 benchmark cell', provenance, nominalVoltageV: 3.6, ratedCapacityAh: 4.2, cellMassKg: 0.07, internalResistanceOhm: 0.016, maximumChargingVoltageV: 4.2, minimumDischargeVoltageV: 2.5, continuousDischargeCurrentA: 45, peakDischargeCurrentA: 60, initialStateOfCharge: 1, minimumStateOfCharge: 0.2 }, seriesCellCount: 20, parallelCellCount: 2, packMass: { mode: 'cells-plus-additions', enclosureMassKg: 0.2, wiringMassKg: 0.1, connectorsMassKg: 0.1, coolingMassKg: 0.1, batteryManagementSystemMassKg: 0.1 }, packResistanceAdditionOhm: 0.02, installationPositionM: [0, 0, 0], provenance, ...overrides });
+
+const error = (actual: number, expected: number) => ({ absoluteError: Math.abs(actual - expected), relativeError: Math.abs(actual - expected) / Math.max(Math.abs(expected), 1e-12) });
+const result = (id: string, description: string, actual: number, expected: number, evidence: string): M92BenchmarkResult => { const errors = error(actual, expected); return { id, description, actual, expected, ...errors, passed: errors.absoluteError <= Math.max(1e-8, Math.abs(expected) * 1e-8), evidence }; };
+
+export function runM92Benchmarks(): M92BenchmarkResult[] {
+  const records: M92BenchmarkResult[] = [];
+  const ke = 60 / (2 * Math.PI * 100);
+  records.push(result('A', 'KV to SI motor constant conversion', deriveMotorConstants(motor()).keVPerRadS, ke, 'Independent SI conversion ke = 60/(2 pi KV).'));
+  const point = evaluateElectricMotor(motor(), { rpm: 6000, shaftTorqueNm: 5, method: 'analytical-equivalent-circuit' });
+  const current = 5 / ke + 2;
+  records.push(result('B', 'Non-ideal equivalent-circuit current', point.currentA!, current, 'Independent torque/current relation I = Q/Kt + I0.'));
+  records.push(result('C', 'Zero-speed nonzero-power rejection', evaluateElectricMotor(motor(), { rpm: 0, shaftPowerW: 100, method: 'analytical-equivalent-circuit' }).contract.status === 'invalid' ? 1 : 0, 1, 'Invalid operating point is expected.'));
+  const map: MotorPerformanceMap = { modelVersion: '1.0.0', motorId: 'm9.2-map-motor', rpmAxis: [1000, 2000], torqueAxisNm: [1, 2], fields: { efficiency: { xAxis: [1000, 2000], yAxis: [1, 2], values: [[0.8, 0.82], [0.84, 0.86]], xUnit: 'rpm', yUnit: 'N m', valueUnit: 'fraction', provenance: { modelVersion: '1.0.0', id: 'm9.2-map', componentIdentity: 'm9.2-map-motor', dataClassification: 'manufactured-verification', manufacturerOrPublication: 'M9.2 map fixture', independentVariables: [{ name: 'RPM', unit: 'rpm' }], dependentVariables: [{ name: 'efficiency', unit: 'fraction' }], operatingConditions: {}, validityBounds: {}, rawSourceData: [[1000, 1, 0.8], [2000, 2, 0.86]], interpolationAssumptions: ['Bounded bilinear interpolation.'], uncertaintyOrLimitations: ['fixture'], revision: 1 } } }, limitations: ['fixture'] };
+  records.push(result('D', 'Bounded map bilinear interpolation', evaluateElectricMotor(motor({ id: 'm9.2-map-motor', performanceMap: map }), { rpm: 1500, shaftTorqueNm: 1.5, method: 'performance-map' }).efficiency!, 0.83, 'Independent average of the four cell corners.'));
+  const escResult = evaluateElectronicSpeedController(esc(), 3000, 50, 65, 40);
+  records.push(result('E', 'ESC input power at declared efficiency', escResult.inputPowerW, 3000 / 0.95, 'Independent P_in = P_out / eta.'));
+  const scaled = scaleBatteryPack(battery());
+  records.push(result('F', 'Series-parallel battery nominal energy', scaled.nominalEnergyWh, 72 * 8.4, 'Independent Ns*Vcell * Np*Ahcell.'));
+  const sag = batteryStateAtCurrent(battery({ seriesCellCount: 10, parallelCellCount: 1, packResistanceAdditionOhm: 0 }), 1, 10);
+  records.push(result('G', 'Battery terminal power under current sag', sag.terminalPowerW, 344, 'Independent P = I*(Voc - I*R).'));
+  const powerState = solveBatteryConstantPower(battery({ seriesCellCount: 10, parallelCellCount: 1, packResistanceAdditionOhm: 0 }), 1, 344);
+  records.push(result('H', 'Stable constant-power current branch', powerState.currentA, 10, 'Independent quadratic root selected below Voc/(2R).'));
+  const integrated = evaluateElectricPowertrain({ motor: motor(), esc: esc(), battery: battery(), operatingPoint: { rpm: 5000, shaftTorqueNm: 4, method: 'analytical-equivalent-circuit' } });
+  records.push(result('I', 'Integrated terminal power conservation', integrated.battery.terminalPowerW, integrated.esc.inputPowerW, 'Battery terminal demand equals ESC input demand.'));
+  const shared = evaluateSharedElectricPowertrain([{ motor: motor({ id: 'm9.2-motor-1' }), esc: esc({ id: 'm9.2-esc-1' }), operatingPoint: { rpm: 4500, shaftTorqueNm: 3, method: 'analytical-equivalent-circuit' } }, { motor: motor({ id: 'm9.2-motor-2' }), esc: esc({ id: 'm9.2-esc-2' }), operatingPoint: { rpm: 4500, shaftTorqueNm: 3, method: 'analytical-equivalent-circuit' } }], battery());
+  records.push(result('J', 'Shared-battery sum of unit ESC demands', shared.battery.terminalPowerW, shared.units.reduce((sum, unit) => sum + unit.esc.inputPowerW, 0), 'Shared battery is solved once after summing battery-side demands; physical manufacturer data are applicability references only.'));
+  return records;
+}
+
+export function summarizeM92Benchmarks(records = runM92Benchmarks()) { return { total: records.length, passed: records.filter((record) => record.passed).length, maxAbsoluteError: Math.max(...records.map((record) => record.absoluteError)), maxRelativeError: Math.max(...records.map((record) => record.relativeError)) }; }

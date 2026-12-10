@@ -234,3 +234,252 @@ export type PropulsionMassAccountingResult = {
   warnings: string[];
   errors: string[];
 };
+
+export const ELECTRIC_MOTOR_MODEL_VERSION = '1.0.0' as const;
+export const ELECTRIC_ESC_MODEL_VERSION = '1.0.0' as const;
+export const BATTERY_PACK_MODEL_VERSION = '1.0.0' as const;
+export const ELECTRIC_POWERTRAIN_MODEL_VERSION = '1.0.0' as const;
+
+export type ElectricDataClassification = 'measured' | 'manufacturer-supplied' | 'estimated' | 'user-entered' | 'manufactured-verification' | 'calculated';
+
+export type ElectricComponentProvenance = {
+  classification: ElectricDataClassification;
+  sourceName: string;
+  sourceReference?: string;
+  sourceUrl?: string;
+  testConditions?: Record<string, string | number>;
+  limitations: string[];
+};
+
+export type MotorParameterConvention = {
+  kvDefinition: 'mechanical-rpm-per-volt' | 'mechanical-rad-per-sec-per-volt' | 'missing' | 'ambiguous';
+  currentDefinition: 'compatible-effective-motor-current' | 'battery-dc-current' | 'phase-rms' | 'phase-peak' | 'line-current-unknown' | 'ambiguous';
+  resistanceDefinition: 'compatible-effective-winding' | 'phase' | 'line-to-line' | 'ambiguous';
+  compatibility: 'compatible-si' | 'incompatible' | 'ambiguous';
+  notes: string[];
+};
+
+export type MotorPerformanceMapField = 'efficiency' | 'electrical-input-power' | 'current' | 'voltage';
+
+export type MotorPerformanceMap = {
+  modelVersion: typeof ELECTRIC_MOTOR_MODEL_VERSION;
+  motorId: string;
+  rpmAxis: readonly number[];
+  torqueAxisNm: readonly number[];
+  fields: Partial<Record<MotorPerformanceMapField, RectilinearScalarMap>>;
+  temperatureK?: number;
+  busVoltageV?: number;
+  limitations: string[];
+};
+
+export type ElectricMotorSpecification = {
+  modelVersion: typeof ELECTRIC_MOTOR_MODEL_VERSION;
+  id: string;
+  manufacturerOrModel: string;
+  provenance: ElectricComponentProvenance;
+  ratedVoltageV?: number;
+  kvRpmPerV?: number;
+  torqueConstantNmPerA?: number;
+  effectiveWindingResistanceOhm?: number;
+  noLoadCurrentA?: number;
+  maximumCurrentA?: number;
+  maximumRotationalSpeedRpm?: number;
+  continuousPowerW?: number;
+  peakPowerW?: number;
+  maximumTorqueNm?: number;
+  continuousOperatingDurationS?: number;
+  peakOperatingDurationS?: number;
+  massKg?: number;
+  installationPositionM?: Vector3;
+  convention: MotorParameterConvention;
+  validityBounds: Record<string, { minimum: number; maximum: number; unit: string }>;
+  performanceMap?: MotorPerformanceMap;
+};
+
+export type MotorEvaluationMethod = 'analytical-equivalent-circuit' | 'performance-map';
+export type MotorOperatingPoint = {
+  rpm: number;
+  shaftTorqueNm?: number;
+  shaftPowerW?: number;
+  method: MotorEvaluationMethod;
+  durationS?: number;
+  requestedTerminalVoltageV?: number;
+};
+
+export type ElectricLimitViolation = {
+  id: 'current' | 'voltage' | 'rpm' | 'continuous-power' | 'peak-power' | 'torque' | 'duration' | 'battery-voltage' | 'battery-current' | 'battery-c-rate' | 'battery-soc' | 'battery-terminal-voltage';
+  severity: 'warning' | 'invalid';
+  message: string;
+  actual?: number;
+  limit?: number;
+  unit?: string;
+};
+
+export type ElectricMotorEvaluation = {
+  contract: PropulsionResultContract;
+  method: MotorEvaluationMethod;
+  motorId: string;
+  rpm: number;
+  angularVelocityRadS: number;
+  shaftTorqueNm?: number;
+  shaftPowerW?: number;
+  terminalVoltageV?: number;
+  currentA?: number;
+  electricalInputPowerW?: number;
+  backEmfV?: number;
+  copperLossW?: number;
+  totalLossW?: number;
+  efficiency?: number;
+  limitViolations: ElectricLimitViolation[];
+  mapProvenance?: { mapIds: string[]; revisions: number[]; bounds: Array<{ x: [number, number]; y: [number, number] }> };
+};
+
+export type ElectronicSpeedControllerSpecification = {
+  modelVersion: typeof ELECTRIC_ESC_MODEL_VERSION;
+  id: string;
+  manufacturerOrModel: string;
+  provenance: ElectricComponentProvenance;
+  minimumInputVoltageV?: number;
+  maximumInputVoltageV?: number;
+  maximumContinuousInputCurrentA?: number;
+  maximumPeakInputCurrentA?: number;
+  motorSideCurrentLimitA?: number;
+  continuousPowerW?: number;
+  peakPowerW?: number;
+  efficiency?: number;
+  efficiencyMap?: RectilinearScalarMap;
+  massKg?: number;
+  installationPositionM?: Vector3;
+};
+
+export type ElectronicSpeedControllerEvaluation = {
+  contract: PropulsionResultContract;
+  escId: string;
+  outputPowerW: number;
+  inputPowerW: number;
+  lossPowerW: number;
+  efficiency: number;
+  availableBusVoltageV: number;
+  batterySideCurrentA: number;
+  motorSideCurrentA: number;
+  motorVoltageV?: number;
+  limitViolations: ElectricLimitViolation[];
+  mapProvenance?: { mapId: string; revision: number; bounds?: { x: [number, number]; y: [number, number] } };
+};
+
+export type BatteryCellSpecification = {
+  modelVersion: typeof BATTERY_PACK_MODEL_VERSION;
+  chemistry: 'lithium-ion' | 'lithium-polymer' | 'lithium-iron-phosphate' | 'other';
+  manufacturerOrModel: string;
+  provenance: ElectricComponentProvenance;
+  nominalVoltageV: number;
+  ratedCapacityAh: number;
+  cellMassKg: number;
+  internalResistanceOhm: number;
+  maximumChargingVoltageV?: number;
+  minimumDischargeVoltageV?: number;
+  continuousDischargeCurrentA?: number;
+  peakDischargeCurrentA?: number;
+  maximumDischargeCRate?: number;
+  initialStateOfCharge: number;
+  minimumStateOfCharge: number;
+  openCircuitVoltageVsSoc?: readonly ScalarMapPoint[];
+  resistanceVsSoc?: readonly ScalarMapPoint[];
+};
+
+export type BatteryPackMassDefinition =
+  | { mode: 'cells-plus-additions'; enclosureMassKg: number; wiringMassKg: number; connectorsMassKg: number; coolingMassKg: number; batteryManagementSystemMassKg: number }
+  | { mode: 'complete-pack-mass'; completePackMassKg: number };
+
+export type BatteryPackSpecification = {
+  modelVersion: typeof BATTERY_PACK_MODEL_VERSION;
+  id: string;
+  cell: BatteryCellSpecification;
+  seriesCellCount: number;
+  parallelCellCount: number;
+  packMass: BatteryPackMassDefinition;
+  packResistanceAdditionOhm: number;
+  installationPositionM: Vector3;
+  provenance: ElectricComponentProvenance;
+};
+
+export type BatteryPackScaling = {
+  packId: string;
+  openCircuitVoltageV: number;
+  nominalVoltageV: number;
+  capacityAh: number;
+  resistanceOhm: number;
+  cellMassKg: number;
+  totalMassKg: number;
+  nominalEnergyWh: number;
+  nominalEnergyJ: number;
+  minimumTerminalVoltageV?: number;
+  maximumTerminalVoltageV?: number;
+  warnings: string[];
+};
+
+export type BatteryElectricalState = {
+  status: 'valid' | 'invalid' | 'out-of-range' | 'infeasible';
+  stateOfCharge: number;
+  openCircuitVoltageV: number;
+  terminalVoltageV: number;
+  currentA: number;
+  terminalPowerW: number;
+  storedElectricalPowerW: number;
+  internalLossW: number;
+  violations: ElectricLimitViolation[];
+  warnings: string[];
+};
+
+export type BatteryDischargeSegment = { durationS: number; mode: 'constant-current' | 'constant-power'; value: number };
+
+export type BatteryDischargeResult = {
+  contract: PropulsionResultContract;
+  status: 'complete' | 'terminated-limit' | 'invalid';
+  initialStateOfCharge: number;
+  finalStateOfCharge: number;
+  durationS: number;
+  dischargedCapacityAh: number;
+  remainingCapacityAh: number;
+  terminalEnergyDeliveredJ: number;
+  internalResistiveLossEnergyJ: number;
+  samples: Array<BatteryElectricalState & { timeS: number }>;
+  firstViolation?: ElectricLimitViolation;
+};
+
+export type ElectricPowertrainRequest = {
+  motor: ElectricMotorSpecification;
+  esc: ElectronicSpeedControllerSpecification;
+  battery: BatteryPackSpecification;
+  operatingPoint: MotorOperatingPoint;
+  batteryStateOfCharge?: number;
+};
+
+export type ElectricPowertrainResult = {
+  contract: PropulsionResultContract;
+  motor: ElectricMotorEvaluation;
+  esc: ElectronicSpeedControllerEvaluation;
+  battery: BatteryElectricalState;
+  shaftPowerW?: number;
+  batteryStoredPowerW: number;
+  totalComponentLossW: number;
+  overallEfficiency?: number;
+  limitViolations: ElectricLimitViolation[];
+};
+
+export type SharedElectricPowertrainRequest = {
+  motor: ElectricMotorSpecification;
+  esc: ElectronicSpeedControllerSpecification;
+  operatingPoint: MotorOperatingPoint;
+}[];
+
+export type SharedElectricPowertrainResult = {
+  contract: PropulsionResultContract;
+  units: Array<{ motor: ElectricMotorEvaluation; esc: ElectronicSpeedControllerEvaluation }>;
+  battery: BatteryElectricalState;
+  totalShaftPowerW: number;
+  totalBatteryStoredPowerW: number;
+  totalComponentLossW: number;
+  overallEfficiency?: number;
+  limitViolations: ElectricLimitViolation[];
+};

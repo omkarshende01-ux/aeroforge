@@ -215,14 +215,14 @@ M8.7 structural mass estimation and preliminary structural load-case integration
 
 ## M8.8 status
 
-M8.8 is complete for its bounded application-reliability and immediate-usability scope. The functional inventory and browser evidence are in [`FUNCTIONAL_AUDIT.md`](FUNCTIONAL_AUDIT.md). M9.1 is now complete for the propulsion architecture and numerical foundation scope; M9.2 remains owner-gated. M10.5 and M11.5 remain scheduled mandatory milestones after their stated dependencies.
+M8.8 is complete for its bounded application-reliability and immediate-usability scope. The functional inventory and browser evidence are in [`FUNCTIONAL_AUDIT.md`](FUNCTIONAL_AUDIT.md). M9.1 and M9.2 are complete for their bounded propulsion architecture, numerical-foundation, and electric-component scopes. M10.5 and M11.5 remain scheduled mandatory milestones after their stated dependencies.
 
 ## M9 propulsion and aircraft-mass sequence
 
 The dependency-ordered M9 sequence is recorded as follows:
 
 1. **M9.1 — Propulsion system architecture and numerical foundation:** versioned electric/piston propeller architecture, installation forces/moments, shaft mechanics, power/energy boundaries, propeller nondimensional conversions, ideal actuator-disk references, operating-condition and map-data contracts, mass-accounting interface, and independent manufactured benchmarks. Complete.
-2. **M9.2 — Electric motors, controllers and battery modeling:** owner-gated; not started.
+2. **M9.2 — Electric motors, controllers and battery modeling:** complete for versioned component contracts, equivalent-circuit/map motor evaluation, ESC accounting, cell/pack scaling, sag/endurance, shared-battery evaluation, mass ownership, benchmarks, and focused Performance-workspace inspection.
 3. **M9.3 — Propeller performance maps and operating-point solver:** owner-gated; not started.
 4. **M9.4 — Conventional piston-engine and fuel-consumption modeling:** owner-gated; not started.
 5. **M9.5 — Aircraft component mass hierarchy, loading cases, CG envelope and inertia:** owner-gated; not started.

@@ -252,6 +252,12 @@ The existing aggregate `AircraftDesign.propulsion` contract remains authoritativ
 
 M9.1 implements SI shaft mechanics, electrical input/output accounting, trapezoidal power-history integration, thrust-vector/moment summation, propeller `J`/`CT`/`CP`/`CQ` conversions, static/forward-flight applicability guards, ideal actuator-disk reference equations, ISA-backed operating conditions, simplified tip-speed diagnostics, provenance-aware bounded linear/bilinear interpolation, and a partial propulsion-component mass ledger. It does not implement component operating maps, battery electrochemistry, piston-engine maps, propeller operating-point matching, full aircraft mass hierarchy, inertia, mission segments, takeoff, or propulsion UI integration.
 
+## M9.2 electric motor, ESC and battery modeling
+
+M9.2 adds pure TypeScript component contracts and engineering helpers for compatible-SI motor equivalent circuits, bounded motor performance maps, ESC input/output/loss accounting, series-parallel cell/pack scaling, SOC-dependent open-circuit voltage and resistance maps, internal-resistance voltage sag, stable constant-power discharge, endurance segments, shared-battery powertrain evaluation, and propulsion component mass accounting. Results retain provenance, model status, warnings, and explicit limit violations. The focused inspector is mounted in the existing Performance workspace with manufactured compatibility-fixture defaults; it does not migrate the authoritative aircraft design schema or feed M4 sizing.
+
+M9.2 intentionally stops at a supplied shaft operating point. It does not implement propeller maps or matching, piston engines, thermal/aging/electrochemical battery behavior, balancing, regeneration, phase-current switching behavior, aircraft mass hierarchy, mission/takeoff integration, or full sizing workflow behavior. Independent Cases A-J are in the M9.2 benchmark ledger and all use manufactured numerical fixtures.
+
 Independent manufactured verification is recorded in [`PROPULSION_BENCHMARKS.md`](PROPULSION_BENCHMARKS.md). The benchmark suite verifies equations and contract behavior only; no physical propeller or manufacturer validation is claimed.
 - Stability: add trim, control authority, sourced aerodynamic derivatives and later linearized eigenmodes.
 - Weight: empirical or component-based estimates with applicability and source; distinguish mass/force; iterate mass closure.
