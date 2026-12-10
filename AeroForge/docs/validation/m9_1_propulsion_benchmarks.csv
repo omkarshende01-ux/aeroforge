@@ -1,0 +1,16 @@
+case,quantity,expected,aeroforge,absolute_difference,relative_difference,threshold,status
+A-electric-to-shaft,shaftPowerW,17100,17100,0,0,1e-12,valid
+B-shaft-torque-speed,omegaRadS,251.32741228718345,251.32741228718345,0,0,1e-12,valid
+B-shaft-torque-speed,shaftPowerW,30159.289474462013,30159.289474462013,0,0,1e-12,valid
+C-propeller-coefficients,ct,0.13020833333333334,0.13020833333333334,0,0,1e-12,valid
+C-propeller-coefficients,cp,0.16276041666666666,0.16276041666666666,0,0,1e-12,valid
+D-static-actuator-disk,inducedVelocityMs,11.516471649044517,11.516471649044515,1.7763568394002505e-15,1.5424488450398167e-16,1e-12,valid
+D-static-actuator-disk,idealPowerW,11516.471649044517,11516.471649044515,1.8189894035458565e-12,1.579467617320772e-16,1e-12,valid
+E-forward-actuator-disk,inducedVelocityMs,3.078759049031344,3.0787590490313432,8.881784197001252e-16,2.8848584951120767e-16,1e-12,valid
+E-forward-actuator-disk,idealPowerW,43078.759049031345,43078.75904903134,7.275957614183426e-12,1.688989602950745e-16,1e-12,valid
+F-multi-unit-thrust-moment,forceX_N,-1500,-1500,0,0,1e-12,valid
+F-multi-unit-thrust-moment,momentY_Nm,-1500,-1500,0,0,1e-12,valid
+F-multi-unit-thrust-moment,momentZ_Nm,1000,1000,0,0,1e-12,valid
+G-bilinear-map,value,12.5,12.5,0,0,1e-12,valid
+H-legacy-aggregate-regression,shaftPowerW,180000,180000,0,0,0,valid
+H-legacy-aggregate-regression,effectiveShaftEnergyJ,1800000000,1800000000,0,0,0,valid

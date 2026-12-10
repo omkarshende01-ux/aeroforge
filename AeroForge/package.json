@@ -8,6 +8,7 @@
     "build": "tsc -b && vite build",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
+    "benchmark:m9.1": "vitest run src/validation/m9_1Benchmark.test.ts",
     "preview": "vite preview"
   },
   "dependencies": {

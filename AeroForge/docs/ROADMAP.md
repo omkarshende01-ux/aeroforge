@@ -215,7 +215,21 @@ M8.7 structural mass estimation and preliminary structural load-case integration
 
 ## M8.8 status
 
-M8.8 is complete for its bounded application-reliability and immediate-usability scope. The functional inventory and browser evidence are in [`FUNCTIONAL_AUDIT.md`](FUNCTIONAL_AUDIT.md). The next milestone remains M9 and is intentionally not started in this checkpoint; M10.5 and M11.5 remain scheduled mandatory milestones after their stated dependencies.
+M8.8 is complete for its bounded application-reliability and immediate-usability scope. The functional inventory and browser evidence are in [`FUNCTIONAL_AUDIT.md`](FUNCTIONAL_AUDIT.md). M9.1 is now complete for the propulsion architecture and numerical foundation scope; M9.2 remains owner-gated. M10.5 and M11.5 remain scheduled mandatory milestones after their stated dependencies.
+
+## M9 propulsion and aircraft-mass sequence
+
+The dependency-ordered M9 sequence is recorded as follows:
+
+1. **M9.1 — Propulsion system architecture and numerical foundation:** versioned electric/piston propeller architecture, installation forces/moments, shaft mechanics, power/energy boundaries, propeller nondimensional conversions, ideal actuator-disk references, operating-condition and map-data contracts, mass-accounting interface, and independent manufactured benchmarks. Complete.
+2. **M9.2 — Electric motors, controllers and battery modeling:** owner-gated; not started.
+3. **M9.3 — Propeller performance maps and operating-point solver:** owner-gated; not started.
+4. **M9.4 — Conventional piston-engine and fuel-consumption modeling:** owner-gated; not started.
+5. **M9.5 — Aircraft component mass hierarchy, loading cases, CG envelope and inertia:** owner-gated; not started.
+6. **M9.6 — Integrated propulsion sizing, energy requirements and interactive workspace:** owner-gated; not started.
+7. **M9.7 — Independent propulsion and aircraft mass verification:** owner-gated; not started.
+
+**TR-007 — Propulsion Systems and Aircraft Mass Modeling** is the traceability record for M9. The initial primary propulsion path is electric propeller-driven aircraft, followed by conventional piston-engine propeller-driven aircraft. M9.1 does not claim complete propulsion sizing or aircraft mass closure.
 
 ## Recommended next milestone
 

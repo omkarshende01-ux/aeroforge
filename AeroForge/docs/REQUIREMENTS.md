@@ -74,8 +74,8 @@ Priority: **P0** is required for a releasable MVP, **P1** is desired if it does 
 | ID | Requirement | Priority | Status |
 |---|---|---:|---|
 | PRO-001 | Calculate required shaft power, available excess power, energy-based endurance, and range using explicit efficiencies. | P0 | Implemented |
-| PRO-002 | Represent electric and fuel propulsion with distinct mass, energy, reserve, and derating models. | P0 | Partial | M4.4 aggregate energy models; maps and derating remain planned |
-| PRO-003 | Import and interpolate propeller/motor/engine maps with domain checks and source metadata. | P0 | Planned |
+| PRO-002 | Represent electric and fuel propulsion with distinct mass, energy, reserve, and derating models. | P0 | Partial | M9.1 architecture, boundaries and mass interface; component models/derating remain M9.2–M9.4 |
+| PRO-003 | Import and interpolate propeller/motor/engine maps with domain checks and source metadata. | P0 | Partial | M9.1 provenance-aware bounded interpolation foundation; physical datasets remain M9.2–M9.4 |
 | PRO-004 | Size installed power/thrust and energy/fuel capacity across mission operating points. | P0 | Partial | M4.4 sizes installed shaft power and cruise-only capacity |
 
 ### Weight, CG, and inertia
@@ -175,4 +175,8 @@ M8.7 requirements are satisfied for the bounded preliminary scope: actual M8.1 m
 
 ## M8.8 requirements status
 
-M8.8 is satisfied for the bounded application-reliability scope: all supported workspaces are inventoried in [`FUNCTIONAL_AUDIT.md`](FUNCTIONAL_AUDIT.md), navigation follows the approved workflow, planned workspaces remain clearly disabled, render failures are contained, project persistence limitations are explicit, structural prerequisites are visible, fine-mesh prerequisite errors are actionable, and browser evidence distinguishes numerical completion from WebGL and manual-export limitations. No new engineering formulation or external validation claim is introduced. M9 remains unopened.
+M8.8 is satisfied for the bounded application-reliability scope: all supported workspaces are inventoried in [`FUNCTIONAL_AUDIT.md`](FUNCTIONAL_AUDIT.md), navigation follows the approved workflow, planned workspaces remain clearly disabled, render failures are contained, project persistence limitations are explicit, structural prerequisites are visible, fine-mesh prerequisite errors are actionable, and browser evidence distinguishes numerical completion from WebGL and manual-export limitations. No new structural formulation or external validation claim is introduced. M9.1 is now complete only for its documented numerical-foundation scope.
+
+## M9.1 requirements status
+
+M9.1 is satisfied for the bounded propulsion numerical-foundation scope: independently versioned electric/piston propeller architecture, explicit installations and coordinate conventions, shaft/electrical/energy accounting, propeller coefficient conversions, ideal actuator-disk references, atmosphere-bound operating conditions, provenance-aware bounded map interpolation, and a non-double-counting component-mass interface are implemented and independently benchmarked. Detailed motor, controller, battery, propeller, piston-engine, aircraft-mass hierarchy, operating-point, mission, takeoff, and interactive-sizing behavior remains outside M9.1.

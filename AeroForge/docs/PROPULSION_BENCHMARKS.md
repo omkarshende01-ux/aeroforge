@@ -1,0 +1,32 @@
+# M9.1 propulsion benchmark ledger
+
+## Evidence boundary
+
+The dedicated runner is [`src/validation/m9_1Benchmarks.ts`](../src/validation/m9_1Benchmarks.ts), executed by `npm.cmd run benchmark:m9.1`. The runner derives each expected value from the stated equation separately from the production helper, records exact inputs, AeroForge outputs, absolute/relative differences, thresholds, validity, and limitations, and covers eight manufactured reference cases.
+
+The JSON, CSV, and SVG artifacts are [`m9_1_propulsion_benchmarks.json`](validation/m9_1_propulsion_benchmarks.json), [`m9_1_propulsion_benchmarks.csv`](validation/m9_1_propulsion_benchmarks.csv), and [`m9_1_propulsion_benchmarks.svg`](validation/m9_1_propulsion_benchmarks.svg).
+
+## Results
+
+| Case | Scope | Status |
+|---|---|---|
+| A | Electric input power through motor/controller efficiencies | Valid |
+| B | RPM, angular velocity, torque, and shaft power | Valid |
+| C | `CT` and `CP` dimensional conversions | Valid |
+| D | Static ideal actuator-disk induced velocity and power | Valid |
+| E | Forward-flight ideal actuator-disk induced velocity and power | Valid |
+| F | Multi-unit thrust force and eccentric moments | Valid |
+| G | Bounded bilinear map interpolation and provenance | Valid |
+| H | Legacy aggregate propulsion regression | Valid |
+
+All 8 of 8 cases passed. Maximum absolute difference is `7.275957614183426e-12`; maximum relative difference is `2.8848584951120767e-16`. The threshold is scale-aware in the runner: a case passes when both absolute and relative differences are not above the declared threshold. The largest absolute difference is the forward-flight ideal power case; its relative difference remains at floating-point roundoff scale.
+
+## Interpretation
+
+These are manufactured numerical verification cases. They verify the declared equations, unit boundaries, conservation relationships, validity guards, installation-vector/moment conventions, interpolation behavior, and legacy isolation. They are not physical propeller validation, motor validation, battery validation, engine validation, or flightworthiness evidence. No CT/CP data, motor map, battery electrochemistry, piston-engine map, or manufacturer performance value is present.
+
+The legacy case confirms that the existing aggregate shaft power and effective shaft-deliverable energy remain unchanged. M4 sizing and performance behavior are not replaced by incomplete component data, and no motor/controller efficiency is applied twice.
+
+## Required future evidence
+
+M9.2–M9.4 require component-level maps or published datasets with source metadata, validity bounds, uncertainty, and independent cases. M9.3 requires operating-point matching and map coverage. M9.5 requires an independent aircraft mass/CG/inertia hierarchy. M9.7 must verify integrated sizing against independent equations without reusing production outputs as expected values.

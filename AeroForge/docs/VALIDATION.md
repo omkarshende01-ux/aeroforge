@@ -26,6 +26,7 @@ The portfolio MVP requires V2 for its primary reference workflow and at least V1
 | Mass/CG | Independent four-component mass-moment calculation | V1 | Longitudinal CG only; no hierarchy, envelope, or inertia |
 | Mission constraints/performance | Independent stall, cruise, climb, and service-ceiling values plus exact boundaries and failure cases | V2 | No takeoff, changing mass, wind, or segment mission integration |
 | Preliminary sizing | Closed-form electric/fuel mass, energy, reserve, wing, and power benchmarks; convergence matrix; NASA TERA direct sizing sanity check | V2 for declared equations | Published full-aircraft mass/battery closure not reproduced; NASA case has a higher-fidelity battery/mission model |
+| Propulsion M9.1 foundation | 8 manufactured electrical, shaft, propeller-coefficient, actuator-disk, installation-moment, interpolation, and legacy-regression cases | V2 for declared equations | No physical propeller, motor, battery, engine, map, takeoff, mission, or aircraft-mass validation claimed |
 | Static stability | Independent tail-volume/neutral-point/static-margin calculation | V1 | Relies on supplied derivatives; no trim or lateral/dynamic modes |
 | Structures | Elliptical-load root shear/moment compared with analytical values | V1/V2 | Constant EI; no self-weight/torsion/buckling/material library/load-transfer evidence |
 | Build quality | Typecheck, 200 tests across 29 files, production build, M5.7 independent geometry audit, and M7.3 circulation/load audit complete successfully on Windows | V1/V2 geometry and bounded analytical checks | Existing Vite main-chunk warning remains; CI/clean-clone evidence is still planned |
@@ -41,6 +42,10 @@ The current suite contains 246 passing tests across 40 test files. Detailed M4.5
 5. Test nominal, boundary, invalid, symmetry, conservation, and convergence cases.
 6. Record actual result, residual, environment, commit, model version, status, reviewer, and unresolved discrepancy.
 7. Expose validity/convergence failures to users and reports. Never tune undocumented coefficients merely to hit a benchmark.
+
+## M9.1 current checkpoint addendum
+
+The full regression suite currently passes 274 tests across 48 files. M9.1 adds 8 manufactured propulsion benchmark cases and 12 focused propulsion numerical/contract tests. The benchmark ledger is [`PROPULSION_BENCHMARKS.md`](PROPULSION_BENCHMARKS.md), with JSON/CSV/SVG evidence under [`docs/validation/`](validation/). Maximum absolute difference is `7.275957614183426e-12` and maximum relative difference is `2.8848584951120767e-16`. These are analytical verification results, not physical propulsion validation. The existing M8.6 external restrictions, M8.8 usability findings, and mandatory M10.5/M11.5 gates remain unchanged.
 
 ## Test layers
 
@@ -78,6 +83,16 @@ The current suite contains 246 passing tests across 40 test files. Detailed M4.5
 - Candidate isolation tests prove the source design is unchanged and unsupported configuration values are preserved. Constraint statuses, including unevaluated takeoff and mission-indeterminate, are copied without promotion.
 - Fingerprint regressions cover mission/design revision, sizing-output, aspect-ratio, and taper changes. Non-converged, revision-mismatched, incomplete, non-finite, and out-of-bound inputs are blocked.
 - M4.6 remains blocked from authoritative or automatic application. It validates only candidate transformation and isolation, not full-aircraft geometry, packaging, structures, stability, propulsion integration, or mission feasibility.
+
+### M9.1 propulsion and aircraft-mass foundation
+
+- RPM/rad/s, shaft power/torque, zero-speed, electrical power, series efficiency, constant-power energy, and independent power-history integration are verified with analytical cases.
+- Propeller `J`, `CT`, `CP`, `CQ`, dimensional recovery, `CP=2 pi CQ`, static/forward-flight applicability, ideal actuator-disk thrust/power, induced velocity, and zero-speed limits are independently checked.
+- Thrust-vector orientation uses the existing `+x` aft convention; eccentric and asymmetric installation forces/moments are checked with independent cross products.
+- Operating conditions reuse the existing ISA atmosphere; simplified rotational/helical tip diagnostics are tested without imposing universal Mach limits.
+- Map records validate provenance, finite values, duplicate coordinates, dimensions, bounds, exact-point recovery, linear/bilinear interpolation, missing-cell rejection, and out-of-range rejection. Evaluation retains map revision and interpolation bounds.
+- Propulsion mass entries preserve ownership, physical locations, entered/estimated/calculated source class, incomplete-category state, and legacy double-counting warnings. Existing aircraft mass and M8.7 modeled structural mass are not replaced.
+- `npm.cmd run benchmark:m9.1` passes 8/8 manufactured cases; maximum absolute difference is `7.28e-12`, maximum relative difference is `2.88e-16`. This is analytical verification, not physical propulsion validation.
 
 ### 2. Advanced parametric geometry
 

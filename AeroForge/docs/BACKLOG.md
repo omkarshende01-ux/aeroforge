@@ -138,7 +138,21 @@ These are public-release gates; this checkpoint does not implement them.
 - Verify the actual 512-panel browser VLM path and compatible structural completion; preserve WebGL, cancellation, stale-result and manual-export limitations explicitly.
 - Record evidence in [`FUNCTIONAL_AUDIT.md`](FUNCTIONAL_AUDIT.md) and [`USER_GUIDE.md`](USER_GUIDE.md).
 
-M9 is the next roadmap milestone and is not started by this checkpoint.
+M9.1 is complete for its bounded architecture and numerical-foundation scope. M9.2–M9.7 remain owner-gated and are not started.
+
+## M9 dependency-ordered propulsion sequence
+
+| Milestone | Scope | Status |
+|---|---|---|
+| M9.1 | Propulsion architecture, SI shaft/power/energy mechanics, propeller numerical conversions, actuator-disk references, map contracts, mass interface, independent benchmarks | complete |
+| M9.2 | Electric motors, controllers and battery modeling | owner-gated; not started |
+| M9.3 | Propeller maps and operating-point solver | owner-gated; not started |
+| M9.4 | Piston-engine and fuel-consumption modeling | owner-gated; not started |
+| M9.5 | Aircraft mass hierarchy, loading, CG envelope and inertia | owner-gated; not started |
+| M9.6 | Integrated sizing and interactive workspace | owner-gated; not started |
+| M9.7 | Independent propulsion and aircraft-mass verification | owner-gated; not started |
+
+TR-007 covers the sequence. M10.5 and M11.5 remain mandatory public-release gates.
 
 ## M8.7 completed bounded scope
 

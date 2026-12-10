@@ -1,0 +1,121 @@
+# M9.1 propulsion method and numerical foundation
+
+## Scope
+
+M9.1 establishes versioned propulsion architecture and numerical contracts. The first supported architecture is an explicitly installed electric-motor-driven propeller; piston-engine-driven propellers are represented by the same installation and accounting boundaries. M9.1 does not size a real motor, battery, engine, or propeller from a performance map.
+
+Supported states are `supported`, `partial`, `unsupported`, `invalid`, and `stale`. Reserved turbine, hybrid-electric, hydrogen fuel-cell, distributed-interaction, governor-dynamics, slipstream, regeneration, windmilling, and reverse-thrust cases remain architectural or explicitly unsupported. No coefficient or map value is invented.
+
+The new contracts live in [`src/domain/propulsion.ts`](../src/domain/propulsion.ts). They are independent of the authoritative `AircraftDesign` schema. Existing aggregate `AircraftDesign.propulsion` values remain the input to M4 constraints, performance, and sizing.
+
+## Existing implementation audit
+
+| Existing implementation | M9.1 finding | Compatibility decision |
+|---|---|---|
+| [`src/domain/types.ts`](../src/domain/types.ts) `AircraftDesign.propulsion` | Aggregate `shaftPowerW`, constant `propulsiveEfficiency`, `usableShaftEnergyJ`, and reserve are authoritative for legacy workflows; no component identities or installation vectors exist. | Preserve unchanged; new architecture is opt-in and independently versioned. |
+| [`src/engineering/performance.ts`](../src/engineering/performance.ts) | Uses shaft power times propulsive efficiency for available useful power and reserve-adjusted aggregate energy for endurance/range. | Preserve behavior; no component efficiency is applied here. |
+| [`src/engineering/constraints.ts`](../src/engineering/constraints.ts) | M4 uses installed shaft `P/W`, constant propulsive efficiency, and no altitude derating map; takeoff is not evaluated. | Preserve model and limitations. |
+| [`src/engineering/preliminarySizing.ts`](../src/engineering/preliminarySizing.ts) | Electric branch uses effective shaft-specific energy; fuel branch uses brake-specific fuel consumption. Reserve is applied in the existing sizing formulation. | Preserve the effective shaft-energy formulation without a second motor/controller loss. |
+| [`src/engineering/massProperties.ts`](../src/engineering/massProperties.ts) | Four lumped masses provide longitudinal CG and mismatch warning; no hierarchy or inertia. | Preserve; M9.1 supplies a separate partial propulsion mass ledger. |
+| [`src/engineering/atmosphere.ts`](../src/engineering/atmosphere.ts) | ISA-1976 troposphere values already provide temperature, pressure, density, and speed of sound. | Reuse; no duplicate atmosphere is introduced. |
+| [`src/engineering/structuralMass.ts`](../src/engineering/structuralMass.ts) | M8.7 models main-wing structural mass separately from the aircraft component mass assumptions. | Preserve and do not replace with incomplete propulsion mass records. |
+| UI/state search | No separate component-based propulsion workspace or operating-point UI is implemented; existing performance/sizing flows use aggregate inputs. | Interactive integration is reserved for M9.6. |
+
+## Coordinates and installation
+
+AeroForge uses positive `x` aft, positive `y` starboard, and positive `z` up. A forward axial thrust direction is therefore `[-1, 0, 0]`. Each installation retains a position vector, unit thrust-direction vector, unit identifier, component ownership, optional energy source, and operating limits.
+
+For thrust magnitude `T`:
+
+```text
+F_thrust = T e_thrust
+M_reference = (r_thrust - r_reference) x F_thrust
+```
+
+Multiple installations are summed as independent six-component force/moment contributions. A shaft-reaction torque is not added because a rotational sign and reaction convention are not yet part of the supported contract.
+
+## Power and energy boundaries
+
+The numerical helpers in [`src/engineering/propulsionMechanics.ts`](../src/engineering/propulsionMechanics.ts) keep the following boundaries explicit:
+
+```text
+P_electrical = V I
+P_shaft = eta_motor eta_controller P_electrical
+P_shaft = eta_motor eta_controller eta_drivetrain P_electrical
+P_shaft = Q omega
+omega = 2 pi RPM / 60
+Q = P_shaft / omega
+E = integral(P dt)
+```
+
+Efficiency values are bounded to `[0, 1]`, and the drivetrain efficiency is included only when the caller supplies that component boundary. Zero power at zero speed is distinct from available torque; nonzero power at zero speed is rejected as having no finite torque.
+
+The legacy `AircraftDesign.propulsion.usableShaftEnergyJ` field is audited but not reinterpreted by M9.1. M4 sizing continues to use its effective shaft-specific-energy formulation, including reserve handling, without multiplying a motor or controller efficiency a second time. Legacy `shaftPowerW` remains an aggregate installed/available shaft-power assumption; continuous derating and required operating power are not inferred.
+
+Useful thrust power is `P_thrust = T V_axial`. Conventional forward-flight propulsive efficiency is `eta_prop = T V_axial / P_propeller_shaft` only for positive axial speed and positive propeller shaft power. Static thrust may be nonzero while useful thrust power is zero; static thrust must not be computed by dividing by airspeed.
+
+## Propeller nondimensional quantities
+
+[`src/engineering/propellerNumerics.ts`](../src/engineering/propellerNumerics.ts) defines `n` as revolutions per second and `D` as propeller diameter:
+
+```text
+J  = V_axial / (n D)
+CT = T / (rho n^2 D^4)
+CP = P_shaft / (rho n^3 D^5)
+CQ = Q / (rho n^2 D^5)
+CP = 2 pi CQ
+T  = CT rho n^2 D^4
+P  = CP rho n^3 D^5
+Q  = CQ rho n^2 D^5
+eta_prop = J CT / CP
+```
+
+Zero RPM, nonpositive diameter/density, negative powered-propeller quantities, zero airspeed efficiency, and zero-power efficiency are explicit invalid or not-applicable cases. These functions are conversions only; M9.1 contains no `CT`, `CP`, or `CQ` dataset.
+
+## Ideal actuator-disk reference
+
+The limited reference implementation assumes steady axial incompressible flow, uniform disk loading, no swirl loss, no tip loss, no compressibility, and no installation interference:
+
+```text
+A = pi D^2 / 4
+T = 2 rho A vi (V_axial + vi)
+P_ideal = T (V_axial + vi)
+vi_static = sqrt(T / (2 rho A))
+P_static = T^(3/2) / sqrt(2 rho A)
+T_static = (2 rho A P_static^2)^(1/3)
+```
+
+For forward flight the positive induced-velocity branch is evaluated with rationalized algebra for numerical stability. These values are sanity references only and are never presented as real-propeller thrust or efficiency.
+
+## Operating condition and tip-speed diagnostics
+
+[`createPropulsionOperatingCondition`](../src/engineering/propulsionMechanics.ts) reuses the existing ISA troposphere model in [`src/engineering/atmosphere.ts`](../src/engineering/atmosphere.ts). It keeps true airspeed, axial propeller inflow, induced velocity, local blade speed, and shaft speed conceptually separate. The preliminary tip-speed diagnostic is:
+
+```text
+V_tip,rot = omega R
+M_tip,helical = sqrt(V_axial^2 + (omega R)^2) / a
+```
+
+This is a simplified helical estimate, not a blade-relative-flow solution or an experimentally validated universal Mach limit.
+
+## Map-data foundation
+
+[`src/engineering/propulsionMaps.ts`](../src/engineering/propulsionMaps.ts) validates provenance-aware map records, finite values, unique ordered coordinates, dimensional metadata, and validity bounds. It provides bounded linear interpolation and rectilinear bilinear interpolation. Extrapolation is rejected. Incomplete interpolation cells are rejected. Evaluation results retain map ID, map revision, interpolation bounds, and warnings.
+
+The contract can carry motor efficiency/torque-speed, controller limits, battery, propeller `CT`/`CP`, and piston-engine power/fuel-consumption data in later milestones. M9.1 includes only manufactured numerical fixtures, not manufacturer databases or physical datasets.
+
+## Mass-accounting interface
+
+[`src/engineering/propulsionMass.ts`](../src/engineering/propulsionMass.ts) represents motor/engine, controller, propeller, gearbox/drivetrain, battery/fuel system, fuel, and supporting-installation mass entries with physical positions, ownership, and source class. Entered, estimated, calculated, and manufactured-verification sources remain distinct. Entries marked as already included in the legacy mass model are not silently added to the owned propulsion total.
+
+The result is intentionally incomplete when component categories are missing. It does not replace the illustrative 1200 kg aircraft mass, the existing four-component mass model, or M8.7 modeled wing structural mass. Full aircraft hierarchy, loading cases, CG envelope, consumable shifts, and inertia remain M9.5.
+
+## Provenance and references
+
+The formulations are standard SI-unit shaft mechanics, propeller coefficient definitions, and ideal actuator-disk momentum theory. Method references include J. D. Anderson, *Introduction to Flight*; G. A. McCormick, *Aerodynamics, Aeronautics, and Flight Mechanics*; and the NASA/ODU parametric electric-aircraft battery-model reference already recorded in [`docs/BENCHMARKS.md`](BENCHMARKS.md). These references establish formulation context only; they do not validate AeroForge aircraft predictions.
+
+## Future boundaries
+
+M9.2 adds component-level electric motor, controller, and battery models. M9.3 adds actual propeller maps and operating-point matching. M9.4 adds conventional piston-engine/fuel-consumption modeling. M9.5 adds aircraft mass hierarchy, loading/CG envelopes, and inertia. M9.6 integrates sizing and workspace behavior. M9.7 independently verifies the integrated result. M9.1 does not begin any of those milestones.
+
+M8.6 structural restrictions remain unchanged: the rectangular/closed-shell torsion failures and unresolved Case B/C comparisons are not reopened. M8.8 usability findings remain unchanged, including the phone-width camera-control overlap deferral. M10.5 and M11.5 remain mandatory public-release gates.

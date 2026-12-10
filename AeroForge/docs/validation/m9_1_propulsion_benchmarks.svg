@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="260" viewBox="0 0 720 260" role="img" aria-labelledby="title desc">
+  <title id="title">M9.1 manufactured benchmark errors</title>
+  <desc id="desc">Eight M9.1 reference cases pass. Maximum absolute difference is 7.28e-12 and maximum relative difference is 2.88e-16.</desc>
+  <rect width="720" height="260" fill="#101827"/>
+  <text x="32" y="36" fill="#f8fafc" font-family="Arial,sans-serif" font-size="20" font-weight="700">M9.1 benchmark verification</text>
+  <text x="32" y="62" fill="#a5b4fc" font-family="Arial,sans-serif" font-size="13">8/8 manufactured analytical cases valid · no physical propeller data claimed</text>
+  <line x1="56" y1="198" x2="680" y2="198" stroke="#475569"/>
+  <g fill="#34d399">
+    <rect x="72" y="178" width="48" height="20"/><rect x="148" y="178" width="48" height="20"/><rect x="224" y="178" width="48" height="20"/><rect x="300" y="178" width="48" height="20"/>
+    <rect x="376" y="178" width="48" height="20"/><rect x="452" y="178" width="48" height="20"/><rect x="528" y="178" width="48" height="20"/><rect x="604" y="178" width="48" height="20"/>
+  </g>
+  <g fill="#cbd5e1" font-family="Arial,sans-serif" font-size="12" text-anchor="middle">
+    <text x="96" y="220">A</text><text x="172" y="220">B</text><text x="248" y="220">C</text><text x="324" y="220">D</text><text x="400" y="220">E</text><text x="476" y="220">F</text><text x="552" y="220">G</text><text x="628" y="220">H</text>
+  </g>
+  <text x="32" y="244" fill="#94a3b8" font-family="Arial,sans-serif" font-size="12">max abs error 7.28e-12 · max relative error 2.88e-16 · threshold 1e-12</text>
+</svg>

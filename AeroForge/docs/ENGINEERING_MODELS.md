@@ -243,6 +243,16 @@ Independent verification is maintained in `docs/AIRFOIL_BENCHMARKS.md` and `src/
 - Aerodynamics: add sourced airfoil polars, lifting-line or VLM, geometry-sensitive spanwise loads and component drag buildup. VLM is inviscid and is not a stall/viscous drag model.
 - Structures: add geometry-varying stiffness, wing self-weight, torsion, shear stress and validated aerodynamic load transfer; later buckling, modal, fatigue and FEA comparison.
 - Performance/propulsion: add propulsion-specific maps, changing mass/energy state, takeoff integration and wind-aware missions.
+
+## M9.1 propulsion architecture and numerical foundation
+
+M9.1 adds the versioned contracts and pure numerical helpers described in [`PROPULSION_METHOD.md`](PROPULSION_METHOD.md). The supported architectural units are electric-motor-driven propellers and piston-engine-driven propellers with explicitly identified installations, energy sources, mechanical drivetrain boundaries, component ownership, and operating limits. Turbine, hybrid-electric, hydrogen fuel-cell, distributed-interaction, slipstream, reverse-thrust, regeneration, windmilling, governor-dynamics, and unsupported map cases remain explicit unsupported or partial states.
+
+The existing aggregate `AircraftDesign.propulsion` contract remains authoritative for M4 performance, constraints, and preliminary sizing. M9.1 audits its installed shaft-power, efficiency, reserve, and effective energy semantics without silently replacing them or applying component efficiencies twice. New component data cannot silently alter M4 candidate generation or the illustrative 1200 kg aircraft mass.
+
+M9.1 implements SI shaft mechanics, electrical input/output accounting, trapezoidal power-history integration, thrust-vector/moment summation, propeller `J`/`CT`/`CP`/`CQ` conversions, static/forward-flight applicability guards, ideal actuator-disk reference equations, ISA-backed operating conditions, simplified tip-speed diagnostics, provenance-aware bounded linear/bilinear interpolation, and a partial propulsion-component mass ledger. It does not implement component operating maps, battery electrochemistry, piston-engine maps, propeller operating-point matching, full aircraft mass hierarchy, inertia, mission segments, takeoff, or propulsion UI integration.
+
+Independent manufactured verification is recorded in [`PROPULSION_BENCHMARKS.md`](PROPULSION_BENCHMARKS.md). The benchmark suite verifies equations and contract behavior only; no physical propeller or manufacturer validation is claimed.
 - Stability: add trim, control authority, sourced aerodynamic derivatives and later linearized eigenmodes.
 - Weight: empirical or component-based estimates with applicability and source; distinguish mass/force; iterate mass closure.
 - Optimization: bounded design variables such as span, area, taper, power, spar sizing. Minimize fuel/energy or mass under range, stall, takeoff, stress, static margin and other justified constraints. Start with parameter sweeps; later constrained numerical algorithms and Pareto fronts. Never label an infeasible design as optimized.
