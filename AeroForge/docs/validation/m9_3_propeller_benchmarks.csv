@@ -1,0 +1,11 @@
+id,description,actual,expected,absoluteError,relativeError,acceptanceThreshold,passed,classification
+A,UIUC APC-E 12x6 exact static coefficient recovery,0.099843,0.099843,0,0,0.000099843,true,experimental-source-recovery
+B,UIUC APC-E 12x6 exact forward-flight coefficient recovery,0.028794,0.028794,0,0,0.000028794,true,experimental-source-recovery
+C,Irregular RPM/J interpolation CT,0.031320744896771884,0.03132074489677189,6.938893903907228e-18,2.2154306759870177e-16,0.000031320744896771894,true,experimental-interpolation
+D,Irregular RPM/J interpolation CP,0.020390419174627583,0.020390419174627587,3.469446951953614e-18,1.701508400705539e-16,0.000020390419174627588,true,experimental-interpolation
+E,Withheld UIUC RPM sweep CT assessment,0.033048955896167714,0.03272,0.00032895589616771526,0.010053664308304256,0.0006544,true,withheld-experimental-assessment
+F,Withheld UIUC RPM sweep CP assessment,0.021125368868277976,0.021055,0.00007036886827797503,0.003342145251862979,0.00042110000000000004,true,withheld-experimental-assessment
+G,Analytical static motor-propeller equilibrium RPM,4482.135009765625,4482.134245547007,0.0007642186183147714,1.7050328625788517e-7,4.482134245547007,true,manufactured-analytical
+H,Coupled torque residual,-3.0370478887320473e-7,0,3.0370478887320473e-7,0.000001,true,manufactured-analytical
+I,Coupled electrical power residual,0,0,0,0,0.000001,true,manufactured-coupled-electrical
+J,Shared-battery two-unit power conservation,39655.13745485538,39655.13745485538,0,0,39.65513745485538,true,manufactured-shared-battery

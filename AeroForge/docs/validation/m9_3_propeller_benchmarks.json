@@ -1,0 +1,19 @@
+{
+  "milestone": "M9.3",
+  "title": "Propeller maps and coupled electric-propulsion operating-point benchmarks",
+  "generatedBy": "src/validation/m9_3Benchmarks.ts",
+  "summary": { "total": 10, "passed": 10, "maxAbsoluteError": 0.0007642186183147714, "maxRelativeError": 0.010053664308304256, "relativeErrorExcludesZeroExpectedCases": true },
+  "cases": [
+    { "id": "A", "description": "UIUC APC-E 12x6 exact static coefficient recovery", "actual": 0.099843, "expected": 0.099843, "absoluteError": 0, "relativeError": 0, "acceptanceThreshold": 0.000099843, "passed": true, "classification": "experimental-source-recovery" },
+    { "id": "B", "description": "UIUC APC-E 12x6 exact forward-flight coefficient recovery", "actual": 0.028794, "expected": 0.028794, "absoluteError": 0, "relativeError": 0, "acceptanceThreshold": 0.000028794, "passed": true, "classification": "experimental-source-recovery" },
+    { "id": "C", "description": "Irregular RPM/J interpolation CT", "actual": 0.031320744896771884, "expected": 0.03132074489677189, "absoluteError": 6.938893903907228e-18, "relativeError": 2.2154306759870177e-16, "acceptanceThreshold": 0.000031320744896771894, "passed": true, "classification": "experimental-interpolation" },
+    { "id": "D", "description": "Irregular RPM/J interpolation CP", "actual": 0.020390419174627583, "expected": 0.020390419174627587, "absoluteError": 3.469446951953614e-18, "relativeError": 1.701508400705539e-16, "acceptanceThreshold": 0.000020390419174627588, "passed": true, "classification": "experimental-interpolation" },
+    { "id": "E", "description": "Withheld UIUC RPM sweep CT assessment", "actual": 0.033048955896167714, "expected": 0.03272, "absoluteError": 0.00032895589616771526, "relativeError": 0.010053664308304256, "acceptanceThreshold": 0.0006544, "passed": true, "classification": "withheld-experimental-assessment" },
+    { "id": "F", "description": "Withheld UIUC RPM sweep CP assessment", "actual": 0.021125368868277976, "expected": 0.021055, "absoluteError": 0.00007036886827797503, "relativeError": 0.003342145251862979, "acceptanceThreshold": 0.00042110000000000004, "passed": true, "classification": "withheld-experimental-assessment" },
+    { "id": "G", "description": "Analytical static motor-propeller equilibrium RPM", "actual": 4482.135009765625, "expected": 4482.134245547007, "absoluteError": 0.0007642186183147714, "relativeError": 1.7050328625788517e-7, "acceptanceThreshold": 4.482134245547007, "passed": true, "classification": "manufactured-analytical" },
+    { "id": "H", "description": "Coupled torque residual", "actual": -3.0370478887320473e-7, "expected": 0, "absoluteError": 3.0370478887320473e-7, "relativeError": 0, "acceptanceThreshold": 0.000001, "passed": true, "classification": "manufactured-analytical" },
+    { "id": "I", "description": "Coupled electrical power residual", "actual": 0, "expected": 0, "absoluteError": 0, "relativeError": 0, "acceptanceThreshold": 0.000001, "passed": true, "classification": "manufactured-coupled-electrical" },
+    { "id": "J", "description": "Shared-battery two-unit power conservation", "actual": 39655.13745485538, "expected": 39655.13745485538, "absoluteError": 0, "relativeError": 0, "acceptanceThreshold": 39.65513745485538, "passed": true, "classification": "manufactured-shared-battery" }
+  ],
+  "limitations": ["A-B are exact recovery of selected published UIUC source rows used as map inputs.", "C-D verify bounded interpolation on irregular source coordinates.", "E-F are withheld-RPM interpolation assessments with predeclared 2% relative thresholds; they are not complete physical validation.", "G-J are manufactured analytical/coupled bookkeeping cases.", "No APC computational comparison is claimed because no compatible APC computational dataset was acquired in this milestone.", "No complete motor-propeller-battery experimental validation is claimed."]
+}

@@ -10,6 +10,7 @@
     "test": "vitest run",
     "benchmark:m9.1": "vitest run src/validation/m9_1Benchmark.test.ts",
     "benchmark:m9.2": "vitest run src/validation/m9_2Benchmark.test.ts",
+    "benchmark:m9.3": "vitest run src/validation/m9_3Benchmark.test.ts",
     "preview": "vite preview"
   },
   "dependencies": {

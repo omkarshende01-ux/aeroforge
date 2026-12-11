@@ -258,6 +258,12 @@ M9.2 adds pure TypeScript component contracts and engineering helpers for compat
 
 M9.2 intentionally stops at a supplied shaft operating point. It does not implement propeller maps or matching, piston engines, thermal/aging/electrochemical battery behavior, balancing, regeneration, phase-current switching behavior, aircraft mass hierarchy, mission/takeoff integration, or full sizing workflow behavior. Independent Cases A-J are in the M9.2 benchmark ledger and all use manufactured numerical fixtures.
 
+## M9.3 propeller maps and coupled operating-point solver
+
+M9.3 adds traceable UIUC experimental propeller fixtures, UIUC/generic import validation, static and forward-flight coefficient evaluation, irregular RPM/J interpolation without rectangular-grid completion, dimensional thrust/power/torque/efficiency conversion, and a bounded direct-drive motor-propeller-battery solver. The solver uses the existing M9.2 analytical motor, ESC and battery models and an explicit effective-voltage command approximation; it does not infer an arbitrary physical throttle law. Solver diagnostics retain intervals, residuals, iteration history, tolerances, root multiplicity, stale revisions and unsupported coverage.
+
+The workspace preserves M9.2 prescribed shaft/RPM workflows and adds propeller selection, source classification, static/forward evaluation, coupled command solving, plots and diagnostics. It remains an illustrative engineering workflow: no blade design, BEM, CFD, slipstream, structural propeller model, mission trajectory, takeoff model, or complete physical powertrain validation is implemented.
+
 Independent manufactured verification is recorded in [`PROPULSION_BENCHMARKS.md`](PROPULSION_BENCHMARKS.md). The benchmark suite verifies equations and contract behavior only; no physical propeller or manufacturer validation is claimed.
 - Stability: add trim, control authority, sourced aerodynamic derivatives and later linearized eigenmodes.
 - Weight: empirical or component-based estimates with applicability and source; distinguish mass/force; iterate mass closure.

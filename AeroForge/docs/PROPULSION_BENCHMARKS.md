@@ -35,6 +35,14 @@ The JSON, CSV, and SVG artifacts are [`m9_2_electric_propulsion_benchmarks.json`
 
 These are manufactured numerical verification cases. Physical manufacturer references are recorded separately in [`m9_2_physical_reference_sources.md`](validation/m9_2_physical_reference_sources.md) as applicability/specification evidence only. No physical motor-efficiency, ESC-loss, battery-endurance, thermal, aging, balancing, electrochemical, propeller-matching, or flightworthiness validation is claimed.
 
+# M9.3 propeller and coupled operating-point benchmark ledger
+
+The dedicated runner is [`src/validation/m9_3Benchmarks.ts`](../src/validation/m9_3Benchmarks.ts), executed by `npm.cmd run benchmark:m9.3`. It covers exact UIUC static and forward-flight source recovery, irregular RPM/J interpolation, a withheld UIUC 5007 RPM assessment, independent analytical equilibrium, coupled electrical residuals, and an identical shared-battery case.
+
+Artifacts are [`m9_3_propeller_benchmarks.json`](validation/m9_3_propeller_benchmarks.json), [`m9_3_propeller_benchmarks.csv`](validation/m9_3_propeller_benchmarks.csv), and [`m9_3_propeller_benchmarks.svg`](validation/m9_3_propeller_benchmarks.svg). All 10 of 10 cases pass. Maximum absolute error is `0.0007642186183147714`; the maximum nonzero-relative error is `0.010053664308304256` from the withheld CT interpolation assessment. Cases with expected zero use absolute residual thresholds and are excluded from the relative-error maximum.
+
+The withheld assessment uses a predeclared 2% relative threshold and is reported as interpolation assessment evidence, not physical validation. UIUC source recovery cases A-B use source observations that define the map and therefore are not independent prediction validation. No APC computational comparison or complete motor-propeller-battery experiment is claimed.
+
 ## Required future evidence
 
 M9.2–M9.4 require component-level maps or published datasets with source metadata, validity bounds, uncertainty, and independent cases. M9.3 requires operating-point matching and map coverage. M9.5 requires an independent aircraft mass/CG/inertia hierarchy. M9.7 must verify integrated sizing against independent equations without reusing production outputs as expected values.

@@ -223,7 +223,7 @@ The dependency-ordered M9 sequence is recorded as follows:
 
 1. **M9.1 — Propulsion system architecture and numerical foundation:** versioned electric/piston propeller architecture, installation forces/moments, shaft mechanics, power/energy boundaries, propeller nondimensional conversions, ideal actuator-disk references, operating-condition and map-data contracts, mass-accounting interface, and independent manufactured benchmarks. Complete.
 2. **M9.2 — Electric motors, controllers and battery modeling:** complete for versioned component contracts, equivalent-circuit/map motor evaluation, ESC accounting, cell/pack scaling, sag/endurance, shared-battery evaluation, mass ownership, benchmarks, and focused Performance-workspace inspection.
-3. **M9.3 — Propeller performance maps and operating-point solver:** owner-gated; not started.
+3. **M9.3 — Propeller performance maps and operating-point solver:** complete for traceable UIUC source samples, bounded static/forward interpolation, dimensional performance, coupled direct-drive equilibrium, identical shared-battery solving, installed loads, workspace controls/plots, and independent benchmark evidence.
 4. **M9.4 — Conventional piston-engine and fuel-consumption modeling:** owner-gated; not started.
 5. **M9.5 — Aircraft component mass hierarchy, loading cases, CG envelope and inertia:** owner-gated; not started.
 6. **M9.6 — Integrated propulsion sizing, energy requirements and interactive workspace:** owner-gated; not started.

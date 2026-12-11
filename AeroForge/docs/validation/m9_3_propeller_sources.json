@@ -1,0 +1,30 @@
+{
+  "milestone": "M9.3",
+  "acquiredAt": "2026-12-10",
+  "policy": "Raw UIUC text files are not redistributed in-repository. Each source URL, byte count, SHA-256 and reproducible acquisition instruction is retained; selected source observations are represented in m9_3PropellerFixtures.ts.",
+  "classification": "experimental",
+  "databasePages": [
+    "https://m-selig.ae.illinois.edu/props/propDB.html",
+    "https://m-selig.ae.illinois.edu/props/volume-1/propDB-volume-1.html",
+    "https://m-selig.ae.illinois.edu/props/volume-4/propDB-volume-4.html"
+  ],
+  "datasets": [
+    { "id": "uiuc-apcsp-10x6", "manufacturer": "APC", "model": "10x6 Slow Flyer", "volume": "UIUC Volume 1", "diameterM": 0.254, "bladeCount": 2, "sourceFiles": [
+      { "url": "https://m-selig.ae.illinois.edu/props/volume-1/data/apcsp_10x6_static_pg0802.txt", "sha256": "FDB318EBB89D2C70081A317C5F27C5ADED0E559469E3A40829B99682F116A7B4", "bytes": 387 },
+      { "url": "https://m-selig.ae.illinois.edu/props/volume-1/data/apcsp_10x6_pg0803_4006.txt", "sha256": "AF2BF545CF15543DB2B3EAC123913C019EF234750A80B337CA0703BC39AE2DB1", "bytes": 574 }
+    ] },
+    { "id": "uiuc-apcsp-10x5", "manufacturer": "APC", "model": "10x5 Slow Flyer", "volume": "UIUC Volume 1", "diameterM": 0.254, "bladeCount": 2, "sourceFiles": [
+      { "url": "https://m-selig.ae.illinois.edu/props/volume-1/data/apcsp_10x5_static_2651rd.txt", "sha256": "DA4EE0AD7179471E3EA5227BAEF4AF47614B68F1F2AB1ADACE2BF15BE764B3C3", "bytes": 387 },
+      { "url": "https://m-selig.ae.illinois.edu/props/volume-1/data/apcsp_10x5_2389rd_4005.txt", "sha256": "35C4032801913CBFA31BE65B84FB71A984A3AA45E5D4CBE9D5196A7407C51244", "bytes": 544 },
+      { "url": "https://m-selig.ae.illinois.edu/props/volume-1/data/apcsp_10x5_2391rd_5003.txt", "sha256": "CBBC4CD0BDE1FF92CA3BDBE4F85D8912E2A74520F984DCAE933F474D085037CA", "bytes": 254 }
+    ] },
+    { "id": "uiuc-apce-12x6", "manufacturer": "APC", "model": "Thin Electric 12x6", "volume": "UIUC Volume 4", "publication": "Dantsker, Caccamo, Deters and Selig, AIAA 2022-4020", "diameterM": 0.3048, "bladeCount": 2, "sourceFiles": [
+      { "url": "https://m-selig.ae.illinois.edu/props/volume-4/data/apce_12x6_static_0629od.txt", "sha256": "E392A17A430AD2796172F21EE0106152375B298636584B33BA23F836A3A6C96C", "bytes": 442 },
+      { "url": "https://m-selig.ae.illinois.edu/props/volume-4/data/apce_12x6_0631od_4030.txt", "sha256": "9CD03FF9D82859758B8C8EBCFC3808DD7DF5FBAE5F0CA44B49346A6B3C100991", "bytes": 697 },
+      { "url": "https://m-selig.ae.illinois.edu/props/volume-4/data/apce_12x6_0632od_5007.txt", "sha256": "CECA8EFEE96A894DFF65EEFFF9DA84E174DE5174F71908D6F468687BC7DA078B", "bytes": 658, "role": "withheld-interpolation-assessment" },
+      { "url": "https://m-selig.ae.illinois.edu/props/volume-4/data/apce_12x6_0633od_5042.txt", "sha256": "0605D2560BAA05564E3B1D97B56713587CE4899D16560B7EB295756E9890C200", "bytes": 970 },
+      { "url": "https://m-selig.ae.illinois.edu/props/volume-4/data/apce_12x6_0634od_5993.txt", "sha256": "20906E8822D16379DAC03024DA856C94D0F4A9DEFFD0F23B7AE856589C854D24", "bytes": 658 },
+      { "url": "https://m-selig.ae.illinois.edu/props/volume-4/data/apce_12x6_0635od_6044.txt", "sha256": "7E969B7089FC74AC373CEFDE1FD7C1297938B79457DD1EFB6E0876D9FBDE6D85", "bytes": 970 }
+    ] }
+  ]
+}

@@ -138,7 +138,7 @@ These are public-release gates; this checkpoint does not implement them.
 - Verify the actual 512-panel browser VLM path and compatible structural completion; preserve WebGL, cancellation, stale-result and manual-export limitations explicitly.
 - Record evidence in [`FUNCTIONAL_AUDIT.md`](FUNCTIONAL_AUDIT.md) and [`USER_GUIDE.md`](USER_GUIDE.md).
 
-M9.1 and M9.2 are complete for their bounded architecture, numerical-foundation, and electric-component scopes. M9.3–M9.7 remain owner-gated and are not started.
+M9.1, M9.2 and M9.3 are complete for their bounded architecture, numerical-foundation, electric-component, propeller-map and steady-state coupling scopes. M9.4–M9.7 remain owner-gated and are not started.
 
 ## M9 dependency-ordered propulsion sequence
 
@@ -146,7 +146,7 @@ M9.1 and M9.2 are complete for their bounded architecture, numerical-foundation,
 |---|---|---|
 | M9.1 | Propulsion architecture, SI shaft/power/energy mechanics, propeller numerical conversions, actuator-disk references, map contracts, mass interface, independent benchmarks | complete |
 | M9.2 | Electric motors, controllers and battery modeling | complete for bounded electric-component scope; M9.3 remains owner-gated |
-| M9.3 | Propeller maps and operating-point solver | owner-gated; not started |
+| M9.3 | Propeller maps and operating-point solver | complete for bounded fixed-pitch/UIUC and coupled electric scope; M9.4 remains owner-gated |
 | M9.4 | Piston-engine and fuel-consumption modeling | owner-gated; not started |
 | M9.5 | Aircraft mass hierarchy, loading, CG envelope and inertia | owner-gated; not started |
 | M9.6 | Integrated sizing and interactive workspace | owner-gated; not started |

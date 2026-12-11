@@ -483,3 +483,190 @@ export type SharedElectricPowertrainResult = {
   overallEfficiency?: number;
   limitViolations: ElectricLimitViolation[];
 };
+
+export const PROPELLER_PERFORMANCE_MODEL_VERSION = '1.0.0' as const;
+
+export type PropellerPerformanceCondition = 'static' | 'forward-flight';
+export type PropellerPerformanceDataClassification = 'experimental' | 'computational' | 'manufacturer-supplied' | 'user-entered' | 'manufactured-verification';
+
+export type PropellerSourceFileReference = {
+  id: string;
+  url: string;
+  sha256?: string;
+  bytes?: number;
+  publication?: string;
+  sourceRevision?: string;
+  acquisitionInstructions?: string;
+  rawFileRetained: boolean;
+};
+
+export type PropellerPerformanceProvenance = {
+  dataClassification: PropellerPerformanceDataClassification;
+  sourceName: string;
+  sourceUrlOrDocumentReference: string;
+  publication?: string;
+  sourceRevision?: string;
+  sourceFiles: PropellerSourceFileReference[];
+  operatingConditions: Record<string, string | number>;
+  uncertaintiesOrLimitations: string[];
+  extractionProcedure: string[];
+};
+
+export type PropellerCoefficientObservation = {
+  advanceRatio: number;
+  thrustCoefficient: number;
+  powerCoefficient: number;
+  torqueCoefficient?: number;
+  suppliedEfficiency?: number;
+  rawValues: readonly number[];
+};
+
+export type PropellerPerformanceSweep = {
+  id: string;
+  condition: PropellerPerformanceCondition;
+  rpm: number;
+  observations: PropellerCoefficientObservation[];
+  sourceFileId: string;
+  operatingConditions: Record<string, string | number>;
+};
+
+export type PropellerPerformanceDataset = {
+  modelVersion: typeof PROPELLER_PERFORMANCE_MODEL_VERSION;
+  id: string;
+  manufacturer: string;
+  model: string;
+  diameterM: number;
+  nominalPitchM?: number;
+  bladeCount: number;
+  massKg?: number;
+  rotationDirection?: 'clockwise' | 'counter-clockwise' | 'not-defined';
+  rpmLimits?: { minimum?: number; maximum?: number };
+  dataRevision: number;
+  provenance: PropellerPerformanceProvenance;
+  staticSweeps: PropellerPerformanceSweep[];
+  forwardSweeps: PropellerPerformanceSweep[];
+};
+
+export type PropellerDatasetValidation = {
+  status: PropulsionSupportState;
+  errors: string[];
+  warnings: string[];
+  checkedObservations: number;
+};
+
+export type PropellerEvaluationRequest = {
+  dataset: PropellerPerformanceDataset;
+  condition: PropellerPerformanceCondition;
+  rpm: number;
+  axialInflowVelocityMs: number;
+  densityKgM3: number;
+  speedOfSoundMs: number;
+};
+
+export type PropellerPerformanceEvaluation = {
+  contract: PropulsionResultContract;
+  datasetId: string;
+  condition: PropellerPerformanceCondition;
+  rpm: number;
+  rotationalSpeedRevS: number;
+  advanceRatio: number;
+  thrustCoefficient: number;
+  powerCoefficient: number;
+  torqueCoefficient: number;
+  thrustN: number;
+  absorbedPowerW: number;
+  absorbedTorqueNm: number;
+  propellerEfficiency?: number;
+  usefulThrustPowerW: number;
+  diskLoadingPa: number;
+  tipSpeedMs: number;
+  helicalTipMach: number;
+  interpolation: { sweepIds: string[]; rpmBounds: [number, number]; advanceRatioBounds: [number, number] };
+  sourceObservations: number;
+  warnings: string[];
+};
+
+export type PropellerImportFormat = 'uiuc-static' | 'uiuc-forward-flight' | 'generic-csv' | 'apc-computational';
+
+export type PropellerImportRequest = {
+  format: PropellerImportFormat;
+  condition?: PropellerPerformanceCondition;
+  text: string;
+  datasetIdentity: { id: string; manufacturer: string; model: string; diameterM: number; bladeCount: number; nominalPitchM?: number };
+  rpm?: number;
+  sourceFile: PropellerSourceFileReference;
+  provenance: Omit<PropellerPerformanceProvenance, 'sourceFiles'>;
+};
+
+export type ElectricPropellerOperatingPointRequest = {
+  motor: ElectricMotorSpecification;
+  esc: ElectronicSpeedControllerSpecification;
+  battery: BatteryPackSpecification;
+  propeller: PropellerPerformanceDataset;
+  altitudeM: number;
+  trueAirspeedMs: number;
+  axialInflowVelocityMs?: number;
+  densityKgM3?: number;
+  speedOfSoundMs?: number;
+  effectiveControllerCommand: number;
+  batteryStateOfCharge?: number;
+  requestedDatasetRevision?: number;
+  installation?: PropulsionInstallation;
+};
+
+export type OperatingPointSolverStatus = 'converged-admissible' | 'converged-limit-violating' | 'no-admissible-root' | 'multiple-roots' | 'unsupported-map-coverage' | 'non-converged' | 'invalid-input' | 'stale';
+
+export type OperatingPointIteration = {
+  rpm: number;
+  residualTorqueNm?: number;
+  batteryVoltageV?: number;
+  batteryCurrentA?: number;
+  electricalResidualW?: number;
+  powerBalanceResidualW?: number;
+  valid: boolean;
+};
+
+export type CoupledOperatingPointRoot = {
+  rpm: number;
+  motorTorqueNm: number;
+  propellerAbsorbedTorqueNm: number;
+  shaftPowerW: number;
+  propeller: PropellerPerformanceEvaluation;
+  motor: ElectricMotorEvaluation;
+  esc: ElectronicSpeedControllerEvaluation;
+  battery: BatteryElectricalState;
+  componentLossesW: { motor: number; esc: number; battery: number; total: number };
+  motorEfficiency?: number;
+  propellerEfficiency?: number;
+  overallEfficiency?: number;
+  torqueResidualNm: number;
+  electricalResidualW: number;
+  powerBalanceResidualW: number;
+  limitViolations: ElectricLimitViolation[];
+};
+
+export type CoupledOperatingPointResult = {
+  contract: PropulsionResultContract;
+  status: OperatingPointSolverStatus;
+  root?: CoupledOperatingPointRoot;
+  roots: CoupledOperatingPointRoot[];
+  admissibleRpmIntervals: Array<[number, number]>;
+  iterations: OperatingPointIteration[];
+  convergence: { toleranceTorqueNm: number; toleranceElectricalW: number; tolerancePowerW: number; iterationCount: number; finalTorqueResidualNm?: number; finalElectricalResidualW?: number; finalPowerBalanceResidualW?: number };
+  warnings: string[];
+  limitations: string[];
+};
+
+export type SharedCoupledOperatingPointResult = {
+  contract: PropulsionResultContract;
+  status: OperatingPointSolverStatus;
+  units: CoupledOperatingPointResult[];
+  commonBattery?: BatteryElectricalState;
+  totalThrustN: number;
+  totalShaftPowerW: number;
+  totalBatteryPowerW: number;
+  totalComponentLossW: number;
+  combinedForceN?: Vector3;
+  combinedMomentNm?: Vector3;
+  warnings: string[];
+};

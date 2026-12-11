@@ -151,6 +151,34 @@ The focused inspector is rendered inside the existing Performance workspace and 
 
 ## Future boundaries
 
-M9.3 adds actual propeller maps and operating-point matching. M9.4 adds conventional piston-engine/fuel-consumption modeling. M9.5 adds aircraft mass hierarchy, loading/CG envelopes, and inertia. M9.6 integrates sizing and workspace behavior. M9.7 independently verifies the integrated result. M9.2 does not begin any of those milestones.
+## M9.3 propeller performance maps and coupled operating points
+
+M9.3 adds versioned propeller dataset contracts and import/evaluation helpers in [`src/engineering/propellerPerformance.ts`](../src/engineering/propellerPerformance.ts). The initial library is a deliberately small set of traceable experimental UIUC source samples recorded in [`docs/validation/m9_3_propeller_sources.json`](validation/m9_3_propeller_sources.json). Raw source text is not redistributed; URLs, SHA-256 checksums, byte counts and acquisition instructions are retained. Experimental and computational classifications remain distinct.
+
+Supported imports are UIUC static `RPM CT CP`, UIUC forward-flight `J CT CP eta`, and documented generic CSV forms. Validation preserves source observations, checks identity/diameter/units/finite values/duplicate coordinates, records CP/CQ and supplied-efficiency discrepancies, and rejects incomplete or inconsistent datasets. Nominal pitch remains metadata; complete blade geometry and structural RPM safety are not inferred.
+
+For irregular forward-flight RPM sweeps, evaluation first interpolates CT/CP independently within each bracketing sweep at the requested advance ratio and then interpolates the resulting values in RPM. Both sweeps must support the requested J; unsupported intervals, static/forward gaps, RPM gaps, duplicate coordinates and extrapolation are rejected. Static maps remain separate and use `J=0`; static thrust is not divided by airspeed and conventional forward-flight efficiency is not reported for static operation.
+
+For `n = RPM/60`, dimensional performance uses:
+
+```text
+J = Vaxial/(n D)
+T = CT rho n^2 D^4
+Pprop = CP rho n^3 D^5
+Qprop = Pprop/(2 pi n)
+CQ = CP/(2 pi)
+eta_prop = J CT/CP                 (forward flight only)
+Puseful = T Vaxial
+```
+
+The evaluator also reports disk loading, rotational tip speed and the existing simplified helical tip Mach diagnostic. Density is supplied from the operating condition; no universal Reynolds-number or Mach scaling is assumed.
+
+The coupled direct-drive solver is in [`src/engineering/electricPropellerSolver.ts`](../src/engineering/electricPropellerSolver.ts). In the supported analytical motor path it uses an explicitly declared effective command approximation, `Vmotor,eff = d Vbus`, and solves the same operating point through motor voltage/current, propeller absorbed torque, ESC conversion, and battery sag. It brackets only connected valid RPM intervals, records candidate residuals and iteration history, uses safeguarded bisection after sign changes, and distinguishes converged admissible, limit-violating, multiple-root, no-root, unsupported-coverage, invalid, stale and non-converged states. The current M9.3 coupled path intentionally returns unsupported for motor maps without an invertible voltage/current law.
+
+Identical shared-battery units are solved with one common battery terminal voltage and summed battery-side demand. Heterogeneous shared-supply coupling remains explicitly unsupported. Installed thrust loads reuse the M9.1 force/moment convention; no slipstream, shaft-reaction torque, structural feed-through or VLM alteration is added.
+
+Independent benchmark cases A-J and the withheld 5007 RPM UIUC assessment are recorded in [`docs/validation/m9_3_propeller_benchmarks.json`](validation/m9_3_propeller_benchmarks.json). Exact source recovery is not treated as independent physical validation. No complete matched motor-propeller-battery experiment or APC computational comparison is claimed.
+
+M9.4 adds conventional piston-engine/fuel-consumption modeling. M9.5 adds aircraft mass hierarchy, loading/CG envelopes, and inertia. M9.6 integrates sizing and workspace behavior. M9.7 independently verifies the integrated result. M9.3 does not begin any of those milestones.
 
 M8.6 structural restrictions remain unchanged: the rectangular/closed-shell torsion failures and unresolved Case B/C comparisons are not reopened. M8.8 usability findings remain unchanged, including the phone-width camera-control overlap deferral. M10.5 and M11.5 remain mandatory public-release gates.

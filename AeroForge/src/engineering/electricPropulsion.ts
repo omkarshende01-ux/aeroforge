@@ -183,6 +183,28 @@ export function evaluateElectricMotor(spec: ElectricMotorSpecification, point: M
   };
 }
 
+/**
+ * Evaluates the compatible analytical motor model when an effective motor-side
+ * terminal voltage is prescribed. This is intentionally separate from the
+ * prescribed shaft-torque workflow and is not a universal ESC throttle law.
+ */
+export function evaluateElectricMotorAtTerminalVoltage(spec: ElectricMotorSpecification, rpm: number, terminalVoltageV: number): ElectricMotorEvaluation {
+  if (!finite(rpm) || rpm < 0 || !finite(terminalVoltageV) || terminalVoltageV < 0) return invalidMotor(spec, 'analytical-equivalent-circuit', [], ['Motor RPM and effective terminal voltage must be finite and nonnegative.']);
+  if (spec.effectiveWindingResistanceOhm === undefined || spec.effectiveWindingResistanceOhm <= 0) return invalidMotor(spec, 'analytical-equivalent-circuit', [], ['Coupled voltage-command evaluation requires a positive compatible effective winding resistance.']);
+  try {
+    const constants = deriveMotorConstants(spec);
+    const backEmfV = constants.keVPerRadS * rpm * 2 * Math.PI / 60;
+    const currentA = (terminalVoltageV - backEmfV) / spec.effectiveWindingResistanceOhm;
+    if (currentA < (spec.noLoadCurrentA ?? 0) - EPSILON) return invalidMotor(spec, 'analytical-equivalent-circuit', constants.warnings, ['Effective voltage cannot sustain the supplied no-load current at this RPM.']);
+    const torqueNm = constants.ktNmPerA * (currentA - (spec.noLoadCurrentA ?? 0));
+    const result = evaluateElectricMotor(spec, { rpm, shaftTorqueNm: torqueNm, method: 'analytical-equivalent-circuit', requestedTerminalVoltageV: terminalVoltageV });
+    if (Math.abs((result.terminalVoltageV ?? Number.NaN) - terminalVoltageV) > 1e-7) result.limitViolations.push(violation('voltage', 'invalid', 'Coupled motor voltage recovery did not match the prescribed effective terminal voltage.', result.terminalVoltageV, terminalVoltageV, 'V'));
+    return result;
+  } catch (error) {
+    return invalidMotor(spec, 'analytical-equivalent-circuit', [], [error instanceof Error ? error.message : 'Coupled motor voltage evaluation failed.']);
+  }
+}
+
 function escEfficiency(spec: ElectronicSpeedControllerSpecification, busVoltageV: number, motorCurrentA: number): { efficiency: number; provenance?: ElectronicSpeedControllerEvaluation['mapProvenance']; warnings: string[]; errors: string[] } {
   if (spec.efficiency !== undefined) return { efficiency: spec.efficiency, warnings: [], errors: [] };
   if (!spec.efficiencyMap) return { efficiency: Number.NaN, warnings: [], errors: ['ESC efficiency is missing.'] };
