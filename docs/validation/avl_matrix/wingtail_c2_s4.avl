@@ -1,0 +1,24 @@
+Wing and horizontal tail
+0
+0 0 0
+20 2 10
+0.5 0 0
+0
+SURFACE
+Wing
+2 0 4 0
+YDUPLICATE
+0
+SECTION
+0 0 0 2 0
+SECTION
+0 5 0 2 0
+SURFACE
+Tail
+2 0 4 0
+YDUPLICATE
+0
+SECTION
+5 0 0.4 1 0
+SECTION
+5 2 0.4 1 0

@@ -1,0 +1,1083 @@
+{
+  "source": "https://ntrs.nasa.gov/citations/19930087204",
+  "report": "NACA RM L52G18",
+  "printedPage": 4,
+  "referenceValuesSource": "Owner visually inspected the original scan; the original PDF table was independently checked against the web-rendered text.",
+  "notes": "Smooth NACA 0012 rectangular wings, square tips, Reynolds 3 million; wall corrections applied; support-fairing interference uncorrected. Measurements rounded ±0.0005 per degree, not full uncertainty.",
+  "rows": [
+    {
+      "ar": 1,
+      "spanM": 0.3556,
+      "chordM": 0.3556,
+      "geometry": {
+        "modelVersion": 2,
+        "symmetry": "symmetric",
+        "verticalPositionM": 0,
+        "stations": [
+          {
+            "id": "root",
+            "spanPositionM": 0,
+            "chordM": 0.3556,
+            "leadingEdgeXM": 0,
+            "geometricTwistDeg": 0,
+            "airfoilId": "NACA 0012"
+          },
+          {
+            "id": "tip",
+            "spanPositionM": 0.1778,
+            "chordM": 0.3556,
+            "leadingEdgeXM": 0,
+            "geometricTwistDeg": 0,
+            "airfoilId": "NACA 0012"
+          }
+        ],
+        "sections": [
+          {
+            "id": "section",
+            "fromStationId": "root",
+            "toStationId": "tip",
+            "dihedralDeg": 0
+          }
+        ]
+      },
+      "reference": {
+        "areaM2": 0.12645136,
+        "spanM": 0.3556,
+        "meanChordM": 0.3556,
+        "momentPointM": [
+          0.0889,
+          0,
+          0
+        ]
+      },
+      "configuration": {
+        "modelVersion": 1,
+        "surfaceIds": [
+          "wing"
+        ],
+        "chordwisePanels": 2,
+        "spanwisePanelsPerSection": 4,
+        "chordwiseSpacing": "uniform",
+        "spanwiseSpacing": "uniform",
+        "maximumPanelAspectRatio": 30
+      },
+      "panels": 16,
+      "machExperimental": 0.11,
+      "reynoldsExperimental": 3000000,
+      "speedModelMps": 50,
+      "densityModelKgM3": 1.225,
+      "measuredPerDeg": 0.029,
+      "theoreticalPerDeg": 0.024,
+      "measuredPerRad": 1.6615776058793876,
+      "theoreticalPerRad": 1.3750987083139758,
+      "slopePerDeg": 0.028213916022297066,
+      "slopePerRad": 1.6165383116141534,
+      "error": 0.04503929426523423,
+      "relativeError": 0.02710634405872198,
+      "tolerance": 0.2778845306384493,
+      "status": "applicability-only",
+      "points": [
+        {
+          "alphaDeg": -2,
+          "CL": -0.05642139234730994,
+          "residual": 2.220446049250313e-15,
+          "backwardError": 1.2364988455103292e-16,
+          "pivotProxy": 0.45431039625530567,
+          "warnings": [
+            "Force recovery near-singular: target wing:bound:0:0, source wing:bound:1:0: Evaluation is within 6.939e-18 m of the ideal filament; velocity is finite but sensitive to position.",
+            "Force recovery extreme-scale-ratio: target wing:bound:0:0, source wing:bound:1:0: Geometry/evaluation scale ratio 9.609e+15 may amplify IEEE-754 roundoff."
+          ]
+        },
+        {
+          "alphaDeg": -1,
+          "CL": -0.028226795416865434,
+          "residual": 1.3322676295501878e-15,
+          "backwardError": 1.483572624896449e-16,
+          "pivotProxy": 0.45431039625530567,
+          "warnings": [
+            "Force recovery near-singular: target wing:bound:0:0, source wing:bound:1:0: Evaluation is within 6.939e-18 m of the ideal filament; velocity is finite but sensitive to position.",
+            "Force recovery extreme-scale-ratio: target wing:bound:0:0, source wing:bound:1:0: Geometry/evaluation scale ratio 9.609e+15 may amplify IEEE-754 roundoff."
+          ]
+        },
+        {
+          "alphaDeg": 0,
+          "CL": 0,
+          "residual": 0,
+          "backwardError": 0,
+          "pivotProxy": 0.45431039625530567,
+          "warnings": []
+        },
+        {
+          "alphaDeg": 1,
+          "CL": 0.028226795416865434,
+          "residual": 1.3322676295501878e-15,
+          "backwardError": 1.483572624896449e-16,
+          "pivotProxy": 0.45431039625530567,
+          "warnings": [
+            "Force recovery near-singular: target wing:bound:0:0, source wing:bound:1:0: Evaluation is within 6.939e-18 m of the ideal filament; velocity is finite but sensitive to position.",
+            "Force recovery extreme-scale-ratio: target wing:bound:0:0, source wing:bound:1:0: Geometry/evaluation scale ratio 9.609e+15 may amplify IEEE-754 roundoff."
+          ]
+        },
+        {
+          "alphaDeg": 2,
+          "CL": 0.05642139234730994,
+          "residual": 2.220446049250313e-15,
+          "backwardError": 1.2364988455103292e-16,
+          "pivotProxy": 0.45431039625530567,
+          "warnings": [
+            "Force recovery near-singular: target wing:bound:0:0, source wing:bound:1:0: Evaluation is within 6.939e-18 m of the ideal filament; velocity is finite but sensitive to position.",
+            "Force recovery extreme-scale-ratio: target wing:bound:0:0, source wing:bound:1:0: Geometry/evaluation scale ratio 9.609e+15 may amplify IEEE-754 roundoff."
+          ]
+        }
+      ]
+    },
+    {
+      "ar": 1,
+      "spanM": 0.3556,
+      "chordM": 0.3556,
+      "geometry": {
+        "modelVersion": 2,
+        "symmetry": "symmetric",
+        "verticalPositionM": 0,
+        "stations": [
+          {
+            "id": "root",
+            "spanPositionM": 0,
+            "chordM": 0.3556,
+            "leadingEdgeXM": 0,
+            "geometricTwistDeg": 0,
+            "airfoilId": "NACA 0012"
+          },
+          {
+            "id": "tip",
+            "spanPositionM": 0.1778,
+            "chordM": 0.3556,
+            "leadingEdgeXM": 0,
+            "geometricTwistDeg": 0,
+            "airfoilId": "NACA 0012"
+          }
+        ],
+        "sections": [
+          {
+            "id": "section",
+            "fromStationId": "root",
+            "toStationId": "tip",
+            "dihedralDeg": 0
+          }
+        ]
+      },
+      "reference": {
+        "areaM2": 0.12645136,
+        "spanM": 0.3556,
+        "meanChordM": 0.3556,
+        "momentPointM": [
+          0.0889,
+          0,
+          0
+        ]
+      },
+      "configuration": {
+        "modelVersion": 1,
+        "surfaceIds": [
+          "wing"
+        ],
+        "chordwisePanels": 4,
+        "spanwisePanelsPerSection": 8,
+        "chordwiseSpacing": "uniform",
+        "spanwiseSpacing": "uniform",
+        "maximumPanelAspectRatio": 30
+      },
+      "panels": 64,
+      "machExperimental": 0.11,
+      "reynoldsExperimental": 3000000,
+      "speedModelMps": 50,
+      "densityModelKgM3": 1.225,
+      "measuredPerDeg": 0.029,
+      "theoreticalPerDeg": 0.024,
+      "measuredPerRad": 1.6615776058793876,
+      "theoreticalPerRad": 1.3750987083139758,
+      "slopePerDeg": 0.026894344554683904,
+      "slopePerRad": 1.540932435754035,
+      "error": 0.12064517012535259,
+      "relativeError": 0.07260880845917594,
+      "tolerance": 0.2778845306384493,
+      "status": "applicability-only",
+      "points": [
+        {
+          "alphaDeg": -2,
+          "CL": -0.05378250870258587,
+          "residual": 1.021405182655144e-14,
+          "backwardError": 2.893851016383617e-16,
+          "pivotProxy": 0.4289933283958608,
+          "warnings": [
+            "Force recovery near-singular: target wing:bound:0:0, source wing:bound:2:0: Evaluation is within 1.388e-17 m of the ideal filament; velocity is finite but sensitive to position.",
+            "Force recovery extreme-scale-ratio: target wing:bound:0:0, source wing:bound:2:0: Geometry/evaluation scale ratio 4.004e+15 may amplify IEEE-754 roundoff."
+          ]
+        },
+        {
+          "alphaDeg": -1,
+          "CL": -0.026906705368247758,
+          "residual": 5.10702591327572e-15,
+          "backwardError": 2.8934102688571406e-16,
+          "pivotProxy": 0.4289933283958608,
+          "warnings": [
+            "Force recovery near-singular: target wing:bound:0:0, source wing:bound:2:0: Evaluation is within 1.388e-17 m of the ideal filament; velocity is finite but sensitive to position.",
+            "Force recovery extreme-scale-ratio: target wing:bound:0:0, source wing:bound:2:0: Geometry/evaluation scale ratio 4.004e+15 may amplify IEEE-754 roundoff."
+          ]
+        },
+        {
+          "alphaDeg": 0,
+          "CL": 0,
+          "residual": 0,
+          "backwardError": 0,
+          "pivotProxy": 0.4289933283958608,
+          "warnings": []
+        },
+        {
+          "alphaDeg": 1,
+          "CL": 0.026906705368247758,
+          "residual": 5.10702591327572e-15,
+          "backwardError": 2.8934102688571406e-16,
+          "pivotProxy": 0.4289933283958608,
+          "warnings": [
+            "Force recovery near-singular: target wing:bound:0:0, source wing:bound:2:0: Evaluation is within 1.388e-17 m of the ideal filament; velocity is finite but sensitive to position.",
+            "Force recovery extreme-scale-ratio: target wing:bound:0:0, source wing:bound:2:0: Geometry/evaluation scale ratio 4.004e+15 may amplify IEEE-754 roundoff."
+          ]
+        },
+        {
+          "alphaDeg": 2,
+          "CL": 0.05378250870258587,
+          "residual": 1.021405182655144e-14,
+          "backwardError": 2.893851016383617e-16,
+          "pivotProxy": 0.4289933283958608,
+          "warnings": [
+            "Force recovery near-singular: target wing:bound:0:0, source wing:bound:2:0: Evaluation is within 1.388e-17 m of the ideal filament; velocity is finite but sensitive to position.",
+            "Force recovery extreme-scale-ratio: target wing:bound:0:0, source wing:bound:2:0: Geometry/evaluation scale ratio 4.004e+15 may amplify IEEE-754 roundoff."
+          ]
+        }
+      ]
+    },
+    {
+      "ar": 1,
+      "spanM": 0.3556,
+      "chordM": 0.3556,
+      "geometry": {
+        "modelVersion": 2,
+        "symmetry": "symmetric",
+        "verticalPositionM": 0,
+        "stations": [
+          {
+            "id": "root",
+            "spanPositionM": 0,
+            "chordM": 0.3556,
+            "leadingEdgeXM": 0,
+            "geometricTwistDeg": 0,
+            "airfoilId": "NACA 0012"
+          },
+          {
+            "id": "tip",
+            "spanPositionM": 0.1778,
+            "chordM": 0.3556,
+            "leadingEdgeXM": 0,
+            "geometricTwistDeg": 0,
+            "airfoilId": "NACA 0012"
+          }
+        ],
+        "sections": [
+          {
+            "id": "section",
+            "fromStationId": "root",
+            "toStationId": "tip",
+            "dihedralDeg": 0
+          }
+        ]
+      },
+      "reference": {
+        "areaM2": 0.12645136,
+        "spanM": 0.3556,
+        "meanChordM": 0.3556,
+        "momentPointM": [
+          0.0889,
+          0,
+          0
+        ]
+      },
+      "configuration": {
+        "modelVersion": 1,
+        "surfaceIds": [
+          "wing"
+        ],
+        "chordwisePanels": 8,
+        "spanwisePanelsPerSection": 16,
+        "chordwiseSpacing": "uniform",
+        "spanwiseSpacing": "uniform",
+        "maximumPanelAspectRatio": 30
+      },
+      "panels": 256,
+      "machExperimental": 0.11,
+      "reynoldsExperimental": 3000000,
+      "speedModelMps": 50,
+      "densityModelKgM3": 1.225,
+      "measuredPerDeg": 0.029,
+      "theoreticalPerDeg": 0.024,
+      "measuredPerRad": 1.6615776058793876,
+      "theoreticalPerRad": 1.3750987083139758,
+      "slopePerDeg": 0.02619469661750426,
+      "slopePerRad": 1.5008455618086074,
+      "error": 0.16073204407078023,
+      "relativeError": 0.09673459939640497,
+      "tolerance": 0.2778845306384493,
+      "status": "applicability-only",
+      "points": [
+        {
+          "alphaDeg": -2,
+          "CL": -0.052383358113063355,
+          "residual": 5.684341886080802e-14,
+          "backwardError": 8.192895069349993e-16,
+          "pivotProxy": 0.42010742822126595,
+          "warnings": [
+            "Force recovery near-singular: target wing:bound:0:0, source wing:bound:2:0: Evaluation is within 6.939e-18 m of the ideal filament; velocity is finite but sensitive to position.",
+            "Force recovery extreme-scale-ratio: target wing:bound:0:0, source wing:bound:2:0: Geometry/evaluation scale ratio 4.004e+15 may amplify IEEE-754 roundoff."
+          ]
+        },
+        {
+          "alphaDeg": -1,
+          "CL": -0.026206766861394584,
+          "residual": 2.19824158875781e-14,
+          "backwardError": 6.335727171273644e-16,
+          "pivotProxy": 0.42010742822126595,
+          "warnings": [
+            "Force recovery near-singular: target wing:bound:0:0, source wing:bound:2:0: Evaluation is within 6.939e-18 m of the ideal filament; velocity is finite but sensitive to position.",
+            "Force recovery extreme-scale-ratio: target wing:bound:0:0, source wing:bound:2:0: Geometry/evaluation scale ratio 4.004e+15 may amplify IEEE-754 roundoff."
+          ]
+        },
+        {
+          "alphaDeg": 0,
+          "CL": 0,
+          "residual": 0,
+          "backwardError": 0,
+          "pivotProxy": 0.42010742822126595,
+          "warnings": []
+        },
+        {
+          "alphaDeg": 1,
+          "CL": 0.026206766861394584,
+          "residual": 2.19824158875781e-14,
+          "backwardError": 6.335727171273644e-16,
+          "pivotProxy": 0.42010742822126595,
+          "warnings": [
+            "Force recovery near-singular: target wing:bound:0:0, source wing:bound:2:0: Evaluation is within 6.939e-18 m of the ideal filament; velocity is finite but sensitive to position.",
+            "Force recovery extreme-scale-ratio: target wing:bound:0:0, source wing:bound:2:0: Geometry/evaluation scale ratio 4.004e+15 may amplify IEEE-754 roundoff."
+          ]
+        },
+        {
+          "alphaDeg": 2,
+          "CL": 0.052383358113063355,
+          "residual": 5.684341886080802e-14,
+          "backwardError": 8.192895069349993e-16,
+          "pivotProxy": 0.42010742822126595,
+          "warnings": [
+            "Force recovery near-singular: target wing:bound:0:0, source wing:bound:2:0: Evaluation is within 6.939e-18 m of the ideal filament; velocity is finite but sensitive to position.",
+            "Force recovery extreme-scale-ratio: target wing:bound:0:0, source wing:bound:2:0: Geometry/evaluation scale ratio 4.004e+15 may amplify IEEE-754 roundoff."
+          ]
+        }
+      ]
+    },
+    {
+      "ar": 2,
+      "spanM": 0.508,
+      "chordM": 0.254,
+      "geometry": {
+        "modelVersion": 2,
+        "symmetry": "symmetric",
+        "verticalPositionM": 0,
+        "stations": [
+          {
+            "id": "root",
+            "spanPositionM": 0,
+            "chordM": 0.254,
+            "leadingEdgeXM": 0,
+            "geometricTwistDeg": 0,
+            "airfoilId": "NACA 0012"
+          },
+          {
+            "id": "tip",
+            "spanPositionM": 0.254,
+            "chordM": 0.254,
+            "leadingEdgeXM": 0,
+            "geometricTwistDeg": 0,
+            "airfoilId": "NACA 0012"
+          }
+        ],
+        "sections": [
+          {
+            "id": "section",
+            "fromStationId": "root",
+            "toStationId": "tip",
+            "dihedralDeg": 0
+          }
+        ]
+      },
+      "reference": {
+        "areaM2": 0.129032,
+        "spanM": 0.508,
+        "meanChordM": 0.254,
+        "momentPointM": [
+          0.0635,
+          0,
+          0
+        ]
+      },
+      "configuration": {
+        "modelVersion": 1,
+        "surfaceIds": [
+          "wing"
+        ],
+        "chordwisePanels": 2,
+        "spanwisePanelsPerSection": 4,
+        "chordwiseSpacing": "uniform",
+        "spanwiseSpacing": "uniform",
+        "maximumPanelAspectRatio": 30
+      },
+      "panels": 16,
+      "machExperimental": 0.08,
+      "reynoldsExperimental": 3000000,
+      "speedModelMps": 50,
+      "densityModelKgM3": 1.225,
+      "measuredPerDeg": 0.044,
+      "theoreticalPerDeg": 0.042,
+      "measuredPerRad": 2.521014298575622,
+      "theoreticalPerRad": 2.4064227395494577,
+      "slopePerDeg": 0.047247364253372136,
+      "slopePerRad": 2.7070745648354975,
+      "error": 0.18606026625987537,
+      "relativeError": 0.07380373303118502,
+      "tolerance": 0.40680003454288444,
+      "status": "pass",
+      "points": [
+        {
+          "alphaDeg": -2,
+          "CL": -0.09448522724274926,
+          "residual": 1.9984014443252818e-15,
+          "backwardError": 1.2834259084653488e-16,
+          "pivotProxy": 0.47683745471896133,
+          "warnings": []
+        },
+        {
+          "alphaDeg": -1,
+          "CL": -0.04726636678136219,
+          "residual": 1.3322676295501878e-15,
+          "backwardError": 1.7109739153107687e-16,
+          "pivotProxy": 0.47683745471896133,
+          "warnings": []
+        },
+        {
+          "alphaDeg": 0,
+          "CL": 0,
+          "residual": 0,
+          "backwardError": 0,
+          "pivotProxy": 0.47683745471896133,
+          "warnings": []
+        },
+        {
+          "alphaDeg": 1,
+          "CL": 0.04726636678136219,
+          "residual": 1.3322676295501878e-15,
+          "backwardError": 1.7109739153107687e-16,
+          "pivotProxy": 0.47683745471896133,
+          "warnings": []
+        },
+        {
+          "alphaDeg": 2,
+          "CL": 0.09448522724274926,
+          "residual": 1.9984014443252818e-15,
+          "backwardError": 1.2834259084653488e-16,
+          "pivotProxy": 0.47683745471896133,
+          "warnings": []
+        }
+      ]
+    },
+    {
+      "ar": 2,
+      "spanM": 0.508,
+      "chordM": 0.254,
+      "geometry": {
+        "modelVersion": 2,
+        "symmetry": "symmetric",
+        "verticalPositionM": 0,
+        "stations": [
+          {
+            "id": "root",
+            "spanPositionM": 0,
+            "chordM": 0.254,
+            "leadingEdgeXM": 0,
+            "geometricTwistDeg": 0,
+            "airfoilId": "NACA 0012"
+          },
+          {
+            "id": "tip",
+            "spanPositionM": 0.254,
+            "chordM": 0.254,
+            "leadingEdgeXM": 0,
+            "geometricTwistDeg": 0,
+            "airfoilId": "NACA 0012"
+          }
+        ],
+        "sections": [
+          {
+            "id": "section",
+            "fromStationId": "root",
+            "toStationId": "tip",
+            "dihedralDeg": 0
+          }
+        ]
+      },
+      "reference": {
+        "areaM2": 0.129032,
+        "spanM": 0.508,
+        "meanChordM": 0.254,
+        "momentPointM": [
+          0.0635,
+          0,
+          0
+        ]
+      },
+      "configuration": {
+        "modelVersion": 1,
+        "surfaceIds": [
+          "wing"
+        ],
+        "chordwisePanels": 4,
+        "spanwisePanelsPerSection": 8,
+        "chordwiseSpacing": "uniform",
+        "spanwiseSpacing": "uniform",
+        "maximumPanelAspectRatio": 30
+      },
+      "panels": 64,
+      "machExperimental": 0.08,
+      "reynoldsExperimental": 3000000,
+      "speedModelMps": 50,
+      "densityModelKgM3": 1.225,
+      "measuredPerDeg": 0.044,
+      "theoreticalPerDeg": 0.042,
+      "measuredPerRad": 2.521014298575622,
+      "theoreticalPerRad": 2.4064227395494577,
+      "slopePerDeg": 0.04530039436308754,
+      "slopePerRad": 2.5955214072831407,
+      "error": 0.07450710870751864,
+      "relativeError": 0.02955441734289857,
+      "tolerance": 0.40680003454288444,
+      "status": "pass",
+      "points": [
+        {
+          "alphaDeg": -2,
+          "CL": -0.09059158243222054,
+          "residual": 1.2212453270876722e-14,
+          "backwardError": 3.836308146740629e-16,
+          "pivotProxy": 0.42988531787431367,
+          "warnings": []
+        },
+        {
+          "alphaDeg": -1,
+          "CL": -0.04531880695099664,
+          "residual": 5.218048215738236e-15,
+          "backwardError": 3.2778003881114596e-16,
+          "pivotProxy": 0.42988531787431367,
+          "warnings": []
+        },
+        {
+          "alphaDeg": 0,
+          "CL": 0,
+          "residual": 0,
+          "backwardError": 0,
+          "pivotProxy": 0.42988531787431367,
+          "warnings": []
+        },
+        {
+          "alphaDeg": 1,
+          "CL": 0.04531880695099664,
+          "residual": 5.218048215738236e-15,
+          "backwardError": 3.2778003881114596e-16,
+          "pivotProxy": 0.42988531787431367,
+          "warnings": []
+        },
+        {
+          "alphaDeg": 2,
+          "CL": 0.09059158243222054,
+          "residual": 1.2212453270876722e-14,
+          "backwardError": 3.836308146740629e-16,
+          "pivotProxy": 0.42988531787431367,
+          "warnings": []
+        }
+      ]
+    },
+    {
+      "ar": 2,
+      "spanM": 0.508,
+      "chordM": 0.254,
+      "geometry": {
+        "modelVersion": 2,
+        "symmetry": "symmetric",
+        "verticalPositionM": 0,
+        "stations": [
+          {
+            "id": "root",
+            "spanPositionM": 0,
+            "chordM": 0.254,
+            "leadingEdgeXM": 0,
+            "geometricTwistDeg": 0,
+            "airfoilId": "NACA 0012"
+          },
+          {
+            "id": "tip",
+            "spanPositionM": 0.254,
+            "chordM": 0.254,
+            "leadingEdgeXM": 0,
+            "geometricTwistDeg": 0,
+            "airfoilId": "NACA 0012"
+          }
+        ],
+        "sections": [
+          {
+            "id": "section",
+            "fromStationId": "root",
+            "toStationId": "tip",
+            "dihedralDeg": 0
+          }
+        ]
+      },
+      "reference": {
+        "areaM2": 0.129032,
+        "spanM": 0.508,
+        "meanChordM": 0.254,
+        "momentPointM": [
+          0.0635,
+          0,
+          0
+        ]
+      },
+      "configuration": {
+        "modelVersion": 1,
+        "surfaceIds": [
+          "wing"
+        ],
+        "chordwisePanels": 8,
+        "spanwisePanelsPerSection": 16,
+        "chordwiseSpacing": "uniform",
+        "spanwiseSpacing": "uniform",
+        "maximumPanelAspectRatio": 30
+      },
+      "panels": 256,
+      "machExperimental": 0.08,
+      "reynoldsExperimental": 3000000,
+      "speedModelMps": 50,
+      "densityModelKgM3": 1.225,
+      "measuredPerDeg": 0.044,
+      "theoreticalPerDeg": 0.042,
+      "measuredPerRad": 2.521014298575622,
+      "theoreticalPerRad": 2.4064227395494577,
+      "slopePerDeg": 0.04425530685000778,
+      "slopePerRad": 2.5356423035618474,
+      "error": 0.014628004986225296,
+      "relativeError": 0.005802428409267709,
+      "tolerance": 0.40680003454288444,
+      "status": "pass",
+      "points": [
+        {
+          "alphaDeg": -2,
+          "CL": -0.08850157870691538,
+          "residual": 6.59472476627343e-14,
+          "backwardError": 1.0491736067454837e-15,
+          "pivotProxy": 0.41896016418265697,
+          "warnings": [
+            "Force recovery near-singular: target wing:connector:1:0, source wing:connector:1:3: Evaluation is within 2.776e-17 m of the ideal filament; velocity is finite but sensitive to position.",
+            "Force recovery extreme-scale-ratio: target wing:connector:1:0, source wing:connector:1:3: Geometry/evaluation scale ratio 4.004e+15 may amplify IEEE-754 roundoff."
+          ]
+        },
+        {
+          "alphaDeg": -1,
+          "CL": -0.04427337683620812,
+          "residual": 2.6201263381153694e-14,
+          "backwardError": 8.335597971566331e-16,
+          "pivotProxy": 0.41896016418265697,
+          "warnings": [
+            "Force recovery near-singular: target wing:connector:1:0, source wing:connector:1:3: Evaluation is within 2.776e-17 m of the ideal filament; velocity is finite but sensitive to position.",
+            "Force recovery extreme-scale-ratio: target wing:connector:1:0, source wing:connector:1:3: Geometry/evaluation scale ratio 4.004e+15 may amplify IEEE-754 roundoff."
+          ]
+        },
+        {
+          "alphaDeg": 0,
+          "CL": 0,
+          "residual": 0,
+          "backwardError": 0,
+          "pivotProxy": 0.41896016418265697,
+          "warnings": []
+        },
+        {
+          "alphaDeg": 1,
+          "CL": 0.04427337683620812,
+          "residual": 2.6201263381153694e-14,
+          "backwardError": 8.335597971566331e-16,
+          "pivotProxy": 0.41896016418265697,
+          "warnings": [
+            "Force recovery near-singular: target wing:connector:1:0, source wing:connector:1:3: Evaluation is within 2.776e-17 m of the ideal filament; velocity is finite but sensitive to position.",
+            "Force recovery extreme-scale-ratio: target wing:connector:1:0, source wing:connector:1:3: Geometry/evaluation scale ratio 4.004e+15 may amplify IEEE-754 roundoff."
+          ]
+        },
+        {
+          "alphaDeg": 2,
+          "CL": 0.08850157870691538,
+          "residual": 6.59472476627343e-14,
+          "backwardError": 1.0491736067454837e-15,
+          "pivotProxy": 0.41896016418265697,
+          "warnings": [
+            "Force recovery near-singular: target wing:connector:1:0, source wing:connector:1:3: Evaluation is within 2.776e-17 m of the ideal filament; velocity is finite but sensitive to position.",
+            "Force recovery extreme-scale-ratio: target wing:connector:1:0, source wing:connector:1:3: Geometry/evaluation scale ratio 4.004e+15 may amplify IEEE-754 roundoff."
+          ]
+        }
+      ]
+    },
+    {
+      "ar": 3,
+      "spanM": 0.508,
+      "chordM": 0.16933333333333334,
+      "geometry": {
+        "modelVersion": 2,
+        "symmetry": "symmetric",
+        "verticalPositionM": 0,
+        "stations": [
+          {
+            "id": "root",
+            "spanPositionM": 0,
+            "chordM": 0.16933333333333334,
+            "leadingEdgeXM": 0,
+            "geometricTwistDeg": 0,
+            "airfoilId": "NACA 0012"
+          },
+          {
+            "id": "tip",
+            "spanPositionM": 0.254,
+            "chordM": 0.16933333333333334,
+            "leadingEdgeXM": 0,
+            "geometricTwistDeg": 0,
+            "airfoilId": "NACA 0012"
+          }
+        ],
+        "sections": [
+          {
+            "id": "section",
+            "fromStationId": "root",
+            "toStationId": "tip",
+            "dihedralDeg": 0
+          }
+        ]
+      },
+      "reference": {
+        "areaM2": 0.08602133333333334,
+        "spanM": 0.508,
+        "meanChordM": 0.16933333333333334,
+        "momentPointM": [
+          0.042333333333333334,
+          0,
+          0
+        ]
+      },
+      "configuration": {
+        "modelVersion": 1,
+        "surfaceIds": [
+          "wing"
+        ],
+        "chordwisePanels": 2,
+        "spanwisePanelsPerSection": 4,
+        "chordwiseSpacing": "uniform",
+        "spanwiseSpacing": "uniform",
+        "maximumPanelAspectRatio": 30
+      },
+      "panels": 16,
+      "machExperimental": 0.07,
+      "reynoldsExperimental": 3000000,
+      "speedModelMps": 50,
+      "densityModelKgM3": 1.225,
+      "measuredPerDeg": 0.057,
+      "theoreticalPerDeg": 0.054,
+      "measuredPerRad": 3.2658594322456924,
+      "theoreticalPerRad": 3.0939720937064457,
+      "slopePerDeg": 0.05959560809490928,
+      "slopePerRad": 3.4145768213539864,
+      "error": 0.14871738910829402,
+      "relativeError": 0.04553698412121552,
+      "tolerance": 0.5185268045933951,
+      "status": "pass",
+      "points": [
+        {
+          "alphaDeg": -2,
+          "CL": -0.11918054713794705,
+          "residual": 2.220446049250313e-15,
+          "backwardError": 1.6057902243170978e-16,
+          "pivotProxy": 0.48912819896670595,
+          "warnings": []
+        },
+        {
+          "alphaDeg": -1,
+          "CL": -0.059616946198652286,
+          "residual": 1.2212453270876722e-15,
+          "backwardError": 1.7661002201569267e-16,
+          "pivotProxy": 0.48912819896670595,
+          "warnings": []
+        },
+        {
+          "alphaDeg": 0,
+          "CL": 0,
+          "residual": 0,
+          "backwardError": 0,
+          "pivotProxy": 0.48912819896670595,
+          "warnings": []
+        },
+        {
+          "alphaDeg": 1,
+          "CL": 0.059616946198652286,
+          "residual": 1.2212453270876722e-15,
+          "backwardError": 1.7661002201569267e-16,
+          "pivotProxy": 0.48912819896670595,
+          "warnings": []
+        },
+        {
+          "alphaDeg": 2,
+          "CL": 0.11918054713794705,
+          "residual": 2.220446049250313e-15,
+          "backwardError": 1.6057902243170978e-16,
+          "pivotProxy": 0.48912819896670595,
+          "warnings": []
+        }
+      ]
+    },
+    {
+      "ar": 3,
+      "spanM": 0.508,
+      "chordM": 0.16933333333333334,
+      "geometry": {
+        "modelVersion": 2,
+        "symmetry": "symmetric",
+        "verticalPositionM": 0,
+        "stations": [
+          {
+            "id": "root",
+            "spanPositionM": 0,
+            "chordM": 0.16933333333333334,
+            "leadingEdgeXM": 0,
+            "geometricTwistDeg": 0,
+            "airfoilId": "NACA 0012"
+          },
+          {
+            "id": "tip",
+            "spanPositionM": 0.254,
+            "chordM": 0.16933333333333334,
+            "leadingEdgeXM": 0,
+            "geometricTwistDeg": 0,
+            "airfoilId": "NACA 0012"
+          }
+        ],
+        "sections": [
+          {
+            "id": "section",
+            "fromStationId": "root",
+            "toStationId": "tip",
+            "dihedralDeg": 0
+          }
+        ]
+      },
+      "reference": {
+        "areaM2": 0.08602133333333334,
+        "spanM": 0.508,
+        "meanChordM": 0.16933333333333334,
+        "momentPointM": [
+          0.042333333333333334,
+          0,
+          0
+        ]
+      },
+      "configuration": {
+        "modelVersion": 1,
+        "surfaceIds": [
+          "wing"
+        ],
+        "chordwisePanels": 4,
+        "spanwisePanelsPerSection": 8,
+        "chordwiseSpacing": "uniform",
+        "spanwiseSpacing": "uniform",
+        "maximumPanelAspectRatio": 30
+      },
+      "panels": 64,
+      "machExperimental": 0.07,
+      "reynoldsExperimental": 3000000,
+      "speedModelMps": 50,
+      "densityModelKgM3": 1.225,
+      "measuredPerDeg": 0.057,
+      "theoreticalPerDeg": 0.054,
+      "measuredPerRad": 3.2658594322456924,
+      "theoreticalPerRad": 3.0939720937064457,
+      "slopePerDeg": 0.05735312715081679,
+      "slopePerRad": 3.2860921276189745,
+      "error": 0.020232695373282095,
+      "relativeError": 0.006195213172224486,
+      "tolerance": 0.5185268045933951,
+      "status": "pass",
+      "points": [
+        {
+          "alphaDeg": -2,
+          "CL": -0.11469585748461766,
+          "residual": 7.993605777301127e-15,
+          "backwardError": 2.703320431882373e-16,
+          "pivotProxy": 0.41643599605040754,
+          "warnings": []
+        },
+        {
+          "alphaDeg": -1,
+          "CL": -0.05737392078484863,
+          "residual": 5.662137425588298e-15,
+          "backwardError": 3.8291206627062577e-16,
+          "pivotProxy": 0.41643599605040754,
+          "warnings": []
+        },
+        {
+          "alphaDeg": 0,
+          "CL": 0,
+          "residual": 0,
+          "backwardError": 0,
+          "pivotProxy": 0.41643599605040754,
+          "warnings": []
+        },
+        {
+          "alphaDeg": 1,
+          "CL": 0.05737392078484863,
+          "residual": 5.662137425588298e-15,
+          "backwardError": 3.8291206627062577e-16,
+          "pivotProxy": 0.41643599605040754,
+          "warnings": []
+        },
+        {
+          "alphaDeg": 2,
+          "CL": 0.11469585748461766,
+          "residual": 7.993605777301127e-15,
+          "backwardError": 2.703320431882373e-16,
+          "pivotProxy": 0.41643599605040754,
+          "warnings": []
+        }
+      ]
+    },
+    {
+      "ar": 3,
+      "spanM": 0.508,
+      "chordM": 0.16933333333333334,
+      "geometry": {
+        "modelVersion": 2,
+        "symmetry": "symmetric",
+        "verticalPositionM": 0,
+        "stations": [
+          {
+            "id": "root",
+            "spanPositionM": 0,
+            "chordM": 0.16933333333333334,
+            "leadingEdgeXM": 0,
+            "geometricTwistDeg": 0,
+            "airfoilId": "NACA 0012"
+          },
+          {
+            "id": "tip",
+            "spanPositionM": 0.254,
+            "chordM": 0.16933333333333334,
+            "leadingEdgeXM": 0,
+            "geometricTwistDeg": 0,
+            "airfoilId": "NACA 0012"
+          }
+        ],
+        "sections": [
+          {
+            "id": "section",
+            "fromStationId": "root",
+            "toStationId": "tip",
+            "dihedralDeg": 0
+          }
+        ]
+      },
+      "reference": {
+        "areaM2": 0.08602133333333334,
+        "spanM": 0.508,
+        "meanChordM": 0.16933333333333334,
+        "momentPointM": [
+          0.042333333333333334,
+          0,
+          0
+        ]
+      },
+      "configuration": {
+        "modelVersion": 1,
+        "surfaceIds": [
+          "wing"
+        ],
+        "chordwisePanels": 8,
+        "spanwisePanelsPerSection": 16,
+        "chordwiseSpacing": "uniform",
+        "spanwiseSpacing": "uniform",
+        "maximumPanelAspectRatio": 30
+      },
+      "panels": 256,
+      "machExperimental": 0.07,
+      "reynoldsExperimental": 3000000,
+      "speedModelMps": 50,
+      "densityModelKgM3": 1.225,
+      "measuredPerDeg": 0.057,
+      "theoreticalPerDeg": 0.054,
+      "measuredPerRad": 3.2658594322456924,
+      "theoreticalPerRad": 3.0939720937064457,
+      "slopePerDeg": 0.05614023901712475,
+      "slopePerRad": 3.216598756536921,
+      "error": 0.04926067570877146,
+      "relativeError": 0.015083526015355321,
+      "tolerance": 0.5185268045933951,
+      "status": "pass",
+      "points": [
+        {
+          "alphaDeg": -2,
+          "CL": -0.11227024376225382,
+          "residual": 5.062616992290714e-14,
+          "backwardError": 8.644475788202166e-16,
+          "pivotProxy": 0.4039510060172103,
+          "warnings": []
+        },
+        {
+          "alphaDeg": -1,
+          "CL": -0.056160707561116095,
+          "residual": 2.7755575615628914e-14,
+          "backwardError": 9.477148237575836e-16,
+          "pivotProxy": 0.4039510060172103,
+          "warnings": []
+        },
+        {
+          "alphaDeg": 0,
+          "CL": 0,
+          "residual": 0,
+          "backwardError": 0,
+          "pivotProxy": 0.4039510060172103,
+          "warnings": []
+        },
+        {
+          "alphaDeg": 1,
+          "CL": 0.056160707561116095,
+          "residual": 2.7755575615628914e-14,
+          "backwardError": 9.477148237575836e-16,
+          "pivotProxy": 0.4039510060172103,
+          "warnings": []
+        },
+        {
+          "alphaDeg": 2,
+          "CL": 0.11227024376225382,
+          "residual": 5.062616992290714e-14,
+          "backwardError": 8.644475788202166e-16,
+          "pivotProxy": 0.4039510060172103,
+          "warnings": []
+        }
+      ]
+    }
+  ]
+}

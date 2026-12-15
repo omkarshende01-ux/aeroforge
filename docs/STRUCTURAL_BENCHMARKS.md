@@ -1,0 +1,105 @@
+# M8.6 structural verification and applicability assessment
+
+**Checkpoint:** 2026-12-07 · **Status:** analytical and internal numerical gates complete; external solver comparison pending; quantitative experimental validation pending.
+
+M8.6 is an independent verification milestone. It does not add production structural formulations. Production M8.1–M8.4 equations remain unchanged unless a separately demonstrated defect is found. Agreement between AeroForge and another numerical method is recorded as solver comparison, not experimental validation.
+
+## Acceptance criteria declared before results
+
+| Evidence class | Quantity | Screening threshold | Status meaning |
+|---|---|---:|---|
+| Exact analytical | area, centroid, inertia, `EA`, `GJ`, plate buckling | relative `1e-10` when reference is nonzero; absolute tolerance for zero terms | pass only when independently calculated equations agree |
+| Matched beam | tip displacement/rotation/twist and reactions | relative `1%` against independent matched solution | not claimed for the tapered coupled wing case; analytical fixtures cover formulas and local section response |
+| Equilibrium | force/moment residuals | normalized `< 1e-8` | pass |
+| Higher-fidelity solver | global displacement/rotation | relative `5%` after matched mesh/model assumptions | pending; no external solver installed |
+| Nominal stress | away from support/load singularities | relative `10%` | pending external comparison |
+| Structural refinement | two consecutive changes in primary nonzero global response | relative `< 1%` | pass for tip displacement after 16 elements and for rotation/twist after 16 elements |
+
+The proposed thresholds are project screening criteria, not universal certification standards. Near-zero values use absolute residuals or meaningful reference scales.
+
+## Benchmark matrix
+
+| ID | Geometry/material | Boundary/load | Reference/comparison | Applicability | Status |
+|---|---|---|---|---|---|
+| SEC-01 | solid rectangle, homogeneous isotropic | section property evaluation | standalone `A`, centroid, `Ixx`, `Izz`, `Ixz`, mass, `EA` equations | exact analytical property check | pass |
+| SEC-02 | hollow rectangle, circular and annular sections | section property evaluation | standalone subtraction and Saint-Venant equations | exact analytical property check | pass |
+| SEC-03 | asymmetric mixed rectangles | discrete members with different `E` | standalone area-weighted centroid and stiffness sums | mixed-material property check | pass |
+| SEC-04 | single-cell rectangular thin wall | variable wall path equation | independent Bredt–Batho `GJ` equation | thin-wall, single-cell only | pass |
+| BEAM-01 | constant linear-elastic beam equations | axial force, tip force, UDL, triangular load, end moment, torque | standalone closed-form cantilever equations in [m8_6_analytical_reference.json](validation/m8_6_analytical_reference.json) | slender small-deflection screening | pass as reference fixture; production solver comparison remains limited to existing M8.3 evidence |
+| STRESS-01 | rectangular section | axial + biaxial/product-coupled moments | standalone constitutive inversion and signed stress equation | nominal elastic stress recovery | pass |
+| BUCK-01 | simply supported isotropic rectangular plate | explicit `b`, `t`, `E`, `nu`, `k` | classical elastic plate buckling equation | elastic bifurcation only; not post-buckling/collapse | pass |
+| COUP-01 | AeroForge illustrative tapered wing box | actual M7 VLM 128 panels, `alpha=+4°` | M7 loads → M8.2 → M8.3 → M8.4 | aerodynamic-only structural screening | pass; incomplete stress status remains explicit |
+| COUP-02 | same | actual M7 VLM 512 panels, `alpha=+4°` | same pipeline | aerodynamic mesh sensitivity, not structural validation | pass; stress status incomplete |
+| COUP-03 | same | actual M7 VLM 128 panels, `alpha=-4°` | same pipeline | signed load-direction regression | pass |
+| CONV-01 | same illustrative wing box | fixed 128-panel source; 8/16/32/64 elements per branch | successive response changes | structural refinement only; aerodynamic source fixed | pass for global response convergence |
+| EXT-A | constant rectangular cantilever | external beam solver, force/axial/torque | [caseA_cantilever.inp](validation/m8_6_external/caseA_cantilever.inp) | matched numerical solver comparison | pending: solver unavailable |
+| EXT-B | variable-stiffness cantilever | external beam solver, distributed/combined loads | to be prepared after EXT-A execution | independent numerical comparison | pending |
+| EXT-C | tapered single-cell wing box | shell or justified higher-fidelity model | to be prepared after EXT-A/EXT-B | nominal stress/displacement comparison | pending |
+| EXP-A | NASA/NACA beam/box/plate evidence | source-specific test conditions | primary report inputs must be fully extracted first | experimental validation | applicability-only/pending |
+
+## Independent analytical results
+
+The reference generator [m8_6_structural_reference.py](../scripts/m8_6_structural_reference.py) contains no imports from AeroForge production code. It generates [m8_6_analytical_reference.json](validation/m8_6_analytical_reference.json) for rectangles, hollow/circular/annular sections, an asymmetric mixed assembly, single-cell torsion, cantilever load cases, and plate buckling. The Vitest suite [m8_6StructuralVerification.test.ts](../src/validation/m8_6StructuralVerification.test.ts) independently evaluates the same equations against the production section, stress and buckling functions.
+
+The analytical beam reference cases cover:
+
+- `u = N L / EA`;
+- tip force `v = P L³/(3 EI)`, `theta = P L²/(2 EI)`;
+- uniform load `v = w L⁴/(8 EI)`, `theta = w L³/(6 EI)`;
+- root-max triangular load `v = w L⁴/(30 EI)`, `theta = w L³/(24 EI)`;
+- end moment `v = M L²/(2 EI)`, `theta = M L/EI`;
+- pure torque `phi = T L/GJ`.
+
+These equations are independent references; they are not a second copy of the finite-element assembly.
+
+## Actual coupled and convergence results
+
+The reproducible runner [m8_6_coupled_benchmarks.ts](../scripts/m8_6_coupled_benchmarks.ts) generated [m8_6_coupled_benchmarks.json](validation/m8_6_coupled_benchmarks.json) and [m8_6_coupled_benchmarks.csv](validation/m8_6_coupled_benchmarks.csv). It holds the aerodynamic source fixed for the structural sequence and records source wrenches, transfer residuals, root reaction residuals, energy residual, tip response, stress samples, utilization, and runtime. The representative plot is [m8_6_convergence.svg](validation/m8_6_convergence.svg).
+
+For the 128-panel, `alpha=+4°`, `beta=0°` case:
+
+| Structural elements/branch | Starboard tip displacement (m) | Starboard tip rotation (rad) | Max tension (Pa) | Max torsional shear (Pa) |
+|---:|---:|---:|---:|---:|
+| 8 | 0.0288210604 | 0.0068180549 | 19,478,765 | 281,532 |
+| 16 | 0.0285343344 | 0.0067000937 | 19,481,641 | 300,103 |
+| 32 | 0.0285101938 | 0.0066898185 | 19,482,677 | 300,092 |
+| 64 | 0.0284955441 | 0.0066839053 | 19,483,193 | 300,086 |
+
+Successive changes are `0.9948%`, `0.0846%`, and `0.0514%` for tip displacement; `1.7301%`, `0.1534%`, and `0.0884%` for tip rotation; and `6.5964%`, `0.0038%`, and `0.0019%` for torsional shear. Thus two consecutive refinement changes are below 1% for the primary global responses and sampled nominal stress quantities. The first 8→16 torsional-stress change is not declared converged. Local sampled peaks remain non-certifying.
+
+The fixed 128-panel cases have normalized transfer force/moment residuals below `8e-15` and beam root force/moment residuals below `1e-10`. The 512-panel case remains a separate aerodynamic-source comparison; its higher source load is not structural mesh convergence.
+
+The prior actual VLM cases remain preserved in [m8_2_load_transfer.json](validation/m8_2_load_transfer.json), [m8_3_structural_beam.json](validation/m8_3_structural_beam.json), and [m8_4_structural_stress.json](validation/m8_4_structural_stress.json). They include positive/negative angle, sideslip, 128/512-panel transfer, beam response, stress recovery and manufactured profile provenance.
+
+## External solver comparison
+
+The environment check found no `ccx`, CalculiX, Code_Aster, OpenSees, Abaqus, or Gmsh executable. Therefore no external numerical result, agreement percentage, or higher-fidelity wing-box claim is made. [validation/m8_6_external/README.md](validation/m8_6_external/README.md) records the blocker and the standalone Case A input. External comparison remains a mandatory pending gate for full M8.6 closure.
+
+## Experimental evidence and applicability
+
+Primary NASA/NACA sources were reviewed for relevance:
+
+- [NACA TN-500, The torsional stiffness of thin duralumin shells subjected to large torques](https://ntrs.nasa.gov/citations/19930081234) reports test-wing/box-beam torsional comparisons, but the current checkpoint has not extracted a complete compatible specimen dataset and therefore uses it as applicability context only.
+- [NACA TN-1750, Buckling Tests of Flat Rectangular Plates Under Combined Shear and Longitudinal Compression](https://ntrs.nasa.gov/citations/19930082377) reports square-box plate experiments and strain-gage buckling detection. It is not a direct validation of the isolated elastic plate formula or AeroForge’s wing-box, so it remains applicability-only.
+- [NACA TN-530, Bending stresses due to torsion in cantilever box beams](https://ntrs.nasa.gov/citations/19930081277) discusses strain-gage tests and box-beam torsion, but no complete extracted specimen/load/material dataset is committed here.
+
+No quantitative experimental comparison is claimed. Solver agreement would not constitute experimental validation. The M8 model remains limited to small-displacement linear Euler–Bernoulli branches, illustrative isotropic materials, a conventional single-cell idealization, explicit local plate-buckling inputs, sampled nominal member stress, unsupported current wing-box transverse shear/complete equivalent stress, and aerodynamic-only source loads.
+
+## M8.5 acceptance audit carried into M8.6
+
+The existing browser evidence verified the Structural Analysis module render, station/material editor, actual cross-section properties, worker run completion, dashboard, plots, limitations, and JSON/CSV action controls. The shared browser snapshot also shows an `INCOMPLETE` result and `UNAVAILABLE` minimum margin rather than silently substituting a value.
+
+The following remain owner-check items rather than completed M8.6 evidence: actual downloaded-file delivery and inspection, cancellation during a long run, stale-result behavior after an in-flight edit, a 512-panel browser run, and WebGL failure injection. The current UI shows actual deformation but does not provide an independent deformation-amplification control; deformation-display acceptance is therefore limited to the true response scale. This audit does not claim that one worker regression independently validates the full workspace.
+
+## Reproduction
+
+```powershell
+python scripts/m8_6_structural_reference.py
+node_modules/.bin/vite-node.cmd scripts/m8_6_coupled_benchmarks.ts
+npm.cmd test -- src/validation/m8_6StructuralVerification.test.ts
+npm.cmd run typecheck
+npm.cmd test
+npm.cmd run build
+```
+
+The benchmark runner does not modify production code or add a runtime dependency. It writes only the declared validation JSON artifact.

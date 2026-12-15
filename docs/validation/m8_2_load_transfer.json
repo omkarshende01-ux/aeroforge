@@ -1,0 +1,21 @@
+{
+  "benchmark": "M8.2 aerodynamic-to-structural load transfer",
+  "generatedBy": "src/validation/m8_2StructuralLoadTransfer.test.ts",
+  "date": "2026-12-06",
+  "scope": "unchanged M7 default-aircraft inviscid main-wing physical-edge loads; no weight, gravity, inertial, maneuver, certification, beam, stress, deflection, or margin loads",
+  "positiveAngleRegression": {
+    "panels": [128, 512],
+    "alphaDeg": 4,
+    "coefficients": [
+      { "CL": 0.45462112447652897, "CDi": 0.007614014874077985 },
+      { "CL": 0.4651094018772223, "CDi": 0.008362385585540413 }
+    ]
+  },
+  "cases": [
+    { "id": "128-alpha-positive", "panels": 128, "alphaDeg": 4, "betaDeg": 0, "solverStatus": "warning", "transferStatus": "valid", "normalizedForceResidual": 3.920384029787749e-15, "normalizedMomentResidual": 3.1957734970811693e-15, "sourceContributionCount": 68, "transferredContributionCount": 72, "unmappedContributionCount": 0, "rejectedContributionCount": 0, "portForceN": [-322.316175390691, 270.4881974693218, 5884.936752060585], "starboardForceN": [-322.316175390691, -270.48819746932173, 5884.936752060585] },
+    { "id": "512-alpha-positive", "panels": 512, "alphaDeg": 4, "betaDeg": 0, "solverStatus": "warning", "transferStatus": "valid", "normalizedForceResidual": 1.3159954961056224e-14, "normalizedMomentResidual": 1.3430440161028136e-14, "sourceContributionCount": 264, "transferredContributionCount": 272, "unmappedContributionCount": 0, "rejectedContributionCount": 0, "portForceN": [-324.33027360051096, 274.66162905271347, 6078.841433680325], "starboardForceN": [-324.3302736005115, -274.6616290527145, 6078.841433680342] },
+    { "id": "128-alpha-negative", "panels": 128, "alphaDeg": -4, "betaDeg": 0, "solverStatus": "warning", "transferStatus": "valid", "normalizedForceResidual": 1.733961757682912e-15, "normalizedMomentResidual": 6.177044898608591e-16, "sourceContributionCount": 68, "transferredContributionCount": 72, "unmappedContributionCount": 0, "rejectedContributionCount": 0, "portForceN": [-223.8971925257734, -223.81726939699456, -3687.6520710131717], "starboardForceN": [-223.8971925257734, 223.81726939699445, -3687.652071013169] },
+    { "id": "128-sideslip", "panels": 128, "alphaDeg": 4, "betaDeg": 3, "solverStatus": "warning", "transferStatus": "valid", "normalizedForceResidual": 1.9270629518252802e-15, "normalizedMomentResidual": 2.2833452192155015e-15, "sourceContributionCount": 68, "transferredContributionCount": 72, "unmappedContributionCount": 0, "rejectedContributionCount": 0, "portForceN": [-304.67591906359826, 262.1379380117259, 5692.487713916954], "starboardForceN": [-338.7260370532409, -277.33319075728645, 6043.554816819413] }
+  ],
+  "limitations": ["Solver warning status is retained from M7.", "Station loads are applied aerodynamic loads, not reactions or internal beam response.", "This artifact does not validate structural allowables or physical profile drag."]
+}

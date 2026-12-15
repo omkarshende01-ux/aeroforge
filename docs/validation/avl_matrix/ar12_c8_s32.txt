@@ -1,0 +1,371 @@
+
+ ===================================================
+  Athena Vortex Lattice  Program      Version  3.52
+  Copyright (C) 2002   Mark Drela, Harold Youngren
+
+  This software comes with ABSOLUTELY NO WARRANTY,
+    subject to the GNU General Public License.
+
+  Caveat computor
+ ===================================================
+
+ ==========================================================
+   Quit    Exit program
+
+  .OPER    Compute operating-point run cases
+  .MODE    Eigenvalue analysis of run cases
+  .TIME    Time-domain calculations
+
+   LOAD f  Read configuration input file
+   MASS f  Read mass distribution file
+   MSHO    Show mass distribution
+   CASE f  Read run case file
+
+   CINI    Clear and initialize run cases
+   MSET i  Apply mass file data to stored run case(s)
+
+  .PLOP    Plotting options
+   NAME s  Specify new configuration name
+
+ AVL   c>  
+ Reading file: docs/validation/avl_matrix/ar12_c8_s32.avl  ...
+
+ Configuration: ar12                                                        
+
+   Building surface: Wing                                    
+  
+   Building duplicate image-surface: Wing (YDUP)                             
+
+ Mach =    0.0000
+
+    0 Bodies
+    2 Solid surfaces
+   32 Strips
+  256 Vortices
+
+    0 Control variables
+    0 Design parameters
+
+ Initializing run cases...
+
+ AVL   c>  
+ Operation of run case 1/1:   -unnamed-                              
+ ==========================================================
+
+  variable          constraint              
+  ------------      ------------------------
+  A lpha        ->  alpha       =   0.000         
+  B eta         ->  beta        =   0.000         
+  R oll  rate   ->  pb/2V       =   0.000         
+  P itch rate   ->  qc/2V       =   0.000         
+  Y aw   rate   ->  rb/2V       =   0.000         
+  ------------      ------------------------
+
+  C1  set level or banked  horizontal flight constraints
+  C2  set steady pitch rate (looping) flight constraints
+  M odify parameters                                    
+
+ "#" select  run case          L ist defined run cases   
+  +  add new run case          S ave run cases to file   
+  -  delete  run case          F etch run cases from file
+  N ame current run case       W rite forces to file     
+
+ eX ecute run case             I nitialize variables     
+
+  G eometry plot               T refftz Plane plot       
+
+  ST  stability derivatives    FT  total   forces        
+  SB  body-axis derivatives    FN  surface forces        
+  RE  reference quantities     FS  strip   forces (FSB bodyaxes)
+  DE  design changes           FE  element forces        
+  O ptions                     FB  body forces           
+                               HM  hinge moments         
+  OB offbody flow survey       VM  strip shear,moment    
+  MRF  machine-readable format CPOM OML surface pressures
+
+ .OPER (case 1/1)   c>  
+ Operation of run case 1/1:   -unnamed-                              
+ ==========================================================
+
+  variable          constraint              
+  ------------      ------------------------
+  A lpha        ->  alpha       =   2.865         
+  B eta         ->  beta        =   0.000         
+  R oll  rate   ->  pb/2V       =   0.000         
+  P itch rate   ->  qc/2V       =   0.000         
+  Y aw   rate   ->  rb/2V       =   0.000         
+  ------------      ------------------------
+
+  C1  set level or banked  horizontal flight constraints
+  C2  set steady pitch rate (looping) flight constraints
+  M odify parameters                                    
+
+ "#" select  run case          L ist defined run cases   
+  +  add new run case          S ave run cases to file   
+  -  delete  run case          F etch run cases from file
+  N ame current run case       W rite forces to file     
+
+ eX ecute run case             I nitialize variables     
+
+  G eometry plot               T refftz Plane plot       
+
+  ST  stability derivatives    FT  total   forces        
+  SB  body-axis derivatives    FN  surface forces        
+  RE  reference quantities     FS  strip   forces (FSB bodyaxes)
+  DE  design changes           FE  element forces        
+  O ptions                     FB  body forces           
+                               HM  hinge moments         
+  OB offbody flow survey       VM  strip shear,moment    
+  MRF  machine-readable format CPOM OML surface pressures
+
+ .OPER (case 1/1)   c>    Building normalwash AIC matrix...
+  Factoring normalwash AIC matrix...
+  Building source+doublet strength AIC matrix...
+  Building source+doublet velocity AIC matrix...
+  Building bound-vortex velocity matrix...
+
+ iter d(alpha)   d(beta)    d(pb/2V)   d(qc/2V)   d(rb/2V)  
+   1 -0.000E+00 -0.000E+00  0.000E+00 -0.000E+00  0.000E+00
+ ---------------------------------------------------------------
+ Vortex Lattice Output -- Total Forces
+
+ Configuration: ar12                                                        
+     # Surfaces =   2
+     # Strips   =  32
+     # Vortices = 256
+
+  Sref =  48.000       Cref =  2.0000       Bref =  24.000    
+  Xref = 0.50000       Yref =  0.0000       Zref =  0.0000    
+
+ Standard axis orientation,  X fwd, Z down         
+
+ Run case:  -unnamed-                              
+
+  Alpha =   2.86479     pb/2V =  -0.00000     p'b/2V =  -0.00000
+  Beta  =   0.00000     qc/2V =   0.00000
+  Mach  =     0.000     rb/2V =  -0.00000     r'b/2V =  -0.00000
+
+  CXtot =   0.01099     Cltot =   0.00000     Cl'tot =   0.00000
+  CYtot =   0.00000     Cmtot =   0.00118
+  CZtot =  -0.25501     Cntot =   0.00000     Cn'tot =  -0.00000
+
+  CLtot =   0.25524
+  CDtot =   0.00177
+  CDvis =   0.00000     CDind = 0.0017674
+  CLff  =   0.25533     CDff  = 0.0017696    | Trefftz
+  CYff  =   0.00000         e =    0.9772    | Plane  
+
+
+ ---------------------------------------------------------------
+
+ Operation of run case 1/1:   -unnamed-                              
+ ==========================================================
+
+  variable          constraint              
+  ------------      ------------------------
+  A lpha        ->  alpha       =   2.865         
+  B eta         ->  beta        =   0.000         
+  R oll  rate   ->  pb/2V       =   0.000         
+  P itch rate   ->  qc/2V       =   0.000         
+  Y aw   rate   ->  rb/2V       =   0.000         
+  ------------      ------------------------
+
+  C1  set level or banked  horizontal flight constraints
+  C2  set steady pitch rate (looping) flight constraints
+  M odify parameters                                    
+
+ "#" select  run case          L ist defined run cases   
+  +  add new run case          S ave run cases to file   
+  -  delete  run case          F etch run cases from file
+  N ame current run case       W rite forces to file     
+
+ eX ecute run case             I nitialize variables     
+
+  G eometry plot               T refftz Plane plot       
+
+  ST  stability derivatives    FT  total   forces        
+  SB  body-axis derivatives    FN  surface forces        
+  RE  reference quantities     FS  strip   forces (FSB bodyaxes)
+  DE  design changes           FE  element forces        
+  O ptions                     FB  body forces           
+                               HM  hinge moments         
+  OB offbody flow survey       VM  strip shear,moment    
+  MRF  machine-readable format CPOM OML surface pressures
+
+ .OPER (case 1/1)   c>  
+Enter filename, or <return> for screen output   s>   ---------------------------------------------------------------
+ Vortex Lattice Output -- Total Forces
+
+ Configuration: ar12                                                        
+     # Surfaces =   2
+     # Strips   =  32
+     # Vortices = 256
+
+  Sref =  48.000       Cref =  2.0000       Bref =  24.000    
+  Xref = 0.50000       Yref =  0.0000       Zref =  0.0000    
+
+ Standard axis orientation,  X fwd, Z down         
+
+ Run case:  -unnamed-                              
+
+  Alpha =   2.86479     pb/2V =  -0.00000     p'b/2V =  -0.00000
+  Beta  =   0.00000     qc/2V =   0.00000
+  Mach  =     0.000     rb/2V =  -0.00000     r'b/2V =  -0.00000
+
+  CXtot =   0.01099     Cltot =   0.00000     Cl'tot =   0.00000
+  CYtot =   0.00000     Cmtot =   0.00118
+  CZtot =  -0.25501     Cntot =   0.00000     Cn'tot =  -0.00000
+
+  CLtot =   0.25524
+  CDtot =   0.00177
+  CDvis =   0.00000     CDind = 0.0017674
+  CLff  =   0.25533     CDff  = 0.0017696    | Trefftz
+  CYff  =   0.00000         e =    0.9772    | Plane  
+
+
+ ---------------------------------------------------------------
+
+ Operation of run case 1/1:   -unnamed-                              
+ ==========================================================
+
+  variable          constraint              
+  ------------      ------------------------
+  A lpha        ->  alpha       =   2.865         
+  B eta         ->  beta        =   0.000         
+  R oll  rate   ->  pb/2V       =   0.000         
+  P itch rate   ->  qc/2V       =   0.000         
+  Y aw   rate   ->  rb/2V       =   0.000         
+  ------------      ------------------------
+
+  C1  set level or banked  horizontal flight constraints
+  C2  set steady pitch rate (looping) flight constraints
+  M odify parameters                                    
+
+ "#" select  run case          L ist defined run cases   
+  +  add new run case          S ave run cases to file   
+  -  delete  run case          F etch run cases from file
+  N ame current run case       W rite forces to file     
+
+ eX ecute run case             I nitialize variables     
+
+  G eometry plot               T refftz Plane plot       
+
+  ST  stability derivatives    FT  total   forces        
+  SB  body-axis derivatives    FN  surface forces        
+  RE  reference quantities     FS  strip   forces (FSB bodyaxes)
+  DE  design changes           FE  element forces        
+  O ptions                     FB  body forces           
+                               HM  hinge moments         
+  OB offbody flow survey       VM  strip shear,moment    
+  MRF  machine-readable format CPOM OML surface pressures
+
+ .OPER (case 1/1)   c>  
+Enter filename, or <return> for screen output   s>   ---------------------------------------------------------------
+ Surface and Strip Forces by surface
+
+  Sref =  48.000       Cref =  2.0000       Bref =  24.000    
+  Xref = 0.50000       Yref =  0.0000       Zref =  0.0000    
+
+  Surface # 1     Wing                                    
+     # Chordwise =  8   # Spanwise = 16     First strip =  1
+     Surface area Ssurf =   24.000000     Ave. chord Cave =    2.000000
+
+ Forces referred to Sref, Cref, Bref about Xref, Yref, Zref
+ Standard axis orientation,  X fwd, Z down         
+     CLsurf  =   0.12762     Clsurf  =  -0.02958
+     CYsurf  =   0.00000     Cmsurf  =   0.00059
+     CDsurf  =   0.00088     Cnsurf  =  -0.00123
+     CDisurf =   0.00088     CDvsurf =   0.00000
+
+ Forces referred to Ssurf, Cave 
+     CLsurf  =   0.25524     CDsurf  =   0.00177
+
+ Strip Forces referred to Strip Area, Chord
+    j     Xle      Yle      Zle      Chord    Area     c_cl     ai     cl_norm    cl       cd       cdv    cm_c/4     cm_LE   C.P.x/c
+     1   0.0000   0.3750   0.0000   2.0000   1.5000   0.5666   0.0091   0.2836   0.2836   0.0013   0.0000   0.0002  -0.0706    0.249
+     2   0.0000   1.1250   0.0000   2.0000   1.5000   0.5661   0.0092   0.2833   0.2833   0.0013   0.0000   0.0002  -0.0705    0.249
+     3   0.0000   1.8750   0.0000   2.0000   1.5000   0.5650   0.0093   0.2828   0.2828   0.0013   0.0000   0.0002  -0.0704    0.249
+     4   0.0000   2.6250   0.0000   2.0000   1.5000   0.5633   0.0095   0.2819   0.2819   0.0013   0.0000   0.0003  -0.0701    0.249
+     5   0.0000   3.3750   0.0000   2.0000   1.5000   0.5608   0.0098   0.2807   0.2807   0.0014   0.0000   0.0003  -0.0698    0.249
+     6   0.0000   4.1250   0.0000   2.0000   1.5000   0.5576   0.0102   0.2791   0.2791   0.0014   0.0000   0.0003  -0.0694    0.249
+     7   0.0000   4.8750   0.0000   2.0000   1.5000   0.5534   0.0108   0.2770   0.2770   0.0015   0.0000   0.0004  -0.0688    0.249
+     8   0.0000   5.6250   0.0000   2.0000   1.5000   0.5479   0.0115   0.2742   0.2742   0.0016   0.0000   0.0005  -0.0680    0.248
+     9   0.0000   6.3750   0.0000   2.0000   1.5000   0.5407   0.0123   0.2706   0.2706   0.0017   0.0000   0.0006  -0.0670    0.248
+    10   0.0000   7.1250   0.0000   2.0000   1.5000   0.5314   0.0134   0.2659   0.2659   0.0018   0.0000   0.0007  -0.0657    0.247
+    11   0.0000   7.8750   0.0000   2.0000   1.5000   0.5189   0.0149   0.2597   0.2597   0.0019   0.0000   0.0009  -0.0639    0.246
+    12   0.0000   8.6250   0.0000   2.0000   1.5000   0.5018   0.0167   0.2511   0.2511   0.0021   0.0000   0.0012  -0.0615    0.245
+    13   0.0000   9.3750   0.0000   2.0000   1.5000   0.4777   0.0192   0.2390   0.2390   0.0023   0.0000   0.0017  -0.0580    0.243
+    14   0.0000  10.1250   0.0000   2.0000   1.5000   0.4419   0.0225   0.2211   0.2211   0.0025   0.0000   0.0025  -0.0527    0.239
+    15   0.0000  10.8750   0.0000   2.0000   1.5000   0.3851   0.0270   0.1926   0.1926   0.0026   0.0000   0.0037  -0.0444    0.231
+    16   0.0000  11.6250   0.0000   2.0000   1.5000   0.2822   0.0328   0.1412   0.1412   0.0025   0.0000   0.0051  -0.0302    0.214
+
+  Surface # 2     Wing (YDUP)                             
+     # Chordwise =  8   # Spanwise = 16     First strip = 17
+     Surface area Ssurf =   24.000000     Ave. chord Cave =    2.000000
+
+ Forces referred to Sref, Cref, Bref about Xref, Yref, Zref
+ Standard axis orientation,  X fwd, Z down         
+     CLsurf  =   0.12762     Clsurf  =   0.02958
+     CYsurf  =   0.00000     Cmsurf  =   0.00059
+     CDsurf  =   0.00088     Cnsurf  =   0.00123
+     CDisurf =   0.00088     CDvsurf =   0.00000
+
+ Forces referred to Ssurf, Cave 
+     CLsurf  =   0.25524     CDsurf  =   0.00177
+
+ Strip Forces referred to Strip Area, Chord
+    j     Xle      Yle      Zle      Chord    Area     c_cl     ai     cl_norm    cl       cd       cdv    cm_c/4     cm_LE   C.P.x/c
+    17   0.0000  -0.3750   0.0000   2.0000   1.5000   0.5666   0.0091   0.2836   0.2836   0.0013   0.0000   0.0002   0.0706    0.249
+    18   0.0000  -1.1250   0.0000   2.0000   1.5000   0.5661   0.0092   0.2833   0.2833   0.0013   0.0000   0.0002   0.0705    0.249
+    19   0.0000  -1.8750   0.0000   2.0000   1.5000   0.5650   0.0093   0.2828   0.2828   0.0013   0.0000   0.0002   0.0704    0.249
+    20   0.0000  -2.6250   0.0000   2.0000   1.5000   0.5633   0.0095   0.2819   0.2819   0.0013   0.0000   0.0003   0.0701    0.249
+    21   0.0000  -3.3750   0.0000   2.0000   1.5000   0.5608   0.0098   0.2807   0.2807   0.0014   0.0000   0.0003   0.0698    0.249
+    22   0.0000  -4.1250   0.0000   2.0000   1.5000   0.5576   0.0102   0.2791   0.2791   0.0014   0.0000   0.0003   0.0694    0.249
+    23   0.0000  -4.8750   0.0000   2.0000   1.5000   0.5534   0.0108   0.2770   0.2770   0.0015   0.0000   0.0004   0.0688    0.249
+    24   0.0000  -5.6250   0.0000   2.0000   1.5000   0.5479   0.0115   0.2742   0.2742   0.0016   0.0000   0.0005   0.0680    0.248
+    25   0.0000  -6.3750   0.0000   2.0000   1.5000   0.5407   0.0123   0.2706   0.2706   0.0017   0.0000   0.0006   0.0670    0.248
+    26   0.0000  -7.1250   0.0000   2.0000   1.5000   0.5314   0.0134   0.2659   0.2659   0.0018   0.0000   0.0007   0.0657    0.247
+    27   0.0000  -7.8750   0.0000   2.0000   1.5000   0.5189   0.0149   0.2597   0.2597   0.0019   0.0000   0.0009   0.0639    0.246
+    28   0.0000  -8.6250   0.0000   2.0000   1.5000   0.5018   0.0167   0.2511   0.2511   0.0021   0.0000   0.0012   0.0615    0.245
+    29   0.0000  -9.3750   0.0000   2.0000   1.5000   0.4777   0.0192   0.2390   0.2390   0.0023   0.0000   0.0017   0.0580    0.243
+    30   0.0000 -10.1250   0.0000   2.0000   1.5000   0.4419   0.0225   0.2211   0.2211   0.0025   0.0000   0.0025   0.0527    0.239
+    31   0.0000 -10.8750   0.0000   2.0000   1.5000   0.3851   0.0270   0.1926   0.1926   0.0026   0.0000   0.0037   0.0444    0.231
+    32   0.0000 -11.6250   0.0000   2.0000   1.5000   0.2822   0.0328   0.1412   0.1412   0.0025   0.0000   0.0051   0.0302    0.214
+ ---------------------------------------------------------------
+
+ Operation of run case 1/1:   -unnamed-                              
+ ==========================================================
+
+  variable          constraint              
+  ------------      ------------------------
+  A lpha        ->  alpha       =   2.865         
+  B eta         ->  beta        =   0.000         
+  R oll  rate   ->  pb/2V       =   0.000         
+  P itch rate   ->  qc/2V       =   0.000         
+  Y aw   rate   ->  rb/2V       =   0.000         
+  ------------      ------------------------
+
+  C1  set level or banked  horizontal flight constraints
+  C2  set steady pitch rate (looping) flight constraints
+  M odify parameters                                    
+
+ "#" select  run case          L ist defined run cases   
+  +  add new run case          S ave run cases to file   
+  -  delete  run case          F etch run cases from file
+  N ame current run case       W rite forces to file     
+
+ eX ecute run case             I nitialize variables     
+
+  G eometry plot               T refftz Plane plot       
+
+  ST  stability derivatives    FT  total   forces        
+  SB  body-axis derivatives    FN  surface forces        
+  RE  reference quantities     FS  strip   forces (FSB bodyaxes)
+  DE  design changes           FE  element forces        
+  O ptions                     FB  body forces           
+                               HM  hinge moments         
+  OB offbody flow survey       VM  strip shear,moment    
+  MRF  machine-readable format CPOM OML surface pressures
+
+ .OPER (case 1/1)   c>  
+ AVL   c>  

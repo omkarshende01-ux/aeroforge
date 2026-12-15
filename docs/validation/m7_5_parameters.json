@@ -1,0 +1,940 @@
+{
+  "cases": [
+    {
+      "aspectRatio": 2,
+      "alphaRad": -0.05,
+      "geometry": {
+        "modelVersion": 2,
+        "symmetry": "symmetric",
+        "verticalPositionM": 0,
+        "stations": [
+          {
+            "id": "root",
+            "spanPositionM": 0,
+            "chordM": 2,
+            "leadingEdgeXM": 0,
+            "geometricTwistDeg": 0,
+            "airfoilId": "NACA 0012"
+          },
+          {
+            "id": "tip",
+            "spanPositionM": 2,
+            "chordM": 2,
+            "leadingEdgeXM": 0,
+            "geometricTwistDeg": 0,
+            "airfoilId": "NACA 0012"
+          }
+        ],
+        "sections": [
+          {
+            "id": "section",
+            "fromStationId": "root",
+            "toStationId": "tip",
+            "dihedralDeg": 0
+          }
+        ]
+      },
+      "reference": {
+        "areaM2": 8,
+        "spanM": 4,
+        "meanChordM": 2,
+        "momentPointM": [
+          0.5,
+          0,
+          0
+        ]
+      },
+      "conditions": {
+        "densityKgM3": 1.225,
+        "freestreamVelocityMps": [
+          29.962507811848987,
+          0,
+          -1.4993750781203499
+        ]
+      },
+      "configuration": {
+        "modelVersion": 1,
+        "surfaceIds": [
+          "wing"
+        ],
+        "chordwisePanels": 4,
+        "spanwisePanelsPerSection": 8,
+        "chordwiseSpacing": "uniform",
+        "spanwiseSpacing": "uniform",
+        "maximumPanelAspectRatio": 30
+      },
+      "panels": 64,
+      "coefficients": {
+        "CL": -0.12967049389962815,
+        "CDi": 0.0025221978788843914,
+        "CY": 0,
+        "Cl": 1.2084060131974496e-18,
+        "Cm": -0.004688686764474989,
+        "Cn": 2.0140100219957492e-19
+      },
+      "residual": 1.021405182655144e-14,
+      "backwardError": 3.734113432656656e-16,
+      "status": "success",
+      "warnings": [],
+      "ellipticLiftingLineCL": -0.15707963267948966
+    },
+    {
+      "aspectRatio": 2,
+      "alphaRad": 0,
+      "geometry": {
+        "modelVersion": 2,
+        "symmetry": "symmetric",
+        "verticalPositionM": 0,
+        "stations": [
+          {
+            "id": "root",
+            "spanPositionM": 0,
+            "chordM": 2,
+            "leadingEdgeXM": 0,
+            "geometricTwistDeg": 0,
+            "airfoilId": "NACA 0012"
+          },
+          {
+            "id": "tip",
+            "spanPositionM": 2,
+            "chordM": 2,
+            "leadingEdgeXM": 0,
+            "geometricTwistDeg": 0,
+            "airfoilId": "NACA 0012"
+          }
+        ],
+        "sections": [
+          {
+            "id": "section",
+            "fromStationId": "root",
+            "toStationId": "tip",
+            "dihedralDeg": 0
+          }
+        ]
+      },
+      "reference": {
+        "areaM2": 8,
+        "spanM": 4,
+        "meanChordM": 2,
+        "momentPointM": [
+          0.5,
+          0,
+          0
+        ]
+      },
+      "conditions": {
+        "densityKgM3": 1.225,
+        "freestreamVelocityMps": [
+          30,
+          0,
+          0
+        ]
+      },
+      "configuration": {
+        "modelVersion": 1,
+        "surfaceIds": [
+          "wing"
+        ],
+        "chordwisePanels": 4,
+        "spanwisePanelsPerSection": 8,
+        "chordwiseSpacing": "uniform",
+        "spanwiseSpacing": "uniform",
+        "maximumPanelAspectRatio": 30
+      },
+      "panels": 64,
+      "coefficients": {
+        "CL": 0,
+        "CDi": 0,
+        "CY": 0,
+        "Cl": 0,
+        "Cm": 0,
+        "Cn": 0
+      },
+      "residual": 0,
+      "backwardError": 0,
+      "status": "success",
+      "warnings": [],
+      "ellipticLiftingLineCL": 0
+    },
+    {
+      "aspectRatio": 2,
+      "alphaRad": 0.05,
+      "geometry": {
+        "modelVersion": 2,
+        "symmetry": "symmetric",
+        "verticalPositionM": 0,
+        "stations": [
+          {
+            "id": "root",
+            "spanPositionM": 0,
+            "chordM": 2,
+            "leadingEdgeXM": 0,
+            "geometricTwistDeg": 0,
+            "airfoilId": "NACA 0012"
+          },
+          {
+            "id": "tip",
+            "spanPositionM": 2,
+            "chordM": 2,
+            "leadingEdgeXM": 0,
+            "geometricTwistDeg": 0,
+            "airfoilId": "NACA 0012"
+          }
+        ],
+        "sections": [
+          {
+            "id": "section",
+            "fromStationId": "root",
+            "toStationId": "tip",
+            "dihedralDeg": 0
+          }
+        ]
+      },
+      "reference": {
+        "areaM2": 8,
+        "spanM": 4,
+        "meanChordM": 2,
+        "momentPointM": [
+          0.5,
+          0,
+          0
+        ]
+      },
+      "conditions": {
+        "densityKgM3": 1.225,
+        "freestreamVelocityMps": [
+          29.962507811848987,
+          0,
+          1.4993750781203499
+        ]
+      },
+      "configuration": {
+        "modelVersion": 1,
+        "surfaceIds": [
+          "wing"
+        ],
+        "chordwisePanels": 4,
+        "spanwisePanelsPerSection": 8,
+        "chordwiseSpacing": "uniform",
+        "spanwiseSpacing": "uniform",
+        "maximumPanelAspectRatio": 30
+      },
+      "panels": 64,
+      "coefficients": {
+        "CL": 0.12967049389962815,
+        "CDi": 0.0025221978788843914,
+        "CY": 0,
+        "Cl": -1.2084060131974496e-18,
+        "Cm": 0.004688686764474989,
+        "Cn": 2.0140100219957492e-19
+      },
+      "residual": 1.021405182655144e-14,
+      "backwardError": 3.734113432656656e-16,
+      "status": "success",
+      "warnings": [],
+      "ellipticLiftingLineCL": 0.15707963267948966
+    },
+    {
+      "aspectRatio": 5,
+      "alphaRad": -0.05,
+      "geometry": {
+        "modelVersion": 2,
+        "symmetry": "symmetric",
+        "verticalPositionM": 0,
+        "stations": [
+          {
+            "id": "root",
+            "spanPositionM": 0,
+            "chordM": 2,
+            "leadingEdgeXM": 0,
+            "geometricTwistDeg": 0,
+            "airfoilId": "NACA 0012"
+          },
+          {
+            "id": "tip",
+            "spanPositionM": 5,
+            "chordM": 2,
+            "leadingEdgeXM": 0,
+            "geometricTwistDeg": 0,
+            "airfoilId": "NACA 0012"
+          }
+        ],
+        "sections": [
+          {
+            "id": "section",
+            "fromStationId": "root",
+            "toStationId": "tip",
+            "dihedralDeg": 0
+          }
+        ]
+      },
+      "reference": {
+        "areaM2": 20,
+        "spanM": 10,
+        "meanChordM": 2,
+        "momentPointM": [
+          0.5,
+          0,
+          0
+        ]
+      },
+      "conditions": {
+        "densityKgM3": 1.225,
+        "freestreamVelocityMps": [
+          29.962507811848987,
+          0,
+          -1.4993750781203499
+        ]
+      },
+      "configuration": {
+        "modelVersion": 1,
+        "surfaceIds": [
+          "wing"
+        ],
+        "chordwisePanels": 4,
+        "spanwisePanelsPerSection": 8,
+        "chordwiseSpacing": "uniform",
+        "spanwiseSpacing": "uniform",
+        "maximumPanelAspectRatio": 30
+      },
+      "panels": 64,
+      "coefficients": {
+        "CL": -0.2054286077643863,
+        "CDi": 0.0025566381721280596,
+        "CY": 4.833624052789798e-19,
+        "Cl": 8.7649716157255e-18,
+        "Cm": -0.0024794588541931987,
+        "Cn": -3.2224160351931987e-20
+      },
+      "residual": 7.549516567451064e-15,
+      "backwardError": 3.182590928271151e-16,
+      "status": "success",
+      "warnings": [],
+      "ellipticLiftingLineCL": -0.2243994752564138
+    },
+    {
+      "aspectRatio": 5,
+      "alphaRad": 0,
+      "geometry": {
+        "modelVersion": 2,
+        "symmetry": "symmetric",
+        "verticalPositionM": 0,
+        "stations": [
+          {
+            "id": "root",
+            "spanPositionM": 0,
+            "chordM": 2,
+            "leadingEdgeXM": 0,
+            "geometricTwistDeg": 0,
+            "airfoilId": "NACA 0012"
+          },
+          {
+            "id": "tip",
+            "spanPositionM": 5,
+            "chordM": 2,
+            "leadingEdgeXM": 0,
+            "geometricTwistDeg": 0,
+            "airfoilId": "NACA 0012"
+          }
+        ],
+        "sections": [
+          {
+            "id": "section",
+            "fromStationId": "root",
+            "toStationId": "tip",
+            "dihedralDeg": 0
+          }
+        ]
+      },
+      "reference": {
+        "areaM2": 20,
+        "spanM": 10,
+        "meanChordM": 2,
+        "momentPointM": [
+          0.5,
+          0,
+          0
+        ]
+      },
+      "conditions": {
+        "densityKgM3": 1.225,
+        "freestreamVelocityMps": [
+          30,
+          0,
+          0
+        ]
+      },
+      "configuration": {
+        "modelVersion": 1,
+        "surfaceIds": [
+          "wing"
+        ],
+        "chordwisePanels": 4,
+        "spanwisePanelsPerSection": 8,
+        "chordwiseSpacing": "uniform",
+        "spanwiseSpacing": "uniform",
+        "maximumPanelAspectRatio": 30
+      },
+      "panels": 64,
+      "coefficients": {
+        "CL": 0,
+        "CDi": 0,
+        "CY": 0,
+        "Cl": 0,
+        "Cm": 0,
+        "Cn": 0
+      },
+      "residual": 0,
+      "backwardError": 0,
+      "status": "success",
+      "warnings": [],
+      "ellipticLiftingLineCL": 0
+    },
+    {
+      "aspectRatio": 5,
+      "alphaRad": 0.05,
+      "geometry": {
+        "modelVersion": 2,
+        "symmetry": "symmetric",
+        "verticalPositionM": 0,
+        "stations": [
+          {
+            "id": "root",
+            "spanPositionM": 0,
+            "chordM": 2,
+            "leadingEdgeXM": 0,
+            "geometricTwistDeg": 0,
+            "airfoilId": "NACA 0012"
+          },
+          {
+            "id": "tip",
+            "spanPositionM": 5,
+            "chordM": 2,
+            "leadingEdgeXM": 0,
+            "geometricTwistDeg": 0,
+            "airfoilId": "NACA 0012"
+          }
+        ],
+        "sections": [
+          {
+            "id": "section",
+            "fromStationId": "root",
+            "toStationId": "tip",
+            "dihedralDeg": 0
+          }
+        ]
+      },
+      "reference": {
+        "areaM2": 20,
+        "spanM": 10,
+        "meanChordM": 2,
+        "momentPointM": [
+          0.5,
+          0,
+          0
+        ]
+      },
+      "conditions": {
+        "densityKgM3": 1.225,
+        "freestreamVelocityMps": [
+          29.962507811848987,
+          0,
+          1.4993750781203499
+        ]
+      },
+      "configuration": {
+        "modelVersion": 1,
+        "surfaceIds": [
+          "wing"
+        ],
+        "chordwisePanels": 4,
+        "spanwisePanelsPerSection": 8,
+        "chordwiseSpacing": "uniform",
+        "spanwiseSpacing": "uniform",
+        "maximumPanelAspectRatio": 30
+      },
+      "panels": 64,
+      "coefficients": {
+        "CL": 0.2054286077643863,
+        "CDi": 0.0025566381721280596,
+        "CY": 4.833624052789798e-19,
+        "Cl": -8.7649716157255e-18,
+        "Cm": 0.0024794588541931987,
+        "Cn": -3.2224160351931987e-20
+      },
+      "residual": 7.549516567451064e-15,
+      "backwardError": 3.182590928271151e-16,
+      "status": "success",
+      "warnings": [],
+      "ellipticLiftingLineCL": 0.2243994752564138
+    },
+    {
+      "aspectRatio": 8,
+      "alphaRad": -0.05,
+      "geometry": {
+        "modelVersion": 2,
+        "symmetry": "symmetric",
+        "verticalPositionM": 0,
+        "stations": [
+          {
+            "id": "root",
+            "spanPositionM": 0,
+            "chordM": 2,
+            "leadingEdgeXM": 0,
+            "geometricTwistDeg": 0,
+            "airfoilId": "NACA 0012"
+          },
+          {
+            "id": "tip",
+            "spanPositionM": 8,
+            "chordM": 2,
+            "leadingEdgeXM": 0,
+            "geometricTwistDeg": 0,
+            "airfoilId": "NACA 0012"
+          }
+        ],
+        "sections": [
+          {
+            "id": "section",
+            "fromStationId": "root",
+            "toStationId": "tip",
+            "dihedralDeg": 0
+          }
+        ]
+      },
+      "reference": {
+        "areaM2": 32,
+        "spanM": 16,
+        "meanChordM": 2,
+        "momentPointM": [
+          0.5,
+          0,
+          0
+        ]
+      },
+      "conditions": {
+        "densityKgM3": 1.225,
+        "freestreamVelocityMps": [
+          29.962507811848987,
+          0,
+          -1.4993750781203499
+        ]
+      },
+      "configuration": {
+        "modelVersion": 1,
+        "surfaceIds": [
+          "wing"
+        ],
+        "chordwisePanels": 4,
+        "spanwisePanelsPerSection": 8,
+        "chordwiseSpacing": "uniform",
+        "spanwiseSpacing": "uniform",
+        "maximumPanelAspectRatio": 30
+      },
+      "panels": 64,
+      "coefficients": {
+        "CL": -0.2372985453901732,
+        "CDi": 0.0021678779503302753,
+        "CY": -1.0070050109978746e-19,
+        "Cl": 1.6112080175965993e-18,
+        "Cm": -0.0015822233751114603,
+        "Cn": -1.0070050109978746e-19
+      },
+      "residual": 7.771561172376096e-15,
+      "backwardError": 3.3561344740658695e-16,
+      "status": "success",
+      "warnings": [],
+      "ellipticLiftingLineCL": -0.25132741228718347
+    },
+    {
+      "aspectRatio": 8,
+      "alphaRad": 0,
+      "geometry": {
+        "modelVersion": 2,
+        "symmetry": "symmetric",
+        "verticalPositionM": 0,
+        "stations": [
+          {
+            "id": "root",
+            "spanPositionM": 0,
+            "chordM": 2,
+            "leadingEdgeXM": 0,
+            "geometricTwistDeg": 0,
+            "airfoilId": "NACA 0012"
+          },
+          {
+            "id": "tip",
+            "spanPositionM": 8,
+            "chordM": 2,
+            "leadingEdgeXM": 0,
+            "geometricTwistDeg": 0,
+            "airfoilId": "NACA 0012"
+          }
+        ],
+        "sections": [
+          {
+            "id": "section",
+            "fromStationId": "root",
+            "toStationId": "tip",
+            "dihedralDeg": 0
+          }
+        ]
+      },
+      "reference": {
+        "areaM2": 32,
+        "spanM": 16,
+        "meanChordM": 2,
+        "momentPointM": [
+          0.5,
+          0,
+          0
+        ]
+      },
+      "conditions": {
+        "densityKgM3": 1.225,
+        "freestreamVelocityMps": [
+          30,
+          0,
+          0
+        ]
+      },
+      "configuration": {
+        "modelVersion": 1,
+        "surfaceIds": [
+          "wing"
+        ],
+        "chordwisePanels": 4,
+        "spanwisePanelsPerSection": 8,
+        "chordwiseSpacing": "uniform",
+        "spanwiseSpacing": "uniform",
+        "maximumPanelAspectRatio": 30
+      },
+      "panels": 64,
+      "coefficients": {
+        "CL": 0,
+        "CDi": 0,
+        "CY": 0,
+        "Cl": 0,
+        "Cm": 0,
+        "Cn": 0
+      },
+      "residual": 0,
+      "backwardError": 0,
+      "status": "success",
+      "warnings": [],
+      "ellipticLiftingLineCL": 0
+    },
+    {
+      "aspectRatio": 8,
+      "alphaRad": 0.05,
+      "geometry": {
+        "modelVersion": 2,
+        "symmetry": "symmetric",
+        "verticalPositionM": 0,
+        "stations": [
+          {
+            "id": "root",
+            "spanPositionM": 0,
+            "chordM": 2,
+            "leadingEdgeXM": 0,
+            "geometricTwistDeg": 0,
+            "airfoilId": "NACA 0012"
+          },
+          {
+            "id": "tip",
+            "spanPositionM": 8,
+            "chordM": 2,
+            "leadingEdgeXM": 0,
+            "geometricTwistDeg": 0,
+            "airfoilId": "NACA 0012"
+          }
+        ],
+        "sections": [
+          {
+            "id": "section",
+            "fromStationId": "root",
+            "toStationId": "tip",
+            "dihedralDeg": 0
+          }
+        ]
+      },
+      "reference": {
+        "areaM2": 32,
+        "spanM": 16,
+        "meanChordM": 2,
+        "momentPointM": [
+          0.5,
+          0,
+          0
+        ]
+      },
+      "conditions": {
+        "densityKgM3": 1.225,
+        "freestreamVelocityMps": [
+          29.962507811848987,
+          0,
+          1.4993750781203499
+        ]
+      },
+      "configuration": {
+        "modelVersion": 1,
+        "surfaceIds": [
+          "wing"
+        ],
+        "chordwisePanels": 4,
+        "spanwisePanelsPerSection": 8,
+        "chordwiseSpacing": "uniform",
+        "spanwiseSpacing": "uniform",
+        "maximumPanelAspectRatio": 30
+      },
+      "panels": 64,
+      "coefficients": {
+        "CL": 0.2372985453901732,
+        "CDi": 0.0021678779503302753,
+        "CY": -1.0070050109978746e-19,
+        "Cl": -1.6112080175965993e-18,
+        "Cm": 0.0015822233751114603,
+        "Cn": -1.0070050109978746e-19
+      },
+      "residual": 7.771561172376096e-15,
+      "backwardError": 3.3561344740658695e-16,
+      "status": "success",
+      "warnings": [],
+      "ellipticLiftingLineCL": 0.25132741228718347
+    },
+    {
+      "aspectRatio": 12,
+      "alphaRad": -0.05,
+      "geometry": {
+        "modelVersion": 2,
+        "symmetry": "symmetric",
+        "verticalPositionM": 0,
+        "stations": [
+          {
+            "id": "root",
+            "spanPositionM": 0,
+            "chordM": 2,
+            "leadingEdgeXM": 0,
+            "geometricTwistDeg": 0,
+            "airfoilId": "NACA 0012"
+          },
+          {
+            "id": "tip",
+            "spanPositionM": 12,
+            "chordM": 2,
+            "leadingEdgeXM": 0,
+            "geometricTwistDeg": 0,
+            "airfoilId": "NACA 0012"
+          }
+        ],
+        "sections": [
+          {
+            "id": "section",
+            "fromStationId": "root",
+            "toStationId": "tip",
+            "dihedralDeg": 0
+          }
+        ]
+      },
+      "reference": {
+        "areaM2": 48,
+        "spanM": 24,
+        "meanChordM": 2,
+        "momentPointM": [
+          0.5,
+          0,
+          0
+        ]
+      },
+      "conditions": {
+        "densityKgM3": 1.225,
+        "freestreamVelocityMps": [
+          29.962507811848987,
+          0,
+          -1.4993750781203499
+        ]
+      },
+      "configuration": {
+        "modelVersion": 1,
+        "surfaceIds": [
+          "wing"
+        ],
+        "chordwisePanels": 4,
+        "spanwisePanelsPerSection": 8,
+        "chordwiseSpacing": "uniform",
+        "spanwiseSpacing": "uniform",
+        "maximumPanelAspectRatio": 30
+      },
+      "panels": 64,
+      "coefficients": {
+        "CL": -0.25896068879721357,
+        "CDi": 0.0017611646328539073,
+        "CY": -6.713366739985832e-20,
+        "Cl": 1.1457479236242487e-17,
+        "Cm": -0.0010071580596653022,
+        "Cn": -6.26580895732011e-19
+      },
+      "residual": 7.549516567451064e-15,
+      "backwardError": 3.2592205578343833e-16,
+      "status": "success",
+      "warnings": [],
+      "ellipticLiftingLineCL": -0.26927937030769655
+    },
+    {
+      "aspectRatio": 12,
+      "alphaRad": 0,
+      "geometry": {
+        "modelVersion": 2,
+        "symmetry": "symmetric",
+        "verticalPositionM": 0,
+        "stations": [
+          {
+            "id": "root",
+            "spanPositionM": 0,
+            "chordM": 2,
+            "leadingEdgeXM": 0,
+            "geometricTwistDeg": 0,
+            "airfoilId": "NACA 0012"
+          },
+          {
+            "id": "tip",
+            "spanPositionM": 12,
+            "chordM": 2,
+            "leadingEdgeXM": 0,
+            "geometricTwistDeg": 0,
+            "airfoilId": "NACA 0012"
+          }
+        ],
+        "sections": [
+          {
+            "id": "section",
+            "fromStationId": "root",
+            "toStationId": "tip",
+            "dihedralDeg": 0
+          }
+        ]
+      },
+      "reference": {
+        "areaM2": 48,
+        "spanM": 24,
+        "meanChordM": 2,
+        "momentPointM": [
+          0.5,
+          0,
+          0
+        ]
+      },
+      "conditions": {
+        "densityKgM3": 1.225,
+        "freestreamVelocityMps": [
+          30,
+          0,
+          0
+        ]
+      },
+      "configuration": {
+        "modelVersion": 1,
+        "surfaceIds": [
+          "wing"
+        ],
+        "chordwisePanels": 4,
+        "spanwisePanelsPerSection": 8,
+        "chordwiseSpacing": "uniform",
+        "spanwiseSpacing": "uniform",
+        "maximumPanelAspectRatio": 30
+      },
+      "panels": 64,
+      "coefficients": {
+        "CL": 0,
+        "CDi": 0,
+        "CY": 0,
+        "Cl": 0,
+        "Cm": 0,
+        "Cn": 0
+      },
+      "residual": 0,
+      "backwardError": 0,
+      "status": "success",
+      "warnings": [],
+      "ellipticLiftingLineCL": 0
+    },
+    {
+      "aspectRatio": 12,
+      "alphaRad": 0.05,
+      "geometry": {
+        "modelVersion": 2,
+        "symmetry": "symmetric",
+        "verticalPositionM": 0,
+        "stations": [
+          {
+            "id": "root",
+            "spanPositionM": 0,
+            "chordM": 2,
+            "leadingEdgeXM": 0,
+            "geometricTwistDeg": 0,
+            "airfoilId": "NACA 0012"
+          },
+          {
+            "id": "tip",
+            "spanPositionM": 12,
+            "chordM": 2,
+            "leadingEdgeXM": 0,
+            "geometricTwistDeg": 0,
+            "airfoilId": "NACA 0012"
+          }
+        ],
+        "sections": [
+          {
+            "id": "section",
+            "fromStationId": "root",
+            "toStationId": "tip",
+            "dihedralDeg": 0
+          }
+        ]
+      },
+      "reference": {
+        "areaM2": 48,
+        "spanM": 24,
+        "meanChordM": 2,
+        "momentPointM": [
+          0.5,
+          0,
+          0
+        ]
+      },
+      "conditions": {
+        "densityKgM3": 1.225,
+        "freestreamVelocityMps": [
+          29.962507811848987,
+          0,
+          1.4993750781203499
+        ]
+      },
+      "configuration": {
+        "modelVersion": 1,
+        "surfaceIds": [
+          "wing"
+        ],
+        "chordwisePanels": 4,
+        "spanwisePanelsPerSection": 8,
+        "chordwiseSpacing": "uniform",
+        "spanwiseSpacing": "uniform",
+        "maximumPanelAspectRatio": 30
+      },
+      "panels": 64,
+      "coefficients": {
+        "CL": 0.25896068879721357,
+        "CDi": 0.0017611646328539073,
+        "CY": -6.713366739985832e-20,
+        "Cl": -1.1457479236242487e-17,
+        "Cm": 0.0010071580596653022,
+        "Cn": -6.26580895732011e-19
+      },
+      "residual": 7.549516567451064e-15,
+      "backwardError": 3.2592205578343833e-16,
+      "status": "success",
+      "warnings": [],
+      "ellipticLiftingLineCL": 0.26927937030769655
+    }
+  ]
+}

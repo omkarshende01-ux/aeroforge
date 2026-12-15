@@ -1,0 +1,5 @@
+case_id,panel_count,alpha_deg,beta_deg,load_status,beam_status,stress_status,profile_coverage,max_tension_pa,max_compression_magnitude_pa,max_torsional_shear_pa,max_utilization,max_relative_resultant_error
+128-positive,128,4,0,valid,valid,incomplete,not-requested,19463509.29672787,19105133.87016251,125307.49521936568,0.07785403718691147,3.877582377259242e-15
+128-negative,128,-4,0,valid,valid,incomplete,not-requested,13218052.658413202,12904981.588124916,1124965.5851902848,0.05287221063365281,3.396068920266825e-15
+128-sideslip,128,0,4,valid,valid,incomplete,not-requested,3765293.176390155,3001276.409851284,521892.2452082894,0.015061172705560621,4.191756554611891e-15
+512-positive-profile,512,4,0,partial,warning,incomplete,partial,18271859.40000352,17613994.940110665,113740.14424955881,0.07308743760001407,4.206081645521902e-15
