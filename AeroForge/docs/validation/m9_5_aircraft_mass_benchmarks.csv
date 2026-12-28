@@ -1,0 +1,22 @@
+id,name,actual,expected,unit,absoluteError,passed,classification
+A,"Total mass, two point masses",8,8,"kg",0,true,manufactured-analytical
+B,"Longitudinal CG",3,3,"m",0,true,manufactured-analytical
+C,"Lateral first moment",12,12,"kg m",0,true,manufactured-analytical
+D,"CG inertia Iyy",24,24,"kg m²",0,true,manufactured-analytical
+E,"Signed CG tensor Ixy",-12,-12,"kg m²",0,true,manufactured-analytical
+F,"Reference-origin Izz",120,120,"kg m²",0,true,manufactured-analytical
+G,"Uniform box Ixx",52,52,"kg m²",0,true,manufactured-analytical
+H,"Uniform solid sphere Ixx",16,16,"kg m²",0,true,manufactured-analytical
+I,"Uniform cylinder transverse Iyy",48,48,"kg m²",0,true,manufactured-analytical
+J,"Fuel-loaded CG",4,4,"m",0,true,manufactured-analytical
+K,"Empty includes unusable fuel only",9,9,"kg",0,true,manufactured-analytical
+L,"Forward sampled CG",3.3333333333333335,3.3333333333333335,"m",0,true,manufactured-analytical
+M,"Aft sampled CG",4,4,"m",0,true,manufactured-analytical
+N,"Negative mass rejection",1,1,"boolean",0,true,contract-verification
+O,"Unsupported tensor frame",1,1,"boolean",0,true,contract-verification
+P,"Stale model guard",1,1,"boolean",0,true,contract-verification
+Q,"M9.4 ledger adapter conservation",15,15,"kg",0,true,regression
+R,"Existing electric regression",10,10,"cases",0,true,regression
+S,"Legacy mass snapshot conservation",1200,1200,"kg",0,true,regression
+T,"Mass partition invariance",30,30,"kg m²",0,true,manufactured-analytical
+U,"CG bound interpolation at exact aft limit",1,1,"boolean",0,true,contract-verification

@@ -142,3 +142,9 @@ The external solver package is execution evidence only. CalculiX inputs and raw 
 ## M9.4 piston-engine boundary
 
 `domain/propulsion.ts` contains piston engine/fuel/map/root contracts. `engineering/pistonPropulsion.ts` validates provenance, interpolates bounded maps, performs gearbox/fuel accounting, and composes the M9.3 propeller evaluator. `validation/m9_4PistonFixtures.ts` separates manufactured verification from discrete manufacturer references. The piston inspector is presentation-only; M4 aggregate sizing, VLM, structures and authoritative mass remain unchanged.
+
+## M9.5 mass hierarchy boundary
+
+[domain/aircraftMass.ts](../src/domain/aircraftMass.ts) defines a separately versioned assembly/component hierarchy, provenance/confidence, intrinsic tensors/primitives, bounded loading cases, CG limits and revision-bound results. [engineering/aircraftMass.ts](../src/engineering/aircraftMass.ts) owns pure validation, leaf-only aggregation, parallel-axis tensor assembly, case-envelope evaluation and opt-in legacy/M9 propulsion-ledger adapters. It has no React/store dependency and never writes to AircraftDesign.
+
+[AircraftMassWorkspace.tsx](../src/components/AircraftMassWorkspace.tsx) owns inspector-local drafts and calculated snapshots. The existing Performance tab switch retains electric, piston and mass state while mounted. Explicit refresh is required after aircraft revision changes. Existing legacy mass/performance, VLM and structural calculation paths are not redirected. Aircraft-level sizing feedback remains M9.6.

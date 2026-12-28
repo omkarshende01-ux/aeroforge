@@ -224,8 +224,8 @@ The dependency-ordered M9 sequence is recorded as follows:
 1. **M9.1 — Propulsion system architecture and numerical foundation:** versioned electric/piston propeller architecture, installation forces/moments, shaft mechanics, power/energy boundaries, propeller nondimensional conversions, ideal actuator-disk references, operating-condition and map-data contracts, mass-accounting interface, and independent manufactured benchmarks. Complete.
 2. **M9.2 — Electric motors, controllers and battery modeling:** complete for versioned component contracts, equivalent-circuit/map motor evaluation, ESC accounting, cell/pack scaling, sag/endurance, shared-battery evaluation, mass ownership, benchmarks, and focused Performance-workspace inspection.
 3. **M9.3 — Propeller performance maps and operating-point solver:** complete for traceable UIUC source samples, bounded static/forward interpolation, dimensional performance, coupled direct-drive equilibrium, identical shared-battery solving, installed loads, workspace controls/plots, and independent benchmark evidence.
-4. **M9.4 — Conventional piston-engine and fuel-consumption modeling:** complete for bounded steady-state scope; M9.5 remains owner-gated.
-5. **M9.5 — Aircraft component mass hierarchy, loading cases, CG envelope and inertia:** owner-gated; not started.
+4. **M9.4 — Conventional piston-engine and fuel-consumption modeling:** complete for bounded steady-state scope.
+5. **M9.5 — Aircraft component mass hierarchy, loading cases, CG envelope and inertia:** complete for bounded snapshot loading, ownership-aware hierarchy, closure, CG limits/envelope and body-aligned inertia; acceptance recorded in PROGRESS.md.
 6. **M9.6 — Integrated propulsion sizing, energy requirements and interactive workspace:** owner-gated; not started.
 7. **M9.7 — Independent propulsion and aircraft mass verification:** owner-gated; not started.
 
@@ -237,3 +237,8 @@ Approve **Milestone M4: Traceable mission sizing and versioned design contract**
 ## M9.4 complete — piston-engine propulsion and fuel consumption
 
 Versioned contracts, bounded map/altitude evaluation, BSFC/fuel accounting, gearbox coupling, static/forward root diagnostics, mass ownership, inspector, source boundary and 12-case benchmark artifacts are complete. M9.5 remains the next milestone; M10.5 and M11.5 future gates remain preserved.
+## M9.5 completed bounded scope
+
+Component hierarchy, empty/operating/loaded definitions, explicit loading bounds, mass closure, 3-D CG, user-supplied CG limits, sampled case envelope, intrinsic/parallel-axis inertia and the mass/loading inspector are complete. Acceptance: 329 tests across 56 files, typecheck, production build and all M9.1–M9.5 benchmark gates pass; M9.5 has 21/21 independent cases and reproducible JSON/CSV/SVG evidence. Browser verification is recorded in [VALIDATION.md](VALIDATION.md).
+
+M9.6 remains unstarted: propulsion sizing, mission energy requirements, automatic aircraft mass feedback and integrated workflow changes are not implemented. M8.6 unresolved findings, M10.5 geometry realism and M11.5 UI/UX gates remain unchanged.

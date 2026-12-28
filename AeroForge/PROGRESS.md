@@ -443,3 +443,20 @@ The traceable UIUC source manifest is [`docs/validation/m9_3_propeller_sources.j
 ## M9.4 complete — piston-engine propulsion and fuel consumption
 
 Added versioned piston contracts, bounded map/import evaluation, gearbox/fuel/energy accounting, M9.3 propeller coupling, multiple/no-root diagnostics, mass double-count protection, manufactured and manufacturer-reference fixtures, the piston Performance inspector with electric navigation, and reproducible benchmark artifacts. `npm.cmd run benchmark:m9.4`: **12/12 passed**; maximum absolute error `4.145848944217545e-6 N m` under `1e-4 N m` equilibrium tolerance. The model is steady-state only and does not replace authoritative aircraft mass, alter M8.6 findings, start M9.5, or implement turbines/jets/full mission simulation.
+
+## M9.5 checkpoint — component mass hierarchy, loading, CG and inertia
+
+Continued on development from `7186bc953dd72bddde7e416365de22a7e7fd43b0`. Implemented the exact approved M9.5 mass-analysis scope without starting M9.6:
+
+- Versioned, provenance/confidence-aware mass assembly/component contracts; physical ownership keys and leaf-only sums prevent structural double counting.
+- Explicit empty/operating/loaded mass definitions, bounded operating/payload/fuel loads, unusable fuel, fixed installed battery mass, 3-D CG, configurable closure tolerance and unchanged authoritative aircraft mass.
+- Body-aligned supplied tensors or declared point/box/sphere/cylinder intrinsic inertia, full signed parallel-axis aggregation at CG/reference, physical tensor validation and unavailable/unsupported inertia states.
+- Supplied loading-case envelope with bounded user CG limits, case extrema and no invented safe limits.
+- Opt-in adapters reusing M9.1 ledgers consumed by M9.2/M9.4; existing propulsion solvers/maps untouched.
+- Performance inspector for hierarchy, source/confidence, positions, inertia, loading cases, closure, CG, plots, warnings and stale snapshots. Electric/piston/mass tab state is retained while mounted.
+- 15 focused mass tests and 21 independent benchmark cases; deterministic JSON/CSV/SVG generation and exact artifact-reproduction checks.
+
+Browser evidence is in [VALIDATION.md](docs/VALIDATION.md); the nominal snapshot closes at 1200 kg / CG x=3.0275 m. Fuel/payload changes, explicit primitive inertia, invalid negative mass, stale edits/source refresh, user CG limits and electric/piston navigation were exercised.
+
+Evidence is manufactured analytical verification and existing propulsion regression, not physical aircraft mass/inertia validation. Sampled cases do not prove a continuous CG envelope; fuel CG and primitive dimensions are fixed per model. No mission/sizing feedback, aircraft schema replacement or structural/VLM equation change is introduced. M8.6 findings and future M10.5/M11.5 remain preserved.
+M9.5 acceptance: **329 automated tests passed across 56 files**. Typecheck and production build passed (existing large-bundle advisory only). All dedicated M9.1–M9.5 benchmark commands passed; M9.5 is **21/21**, maximum absolute and nonzero-relative fixture error **0**. Reproduction command: `npm.cmd run benchmark:m9.5:export`; normal benchmark mode checks committed artifact equality. A development-server refresh interrupted one late browser control lookup; reopening Performance → Aircraft mass & loading recovered it and source-classification/confidence editing was verified. No browser gate remains unresolved. M9.5 is complete for the documented scope; M9.6 has not started.

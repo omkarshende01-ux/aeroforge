@@ -12,6 +12,8 @@
     "benchmark:m9.2": "vitest run src/validation/m9_2Benchmark.test.ts",
     "benchmark:m9.3": "vitest run src/validation/m9_3Benchmark.test.ts",
     "benchmark:m9.4": "vitest run src/validation/m9_4Benchmark.test.ts",
+    "benchmark:m9.5": "vitest run src/validation/m9_5Benchmark.test.ts",
+    "benchmark:m9.5:export": "vitest run src/validation/m9_5Benchmark.test.ts --mode benchmark-export",
     "preview": "vite preview"
   },
   "dependencies": {
@@ -25,6 +27,7 @@
     "zustand": "^5.0.2"
   },
   "devDependencies": {
+    "@types/node": "^22.20.8",
     "@types/react": "^18.3.12",
     "@types/react-dom": "^18.3.1",
     "@vitejs/plugin-react": "^4.3.4",

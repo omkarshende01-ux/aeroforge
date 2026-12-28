@@ -294,3 +294,9 @@ M8.6 does not change the M8.1–M8.4 equations. It adds independent analytical r
 ## M9.4 piston propulsion
 
 [`src/engineering/pistonPropulsion.ts`](../src/engineering/pistonPropulsion.ts) owns versioned piston evaluation, bounded CSV map import, engine–propeller equilibrium, constant-point fuel integration/endurance, and the mass-ledger adapter. It uses `P=Q omega`, `P_prop=eta_gearbox P_engine`, `mdot=BSFC P_kW/1000`, fuel density and optional LHV. Maps require complete bounded cells and provenance; the density-power altitude proxy is explicitly unvalidated. [`src/components/PistonPropulsionWorkspace.tsx`](../src/components/PistonPropulsionWorkspace.tsx) provides the Performance inspector without mutating `AircraftDesign` or removing the electric path.
+
+## M9.5 mass, CG and inertia model
+
+The new hierarchy sums only physical component leaves, maintains grouping subtotals, applies bounded operating/payload/fuel loading, reports empty/operating/loaded masses and 3-D CG, and compares totals with the untouched authoritative mass using an explicit tolerance. Batteries remain fixed installed mass. Body-aligned primitive or supplied intrinsic inertia is combined by the full tensor parallel-axis theorem; absent inertia is unavailable, never assumed zero. An untransformed local tensor is unsupported. Complete methods, units, assumptions, bounds and tensor-sign conventions are documented in [PROPULSION_METHOD.md](PROPULSION_METHOD.md).
+
+The inspector provides component/assembly editing, position/source/confidence/inertia inputs, loading cases, optional user CG limits, mass/CG/tensor outputs, a sampled envelope plot, warnings and stale-result suppression. This is a standalone mass-analysis snapshot, not a mission simulator or sizing integration.

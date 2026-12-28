@@ -200,3 +200,52 @@ E_chemical = mdot_fuel[kg/s] LHV[J/kg]
 Maps use bounded trilinear interpolation over complete RPM/throttle/altitude cells; requests outside declared support return `invalid` or `unsupported` and are never silently extrapolated. The optional naturally aspirated density-power altitude proxy is explicitly analytical and unvalidated. The engine–propeller solver reuses M9.3 maps, solves `Q_engine,propeller - Q_propeller,absorbed = 0`, preserves iteration residuals, detects no/multiple roots, applies gearbox losses and reports limit/stale states. Static and forward maps remain separate.
 
 Fuel integration and endurance are constant-operating-point calculations only. Engine/fuel-system/fuel entries use the existing ownership-aware mass ledger and do not replace authoritative aircraft mass. No combustion-cycle, thermal, governor, turbocharger, transient, mission/range, turbine or jet model is included. Source boundaries are recorded in [`m9_4_engine_sources.json`](validation/m9_4_engine_sources.json).
+
+## M9.5 aircraft component mass, loading, CG and inertia
+
+The approved M9.5 scope is the component hierarchy, explicit loading snapshots, mass closure, CG envelope and inertia. Contracts are in [aircraftMass.ts](../src/domain/aircraftMass.ts); pure calculations and opt-in legacy/propulsion-ledger adapters are in [aircraftMass.ts](../src/engineering/aircraftMass.ts). M9.6 sizing/energy feedback is not implemented.
+
+### Hierarchy and ownership
+
+Assembly nodes contain no independent mass. Only component leaves are summed; assembly totals are descendant subtotals, not extra components. Unique record IDs, physical ownership keys, group-only parents and acyclic ancestry are required. The propulsion adapter accepts the M9.1 ledger used by M9.2 and M9.4, omits legacy-owned records, and retains source class, mass and installation position. Imported detail must replace the corresponding aggregate record under explicit owner control; no inference can identify two physical objects entered under different ownership keys.
+
+The initial inspector snapshot copies the four authoritative lumped mass assumptions. Choosing battery or fuel is explicit. Battery mass remains installed at every SOC. Fuel requires minimum (unusable fuel) and maximum (capacity) mass; operating/payload loads may vary only within their declared bounds. Fuel location is a fixed user-supplied CG. No tank-fill shape, slosh or fuel-burn trajectory is inferred.
+
+Definitions for each snapshot:
+
+- Empty mass = installed empty components + installed batteries + unusable fuel.
+- Operating mass = empty mass + operating items (such as crew).
+- Loaded/takeoff snapshot = operating mass + payload + usable fuel. The name does not imply a takeoff dynamics calculation.
+
+### Governing equations and axes
+
+Positions use x aft, y starboard, z up, in metres. Mass is kg, first moment kg m and inertia kg m². All intrinsic tensor axes must be body aligned.
+
+```text
+M = sum(m_i)
+first moment = sum(m_i r_i)
+c = sum(m_i r_i) / M
+d_i = r_i - c
+I_C = sum[I_intrinsic,i + m_i ((d_i dot d_i) E - d_i d_i^T)]
+I_R = sum[I_intrinsic,i + m_i ((r_i-R)² E - (r_i-R)(r_i-R)^T)]
+difference = M - M_authoritative
+closure passes iff abs(difference) <= userToleranceKg
+```
+
+Off-diagonal xy/xz/yz fields are signed tensor matrix entries (negative integrals of xy/xz/yz), not positive products of inertia. Intrinsic tensor options are an explicit point mass, uniform box, solid sphere, cylinder along x, or a supplied symmetric body-aligned tensor. Canonical shapes use:
+
+```text
+Box: Ixx = m(b²+c²)/12, Iyy = m(a²+c²)/12, Izz = m(a²+b²)/12
+Solid sphere: Ixx = Iyy = Izz = 2 m r²/5
+Cylinder along x: Ixx = m r²/2, Iyy = Izz = m(3 r²+L²)/12
+```
+
+Supplied tensors are checked for physical realizability: S = trace(I)/2 E - I must be positive semidefinite. All principal minors of the scale-normalized S are checked with tolerance 1e-10. Invalid tensors or nonpositive primitive dimensions block results. A local untransformed tensor has explicitly unsupported inertia; mass/CG may remain available. Missing intrinsic inertia does not silently become a point mass. A supplied tensor is not scaled for a changed loading mass; new geometry/tensor inputs are required. Primitive dimensions remain fixed if mass changes, so the declared uniform-shape assumption must be appropriate for that case.
+
+### Envelope, closure and stale results
+
+CG acceptance uses provenance-labelled user limits with ordered mass points and bounded linear forward/aft interpolation; masses outside coverage report unsupported-mass, never extrapolated limits. Without limits, acceptance is unavailable. The envelope reports extrema only across supplied loading cases; it is not proof of all continuous load combinations or an approved safe envelope.
+
+Negative, nonfinite or unlocated masses, unknown load references, duplicate ownership, cycles, infeasible bounds and arithmetic overflow block dependent outputs. A zero-total-mass case has no CG. Closure is diagnostic, not permission to overwrite authoritative mass. Alternate loading cases may intentionally differ from the authoritative takeoff reference. The inspector default closure tolerance is an editable 6 kg, not a universal aircraft acceptance criterion.
+
+Results retain model and source-aircraft revisions. Edits suppress old numbers/plot points and show stale status; a changed aircraft source requires an explicit snapshot refresh. State is local to the Performance inspector while mounted and retained when switching its propulsion tabs. No mission, sizing, VLM, structural, dynamics, persistence or M9.6 coupling is added.

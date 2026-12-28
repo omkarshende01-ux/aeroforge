@@ -340,3 +340,19 @@ The supported-workspace inventory, browser procedures, issue severities, environ
 ## M9.4 evidence boundary
 
 M9.4 combines manufacturer rating references in [`m9_4_engine_sources.json`](validation/m9_4_engine_sources.json), independent analytical contracts in [`m9_4Benchmarks.ts`](../src/validation/m9_4Benchmarks.ts), and manufactured fixtures for bounded maps/root topology. `npm.cmd run benchmark:m9.4` passes 12/12 cases and emits JSON/CSV/SVG artifacts. No complete engine map, flight-test comparison, altitude-validation claim, transient/thermal model or mission-range prediction is made.
+
+## M9.5 mass hierarchy verification and browser evidence
+
+The approved M9.5 mass/CG/inertia scope is independently verified by [aircraftMass.test.ts](../src/engineering/aircraftMass.test.ts) and [m9_5Benchmarks.ts](../src/validation/m9_5Benchmarks.ts). All 21 cases A–U pass with exact fixture agreement; tolerances are max(1e-9 absolute, 1e-10 relative). JSON/CSV/plot reproduction is checked by the benchmark gate. Normalized supplied-tensor physical-realizability tolerance is 1e-10. These are manufactured analytical and regression fixtures, not physical validation.
+
+Browser verification on the shared local app (1440×1000) exercised:
+
+- Nominal legacy snapshot: loaded 1200 kg, CG x=3.0275 m, empty/operating 1030 kg for installed battery selection, closure PASS. Inertia correctly unavailable until explicit assumptions were entered.
+- Component edit invalidates old numbers/plot points. A -1 kg airframe produces INVALID with no dependent mass/inertia outputs; restoring 600 kg recovers.
+- Explicit point masses plus a 600 kg, 2×4×6 m uniform airframe box produce complete tensors: CG Ixx=2600, Iyy=3096.1925, Izz=2096.1925 kg m².
+- Explicit fuel selection and 125 kg fuel load: loaded 1075 kg, CG x=3.0191 m, mass mismatch -125 kg; authoritative mass stays 1200 kg.
+- No-payload case: 1030 kg, CG x=3.0650 m. Optional user bounds produce within-limits classification and the displayed bounds rectangle.
+- Changing authoritative takeoff mass marks results stale; calculating against an old source remains STALE until explicit legacy refresh. Reference mass was restored to 1200 kg.
+- Electric and piston inspectors remain available; piston default still reports CONVERGED-ADMISSIBLE. Switching tabs preserves the mass draft/case.
+
+The initial page's old development server had stopped (connection refused); restarting the local Vite server restored browser automation. That startup issue was resolved before the checks above. No flight, physical weighing or certified CG-envelope claim is made. M8.6 unresolved external findings remain unchanged.

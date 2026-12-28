@@ -5,6 +5,7 @@ import { evaluatePropellerPerformance } from '../engineering/propellerPerformanc
 import { solveCoupledElectricPropellerOperatingPoint } from '../engineering/electricPropellerSolver';
 import { m93PropellerLibrary } from '../validation/m9_3PropellerFixtures';
 import { PistonPropulsionWorkspace } from './PistonPropulsionWorkspace';
+import { AircraftMassWorkspace } from './AircraftMassWorkspace';
 
 const provenance = { classification: 'manufactured-verification' as const, sourceName: 'M9.2 manufactured compatibility fixture', limitations: ['Demonstration fixture only; not a physical qualification dataset.'] };
 
@@ -80,9 +81,11 @@ function ElectricPropulsionInspector() {
 }
 
 export function ElectricPropulsionWorkspace() {
-  const [mode, setMode] = useState<'electric' | 'piston'>('electric');
+  const [mode, setMode] = useState<'electric' | 'piston' | 'mass'>('electric');
   return <section className="propulsion-mode-workspace">
-    <nav className="propulsion-mode-tabs" aria-label="Propulsion type"><button className={mode === 'electric' ? 'active' : ''} onClick={() => setMode('electric')}>Electric propulsion</button><button className={mode === 'piston' ? 'active' : ''} onClick={() => setMode('piston')}>Piston propulsion</button></nav>
-    {mode === 'electric' ? <ElectricPropulsionInspector /> : <PistonPropulsionWorkspace />}
+    <nav className="propulsion-mode-tabs" aria-label="Propulsion type"><button className={mode === 'electric' ? 'active' : ''} onClick={() => setMode('electric')}>Electric propulsion</button><button className={mode === 'piston' ? 'active' : ''} onClick={() => setMode('piston')}>Piston propulsion</button><button className={mode === 'mass' ? 'active' : ''} onClick={() => setMode('mass')}>Aircraft mass &amp; loading</button></nav>
+    <div hidden={mode !== 'electric'}><ElectricPropulsionInspector /></div>
+    <div hidden={mode !== 'piston'}><PistonPropulsionWorkspace /></div>
+    <div hidden={mode !== 'mass'}><AircraftMassWorkspace /></div>
   </section>;
 }

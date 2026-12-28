@@ -83,8 +83,8 @@ Priority: **P0** is required for a releasable MVP, **P1** is desired if it does 
 | ID | Requirement | Priority | Status |
 |---|---|---:|---|
 | WGT-001 | Sum component mass and longitudinal moments and report mismatch with authoritative takeoff mass. | P0 | Implemented |
-| WGT-002 | Support a component hierarchy, loading cases, CG envelope, and empty/operating/takeoff mass definitions. | P0 | Planned |
-| WGT-003 | Estimate or accept inertia tensors with source and confidence, and apply the parallel-axis theorem consistently. | P1 | Planned |
+| WGT-002 | Support a component hierarchy, loading cases, CG envelope, and empty/operating/takeoff mass definitions. | P0 | Implemented (M9.5): bounded explicit loading snapshots, supplied-case envelope, user limits and closure diagnostics |
+| WGT-003 | Estimate or accept inertia tensors with source and confidence, and apply the parallel-axis theorem consistently. | P1 | Implemented (M9.5): body-aligned supplied tensors or explicit primitive assumptions; missing inertia remains unavailable |
 | WGT-004 | Feed consumable mass changes back into mission CG and performance. | P1 | Planned |
 
 ### Stability and performance
@@ -183,7 +183,7 @@ M9.1 is satisfied for the bounded propulsion numerical-foundation scope: indepen
 
 ## M9.2 requirements status
 
-M9.2 is complete for its bounded electric component scope: compatible-SI motor equivalent-circuit evaluation, bounded motor maps, ESC loss/current/voltage limits, explicit cell-to-pack scaling and mass modes, internal-resistance sag, constant-current/constant-power SOC endurance, single-unit and shared-battery accounting, component mass ownership, physical source provenance, independent A-J benchmarks, and a focused Performance-workspace inspector. M9.3 is complete for its bounded fixed-pitch propeller and steady-state coupling scope. M9.4 is complete for bounded piston modeling; M9.5 aircraft mass hierarchy and M9.6 sizing/workflow integration remain owner-gated.
+M9.2 is complete for its bounded electric component scope: compatible-SI motor equivalent-circuit evaluation, bounded motor maps, ESC loss/current/voltage limits, explicit cell-to-pack scaling and mass modes, internal-resistance sag, constant-current/constant-power SOC endurance, single-unit and shared-battery accounting, component mass ownership, physical source provenance, independent A-J benchmarks, and a focused Performance-workspace inspector. M9.3 is complete for its bounded fixed-pitch propeller and steady-state coupling scope. M9.4 is complete for bounded piston modeling. M9.5 mass analysis is implemented as documented below; M9.6 sizing/workflow integration remains owner-gated.
 
 ## M9.3 requirements status
 
@@ -199,3 +199,7 @@ M9.3 is complete for its bounded fixed-pitch propeller and steady-state electric
 | PRO-009 | Manufacturer/reference/fixture distinctions and no unsupported extrapolation. | Implemented |
 
 Turbine/jet, detailed engine-cycle/thermal, full mission simulation and M9.5 mass hierarchy remain out of scope.
+
+## M9.5 acceptance boundary
+
+WGT-002 and WGT-003 are implemented for the approved component hierarchy, bounded snapshot loading, empty/operating/loaded mass definitions, mass closure, 3-D CG, supplied-case envelope, intrinsic inertia inputs/primitive estimates and parallel-axis aggregation. Provenance/confidence, ownership, validity bounds, stale results and unsupported frames remain explicit. WGT-004 mission feedback and integrated sizing/workflow coupling remain outside M9.5. No authoritative aircraft-mass replacement is automatic.

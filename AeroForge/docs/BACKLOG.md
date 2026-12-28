@@ -138,17 +138,17 @@ These are public-release gates; this checkpoint does not implement them.
 - Verify the actual 512-panel browser VLM path and compatible structural completion; preserve WebGL, cancellation, stale-result and manual-export limitations explicitly.
 - Record evidence in [`FUNCTIONAL_AUDIT.md`](FUNCTIONAL_AUDIT.md) and [`USER_GUIDE.md`](USER_GUIDE.md).
 
-M9.1, M9.2 and M9.3 are complete for their bounded architecture, numerical-foundation, electric-component, propeller-map and steady-state coupling scopes. M9.4–M9.7 remain owner-gated and are not started.
+M9.1–M9.4 are complete for their bounded propulsion scopes. M9.5 mass analysis is implemented with acceptance evidence in PROGRESS.md. M9.6–M9.7 remain owner-gated and are not started.
 
 ## M9 dependency-ordered propulsion sequence
 
 | Milestone | Scope | Status |
 |---|---|---|
 | M9.1 | Propulsion architecture, SI shaft/power/energy mechanics, propeller numerical conversions, actuator-disk references, map contracts, mass interface, independent benchmarks | complete |
-| M9.2 | Electric motors, controllers and battery modeling | complete for bounded electric-component scope; M9.3 remains owner-gated |
-| M9.3 | Propeller maps and operating-point solver | complete for bounded fixed-pitch/UIUC and coupled electric scope; M9.4 remains owner-gated |
+| M9.2 | Electric motors, controllers and battery modeling | complete for bounded electric-component scope |
+| M9.3 | Propeller maps and operating-point solver | complete for bounded fixed-pitch/UIUC and coupled electric scope |
 | M9.4 | Piston-engine and fuel-consumption modeling | complete for bounded steady-state scope |
-| M9.5 | Aircraft mass hierarchy, loading, CG envelope and inertia | owner-gated; not started |
+| M9.5 | Aircraft mass hierarchy, loading, CG envelope and inertia | complete for snapshot loading, ownership/closure, user CG limits and body-aligned inertia; 21/21 benchmarks, full tests/build/typecheck and browser acceptance recorded in PROGRESS.md |
 | M9.6 | Integrated sizing and interactive workspace | owner-gated; not started |
 | M9.7 | Independent propulsion and aircraft-mass verification | owner-gated; not started |
 
@@ -165,3 +165,6 @@ TR-007 covers the sequence. M10.5 and M11.5 remain mandatory public-release gate
 - Acquire complete licensed manufacturer maps before adding real-engine presets.
 - Obtain independent physical engine/propeller evidence before making aircraft-level validation claims.
 - Keep transient, thermal, governor, mission/range, turbine/jet and authoritative mass closure outside M9.4.
+## M9.5 closeout and remaining boundaries
+
+The approved mass-analysis milestone is complete. M9.6 remains owner-gated and unstarted. Remaining work outside M9.5: integrated sizing/energy feedback; mission-dependent consumable CG; arbitrary component-frame tensor rotations; tank-fill/slosh geometry; physically measured aircraft mass/inertia evidence; persistence beyond inspector-local drafts. The sampled envelope is not an exhaustive continuous loading proof.

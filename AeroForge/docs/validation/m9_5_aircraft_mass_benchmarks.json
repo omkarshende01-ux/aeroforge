@@ -1,0 +1,391 @@
+{
+  "milestone": "M9.5",
+  "modelVersion": "1.0.0",
+  "total": 21,
+  "passed": 21,
+  "maxAbsoluteError": 0,
+  "maxNonzeroRelativeError": 0,
+  "fixture": {
+    "model": {
+      "modelVersion": "1.0.0",
+      "revision": 1,
+      "sourceDesignRevision": 7,
+      "assumptions": [
+        "Two explicitly declared point masses."
+      ],
+      "nodes": [
+        {
+          "kind": "group",
+          "id": "aircraft",
+          "name": "Aircraft"
+        },
+        {
+          "kind": "component",
+          "id": "a",
+          "name": "a",
+          "parentId": "aircraft",
+          "physicalId": "a",
+          "category": "empty",
+          "massKg": 2,
+          "positionM": [
+            0,
+            0,
+            0
+          ],
+          "provenance": {
+            "classification": "manufactured-verification",
+            "source": "M9.5 independent analytical mass fixture",
+            "confidence": "specified",
+            "limitations": [
+              "Manufactured fixture, not a measured aircraft or manufacturer specification."
+            ]
+          },
+          "inertia": {
+            "kind": "point-mass"
+          }
+        },
+        {
+          "kind": "component",
+          "id": "b",
+          "name": "b",
+          "parentId": "aircraft",
+          "physicalId": "b",
+          "category": "empty",
+          "massKg": 6,
+          "positionM": [
+            4,
+            2,
+            0
+          ],
+          "provenance": {
+            "classification": "manufactured-verification",
+            "source": "M9.5 independent analytical mass fixture",
+            "confidence": "specified",
+            "limitations": [
+              "Manufactured fixture, not a measured aircraft or manufacturer specification."
+            ]
+          },
+          "inertia": {
+            "kind": "point-mass"
+          }
+        }
+      ]
+    },
+    "loadingCase": {
+      "id": "nominal",
+      "name": "Nominal",
+      "componentMassKg": {}
+    },
+    "authoritativeMassKg": 8,
+    "closureToleranceKg": 1e-9,
+    "referencePositionM": [
+      0,
+      0,
+      0
+    ],
+    "currentModelRevision": 1,
+    "currentDesignRevision": 7
+  },
+  "records": [
+    {
+      "id": "A",
+      "name": "Total mass, two point masses",
+      "actual": 8,
+      "expected": 8,
+      "unit": "kg",
+      "absoluteError": 0,
+      "relativeError": 0,
+      "absoluteTolerance": 1e-9,
+      "relativeTolerance": 1e-10,
+      "passed": true,
+      "reference": "2 + 6 = 8 kg.",
+      "classification": "manufactured-analytical"
+    },
+    {
+      "id": "B",
+      "name": "Longitudinal CG",
+      "actual": 3,
+      "expected": 3,
+      "unit": "m",
+      "absoluteError": 0,
+      "relativeError": 0,
+      "absoluteTolerance": 1e-9,
+      "relativeTolerance": 1e-10,
+      "passed": true,
+      "reference": "(2×0 + 6×4)/8 = 3 m.",
+      "classification": "manufactured-analytical"
+    },
+    {
+      "id": "C",
+      "name": "Lateral first moment",
+      "actual": 12,
+      "expected": 12,
+      "unit": "kg m",
+      "absoluteError": 0,
+      "relativeError": 0,
+      "absoluteTolerance": 1e-9,
+      "relativeTolerance": 1e-10,
+      "passed": true,
+      "reference": "2×0 + 6×2 = 12 kg m.",
+      "classification": "manufactured-analytical"
+    },
+    {
+      "id": "D",
+      "name": "CG inertia Iyy",
+      "actual": 24,
+      "expected": 24,
+      "unit": "kg m²",
+      "absoluteError": 0,
+      "relativeError": 0,
+      "absoluteTolerance": 1e-9,
+      "relativeTolerance": 1e-10,
+      "passed": true,
+      "reference": "2×(0−3)² + 6×(4−3)² = 24.",
+      "classification": "manufactured-analytical"
+    },
+    {
+      "id": "E",
+      "name": "Signed CG tensor Ixy",
+      "actual": -12,
+      "expected": -12,
+      "unit": "kg m²",
+      "absoluteError": 0,
+      "relativeError": 0,
+      "absoluteTolerance": 1e-9,
+      "relativeTolerance": 1e-10,
+      "passed": true,
+      "reference": "−[2×(−3)×(−1.5) + 6×1×0.5] = −12.",
+      "classification": "manufactured-analytical"
+    },
+    {
+      "id": "F",
+      "name": "Reference-origin Izz",
+      "actual": 120,
+      "expected": 120,
+      "unit": "kg m²",
+      "absoluteError": 0,
+      "relativeError": 0,
+      "absoluteTolerance": 1e-9,
+      "relativeTolerance": 1e-10,
+      "passed": true,
+      "reference": "2×0 + 6×(4²+2²) = 120.",
+      "classification": "manufactured-analytical"
+    },
+    {
+      "id": "G",
+      "name": "Uniform box Ixx",
+      "actual": 52,
+      "expected": 52,
+      "unit": "kg m²",
+      "absoluteError": 0,
+      "relativeError": 0,
+      "absoluteTolerance": 1e-9,
+      "relativeTolerance": 1e-10,
+      "passed": true,
+      "reference": "12×(4²+6²)/12 = 52.",
+      "classification": "manufactured-analytical"
+    },
+    {
+      "id": "H",
+      "name": "Uniform solid sphere Ixx",
+      "actual": 16,
+      "expected": 16,
+      "unit": "kg m²",
+      "absoluteError": 0,
+      "relativeError": 0,
+      "absoluteTolerance": 1e-9,
+      "relativeTolerance": 1e-10,
+      "passed": true,
+      "reference": "(2/5)×10×2² = 16.",
+      "classification": "manufactured-analytical"
+    },
+    {
+      "id": "I",
+      "name": "Uniform cylinder transverse Iyy",
+      "actual": 48,
+      "expected": 48,
+      "unit": "kg m²",
+      "absoluteError": 0,
+      "relativeError": 0,
+      "absoluteTolerance": 1e-9,
+      "relativeTolerance": 1e-10,
+      "passed": true,
+      "reference": "12×(3×2²+6²)/12 = 48.",
+      "classification": "manufactured-analytical"
+    },
+    {
+      "id": "J",
+      "name": "Fuel-loaded CG",
+      "actual": 4,
+      "expected": 4,
+      "unit": "m",
+      "absoluteError": 0,
+      "relativeError": 0,
+      "absoluteTolerance": 1e-9,
+      "relativeTolerance": 1e-10,
+      "passed": true,
+      "reference": "(24+4×6)/(8+4) = 4 m; fixed fuel CG.",
+      "classification": "manufactured-analytical"
+    },
+    {
+      "id": "K",
+      "name": "Empty includes unusable fuel only",
+      "actual": 9,
+      "expected": 9,
+      "unit": "kg",
+      "absoluteError": 0,
+      "relativeError": 0,
+      "absoluteTolerance": 1e-9,
+      "relativeTolerance": 1e-10,
+      "passed": true,
+      "reference": "8 kg installed + 1 kg unusable fuel.",
+      "classification": "manufactured-analytical"
+    },
+    {
+      "id": "L",
+      "name": "Forward sampled CG",
+      "actual": 3.3333333333333335,
+      "expected": 3.3333333333333335,
+      "unit": "m",
+      "absoluteError": 0,
+      "relativeError": 0,
+      "absoluteTolerance": 1e-9,
+      "relativeTolerance": 1e-10,
+      "passed": true,
+      "reference": "(24+1×6)/(8+1) = 10/3 m.",
+      "classification": "manufactured-analytical"
+    },
+    {
+      "id": "M",
+      "name": "Aft sampled CG",
+      "actual": 4,
+      "expected": 4,
+      "unit": "m",
+      "absoluteError": 0,
+      "relativeError": 0,
+      "absoluteTolerance": 1e-9,
+      "relativeTolerance": 1e-10,
+      "passed": true,
+      "reference": "Full fuel case gives 4 m.",
+      "classification": "manufactured-analytical"
+    },
+    {
+      "id": "N",
+      "name": "Negative mass rejection",
+      "actual": 1,
+      "expected": 1,
+      "unit": "boolean",
+      "absoluteError": 0,
+      "relativeError": 0,
+      "absoluteTolerance": 1e-9,
+      "relativeTolerance": 1e-10,
+      "passed": true,
+      "reference": "Negative mass blocks dependent outputs.",
+      "classification": "contract-verification"
+    },
+    {
+      "id": "O",
+      "name": "Unsupported tensor frame",
+      "actual": 1,
+      "expected": 1,
+      "unit": "boolean",
+      "absoluteError": 0,
+      "relativeError": 0,
+      "absoluteTolerance": 1e-9,
+      "relativeTolerance": 1e-10,
+      "passed": true,
+      "reference": "Local tensor cannot be treated as body-aligned without a transform.",
+      "classification": "contract-verification"
+    },
+    {
+      "id": "P",
+      "name": "Stale model guard",
+      "actual": 1,
+      "expected": 1,
+      "unit": "boolean",
+      "absoluteError": 0,
+      "relativeError": 0,
+      "absoluteTolerance": 1e-9,
+      "relativeTolerance": 1e-10,
+      "passed": true,
+      "reference": "Requested/current revisions must agree.",
+      "classification": "contract-verification"
+    },
+    {
+      "id": "Q",
+      "name": "M9.4 ledger adapter conservation",
+      "actual": 15,
+      "expected": 15,
+      "unit": "kg",
+      "absoluteError": 0,
+      "relativeError": 0,
+      "absoluteTolerance": 1e-9,
+      "relativeTolerance": 1e-10,
+      "passed": true,
+      "reference": "5 kg manufactured engine + 10 kg entered fuel = 15 kg.",
+      "classification": "regression"
+    },
+    {
+      "id": "R",
+      "name": "Existing electric regression",
+      "actual": 10,
+      "expected": 10,
+      "unit": "cases",
+      "absoluteError": 0,
+      "relativeError": 0,
+      "absoluteTolerance": 1e-9,
+      "relativeTolerance": 1e-10,
+      "passed": true,
+      "reference": "Existing M9.2 electric independent cases A–J remain passing.",
+      "classification": "regression"
+    },
+    {
+      "id": "S",
+      "name": "Legacy mass snapshot conservation",
+      "actual": 1200,
+      "expected": 1200,
+      "unit": "kg",
+      "absoluteError": 0,
+      "relativeError": 0,
+      "absoluteTolerance": 1e-9,
+      "relativeTolerance": 1e-10,
+      "passed": true,
+      "reference": "600 + 180 + 250 + 170 = 1200; input aircraft unchanged.",
+      "classification": "regression"
+    },
+    {
+      "id": "T",
+      "name": "Mass partition invariance",
+      "actual": 30,
+      "expected": 30,
+      "unit": "kg m²",
+      "absoluteError": 0,
+      "relativeError": 0,
+      "absoluteTolerance": 1e-9,
+      "relativeTolerance": 1e-10,
+      "passed": true,
+      "reference": "Splitting a co-located 6 kg point into two 3 kg points preserves inertia; no iterative convergence is applicable.",
+      "classification": "manufactured-analytical"
+    },
+    {
+      "id": "U",
+      "name": "CG bound interpolation at exact aft limit",
+      "actual": 1,
+      "expected": 1,
+      "unit": "boolean",
+      "absoluteError": 0,
+      "relativeError": 0,
+      "absoluteTolerance": 1e-9,
+      "relativeTolerance": 1e-10,
+      "passed": true,
+      "reference": "At mass 8 kg, interpolated aft bound is 3 m = fixture CG; endpoint is inclusive.",
+      "classification": "contract-verification"
+    }
+  ],
+  "limitations": [
+    "Numerical manufactured analytical verification only, not physical aircraft validation.",
+    "No new manufacturer masses or empirical correlations are invented.",
+    "Closed-form mass moments and parallel-axis sums need no iterative solver convergence.",
+    "CG extrema cover supplied cases only; mission/sizing integration remains M9.6."
+  ]
+}

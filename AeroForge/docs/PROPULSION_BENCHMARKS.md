@@ -49,3 +49,24 @@ M9.2–M9.4 require component-level maps or published datasets with source metad
 ## M9.4 piston-engine benchmark ledger
 
 [`src/validation/m9_4Benchmarks.ts`](../src/validation/m9_4Benchmarks.ts), run with `npm.cmd run benchmark:m9.4`, covers power/torque/RPM, Rotax rating reference, BSFC, duration, gearbox conservation, altitude interpolation, torque equilibrium, unsupported altitude, missing/multiple roots, fuel mass ownership, and M9.2 electric regression. **12/12 passed**; maximum absolute error is `4.145848944217545e-6 N m` from the safeguarded equilibrium residual, below its `1e-4 N m` absolute threshold. The expected-zero relative ratio is not physically meaningful. Artifacts: [`m9_4_piston_engine_benchmarks.json`](validation/m9_4_piston_engine_benchmarks.json), [`m9_4_piston_engine_benchmarks.csv`](validation/m9_4_piston_engine_benchmarks.csv), and [`m9_4_piston_engine_benchmarks.svg`](validation/m9_4_piston_engine_benchmarks.svg). Manufacturer values are rating references, not full physical validation.
+
+## M9.5 aircraft mass benchmark ledger
+
+Run `npm.cmd run benchmark:m9.5`; reproduce committed evidence with `npm.cmd run benchmark:m9.5:export`. The deterministic runner is [m9_5Benchmarks.ts](../src/validation/m9_5Benchmarks.ts). The ordinary benchmark gate also compares serialized JSON, CSV and SVG against the committed files byte-for-byte (normalizing Windows newlines); export mode is the only mode that writes artifacts.
+
+Artifacts: [JSON](validation/m9_5_aircraft_mass_benchmarks.json), [CSV](validation/m9_5_aircraft_mass_benchmarks.csv), [engineering plot](validation/m9_5_aircraft_mass_benchmarks.svg).
+
+All **21 cases A–U pass** with maximum absolute error **0** and maximum nonzero-reference relative error **0** for these exactly representable fixtures. Threshold: `max(1e-9 absolute, 1e-10 × abs(expected))`, in each case's stated unit. Expected-zero cases use absolute error only.
+
+| Cases | Independent reference |
+|---|---|
+| A–F | Two point masses: 2 kg at (0,0,0), 6 kg at (4,2,0); M=8, CG=(3,1.5,0), first y moment=12, CG Iyy=24, Ixy=-12, origin Izz=120 |
+| G–I | 12 kg box 2×4×6 m: Ixx=52; 10 kg solid sphere r=2 m: Ixx=16; 12 kg cylinder r=2 m, L=6 m: Iyy=48 |
+| J–M | Add 1–4 kg fuel at x=6 m; full-fuel CG=4 m, empty mass including 1 kg unusable fuel=9 kg; sampled forward CG=10/3 m, aft CG=4 m |
+| N–P | Negative mass rejected, untransformed local tensor unsupported, stale model blocked |
+| Q–S | M9.4 ledger mass=15 kg, all 10 M9.2 cases pass, legacy snapshot=1200 kg without mutation |
+| T–U | Co-located partition preserves Izz=30; linearly interpolated exact aft limit is inclusive |
+
+Fifteen focused mass tests additionally cover nested assemblies, cycles, duplicate IDs/ownership/cases, nonfinite locations, zero total mass, closure, fuel/payload bounds, fixed battery mass, missing inertia, invalid dimensions/tensors, overflow, CG limit support and stale design revisions. Mass/inertia aggregation is closed form, so iterative convergence is inapplicable; partition invariance checks discretization consistency.
+
+This is manufactured analytical/contract/regression evidence. No new manufacturer mass/inertia data, empirical correlations, aircraft weighing, pendulum inertia test, or physical validation is claimed. M9.1–M9.4 source classifications and limitations are preserved; existing propulsion regression gates are separately rerun.
