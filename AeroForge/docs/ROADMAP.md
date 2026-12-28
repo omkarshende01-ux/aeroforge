@@ -224,7 +224,7 @@ The dependency-ordered M9 sequence is recorded as follows:
 1. **M9.1 — Propulsion system architecture and numerical foundation:** versioned electric/piston propeller architecture, installation forces/moments, shaft mechanics, power/energy boundaries, propeller nondimensional conversions, ideal actuator-disk references, operating-condition and map-data contracts, mass-accounting interface, and independent manufactured benchmarks. Complete.
 2. **M9.2 — Electric motors, controllers and battery modeling:** complete for versioned component contracts, equivalent-circuit/map motor evaluation, ESC accounting, cell/pack scaling, sag/endurance, shared-battery evaluation, mass ownership, benchmarks, and focused Performance-workspace inspection.
 3. **M9.3 — Propeller performance maps and operating-point solver:** complete for traceable UIUC source samples, bounded static/forward interpolation, dimensional performance, coupled direct-drive equilibrium, identical shared-battery solving, installed loads, workspace controls/plots, and independent benchmark evidence.
-4. **M9.4 — Conventional piston-engine and fuel-consumption modeling:** owner-gated; not started.
+4. **M9.4 — Conventional piston-engine and fuel-consumption modeling:** complete for bounded steady-state scope; M9.5 remains owner-gated.
 5. **M9.5 — Aircraft component mass hierarchy, loading cases, CG envelope and inertia:** owner-gated; not started.
 6. **M9.6 — Integrated propulsion sizing, energy requirements and interactive workspace:** owner-gated; not started.
 7. **M9.7 — Independent propulsion and aircraft mass verification:** owner-gated; not started.
@@ -234,3 +234,6 @@ The dependency-ordered M9 sequence is recorded as follows:
 ## Recommended next milestone
 
 Approve **Milestone M4: Traceable mission sizing and versioned design contract** (weeks 1–2). It should add no advanced solver yet. First freeze the versioned input/result contracts and validation ledger, then implement the mission constraint diagram and iterative mass/wing/power closure using the already-tested atmosphere, metrics, performance, and mass modules. This closes the largest workflow gap, creates inputs for every later discipline, and provides an end-to-end portfolio story before taking on VLM risk.
+## M9.4 complete — piston-engine propulsion and fuel consumption
+
+Versioned contracts, bounded map/altitude evaluation, BSFC/fuel accounting, gearbox coupling, static/forward root diagnostics, mass ownership, inspector, source boundary and 12-case benchmark artifacts are complete. M9.5 remains the next milestone; M10.5 and M11.5 future gates remain preserved.

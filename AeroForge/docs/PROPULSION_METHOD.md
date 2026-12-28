@@ -182,3 +182,21 @@ Independent benchmark cases A-J and the withheld 5007 RPM UIUC assessment are re
 M9.4 adds conventional piston-engine/fuel-consumption modeling. M9.5 adds aircraft mass hierarchy, loading/CG envelopes, and inertia. M9.6 integrates sizing and workspace behavior. M9.7 independently verifies the integrated result. M9.3 does not begin any of those milestones.
 
 M8.6 structural restrictions remain unchanged: the rectangular/closed-shell torsion failures and unresolved Case B/C comparisons are not reopened. M8.8 usability findings remain unchanged, including the phone-width camera-control overlap deferral. M10.5 and M11.5 remain mandatory public-release gates.
+## M9.4 piston-engine and fuel model
+
+M9.4 adds versioned piston-engine contracts in [`src/domain/propulsion.ts`](../src/domain/propulsion.ts) and pure helpers in [`src/engineering/pistonPropulsion.ts`](../src/engineering/pistonPropulsion.ts). Specifications record rated power/RPM, torque, limits, fuel density/LHV, mass/location, optional gearbox, map bounds and provenance class. Supported classes distinguish manufacturer-supplied, estimated, user-entered, calculated and manufactured-verification data.
+
+```text
+omega_e = 2 pi RPM_e / 60
+Q_e = P_e / omega_e
+P_prop,available = eta_gearbox P_e
+Q_prop,available = P_prop,available / omega_prop
+P_loss,gearbox = P_e - P_prop,available
+mdot_fuel[kg/h] = BSFC[g/kWh] P_e[kW] / 1000
+Vdot_fuel[L/h] = mdot_fuel / rho_fuel
+E_chemical = mdot_fuel[kg/s] LHV[J/kg]
+```
+
+Maps use bounded trilinear interpolation over complete RPM/throttle/altitude cells; requests outside declared support return `invalid` or `unsupported` and are never silently extrapolated. The optional naturally aspirated density-power altitude proxy is explicitly analytical and unvalidated. The engine–propeller solver reuses M9.3 maps, solves `Q_engine,propeller - Q_propeller,absorbed = 0`, preserves iteration residuals, detects no/multiple roots, applies gearbox losses and reports limit/stale states. Static and forward maps remain separate.
+
+Fuel integration and endurance are constant-operating-point calculations only. Engine/fuel-system/fuel entries use the existing ownership-aware mass ledger and do not replace authoritative aircraft mass. No combustion-cycle, thermal, governor, turbocharger, transient, mission/range, turbine or jet model is included. Source boundaries are recorded in [`m9_4_engine_sources.json`](validation/m9_4_engine_sources.json).

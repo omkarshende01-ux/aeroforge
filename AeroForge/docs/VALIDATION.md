@@ -337,3 +337,6 @@ The M8.6 restricted continuation gate remains open only for the documented obvio
 ## M8.8 functional audit evidence
 
 The supported-workspace inventory, browser procedures, issue severities, environment limits and retest states are recorded in [`FUNCTIONAL_AUDIT.md`](FUNCTIONAL_AUDIT.md). The operator-facing workflow is [`USER_GUIDE.md`](USER_GUIDE.md). The audit found no reproducible P0/P1 supported-workspace defect. It verified the approved navigation order, local/unsaved project disclosure, active-workspace error containment, actionable VLM matrix-limit reporting, an actual 512-panel browser result (`CL=0.465109`, `CDi=0.00836239`) and a compatible structural completion. WebGL availability and manual file-content inspection remain explicitly limited/pending in the audit; no automated download-event timeout is presented as export evidence.
+## M9.4 evidence boundary
+
+M9.4 combines manufacturer rating references in [`m9_4_engine_sources.json`](validation/m9_4_engine_sources.json), independent analytical contracts in [`m9_4Benchmarks.ts`](../src/validation/m9_4Benchmarks.ts), and manufactured fixtures for bounded maps/root topology. `npm.cmd run benchmark:m9.4` passes 12/12 cases and emits JSON/CSV/SVG artifacts. No complete engine map, flight-test comparison, altitude-validation claim, transient/thermal model or mission-range prediction is made.

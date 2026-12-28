@@ -1,0 +1,23 @@
+{
+  "model": "M9.4 piston-engine propulsion 1.0.0",
+  "generatedBy": "src/validation/m9_4Benchmarks.ts",
+  "total": 12,
+  "passed": 12,
+  "maxAbsoluteError": 0.000004145848944217545,
+  "maxRelativeError": 4145848.944217545,
+  "relativeErrorNote": "The equilibrium residual is compared against an expected zero, so its relative error is numerically uninformative; the declared absolute threshold is 0.0001 N m.",
+  "records": [
+    { "id": "A", "description": "Power–torque–RPM relationship", "actual": 172.41379310344828, "expected": 172.41379310344828, "absoluteError": 0, "passed": true, "classification": "manufactured-analytical" },
+    { "id": "B", "description": "Rotax 912 iS documented rated point", "actual": 73500, "expected": 73500, "absoluteError": 0, "passed": true, "classification": "manufacturer-supplied-reference" },
+    { "id": "C", "description": "BSFC to mass-flow conversion", "actual": 46.98275862068966, "expected": 46.98275862068966, "absoluteError": 0, "passed": true, "classification": "manufactured-analytical" },
+    { "id": "D", "description": "Fuel consumed over two hours", "actual": 93.96551724137932, "expected": 93.96551724137932, "absoluteError": 0, "passed": true, "classification": "manufactured-analytical" },
+    { "id": "E", "description": "Gearbox energy conservation", "actual": 172.41379310344828, "expected": 172.41379310344828, "absoluteError": 0, "passed": true, "classification": "manufactured-analytical" },
+    { "id": "F", "description": "Bounded altitude-map interpolation", "actual": 155.17241379310346, "expected": 155.17241379310346, "absoluteError": 0, "passed": true, "classification": "manufactured-verification" },
+    { "id": "G", "description": "Known static torque equilibrium residual", "actual": -0.000004145848944217545, "expected": 0, "absoluteError": 0.000004145848944217545, "passed": true, "classification": "manufactured-coupled-analytical", "absoluteThreshold": 0.0001 },
+    { "id": "H", "description": "Unsupported altitude rejection", "actual": 1, "expected": 1, "absoluteError": 0, "passed": true, "classification": "contract-verification" },
+    { "id": "I", "description": "Missing equilibrium detection", "actual": 1, "expected": 1, "absoluteError": 0, "passed": true, "classification": "contract-verification" },
+    { "id": "J", "description": "Multiple equilibrium detection", "actual": 3, "expected": 3, "absoluteError": 0, "passed": true, "classification": "manufactured-verification" },
+    { "id": "K", "description": "Fuel and engine mass accounting", "actual": 16, "expected": 16, "absoluteError": 0, "passed": true, "classification": "contract-verification" },
+    { "id": "L", "description": "Existing electric propulsion regression", "actual": 2411.265789159305, "expected": 2411.2657891593053, "absoluteError": 4.547473508864641e-13, "passed": true, "classification": "m9.2-regression" }
+  ]
+}

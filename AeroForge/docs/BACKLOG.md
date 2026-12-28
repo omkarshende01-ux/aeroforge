@@ -147,7 +147,7 @@ M9.1, M9.2 and M9.3 are complete for their bounded architecture, numerical-found
 | M9.1 | Propulsion architecture, SI shaft/power/energy mechanics, propeller numerical conversions, actuator-disk references, map contracts, mass interface, independent benchmarks | complete |
 | M9.2 | Electric motors, controllers and battery modeling | complete for bounded electric-component scope; M9.3 remains owner-gated |
 | M9.3 | Propeller maps and operating-point solver | complete for bounded fixed-pitch/UIUC and coupled electric scope; M9.4 remains owner-gated |
-| M9.4 | Piston-engine and fuel-consumption modeling | owner-gated; not started |
+| M9.4 | Piston-engine and fuel-consumption modeling | complete for bounded steady-state scope |
 | M9.5 | Aircraft mass hierarchy, loading, CG envelope and inertia | owner-gated; not started |
 | M9.6 | Integrated sizing and interactive workspace | owner-gated; not started |
 | M9.7 | Independent propulsion and aircraft-mass verification | owner-gated; not started |
@@ -160,3 +160,8 @@ TR-007 covers the sequence. M10.5 and M11.5 remain mandatory public-release gate
 - Add versioned preliminary self-weight, translational-inertia and combined load-case provenance/conservation.
 - Expose focused Structural workspace controls without performing the later M8.8 UI/reliability redesign.
 - Preserve M8.6 external torsion failures and Case B/C unresolved status.
+## M9.4 follow-ons
+
+- Acquire complete licensed manufacturer maps before adding real-engine presets.
+- Obtain independent physical engine/propeller evidence before making aircraft-level validation claims.
+- Keep transient, thermal, governor, mission/range, turbine/jet and authoritative mass closure outside M9.4.

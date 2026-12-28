@@ -1,0 +1,25 @@
+{
+  "scope": "M9.4 piston-engine reference boundary",
+  "sources": [
+    {
+      "id": "rotax-912is-operator-manual",
+      "manufacturer": "BRP-Rotax",
+      "model": "912 iS series",
+      "url": "https://www.rotax-owner.com/pdf/isom.pdf",
+      "classification": "manufacturer-supplied",
+      "recordedValues": { "takeoffPowerKw": 73.5, "takeoffRpm": 5800, "maxContinuousPowerKw": 69, "maxContinuousRpm": 5500, "takeoffFuelFlowLPerH": 26.1, "maxContinuousFuelFlowLPerH": 23.6, "bsfcGPerKWhAt75Percent": 250 },
+      "operatingConditions": "Rotax manual ratings and fuel-flow values under the manual's declared conditions; only discrete points are represented in the reference fixture.",
+      "limitations": ["This source is not a complete 3-D performance map.", "The fixture does not infer altitude correction, transient behavior, mixture, thermal state, or installation effects.", "The comparison is a manufacturer rating-point trace, not physical validation of AeroForge." ]
+    },
+    {
+      "id": "lycoming-o320-operator-manual",
+      "manufacturer": "Lycoming",
+      "model": "O-320 operator manual",
+      "url": "https://www.lycoming.com/sites/default/files/attachments/O-320%20Operator%20Manual%2060297-30.pdf",
+      "classification": "manufacturer-supplied-reference-only",
+      "recordedValues": { "representativeRatedPowerHp": 150, "representativeRatedRpm": 2700 },
+      "operatingConditions": "Manual rating table; exact O-320 variant and rating conditions must be selected before import.",
+      "limitations": ["Not loaded into the default M9.4 engine library.", "No Lycoming fuel-flow or complete altitude map is assumed from this rating table." ]
+    }
+  ]
+}

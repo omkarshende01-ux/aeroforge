@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="260" viewBox="0 0 720 260">
+  <rect width="720" height="260" fill="#101720"/><text x="24" y="28" fill="#e8edf3" font-family="Arial" font-size="16">M9.4 piston-engine benchmark absolute errors</text>
+  <line x1="60" y1="220" x2="680" y2="220" stroke="#617486"/><line x1="60" y1="55" x2="60" y2="220" stroke="#617486"/>
+  <text x="24" y="224" fill="#8fa2b3" font-family="Arial" font-size="10">0</text><text x="16" y="61" fill="#8fa2b3" font-family="Arial" font-size="10">4.2e-6</text>
+  <rect x="72" y="220" width="38" height="0" fill="#69cdd9"/><rect x="122" y="220" width="38" height="0" fill="#69cdd9"/><rect x="172" y="220" width="38" height="0" fill="#69cdd9"/><rect x="222" y="220" width="38" height="0" fill="#69cdd9"/><rect x="272" y="220" width="38" height="0" fill="#69cdd9"/><rect x="322" y="220" width="38" height="0" fill="#69cdd9"/><rect x="372" y="55" width="38" height="165" fill="#f0b56e"/><rect x="422" y="220" width="38" height="0" fill="#69cdd9"/><rect x="472" y="220" width="38" height="0" fill="#69cdd9"/><rect x="522" y="220" width="38" height="0" fill="#69cdd9"/><rect x="572" y="220" width="38" height="0" fill="#69cdd9"/><rect x="622" y="220" width="38" height="0" fill="#69cdd9"/>
+  <text x="380" y="242" fill="#f0b56e" font-family="Arial" font-size="10">G = equilibrium residual; absolute threshold 1e-4 N m</text>
+</svg>

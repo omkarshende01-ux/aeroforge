@@ -1,0 +1,13 @@
+id,description,actual,expected,absoluteError,passed,classification
+A,"Power–torque–RPM relationship",172.41379310344828,172.41379310344828,0,true,manufactured-analytical
+B,"Rotax 912 iS documented rated point",73500,73500,0,true,manufacturer-supplied-reference
+C,"BSFC to mass-flow conversion",46.98275862068966,46.98275862068966,0,true,manufactured-analytical
+D,"Fuel consumed over two hours",93.96551724137932,93.96551724137932,0,true,manufactured-analytical
+E,"Gearbox energy conservation",172.41379310344828,172.41379310344828,0,true,manufactured-analytical
+F,"Bounded altitude-map interpolation",155.17241379310346,155.17241379310346,0,true,manufactured-verification
+G,"Known static torque equilibrium residual",-0.000004145848944217545,0,0.000004145848944217545,true,manufactured-coupled-analytical
+H,"Unsupported altitude rejection",1,1,0,true,contract-verification
+I,"Missing equilibrium detection",1,1,0,true,contract-verification
+J,"Multiple equilibrium detection",3,3,0,true,manufactured-verification
+K,"Fuel and engine mass accounting",16,16,0,true,contract-verification
+L,"Existing electric propulsion regression",2411.265789159305,2411.2657891593053,4.547473508864641e-13,true,m9.2-regression

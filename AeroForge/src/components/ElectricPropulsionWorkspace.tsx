@@ -4,6 +4,7 @@ import { electricPropulsionMassSummary, evaluateElectricPowertrain } from '../en
 import { evaluatePropellerPerformance } from '../engineering/propellerPerformance';
 import { solveCoupledElectricPropellerOperatingPoint } from '../engineering/electricPropellerSolver';
 import { m93PropellerLibrary } from '../validation/m9_3PropellerFixtures';
+import { PistonPropulsionWorkspace } from './PistonPropulsionWorkspace';
 
 const provenance = { classification: 'manufactured-verification' as const, sourceName: 'M9.2 manufactured compatibility fixture', limitations: ['Demonstration fixture only; not a physical qualification dataset.'] };
 
@@ -34,7 +35,7 @@ function makeBattery(seriesCellCount: number, parallelCellCount: number): Batter
 const format = (value: number | undefined, digits = 1) => Number.isFinite(value) ? value!.toFixed(digits) : '—';
 const statusClass = (status: string) => status === 'supported' || status === 'valid' ? 'valid' : status === 'partial' ? 'partial' : 'invalid';
 
-export function ElectricPropulsionWorkspace() {
+function ElectricPropulsionInspector() {
   const [rpm, setRpm] = useState(5000);
   const [torqueNm, setTorqueNm] = useState(4);
   const [soc, setSoc] = useState(1);
@@ -75,5 +76,13 @@ export function ElectricPropulsionWorkspace() {
       <div className="propeller-plots"><figure><figcaption>CT / CP versus advance ratio <span>selected sweep</span></figcaption><svg viewBox="0 0 420 130" role="img" aria-label="Thrust and power coefficient plot"><line x1="35" y1="105" x2="405" y2="105"/><line x1="35" y1="15" x2="35" y2="105"/><polyline className="propeller-ct-line" points={propeller.forwardSweeps[0]?.observations.map((point) => `${35 + point.advanceRatio / .75 * 370},${105 - point.thrustCoefficient / .12 * 90}`).join(' ') ?? ''}/><polyline className="propeller-cp-line" points={propeller.forwardSweeps[0]?.observations.map((point) => `${35 + point.advanceRatio / .75 * 370},${105 - point.powerCoefficient / .06 * 90}`).join(' ') ?? ''}/><text x="38" y="122">J 0</text><text x="376" y="122">J .75</text></svg></figure><figure><figcaption>Motor / propeller torque <span>{coupled.root ? 'calculated intersection' : 'no invented marker'}</span></figcaption><svg viewBox="0 0 420 130" role="img" aria-label="Motor and propeller torque plot"><line x1="35" y1="105" x2="405" y2="105"/><line x1="35" y1="15" x2="35" y2="105"/>{coupled.root && <circle className="propeller-intersection" cx={35 + Math.max(0, Math.min(1, (coupled.root.rpm - 3000) / 3500)) * 370} cy="65" r="5"/>}<text x="38" y="122">3k rpm</text><text x="368" y="122">6.5k rpm</text></svg></figure></div>
       <div className="propeller-diagnostics"><div><strong>COUPLED SOLVER</strong><p>Intervals: {coupled.admissibleRpmIntervals.map((interval) => `${format(interval[0], 0)}–${format(interval[1], 0)} rpm`).join(', ') || 'none'}</p><p>Torque residual: {format(coupled.convergence.finalTorqueResidualNm, 6)} N m · electrical residual: {format(coupled.convergence.finalElectricalResidualW, 4)} W</p><p>Iterations: {coupled.convergence.iterationCount} · command law: effective motor voltage = command × battery bus</p></div><div><strong>LIMITS / PROVENANCE</strong>{coupled.root?.limitViolations.length ? coupled.root.limitViolations.map((item) => <p key={`${item.id}-${item.message}`}>{item.message}</p>) : <p className="diagnostic-ok">No coupled component-limit violations.</p>}<p>Experimental source data are not blended across propeller identities, static/forward-flight conditions, or unsupported J intervals.</p></div></div>
     </section>
+  </section>;
+}
+
+export function ElectricPropulsionWorkspace() {
+  const [mode, setMode] = useState<'electric' | 'piston'>('electric');
+  return <section className="propulsion-mode-workspace">
+    <nav className="propulsion-mode-tabs" aria-label="Propulsion type"><button className={mode === 'electric' ? 'active' : ''} onClick={() => setMode('electric')}>Electric propulsion</button><button className={mode === 'piston' ? 'active' : ''} onClick={() => setMode('piston')}>Piston propulsion</button></nav>
+    {mode === 'electric' ? <ElectricPropulsionInspector /> : <PistonPropulsionWorkspace />}
   </section>;
 }

@@ -139,3 +139,6 @@ The external solver package is execution evidence only. CalculiX inputs and raw 
 ## M8.8 reliability boundary
 
 `App.tsx` owns only module routing, active-state accessibility, the session-only project notice and the VLM navigation callback. Active workspace rendering is contained by `WorkspaceErrorBoundary`; the boundary preserves in-memory state and offers a retry action. `Viewport` remains responsible for WebGL fallback/context-loss reporting, and worker clients retain their existing cancellation/stale-message guards. The Structural workspace presents prerequisite state without changing the worker contract. `docs/FUNCTIONAL_AUDIT.md` owns the audit evidence; no engineering result is stored in UI-only navigation state.
+## M9.4 piston-engine boundary
+
+`domain/propulsion.ts` contains piston engine/fuel/map/root contracts. `engineering/pistonPropulsion.ts` validates provenance, interpolates bounded maps, performs gearbox/fuel accounting, and composes the M9.3 propeller evaluator. `validation/m9_4PistonFixtures.ts` separates manufactured verification from discrete manufacturer references. The piston inspector is presentation-only; M4 aggregate sizing, VLM, structures and authoritative mass remain unchanged.

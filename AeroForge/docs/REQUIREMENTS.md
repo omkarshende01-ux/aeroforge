@@ -74,8 +74,8 @@ Priority: **P0** is required for a releasable MVP, **P1** is desired if it does 
 | ID | Requirement | Priority | Status |
 |---|---|---:|---|
 | PRO-001 | Calculate required shaft power, available excess power, energy-based endurance, and range using explicit efficiencies. | P0 | Implemented |
-| PRO-002 | Represent electric and fuel propulsion with distinct mass, energy, reserve, and derating models. | P0 | Partial | M9.1 architecture plus M9.2 electric motor/ESC/battery limits and reserve accounting; piston and full aircraft closure remain M9.4–M9.5 |
-| PRO-003 | Import and interpolate propeller/motor/engine maps with domain checks and source metadata. | P0 | Partial | M9.1 provenance-aware bounded interpolation plus M9.2 motor/ESC map contracts; propeller and engine datasets remain M9.3–M9.4 |
+| PRO-002 | Represent electric and fuel propulsion with distinct mass, energy, reserve, and derating models. | P0 | Partial | M9.1 architecture plus M9.2 electric and M9.4 bounded piston/fuel models; full aircraft closure remains M9.5 |
+| PRO-003 | Import and interpolate propeller/motor/engine maps with domain checks and source metadata. | P0 | Partial | M9.1 provenance-aware bounded interpolation plus M9.2 motor, M9.3 propeller and M9.4 engine contracts; full data coverage remains limited |
 | PRO-004 | Size installed power/thrust and energy/fuel capacity across mission operating points. | P0 | Partial | M4.4 sizes installed shaft power and cruise-only capacity |
 
 ### Weight, CG, and inertia
@@ -183,8 +183,19 @@ M9.1 is satisfied for the bounded propulsion numerical-foundation scope: indepen
 
 ## M9.2 requirements status
 
-M9.2 is complete for its bounded electric component scope: compatible-SI motor equivalent-circuit evaluation, bounded motor maps, ESC loss/current/voltage limits, explicit cell-to-pack scaling and mass modes, internal-resistance sag, constant-current/constant-power SOC endurance, single-unit and shared-battery accounting, component mass ownership, physical source provenance, independent A-J benchmarks, and a focused Performance-workspace inspector. M9.3 is complete for its bounded fixed-pitch propeller and steady-state coupling scope. M9.4 piston modeling, M9.5 aircraft mass hierarchy, and M9.6 sizing/workflow integration remain owner-gated.
+M9.2 is complete for its bounded electric component scope: compatible-SI motor equivalent-circuit evaluation, bounded motor maps, ESC loss/current/voltage limits, explicit cell-to-pack scaling and mass modes, internal-resistance sag, constant-current/constant-power SOC endurance, single-unit and shared-battery accounting, component mass ownership, physical source provenance, independent A-J benchmarks, and a focused Performance-workspace inspector. M9.3 is complete for its bounded fixed-pitch propeller and steady-state coupling scope. M9.4 is complete for bounded piston modeling; M9.5 aircraft mass hierarchy and M9.6 sizing/workflow integration remain owner-gated.
 
 ## M9.3 requirements status
 
 M9.3 is complete for its bounded fixed-pitch propeller and steady-state electric coupling scope: traceable UIUC source manifests, supported UIUC/generic imports, static and forward-flight maps, bounded irregular RPM/J interpolation, dimensional propeller performance, effective controller command coupling, safeguarded equilibrium solving, root/limit/stale diagnostics, identical shared-battery solving, installed thrust-force/moment reuse, workspace plots and A-J evidence. BEM, blade design, CFD, structural/noise models, slipstream/VLM interaction, variable-pitch dynamics, takeoff/mission integration, heterogeneous shared-supply solving and complete physical validation remain outside M9.3.
+## M9.4 piston propulsion requirements
+
+| ID | Requirement | Status |
+|---|---|---|
+| PRO-005 | Versioned piston contracts for rated power/RPM, torque, limits, fuel/BSFC, mass/location, gearbox, map bounds and provenance. | Implemented |
+| PRO-006 | Bounded static/forward engine–propeller equilibrium with gearbox loss, root diagnostics and limit states. | Implemented |
+| PRO-007 | kg/h and L/h fuel flow, duration consumption, reserve endurance, energy and mass ownership. | Implemented; constant point only |
+| PRO-008 | Piston inspector while preserving electric propulsion and legacy aircraft mass. | Implemented |
+| PRO-009 | Manufacturer/reference/fixture distinctions and no unsupported extrapolation. | Implemented |
+
+Turbine/jet, detailed engine-cycle/thermal, full mission simulation and M9.5 mass hierarchy remain out of scope.

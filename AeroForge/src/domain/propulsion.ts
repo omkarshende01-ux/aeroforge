@@ -670,3 +670,184 @@ export type SharedCoupledOperatingPointResult = {
   combinedMomentNm?: Vector3;
   warnings: string[];
 };
+
+export const PISTON_ENGINE_MODEL_VERSION = '1.0.0' as const;
+export const PISTON_ENGINE_MAP_VERSION = '1.0.0' as const;
+
+export type PistonEngineDataClassification = 'manufacturer-supplied' | 'estimated' | 'user-entered' | 'manufactured-verification' | 'calculated';
+export type PistonFuelType = 'avgas' | 'mogas' | 'diesel' | 'other';
+export type PistonFuelFlowUnit = 'kg/h' | 'L/h' | 'lb/h' | 'US gal/h';
+export type PistonEngineProvenance = {
+  classification: PistonEngineDataClassification;
+  sourceName: string;
+  sourceReference?: string;
+  sourceUrl?: string;
+  sourceFiles?: PropellerSourceFileReference[];
+  operatingConditions: Record<string, string | number>;
+  limitations: string[];
+};
+
+export type PistonEngineOperatingLimits = {
+  minimumRpm: number;
+  maximumRpm: number;
+  ratedRpm: number;
+  continuousPowerW?: number;
+  maximumPowerW?: number;
+  minimumThrottle: number;
+  maximumThrottle: number;
+  maximumAltitudeM?: number;
+};
+
+export type PistonEngineGearbox = {
+  id: string;
+  engineToPropellerRatio: number;
+  efficiency: number;
+  dataSource: PistonEngineDataClassification;
+  limitations: string[];
+};
+
+export type PistonFuelSpecification = {
+  type: PistonFuelType;
+  densityKgPerL: number;
+  lowerHeatingValueJPerKg?: number;
+  dataSource: PistonEngineDataClassification;
+  limitations: string[];
+};
+
+export type PistonEngineGrid3D = readonly (readonly (readonly (number | undefined)[])[])[];
+export type PistonEnginePerformanceMap = {
+  modelVersion: typeof PISTON_ENGINE_MAP_VERSION;
+  id: string;
+  engineId: string;
+  rpmAxis: readonly number[];
+  throttleAxis: readonly number[];
+  altitudeAxisM: readonly number[];
+  shaftPowerW: PistonEngineGrid3D;
+  bsfcGPerKWh?: PistonEngineGrid3D;
+  fuelFlowKgPerH?: PistonEngineGrid3D;
+  provenance: PistonEngineProvenance;
+  revision: number;
+  limitations: string[];
+};
+
+export type PistonEngineAltitudeModel = {
+  kind: 'naturally-aspirated-density-power-proxy';
+  referenceAltitudeM: number;
+  densityExponent: number;
+  assumptions: string[];
+};
+
+export type PistonEngineSpecification = {
+  modelVersion: typeof PISTON_ENGINE_MODEL_VERSION;
+  id: string;
+  manufacturerOrModel: string;
+  provenance: PistonEngineProvenance;
+  ratedShaftPowerW: number;
+  ratedRpm: number;
+  maximumTorqueNm?: number;
+  naturallyAspirated: boolean;
+  operatingLimits: PistonEngineOperatingLimits;
+  massKg?: number;
+  installationPositionM: Vector3;
+  fuel: PistonFuelSpecification;
+  gearbox?: PistonEngineGearbox;
+  performanceMap?: PistonEnginePerformanceMap;
+  altitudeModel?: PistonEngineAltitudeModel;
+};
+
+export type PistonEngineMapValidation = { status: PropulsionSupportState; errors: string[]; warnings: string[]; checkedCells: number };
+export type PistonEngineEvaluationRequest = { engine: PistonEngineSpecification; engineRpm: number; throttle: number; altitudeM: number };
+export type PistonEngineLimitViolation = { id: 'rpm' | 'throttle' | 'power' | 'torque' | 'altitude' | 'fuel'; severity: 'warning' | 'invalid'; message: string; actual?: number; limit?: number; unit?: string };
+export type PistonEngineEvaluation = {
+  contract: PropulsionResultContract;
+  engineId: string;
+  engineRpm: number;
+  propellerRpm: number;
+  throttle: number;
+  altitudeM: number;
+  availableEngineShaftPowerW?: number;
+  availablePropellerShaftPowerW?: number;
+  engineTorqueNm?: number;
+  propellerTorqueNm?: number;
+  gearboxLossW?: number;
+  bsfcGPerKWh?: number;
+  fuelFlowKgPerH?: number;
+  fuelFlowLPerH?: number;
+  fuelEnergyRateW?: number;
+  altitudeDerateFactor?: number;
+  mapProvenance?: { mapId: string; revision: number; rpmBounds?: [number, number]; throttleBounds?: [number, number]; altitudeBounds?: [number, number] };
+  limitViolations: PistonEngineLimitViolation[];
+  warnings: string[];
+};
+
+export type PistonEngineImportRequest = {
+  format: 'generic-csv';
+  text: string;
+  engineId: string;
+  mapId: string;
+  sourceFile: PropellerSourceFileReference;
+  provenance: Omit<PistonEngineProvenance, 'sourceFiles'>;
+};
+
+export type PistonPropellerOperatingPointRequest = {
+  engine: PistonEngineSpecification;
+  propeller: PropellerPerformanceDataset;
+  altitudeM: number;
+  trueAirspeedMs: number;
+  axialInflowVelocityMs?: number;
+  densityKgM3?: number;
+  speedOfSoundMs?: number;
+  throttle: number;
+  requestedDatasetRevision?: number;
+  installation?: PropulsionInstallation;
+};
+
+export type PistonOperatingPointRoot = {
+  propellerRpm: number;
+  engineRpm: number;
+  engineTorqueNm: number;
+  propellerAbsorbedTorqueNm: number;
+  shaftPowerW: number;
+  engine: PistonEngineEvaluation;
+  propeller: PropellerPerformanceEvaluation;
+  torqueResidualNm: number;
+  powerResidualW: number;
+  fuelFlowKgPerH?: number;
+  fuelFlowLPerH?: number;
+  limitViolations: PistonEngineLimitViolation[];
+};
+
+export type PistonOperatingPointIteration = { propellerRpm: number; engineRpm: number; residualTorqueNm?: number; valid: boolean };
+export type PistonPropellerOperatingPointResult = {
+  contract: PropulsionResultContract;
+  status: OperatingPointSolverStatus;
+  root?: PistonOperatingPointRoot;
+  roots: PistonOperatingPointRoot[];
+  admissibleRpmIntervals: Array<[number, number]>;
+  iterations: PistonOperatingPointIteration[];
+  convergence: { toleranceTorqueNm: number; tolerancePowerW: number; iterationCount: number; finalTorqueResidualNm?: number; finalPowerResidualW?: number };
+  warnings: string[];
+  limitations: string[];
+};
+
+export type PistonFuelConsumptionResult = {
+  contract: PropulsionResultContract;
+  status: 'valid' | 'invalid' | 'unavailable';
+  durationS: number;
+  fuelFlowKgPerH?: number;
+  fuelFlowLPerH?: number;
+  fuelConsumedKg?: number;
+  fuelConsumedL?: number;
+  fuelEnergyConsumedJ?: number;
+  warnings: string[];
+};
+
+export type PistonFuelEnduranceResult = {
+  contract: PropulsionResultContract;
+  status: 'valid' | 'invalid' | 'unavailable';
+  usableFuelMassKg?: number;
+  enduranceS?: number;
+  enduranceH?: number;
+  reserveFuelMassKg?: number;
+  warnings: string[];
+};

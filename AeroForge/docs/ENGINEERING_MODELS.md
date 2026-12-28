@@ -291,3 +291,6 @@ These are preliminary model proposals, not a complete derivation or an airworthi
 ## M8.6 verification boundary
 
 M8.6 does not change the M8.1–M8.4 equations. It adds independent analytical references for section properties, cantilever load cases, torsion, signed stress recovery and elastic plate buckling; actual fixed-source VLM-to-structure refinement; and an applicability audit. The benchmark thresholds and evidence classes are defined before results in [`STRUCTURAL_BENCHMARKS.md`](STRUCTURAL_BENCHMARKS.md). External solver agreement and experimental validation are separate evidence classes and remain pending where inputs or tools are unavailable.
+## M9.4 piston propulsion
+
+[`src/engineering/pistonPropulsion.ts`](../src/engineering/pistonPropulsion.ts) owns versioned piston evaluation, bounded CSV map import, engine–propeller equilibrium, constant-point fuel integration/endurance, and the mass-ledger adapter. It uses `P=Q omega`, `P_prop=eta_gearbox P_engine`, `mdot=BSFC P_kW/1000`, fuel density and optional LHV. Maps require complete bounded cells and provenance; the density-power altitude proxy is explicitly unvalidated. [`src/components/PistonPropulsionWorkspace.tsx`](../src/components/PistonPropulsionWorkspace.tsx) provides the Performance inspector without mutating `AircraftDesign` or removing the electric path.
