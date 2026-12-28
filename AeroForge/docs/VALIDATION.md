@@ -356,3 +356,20 @@ Browser verification on the shared local app (1440×1000) exercised:
 - Electric and piston inspectors remain available; piston default still reports CONVERGED-ADMISSIBLE. Switching tabs preserves the mass draft/case.
 
 The initial page's old development server had stopped (connection refused); restarting the local Vite server restored browser automation. That startup issue was resolved before the checks above. No flight, physical weighing or certified CG-envelope claim is made. M8.6 unresolved external findings remain unchanged.
+## M9.6 integrated sizing acceptance — 2026-12-28
+
+Evidence and equations: [benchmark ledger](PROPULSION_BENCHMARKS.md), [method](PROPULSION_METHOD.md), [M9 audit](M9_CLOSEOUT.md). Thirty independent benchmark cases and eighteen focused sizing tests cover both propulsion types, budgets, reserve, ownership, mass/CG/inertia, support boundaries, conservation, stale inputs and regressions. Constant-OCV SOC refinement checks 3 versus 7 samples; arbitrary-map continuous SOC convergence is not established.
+
+Browser verification used the shared local Vite page at 1440×1100:
+- Electric integrated sizing: static command .4, 10 s, 20S1P/2P candidates both feasible; 780.850/782.250 kg proposals, lighter 1P recommendation; approximately 74.612 J shaft, 685.519 J source and 610.907 J losses.
+- Reserve changed to 1: stale values suppressed and export disabled, then INVALID after Calculate; restored .2 returns COMPLETE.
+- Piston static command .1: approximately 5209.4 RPM, 4.319 N thrust, .080 N m, 43.564 W shaft; no authoritative 1200 kg mass overwrite.
+- Forward 10 m/s using the selected static/single-RPM UIUC fixture explicitly reports no admissible root rather than fabricated thrust.
+- Mass tab airframe draft 600→601 kg invalidates sizing; recalculation adds 1 kg to the proposal and leaves authoritative mass unchanged.
+- Full analytical piston JSON import: COMPLETE, CG x 1.01405→1.00773 m; Iyy 6.114→6.063 kg m²; fuel load .11545 kg and .01309 kg reserve plus .05 kg unusable; mass residual zero to displayed precision.
+- Electric/piston/mass/sizing navigation retains local controls. Existing standalone workspaces are not replaced.
+- Standalone electric inspector remains SUPPORTED at its existing prescribed point (43.9 A motor, 2094 W shaft, 2411 W battery-terminal output). Standalone piston remains converged near 5209 prop RPM and 4.3 N, with corrected small-fixture flow displayed as 0.01 kg/h. Mass calculation returns 1200 kg loaded, CG x=3.0275 m and closure PASS; missing intrinsic inertia remains unavailable. Re-import/recalculate after the final revision-handling edit again returns the analytical piston CG/inertia above.
+
+JSON/CSV export buttons generated verified Blob contents: JSON included exact versioned request, result, selected piston candidate and start/end CG; CSV contained unit-labelled headers and one analytical data row. The integrated browser's download-event wait timed out for both formats: actual downloaded-file delivery is **not verified**. Practical alternative verified the exact generated payloads, and committed artifact serialization is tested reproducibly. Temporary export instrumentation was restored/removed. Initial stopped-server connection and occasional HMR lookup timeouts were recovered by restarting/reopening Performance, not reported as passing browser actions.
+
+This is analytical/manufactured/source-recovery evidence, not physical powertrain or aircraft validation. The BSFC unit correction and supported-edge electric root regression are explicitly included. M9.7 remains a separate required phase-verification gate; unresolved M8.6 external/experimental findings are unchanged.

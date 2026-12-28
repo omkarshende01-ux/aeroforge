@@ -116,7 +116,7 @@ export function evaluatePistonEngine(request: PistonEngineEvaluationRequest): Pi
   const ratio = engine.gearbox?.engineToPropellerRatio ?? 1; const gearboxEfficiency = engine.gearbox?.efficiency ?? 1; const omegaEngine = engineRpm * 2 * Math.PI / 60; const propellerRpm = engineRpm / ratio; const propellerPowerW = shaftPowerW * gearboxEfficiency; const engineTorqueNm = omegaEngine > 0 ? shaftPowerW / omegaEngine : 0; const propellerTorqueNm = propellerRpm > 0 ? propellerPowerW / (propellerRpm * 2 * Math.PI / 60) : 0;
   if (engine.maximumTorqueNm !== undefined && engineTorqueNm > engine.maximumTorqueNm + 1e-9) violations.push({ id: 'torque', severity: 'invalid', message: 'Engine torque exceeds the declared maximum.', actual: engineTorqueNm, limit: engine.maximumTorqueNm, unit: 'N m' });
   if (bsfc !== undefined && !positive(bsfc)) warnings.push('BSFC is not positive; fuel flow is unavailable.');
-  if (fuelFlowKgPerH === undefined && bsfc !== undefined && positive(bsfc)) fuelFlowKgPerH = bsfc * shaftPowerW / 1000;
+  if (fuelFlowKgPerH === undefined && bsfc !== undefined && positive(bsfc)) fuelFlowKgPerH = bsfc * shaftPowerW / 1e6;
   const fuelFlowLPerH = fuelFlowKgPerH !== undefined ? fuelFlowKgPerH / engine.fuel.densityKgPerL : undefined;
   const fuelEnergyRateW = fuelFlowKgPerH !== undefined && engine.fuel.lowerHeatingValueJPerKg !== undefined ? fuelFlowKgPerH / 3600 * engine.fuel.lowerHeatingValueJPerKg : undefined;
   const status: PropulsionSupportState = violations.some((item) => item.severity === 'invalid') ? 'partial' : 'supported';

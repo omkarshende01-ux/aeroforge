@@ -70,3 +70,22 @@ All **21 cases A–U pass** with maximum absolute error **0** and maximum nonzer
 Fifteen focused mass tests additionally cover nested assemblies, cycles, duplicate IDs/ownership/cases, nonfinite locations, zero total mass, closure, fuel/payload bounds, fixed battery mass, missing inertia, invalid dimensions/tensors, overflow, CG limit support and stale design revisions. Mass/inertia aggregation is closed form, so iterative convergence is inapplicable; partition invariance checks discretization consistency.
 
 This is manufactured analytical/contract/regression evidence. No new manufacturer mass/inertia data, empirical correlations, aircraft weighing, pendulum inertia test, or physical validation is claimed. M9.1–M9.4 source classifications and limitations are preserved; existing propulsion regression gates are separately rerun.
+## M9.6 integrated sizing benchmark ledger
+
+Run `npm.cmd run benchmark:m9.6`; reproduce evidence with `npm.cmd run benchmark:m9.6:export`. [Runner](../src/validation/m9_6Benchmarks.ts), [JSON with exact input snapshots](validation/m9_6_integrated_sizing_benchmarks.json), [CSV](validation/m9_6_integrated_sizing_benchmarks.csv), [energy plot](validation/m9_6_integrated_sizing_benchmarks.svg), and [importable piston request](validation/m9_6_piston_fixture_request.json). Normal mode checks committed artifact equality with normalized line endings.
+
+**30/30 cases pass.** Maximum absolute error is **0.00045706797391176224** (the source-energy case, J); maximum nonzero-reference relative error is **2.3932376381758913e-10**. General threshold: max(1e-6 absolute in each stated unit, 1e-7 times reference magnitude); the expected-zero integrated energy residual uses 0.01 J absolute. Do not compare heterogeneous maximum absolute errors as a physical accuracy metric.
+
+| Cases | Independent expectation / evidence class |
+|---|---|
+| A–K | Manufactured electric: Qmotor=1000-omega, Qprop=.001 omega²; omega=(sqrt(5)-1)/.002. Independent 10 s current/power/energy/charge, 19.1 kg mass, first moment 28.1 kg m, Iyy=54.1-28.1²/19.1; battery mass invariant |
+| L–R | Manufactured geared piston: Qengine=.25 N m, ratio=2, efficiency=.8, prop RPM=4000, engine RPM=8000; BSFC=250; 1 h fuel=.05235987756 kg, reserve=.01308996939 kg, unusable=.05 kg; closed-form CG/inertia |
+| S–W | Finite candidate selection (1P insufficient, 2P feasible), invalid reserve, unsupported static aerodynamic demand, stale input and aliased mass ownership |
+| X–Y | Published older Rotax 912 iS rating: 73.5 kW at 5800 RPM and direct 26.1 L/h source recovery |
+| Z–AD | Aggregate regressions: M9.1 8/8, M9.2 10/10, M9.3 10/10, M9.4 12/12, M9.5 21/21 |
+
+Eighteen focused integration tests additionally cover malformed imports, missing masses/LHV/SOC support, tank bounds, no roots, thrust demand, CL/demand inputs, duplicate ownership, revisions, unchanged authoritative input, CSV and constant-OCV SOC refinement. Independent analytical expectations are literals/equations rather than production-output copies.
+
+Physical-reference boundary: the [BRP-Powertrain 912 i Series manual](https://www.rotax-owner.com/pdf/isom.pdf) supplies the older non-Sport rating conditions. The associated manufacturer mass reference includes the reduction gearbox, not every installation accessory. Do not mix the older 69 kW continuous rating with later Sport data. These cases recover supplied manufacturer values; they do **not** validate a coupled engine/propeller/aircraft prediction. Full independent M9 closeout is still M9.7.
+
+M9.4 cases C/D are corrected for the inherited BSFC W-to-kW and g-to-kg error (division by 1e6, not 1000). All M9.1–M9.5 gates are rerun after this correction; historical passing counts alone were not evidence that the old conversion was dimensionally correct.

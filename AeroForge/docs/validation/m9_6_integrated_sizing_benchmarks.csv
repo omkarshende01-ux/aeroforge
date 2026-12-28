@@ -1,0 +1,31 @@
+id,name,actual,expected,unit,absoluteError,tolerance,passed,classification
+A,"Electric coupled RPM",5901.7898589372635,5901.789858500796,"rpm",4.3646741687553003e-7,0.0005901789858500795,true,manufactured-analytical
+B,"Electric shaft energy, 10 seconds",2360679.7748899977,2360679.7749978965,"J",0.00010789884254336357,0.23606797749978964,true,manufactured-analytical
+C,"Electric source energy, 10 seconds",3819660.1120439833,3819660.1125010513,"J",0.00045706797391176224,0.3819660112501051,true,manufactured-analytical
+D,"Electric resistive loss energy",1458980.3371539856,1458980.3375031543,"J",0.00034916866570711136,0.14589803375031543,true,manufactured-analytical
+E,"Electric charge required",1.0610166977899955,1.0610166979169586,"Ah",1.2696310669468858e-10,0.000001,true,manufactured-analytical
+F,"Electric reserve applied once",4,4,"Ah",0,0.000001,true,manufactured-analytical
+G,"Full-chain electrical energy conservation",0,0,"J",0,0.01,true,manufactured-analytical
+H,"Electric installed mass",19.1,19.1,"kg",0,0.00000191,true,manufactured-analytical
+I,"Electric loaded CG",1.4712041884816753,1.4712041884816753,"m",0,0.000001,true,manufactured-analytical
+J,"Electric CG inertia Iyy",12.759162303664922,12.759162303664922,"kg m²",0,0.0000012759162303664922,true,manufactured-analytical
+K,"Battery SOC does not remove mass",0,0,"kg",0,0.000001,true,manufactured-analytical
+L,"Geared piston RPM",4000,4000,"rpm",0,0.00039999999999999996,true,manufactured-analytical
+M,"Piston BSFC fuel for 1 hour",0.05235987755982988,0.05235987755982988,"kg",0,0.000001,true,manufactured-analytical
+N,"Piston fuel including unusable and reserve",0.11544984694978737,0.11544984694978735,"kg",1.3877787807814457e-17,0.000001,true,manufactured-analytical
+O,"Gearbox loss",41.88790204786389,41.88790204786391,"W",2.1316282072803006e-14,0.0000041887902047863905,true,manufactured-analytical
+P,"Piston mass conservation",2.983724378680108e-16,0,"kg",2.983724378680108e-16,0.000001,true,manufactured-analytical
+Q,"Piston start CG",1.014052772410588,1.0140527724105883,"m",2.220446049250313e-16,0.000001,true,manufactured-analytical
+R,"Piston start inertia Iyy",6.113827456525765,6.1138274565257635,"kg m²",1.7763568394002505e-15,0.000001,true,manufactured-analytical
+S,"Finite battery candidate sizing",1,1,"boolean",0,0.000001,true,contract-verification
+T,"Invalid reserve rejection",1,1,"boolean",0,0.000001,true,contract-verification
+U,"Unsupported static aerodynamic demand",1,1,"boolean",0,0.000001,true,contract-verification
+V,"Stale mass snapshot rejection",1,1,"boolean",0,0.000001,true,contract-verification
+W,"Mass-slot double-count protection",1,1,"boolean",0,0.000001,true,contract-verification
+X,"Rotax rating source recovery",73500,73500,"W",0,0.00735,true,manufacturer-source-recovery
+Y,"Rotax direct fuel-flow source recovery",26.1,26.1,"L/h",0,0.00000261,true,manufacturer-source-recovery
+Z,"M9.1 regression",8,8,"cases",0,0.000001,true,regression
+AA,"M9.2 regression",10,10,"cases",0,0.000001,true,regression
+AB,"M9.3 regression",10,10,"cases",0,0.000001,true,regression
+AC,"M9.4 corrected-unit regression",12,12,"cases",0,0.0000012,true,regression
+AD,"M9.5 regression",21,21,"cases",0,0.0000021,true,regression

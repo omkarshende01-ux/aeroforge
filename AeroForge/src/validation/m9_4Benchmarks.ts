@@ -17,7 +17,7 @@ export function runM94Benchmarks(): M94BenchmarkResult[] {
   records.push(compare('A', 'Power–torque–RPM relationship', point.engineTorqueNm! * (4000 * 2 * Math.PI / 60), point.availableEngineShaftPowerW!, 'manufactured-analytical', 'Independent P = Q omega reconstruction from returned shaft torque and RPM.'));
   const rotax = evaluatePistonEngine({ engine: rotax912iSReference, engineRpm: 5800, throttle: 1, altitudeM: 0 });
   records.push(compare('B', 'Rotax 912 iS documented rated point', rotax.availableEngineShaftPowerW!, 73500, 'manufacturer-supplied-reference', 'Official Rotax operator-manual rating: 73.5 kW at 5800 RPM; rating-point comparison only.', ['Only the discrete manufacturer reference points represented by the fixture are valid.']));
-  records.push(compare('C', 'BSFC to mass-flow conversion', point.fuelFlowKgPerH!, point.bsfcGPerKWh! * point.availableEngineShaftPowerW! / 1000, 'manufactured-analytical', 'Independent mdot = BSFC(g/kWh) × P(kW) / 1000.'));
+  records.push(compare('C', 'BSFC to mass-flow conversion', point.fuelFlowKgPerH!, 0.04698275862068966, 'manufactured-analytical', 'Independent 272.5 g/kWh × (172.41379310344828 W / 1000 W/kW) / 1000 g/kg.'));
   const duration = calculatePistonFuelConsumption(point, 7200);
   records.push(compare('D', 'Fuel consumed over two hours', duration.fuelConsumedKg!, point.fuelFlowKgPerH! * 2, 'manufactured-analytical', 'Constant-flow integration mdot × duration.'));
   records.push(compare('E', 'Gearbox energy conservation', point.availablePropellerShaftPowerW! + point.gearboxLossW!, point.availableEngineShaftPowerW!, 'manufactured-analytical', 'Propeller shaft power plus gearbox loss equals engine shaft power.'));

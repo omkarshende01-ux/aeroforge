@@ -249,3 +249,59 @@ CG acceptance uses provenance-labelled user limits with ordered mass points and 
 Negative, nonfinite or unlocated masses, unknown load references, duplicate ownership, cycles, infeasible bounds and arithmetic overflow block dependent outputs. A zero-total-mass case has no CG. Closure is diagnostic, not permission to overwrite authoritative mass. Alternate loading cases may intentionally differ from the authoritative takeoff reference. The inspector default closure tolerance is an editable 6 kg, not a universal aircraft acceptance criterion.
 
 Results retain model and source-aircraft revisions. Edits suppress old numbers/plot points and show stale status; a changed aircraft source requires an explicit snapshot refresh. State is local to the Performance inspector while mounted and retained when switching its propulsion tabs. No mission, sizing, VLM, structural, dynamics, persistence or M9.6 coupling is added.
+## M9.6 integrated sizing and energy requirements (model 1.0.0)
+
+This milestone composes existing component models; it does not replace M4 sizing, change VLM/structural equations, or simulate a flight mission. The request contains revision-bound aircraft/mass snapshots, 1–32 declared steady operating points and 1–32 supplied candidates. Selection minimizes proposed loaded mass among feasible evaluable candidates; unresolved candidates are explicitly excluded, so it is not a global optimum over unknown equipment.
+
+### Requirements, equilibrium and duration budgets
+
+Each point declares ISA altitude (0–11000 m), airspeed (m/s), duration (0–86400 s), command/throttle (0–1), and explicit thrust demand with source or level-flight/climb demand. For the latter, V must be positive, geometry and aerodynamic coefficients must be valid, and required CL must not exceed supplied CLmax. With proposed **start** mass M:
+
+```text
+q = rho V^2 / 2; W = M g; CL = W/(q S)
+D = q S [CD0 + CL^2/(pi e AR)]
+Trequired = D + W climbRate/V
+Puseful = T V
+Qdrive - Qprop = 0; Pshaft = Qprop omega
+```
+
+This is a quasi-steady parabolic-drag/climb estimate, not a takeoff model or steep-climb flight-dynamics solution. Static requirements need explicit thrust. Start mass is conservatively retained for the declared forward-flight demand; intermediate fuel-burn trajectories are not inferred. Existing bounded M9.3/M9.4 solvers supply thrust, torque, RPM and losses at actual ISA density. Missing map support, ambiguous roots, inadmissible limits and stale revisions block candidate acceptance. Motor duration/continuous power limits are enforced; no undocumented peak-duty allowance is inferred.
+
+Electric sampling includes uniform SOC nodes (2–17), exact endpoints and supplied OCV/resistance-map knots between initial SOC and the single reserve floor. Every sampled state must be supported and meet thrust demand. For each duration, the **maximum-current sample** supplies all current and energy terms consistently:
+
+```text
+SOCfloor = max(cell minimum SOC, requested reserve fraction)
+Qrequired_Ah = sum(Imax_sample * duration_s / 3600)
+Qavailable_Ah = pack_capacity_Ah * (SOCinitial - SOCfloor)
+SOCfinal_estimate = SOCinitial - Qrequired_Ah / pack_capacity_Ah
+Esource = sum(Pstored_source * duration_s)
+Eterminal = sum(Pterminal * duration_s)
+Eshaft = sum(Pshaft * duration_s)
+Eloss = sum((Psource - Pshaft) * duration_s)
+```
+
+This is a sampled steady budget, not a continuous-SOC feasibility proof or transient discharge integration. The constant-OCV analytical fixture is invariant under 3-to-7 sample refinement; that does not establish convergence for arbitrary nonlinear maps. SOC support gaps are rejected before matching. Battery mass remains installed at all SOCs. No second reserve or efficiency multiplier is applied.
+
+Piston accounting uses existing engine/gearbox maps and requires documented fuel LHV for chemical-energy results:
+
+```text
+mdot_kg_h = BSFC_g_kWh * Pengine_W / 1e6
+mused = sum(mdot_kg_h * duration_s / 3600)
+mreserve = mused * reserveFraction / (1 - reserveFraction)
+mloaded = munusable + mused + mreserve <= tank capacity
+mend = munusable + mreserve
+Pprop = etaGear * Pengine; Qprop = etaGear * gearRatio * Qengine
+Echemical = sum(mdot_kg_s * LHV_J_kg * duration_s)
+```
+
+**Inherited M9.4 correction:** the previous BSFC/W conversion divided by 1000 instead of 1e6, overstating fuel flow by 1000. The independent 172.413793 W / 272.5 g/kWh case now gives 0.04698275862068966 kg/h, and 2 h gives 0.09396551724137932 kg. Cases C/D and committed artifacts are corrected. Direct manufacturer volumetric fuel-flow references are unaffected.
+
+### Explicit mass proposals, provenance and numerical bounds
+
+Drive/controller/storage/propeller bind to distinct existing physical leaf slots in a cloned mass hierarchy. Candidate installation masses **replace** those slots, not add to an already counted lump. Conflicting loading overrides and duplicate physical ownership are invalid. Gearbox mass coverage must be declared. Additional installation equipment must already be represented; no missing mass/location is invented. Supplied tensors cannot be silently rescaled. Existing declared primitive inertia assumptions retain fixed dimensions; missing intrinsic data remains unavailable.
+
+Start/end snapshots use M9.5 definitions, CG limits and full parallel-axis tensor aggregation. Fuel mass decrease must equal consumed fuel; electric mass is constant. Internal conservation is separate from the displayed difference to authoritative takeoff mass. Proposals never modify aircraft mass or geometry and need not equal its old assumption. No automatic mass-closure iteration is claimed.
+
+Numerical acceptance: torque residual <= 1e-5 N m; operating power residual <= max(0.01 W, 1e-4 shaft W); integrated energy residual <= max(0.1 J, 1e-6 source J); fuel/mass residual <= 1e-8 kg. These are numerical tolerances, not physical uncertainty. A single-unit M9.3 scan now refines supported/unsupported RPM boundaries to recover a bracketed light-load root without extrapolation; shared multi-unit scanning is otherwise unchanged.
+
+The workspace shares the mass-inspector draft, retains tabs while mounted, suppresses stale numbers/plots/exports, and supports exact-request JSON import/export plus unit-labelled CSV. Imported requests must match the active aircraft design; they are explicitly separate from live form inputs and do not overwrite the design. Source classes remain manufactured verification, analytical estimates, entered assumptions or manufacturer references. See [M9_CLOSEOUT.md](M9_CLOSEOUT.md) for acceptance boundaries.

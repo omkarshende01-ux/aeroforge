@@ -1,5 +1,15 @@
 # AeroForge progress
 
+## Latest checkpoint — M9.6, 2026-12-28
+
+M9.6 integrated propulsion sizing, energy requirements and interactive workspace is complete on development from ba8dcca9a7deaa2da36004985a374bb69b5c3fd7. Finite supplied electric/piston candidates are evaluated against explicit steady operating-point requirements/durations, with bounded SOC or fuel budgets, single reserve accounting, energy closure and proposed start/end mass/CG/inertia. Explicit slot replacement prevents double counting; authoritative aircraft mass/geometry remain untouched. The Performance inspector supports shared mass drafts, candidate comparison/plots, stale suppression and exact JSON/CSV requests/results.
+
+Corrected the inherited M9.4 BSFC factor-of-1000 unit error using independent dimensional expectations; refined the single-unit electric supported-boundary scan for narrow light-load roots. Added 18 focused integration tests and 30 benchmark cases with reproducible JSON/CSV/SVG and an importable piston fixture. M9.1–M9.5 regression benchmark gates pass unchanged except corrected M9.4 C/D fuel expectations/artifacts.
+
+Acceptance: **349 tests across 58 files**, typecheck and production build pass (existing large-chunk advisory). All dedicated M9.1–M9.6 benchmark runners pass. M9.6 maximum source-energy error **0.00045706797391176224 J**, maximum nonzero-reference relative error **2.3932376381758913e-10**. Browser checks cover electric/piston sizing, invalid reserve, shared-mass stale tracking, forward-map rejection, imported CG/inertia and navigation. Export Blob contents are verified; browser download delivery remains unverified after tool event timeouts.
+
+See [M9 closeout audit](docs/M9_CLOSEOUT.md), [method](docs/PROPULSION_METHOD.md), [benchmark ledger](docs/PROPULSION_BENCHMARKS.md) and [browser evidence](docs/VALIDATION.md). **M9.7 remains a required, unstarted roadmap gate. M9 is not fully accepted and M10 readiness remains conditional.** No M9.7/M10 work started; M8.6 findings and M10.5/M11.5 milestones preserved. Earlier checkpoint text below is historical, not the current stop point.
+
 ## M8.4 checkpoint - 2026-12-07
 
 M8.4, member stress recovery and preliminary failure screening, is complete for its declared analytical scope. The versioned stress contract consumes M8.1 section/member properties and M8.3 end resultants, recovers axial/biaxial/product-coupled normal stress at skins, webs, caps and stringers, checks recovered resultants, carries signed single-cell Bredt–Batho torsional shear, and reports explicit material screening, required-safety-factor margins, critical locations and optional explicit local plate buckling.

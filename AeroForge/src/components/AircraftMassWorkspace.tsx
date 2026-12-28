@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import type { AircraftLoadingCase, AircraftMassComponent, AircraftMassModel, AircraftMassResult, ComponentInertia, MassTensor } from '../domain/aircraftMass';
+import { useEffect, useState } from 'react';
+import type { AircraftCgLimits, AircraftLoadingCase, AircraftMassComponent, AircraftMassModel, AircraftMassResult, ComponentInertia, MassTensor } from '../domain/aircraftMass';
 import { evaluateAircraftCgEnvelope, legacyAircraftMassSnapshot } from '../engineering/aircraftMass';
 import { useDesignStore } from '../state/useDesignStore';
 import './AircraftMassWorkspace.css';
@@ -9,7 +9,8 @@ const tensorKeys: Array<keyof MassTensor> = ['xx', 'yy', 'zz', 'xy', 'xz', 'yz']
 const newInertia = (kind: string): ComponentInertia | undefined => kind === 'point-mass' ? { kind } : kind === 'uniform-box' ? { kind, dimensionsM: [1, 1, 1] } : kind === 'uniform-sphere' ? { kind, radiusM: 1 } : kind === 'uniform-cylinder-x' ? { kind, radiusM: 1, lengthM: 1 } : kind === 'supplied-tensor' ? { kind, frame: 'body-aligned', tensorKgM2: { xx: 1, yy: 1, zz: 1, xy: 0, xz: 0, yz: 0 } } : undefined;
 const initialCases = (): AircraftLoadingCase[] => [{ id: 'nominal', name: 'Nominal loaded', componentMassKg: {} }, { id: 'no-payload', name: 'No payload', componentMassKg: { payload: 0 } }];
 
-export function AircraftMassWorkspace() {
+export type MassWorkspaceInputs = { model: AircraftMassModel; loadingCase: AircraftLoadingCase; cgLimits?: AircraftCgLimits; referencePositionM: readonly [number, number, number]; closureToleranceKg: number };
+export function AircraftMassWorkspace({ onInputsChange }: { onInputsChange?: (inputs: MassWorkspaceInputs) => void }) {
   const design = useDesignStore((s) => s.design);
   const [energyKind, setEnergyKind] = useState<'battery' | 'fuel'>('battery');
   const [model, setModel] = useState<AircraftMassModel>(() => legacyAircraftMassSnapshot(design, 'battery'));
@@ -24,6 +25,9 @@ export function AircraftMassWorkspace() {
   const [selectedId, setSelectedId] = useState('airframe');
   const [snapshot, setSnapshot] = useState<{ key: string; results: AircraftMassResult[]; forward?: number; aft?: number }>();
   const activeCase = cases.find((c) => c.id === caseId) ?? cases[0];
+  useEffect(() => {
+    onInputsChange?.({ model, loadingCase: activeCase, referencePositionM: reference, closureToleranceKg: tolerance, cgLimits: limitsEnabled ? { provenance: { classification: 'entered', source: limitsSource, confidence: 'unknown', limitations: ['User-supplied limits only.'] }, points: [{ massKg: limits.minMass, forwardXM: limits.forward, aftXM: limits.aft }, { massKg: limits.maxMass, forwardXM: limits.forward, aftXM: limits.aft }] } : undefined });
+  }, [model, activeCase, reference, tolerance, limitsEnabled, limitsSource, limits, onInputsChange]);
   const key = JSON.stringify({ model, cases, tolerance, reference, limitsEnabled, limits, limitsSource, designRevision: design.revision, authoritativeMassKg: design.massKg });
   const stale = Boolean(snapshot && snapshot.key !== key);
   const result = !stale ? snapshot?.results.find((r) => r.loadingCaseId === activeCase.id) : undefined;
@@ -51,7 +55,7 @@ export function AircraftMassWorkspace() {
   return <section className="aircraft-mass-workspace" aria-label="Aircraft mass and loading inspector">
     <div className="electric-heading"><div><small>M9.5 AIRCRAFT MASS</small><h2>Components, loading, CG &amp; inertia</h2><p>Explicit component snapshots; authoritative aircraft mass remains {f(design.massKg, 0)} kg.</p></div><strong role="status">{stale ? 'STALE — Recalculate' : result?.status.toUpperCase() ?? 'NOT CALCULATED'}</strong></div>
     <div className="mass-actions"><button onClick={compute}>Calculate mass &amp; cases</button><button onClick={() => { setModel((old) => ({ ...legacyAircraftMassSnapshot(design, energyKind), revision: old.revision + 1 })); setCases(initialCases()); setCaseId('nominal'); setSnapshot(undefined); }}>Refresh from legacy masses</button><label>Snapshot energy category<select aria-label="Mass energy category" value={energyKind} onChange={(e) => { const category = e.target.value as 'battery' | 'fuel'; setEnergyKind(category); const energy = model.nodes.find((n) => n.id === 'energy'); if (energy?.kind === 'component') editComponent('energy', { category, loadingBoundsKg: category === 'fuel' ? { minimum: 0, maximum: energy.massKg } : undefined }); }}><option value="battery">Installed battery (fixed mass)</option><option value="fuel">Fuel (bounded consumable)</option></select></label><label>Closure tolerance (kg)<input aria-label="Mass closure tolerance kg" type="number" value={tolerance} onChange={(e) => setTolerance(Number(e.target.value))}/></label></div>
-    <p className="mass-note">{model.assumptions.join(' ')} Changes invalidate retained results. No mass, CG or inertia is fed into sizing, VLM or structures.</p>
+    <p className="mass-note">{model.assumptions.join(' ')} Changes invalidate retained results. Integrated sizing can evaluate a separate proposal from this draft; authoritative aircraft mass, VLM and structures are unchanged.</p>
     <div className="mass-editor">
       <section><h3>Component hierarchy</h3><div className="mass-actions"><button onClick={() => addNode(true)}>Add assembly</button><button onClick={() => addNode(false)}>Add component</button></div>
         <table><thead><tr><th>Component / parent</th><th>Category</th><th>Default kg</th><th>CG x / y / z (m)</th></tr></thead><tbody>{model.nodes.map((node) => <tr key={node.id} className={node.id === selectedId ? 'selected' : ''}><td><button onClick={() => setSelectedId(node.id)}>{node.kind === 'group' ? '▸ ' : '• '}{node.name}</button><small>{node.parentId ?? 'root'} · {node.id}</small></td><td>{node.kind === 'component' ? node.category : 'assembly (sum only)'}</td><td>{node.kind === 'component' ? f(node.massKg) : '—'}</td><td>{node.kind === 'component' ? node.positionM.map((n) => f(n)).join(' / ') : '—'}</td></tr>)}</tbody></table>

@@ -74,9 +74,9 @@ Priority: **P0** is required for a releasable MVP, **P1** is desired if it does 
 | ID | Requirement | Priority | Status |
 |---|---|---:|---|
 | PRO-001 | Calculate required shaft power, available excess power, energy-based endurance, and range using explicit efficiencies. | P0 | Implemented |
-| PRO-002 | Represent electric and fuel propulsion with distinct mass, energy, reserve, and derating models. | P0 | Partial | M9.1 architecture plus M9.2 electric and M9.4 bounded piston/fuel models; full aircraft closure remains M9.5 |
+| PRO-002 | Represent electric and fuel propulsion with distinct mass, energy, reserve, and derating models. | P0 | Implemented for bounded M9 component/steady-budget scope; supplied validity limits and distinct reserve/ownership preserved; physical coverage remains limited |
 | PRO-003 | Import and interpolate propeller/motor/engine maps with domain checks and source metadata. | P0 | Partial | M9.1 provenance-aware bounded interpolation plus M9.2 motor, M9.3 propeller and M9.4 engine contracts; full data coverage remains limited |
-| PRO-004 | Size installed power/thrust and energy/fuel capacity across mission operating points. | P0 | Partial | M4.4 sizes installed shaft power and cruise-only capacity |
+| PRO-004 | Size installed power/thrust and energy/fuel capacity across mission operating points. | P0 | Partial: M4.4 preliminary sizing plus M9.6 finite equipment selection across declared steady operating points and durations; full mission simulation remains unsupported |
 
 ### Weight, CG, and inertia
 
@@ -85,7 +85,7 @@ Priority: **P0** is required for a releasable MVP, **P1** is desired if it does 
 | WGT-001 | Sum component mass and longitudinal moments and report mismatch with authoritative takeoff mass. | P0 | Implemented |
 | WGT-002 | Support a component hierarchy, loading cases, CG envelope, and empty/operating/takeoff mass definitions. | P0 | Implemented (M9.5): bounded explicit loading snapshots, supplied-case envelope, user limits and closure diagnostics |
 | WGT-003 | Estimate or accept inertia tensors with source and confidence, and apply the parallel-axis theorem consistently. | P1 | Implemented (M9.5): body-aligned supplied tensors or explicit primitive assumptions; missing inertia remains unavailable |
-| WGT-004 | Feed consumable mass changes back into mission CG and performance. | P1 | Planned |
+| WGT-004 | Feed consumable mass changes back into mission CG and performance. | P1 | Partial: M9.6 proposed start/end fuel mass, CG/inertia and start-mass demand; continuous mission trajectory remains unsupported |
 
 ### Stability and performance
 
@@ -183,7 +183,7 @@ M9.1 is satisfied for the bounded propulsion numerical-foundation scope: indepen
 
 ## M9.2 requirements status
 
-M9.2 is complete for its bounded electric component scope: compatible-SI motor equivalent-circuit evaluation, bounded motor maps, ESC loss/current/voltage limits, explicit cell-to-pack scaling and mass modes, internal-resistance sag, constant-current/constant-power SOC endurance, single-unit and shared-battery accounting, component mass ownership, physical source provenance, independent A-J benchmarks, and a focused Performance-workspace inspector. M9.3 is complete for its bounded fixed-pitch propeller and steady-state coupling scope. M9.4 is complete for bounded piston modeling. M9.5 mass analysis is implemented as documented below; M9.6 sizing/workflow integration remains owner-gated.
+M9.2 is complete for its bounded electric component scope: compatible-SI motor equivalent-circuit evaluation, bounded motor maps, ESC loss/current/voltage limits, explicit cell-to-pack scaling and mass modes, internal-resistance sag, constant-current/constant-power SOC endurance, single-unit and shared-battery accounting, component mass ownership, physical source provenance, independent A-J benchmarks, and a focused Performance-workspace inspector. M9.3 is complete for its bounded fixed-pitch propeller and steady-state coupling scope. M9.4 is complete for bounded piston modeling, including the M9.6 BSFC unit correction. M9.5 mass analysis and M9.6 sizing/workflow integration are complete for documented bounds; M9.7 independent verification remains owner-gated.
 
 ## M9.3 requirements status
 

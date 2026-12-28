@@ -9,8 +9,8 @@
   "records": [
     { "id": "A", "description": "Power–torque–RPM relationship", "actual": 172.41379310344828, "expected": 172.41379310344828, "absoluteError": 0, "passed": true, "classification": "manufactured-analytical" },
     { "id": "B", "description": "Rotax 912 iS documented rated point", "actual": 73500, "expected": 73500, "absoluteError": 0, "passed": true, "classification": "manufacturer-supplied-reference" },
-    { "id": "C", "description": "BSFC to mass-flow conversion", "actual": 46.98275862068966, "expected": 46.98275862068966, "absoluteError": 0, "passed": true, "classification": "manufactured-analytical" },
-    { "id": "D", "description": "Fuel consumed over two hours", "actual": 93.96551724137932, "expected": 93.96551724137932, "absoluteError": 0, "passed": true, "classification": "manufactured-analytical" },
+    { "id": "C", "description": "BSFC to mass-flow conversion", "actual": 0.04698275862068966, "expected": 0.04698275862068966, "absoluteError": 0, "passed": true, "classification": "manufactured-analytical" },
+    { "id": "D", "description": "Fuel consumed over two hours", "actual": 0.09396551724137932, "expected": 0.09396551724137932, "absoluteError": 0, "passed": true, "classification": "manufactured-analytical" },
     { "id": "E", "description": "Gearbox energy conservation", "actual": 172.41379310344828, "expected": 172.41379310344828, "absoluteError": 0, "passed": true, "classification": "manufactured-analytical" },
     { "id": "F", "description": "Bounded altitude-map interpolation", "actual": 155.17241379310346, "expected": 155.17241379310346, "absoluteError": 0, "passed": true, "classification": "manufactured-verification" },
     { "id": "G", "description": "Known static torque equilibrium residual", "actual": -0.000004145848944217545, "expected": 0, "absoluteError": 0.000004145848944217545, "passed": true, "classification": "manufactured-coupled-analytical", "absoluteThreshold": 0.0001 },

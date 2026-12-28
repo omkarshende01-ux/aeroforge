@@ -48,6 +48,7 @@ describe('M9.4 piston-engine propulsion contracts', () => {
   it('converts BSFC to fuel flow, integrates duration, and estimates constant-point endurance', () => {
     const evaluation = evaluatePistonEngine({ engine: m94VerificationEngine, engineRpm: 4000, throttle: .5, altitudeM: 0 });
     const fuel = calculatePistonFuelConsumption(evaluation, 7200);
+    expect(evaluation.fuelFlowKgPerH).toBeCloseTo(.04698275862068966, 12);
     expect(fuel.status).toBe('valid');
     expect(fuel.fuelConsumedKg).toBeCloseTo(evaluation.fuelFlowKgPerH! * 2, 10);
     expect(fuel.fuelEnergyConsumedJ).toBeCloseTo(evaluation.fuelEnergyRateW! * 7200, 10);

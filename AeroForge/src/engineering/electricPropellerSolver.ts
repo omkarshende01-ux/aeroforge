@@ -150,6 +150,18 @@ function tangentRootBetween(request: ElectricPropellerOperatingPointRequest, low
 
 function dedupeRoots(roots: readonly CoupledOperatingPointRoot[]): CoupledOperatingPointRoot[] { const output: CoupledOperatingPointRoot[] = []; for (const root of roots) if (!output.some((item) => Math.abs(item.rpm - root.rpm) < 1e-3)) output.push(root); return output.sort((a, b) => a.rpm - b.rpm); }
 
+/** Refine a valid/invalid transition without extrapolating into the unsupported region.
+ * A lightly loaded root can be closer to the no-load boundary than one coarse scan step.
+ */
+function supportedEdgeRoot(request: ElectricPropellerOperatingPointRequest, validRpm: number, invalidRpm: number, multiplier: number, iterations: OperatingPointIteration[]): CoupledOperatingPointRoot | undefined {
+  let inside = validRpm; let outside = invalidRpm;
+  for (let i = 0; i < 40; i++) {
+    const rpm = (inside + outside) / 2; const candidate = evaluateCandidate(request, rpm, multiplier); iterations.push(...candidate.iterations);
+    if (candidate.valid && candidate.root) inside = rpm; else outside = rpm;
+  }
+  return rootBetween(request, Math.min(validRpm, inside), Math.max(validRpm, inside), multiplier, iterations);
+}
+
 export function solveCoupledElectricPropellerOperatingPoint(request: ElectricPropellerOperatingPointRequest): CoupledOperatingPointResult {
   const errors = componentCompatibility(request);
   const invalidResult = (status: CoupledOperatingPointResult['status'], warnings: string[], intervals: Array<[number, number]> = []): CoupledOperatingPointResult => ({ contract: solverContract(status === 'stale' ? 'stale' : status === 'invalid-input' ? 'invalid' : 'unsupported', warnings), status, roots: [], admissibleRpmIntervals: intervals, iterations: [], convergence: { toleranceTorqueNm: DEFAULT_TOLERANCE_TORQUE, toleranceElectricalW: DEFAULT_TOLERANCE_ELECTRICAL, tolerancePowerW: DEFAULT_TOLERANCE_POWER, iterationCount: 0 }, warnings, limitations: ['Steady-state scalar equilibrium only; no transient motor dynamics, ESC switching, propeller structural model, slipstream, mission integration or takeoff model.'] });
@@ -160,17 +172,22 @@ export function solveCoupledElectricPropellerOperatingPoint(request: ElectricPro
   if (intervals.length === 0) return invalidResult('unsupported-map-coverage', ['No connected RPM interval satisfies the propeller, motor and operating-condition bounds.']);
   const iterations: OperatingPointIteration[] = []; const roots: CoupledOperatingPointRoot[] = [];
   for (const interval of intervals) {
-    const samples = 80; let previousRpm: number | undefined; let previousResidual: number | undefined; const validSamples: Array<{ rpm: number; residual: number }> = [];
+    const samples = 80; let previousRpm: number | undefined; let previousResidual: number | undefined; let previousInvalidRpm: number | undefined; const validSamples: Array<{ rpm: number; residual: number }> = [];
     for (let index = 0; index <= samples; index += 1) {
       const rpm = interval[0] + (interval[1] - interval[0]) * index / samples; const candidate = evaluateCandidate(request, rpm); iterations.push(...candidate.iterations);
       if (candidate.root && candidate.valid) {
+        if (previousInvalidRpm !== undefined) { const edgeRoot = supportedEdgeRoot(request, rpm, previousInvalidRpm, 1, iterations); if (edgeRoot) roots.push(edgeRoot); }
+        previousInvalidRpm = undefined;
         if (Math.abs(candidate.root.torqueResidualNm) <= DEFAULT_TOLERANCE_TORQUE) roots.push(candidate.root);
         validSamples.push({ rpm, residual: candidate.root.torqueResidualNm });
         if (previousRpm !== undefined && previousResidual !== undefined && previousResidual * candidate.root.torqueResidualNm < 0) {
           const root = rootBetween(request, previousRpm, rpm, 1, iterations); if (root) roots.push(root);
         }
         previousRpm = rpm; previousResidual = candidate.root.torqueResidualNm;
-      } else { previousRpm = undefined; previousResidual = undefined; }
+      } else {
+        if (previousRpm !== undefined) { const edgeRoot = supportedEdgeRoot(request, previousRpm, rpm, 1, iterations); if (edgeRoot) roots.push(edgeRoot); }
+        previousRpm = undefined; previousResidual = undefined; previousInvalidRpm = rpm;
+      }
     }
     for (let index = 1; index < validSamples.length - 1; index += 1) {
       const previous = validSamples[index - 1]; const current = validSamples[index]; const next = validSamples[index + 1];

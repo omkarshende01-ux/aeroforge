@@ -1,8 +1,8 @@
 id,description,actual,expected,absoluteError,passed,classification
 A,"Power–torque–RPM relationship",172.41379310344828,172.41379310344828,0,true,manufactured-analytical
 B,"Rotax 912 iS documented rated point",73500,73500,0,true,manufacturer-supplied-reference
-C,"BSFC to mass-flow conversion",46.98275862068966,46.98275862068966,0,true,manufactured-analytical
-D,"Fuel consumed over two hours",93.96551724137932,93.96551724137932,0,true,manufactured-analytical
+C,"BSFC to mass-flow conversion",0.04698275862068966,0.04698275862068966,0,true,manufactured-analytical
+D,"Fuel consumed over two hours",0.09396551724137932,0.09396551724137932,0,true,manufactured-analytical
 E,"Gearbox energy conservation",172.41379310344828,172.41379310344828,0,true,manufactured-analytical
 F,"Bounded altitude-map interpolation",155.17241379310346,155.17241379310346,0,true,manufactured-verification
 G,"Known static torque equilibrium residual",-0.000004145848944217545,0,0.000004145848944217545,true,manufactured-coupled-analytical

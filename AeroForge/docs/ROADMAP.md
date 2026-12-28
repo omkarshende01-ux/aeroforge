@@ -226,7 +226,7 @@ The dependency-ordered M9 sequence is recorded as follows:
 3. **M9.3 — Propeller performance maps and operating-point solver:** complete for traceable UIUC source samples, bounded static/forward interpolation, dimensional performance, coupled direct-drive equilibrium, identical shared-battery solving, installed loads, workspace controls/plots, and independent benchmark evidence.
 4. **M9.4 — Conventional piston-engine and fuel-consumption modeling:** complete for bounded steady-state scope.
 5. **M9.5 — Aircraft component mass hierarchy, loading cases, CG envelope and inertia:** complete for bounded snapshot loading, ownership-aware hierarchy, closure, CG limits/envelope and body-aligned inertia; acceptance recorded in PROGRESS.md.
-6. **M9.6 — Integrated propulsion sizing, energy requirements and interactive workspace:** owner-gated; not started.
+6. **M9.6 — Integrated propulsion sizing, energy requirements and interactive workspace:** complete for finite supplied-candidate sizing, declared steady duration budgets, explicit mass proposals and integrated inspection; see [M9_CLOSEOUT.md](M9_CLOSEOUT.md).
 7. **M9.7 — Independent propulsion and aircraft mass verification:** owner-gated; not started.
 
 **TR-007 — Propulsion Systems and Aircraft Mass Modeling** is the traceability record for M9. The initial primary propulsion path is electric propeller-driven aircraft, followed by conventional piston-engine propeller-driven aircraft. M9.1 does not claim complete propulsion sizing or aircraft mass closure.
@@ -241,4 +241,4 @@ Versioned contracts, bounded map/altitude evaluation, BSFC/fuel accounting, gear
 
 Component hierarchy, empty/operating/loaded definitions, explicit loading bounds, mass closure, 3-D CG, user-supplied CG limits, sampled case envelope, intrinsic/parallel-axis inertia and the mass/loading inspector are complete. Acceptance: 329 tests across 56 files, typecheck, production build and all M9.1–M9.5 benchmark gates pass; M9.5 has 21/21 independent cases and reproducible JSON/CSV/SVG evidence. Browser verification is recorded in [VALIDATION.md](VALIDATION.md).
 
-M9.6 remains unstarted: propulsion sizing, mission energy requirements, automatic aircraft mass feedback and integrated workflow changes are not implemented. M8.6 unresolved findings, M10.5 geometry realism and M11.5 UI/UX gates remain unchanged.
+M9.6 now integrates bounded propulsion sizing and declared operating-point energy requirements with proposed start/end mass, CG and inertia. It does not automatically overwrite authoritative aircraft mass or simulate a flight mission. M9.7 remains unstarted and required before full M9 acceptance/M10 readiness. M8.6 unresolved findings, M10.5 geometry realism and M11.5 UI/UX gates remain unchanged.
