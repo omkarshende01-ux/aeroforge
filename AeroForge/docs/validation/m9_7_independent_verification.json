@@ -1,0 +1,3733 @@
+{
+  "milestone": "M9.7",
+  "evidenceVersion": "1.0.0",
+  "total": 98,
+  "passed": 98,
+  "maxNonzeroRelativeError": 0.00010444433636142692,
+  "maxToleranceFraction": 0.54743215873998,
+  "records": [
+    {
+      "id": "V001",
+      "group": "electric",
+      "name": "Motor torque/current",
+      "actual": 19.999999999999996,
+      "expected": 20,
+      "unit": "A",
+      "absoluteError": 3.552713678800501e-15,
+      "relativeError": 1.7763568394002506e-16,
+      "tolerance": 0.000002,
+      "passed": true,
+      "classification": "analytical",
+      "reference": "I=1.9/.1+1=20."
+    },
+    {
+      "id": "V002",
+      "group": "electric",
+      "name": "Motor voltage",
+      "actual": 24,
+      "expected": 24,
+      "unit": "V",
+      "absoluteError": 0,
+      "relativeError": 0,
+      "tolerance": 0.0000024,
+      "passed": true,
+      "classification": "analytical",
+      "reference": "Ke*omega+IR=.1*200+20*.2."
+    },
+    {
+      "id": "V003",
+      "group": "electric",
+      "name": "Motor input",
+      "actual": 479.9999999999999,
+      "expected": 480,
+      "unit": "W",
+      "absoluteError": 1.1368683772161603e-13,
+      "relativeError": 2.3684757858670006e-16,
+      "tolerance": 0.000048,
+      "passed": true,
+      "classification": "analytical",
+      "reference": "24 V * 20 A."
+    },
+    {
+      "id": "V004",
+      "group": "electric",
+      "name": "Motor losses",
+      "actual": 99.99999999999989,
+      "expected": 100,
+      "unit": "W",
+      "absoluteError": 1.1368683772161603e-13,
+      "relativeError": 1.1368683772161603e-15,
+      "tolerance": 0.000009999999999999999,
+      "passed": true,
+      "classification": "analytical",
+      "reference": "Copper=20²*.2=80; no-load mechanical loss=.1*200*1=20."
+    },
+    {
+      "id": "V005",
+      "group": "electric",
+      "name": "ESC loss",
+      "actual": 53.33333333333326,
+      "expected": 53.333333333333336,
+      "unit": "W",
+      "absoluteError": 7.815970093361102e-14,
+      "relativeError": 1.4654943925052066e-15,
+      "tolerance": 0.000005333333333333334,
+      "passed": true,
+      "classification": "analytical",
+      "reference": "480/.9-480."
+    },
+    {
+      "id": "V006",
+      "group": "electric",
+      "name": "Battery sag current",
+      "actual": 5.391469213902243,
+      "expected": 5.391469213902245,
+      "unit": "A",
+      "absoluteError": 1.7763568394002505e-15,
+      "relativeError": 3.294754674328478e-16,
+      "tolerance": 0.000001,
+      "passed": true,
+      "classification": "analytical",
+      "reference": "Lower root of .2 I²-100 I+480/.9=0."
+    },
+    {
+      "id": "V007",
+      "group": "electric",
+      "name": "Full stored-power balance",
+      "actual": 0,
+      "expected": 0,
+      "unit": "W",
+      "absoluteError": 0,
+      "tolerance": 0.001,
+      "passed": true,
+      "classification": "analytical",
+      "reference": "Source minus shaft minus copper/no-load/ESC/battery losses."
+    },
+    {
+      "id": "V008",
+      "group": "electric",
+      "name": "Shared independent ESC demand",
+      "actual": 1066.666666666666,
+      "expected": 1066.6666666666667,
+      "unit": "W",
+      "absoluteError": 6.821210263296962e-13,
+      "relativeError": 6.394884621840901e-16,
+      "tolerance": 0.00010666666666666667,
+      "passed": true,
+      "classification": "analytical",
+      "reference": "Two 480 W motors, each controller efficiency .9."
+    },
+    {
+      "id": "V009",
+      "group": "battery",
+      "name": "Series-parallel resistance",
+      "actual": 0.2,
+      "expected": 0.2,
+      "unit": "ohm",
+      "absoluteError": 0,
+      "relativeError": 0,
+      "tolerance": 0.000001,
+      "passed": true,
+      "classification": "analytical",
+      "reference": "10*.04/2."
+    },
+    {
+      "id": "V010",
+      "group": "battery",
+      "name": "Installed cell mass",
+      "actual": 4,
+      "expected": 4,
+      "unit": "kg",
+      "absoluteError": 0,
+      "relativeError": 0,
+      "tolerance": 0.000001,
+      "passed": true,
+      "classification": "analytical",
+      "reference": "20*.2; additions all zero."
+    },
+    {
+      "id": "V011",
+      "group": "battery",
+      "name": "Terminal voltage at 10 A",
+      "actual": 98,
+      "expected": 98,
+      "unit": "V",
+      "absoluteError": 0,
+      "relativeError": 0,
+      "tolerance": 0.0000098,
+      "passed": true,
+      "classification": "analytical",
+      "reference": "100-10*.2."
+    },
+    {
+      "id": "V012",
+      "group": "battery",
+      "name": "Infeasible high power rejected",
+      "actual": 1,
+      "expected": 1,
+      "unit": "boolean",
+      "absoluteError": 0,
+      "relativeError": 0,
+      "tolerance": 0,
+      "passed": true,
+      "classification": "contract",
+      "reference": "Maximum terminal power=100²/(4*.2)=12500 W."
+    },
+    {
+      "id": "V013",
+      "group": "battery",
+      "name": "Depletion time dt=7",
+      "actual": 576.0000000000009,
+      "expected": 576,
+      "unit": "s",
+      "absoluteError": 9.094947017729282e-13,
+      "relativeError": 1.578983857244667e-15,
+      "tolerance": 0.0000576,
+      "passed": true,
+      "classification": "analytical",
+      "reference": "2 Ah * .8 *3600/10; partial last step."
+    },
+    {
+      "id": "V014",
+      "group": "battery",
+      "name": "Reserve SOC dt=7",
+      "actual": 0.2,
+      "expected": 0.2,
+      "unit": "fraction",
+      "absoluteError": 0,
+      "relativeError": 0,
+      "tolerance": 0.000001,
+      "passed": true,
+      "classification": "analytical",
+      "reference": "One declared cell SOC reserve."
+    },
+    {
+      "id": "V015",
+      "group": "battery",
+      "name": "Terminal energy dt=7",
+      "actual": 564480.0000000009,
+      "expected": 564480,
+      "unit": "J",
+      "absoluteError": 9.313225746154785e-10,
+      "relativeError": 1.6498770100189175e-15,
+      "tolerance": 0.056448,
+      "passed": true,
+      "classification": "analytical",
+      "reference": "98*10*576."
+    },
+    {
+      "id": "V016",
+      "group": "battery",
+      "name": "Internal loss dt=7",
+      "actual": 11520.000000000018,
+      "expected": 11520,
+      "unit": "J",
+      "absoluteError": 1.8189894035458565e-11,
+      "relativeError": 1.578983857244667e-15,
+      "tolerance": 0.001152,
+      "passed": true,
+      "classification": "analytical",
+      "reference": "10²*.2*576."
+    },
+    {
+      "id": "V017",
+      "group": "battery",
+      "name": "Depletion time dt=31",
+      "actual": 576.0000000000002,
+      "expected": 576,
+      "unit": "s",
+      "absoluteError": 2.2737367544323206e-13,
+      "relativeError": 3.9474596431116675e-16,
+      "tolerance": 0.0000576,
+      "passed": true,
+      "classification": "analytical",
+      "reference": "2 Ah * .8 *3600/10; partial last step."
+    },
+    {
+      "id": "V018",
+      "group": "battery",
+      "name": "Reserve SOC dt=31",
+      "actual": 0.2,
+      "expected": 0.2,
+      "unit": "fraction",
+      "absoluteError": 0,
+      "relativeError": 0,
+      "tolerance": 0.000001,
+      "passed": true,
+      "classification": "analytical",
+      "reference": "One declared cell SOC reserve."
+    },
+    {
+      "id": "V019",
+      "group": "battery",
+      "name": "Terminal energy dt=31",
+      "actual": 564480.0000000002,
+      "expected": 564480,
+      "unit": "J",
+      "absoluteError": 2.3283064365386963e-10,
+      "relativeError": 4.124692525047294e-16,
+      "tolerance": 0.056448,
+      "passed": true,
+      "classification": "analytical",
+      "reference": "98*10*576."
+    },
+    {
+      "id": "V020",
+      "group": "battery",
+      "name": "Internal loss dt=31",
+      "actual": 11520.000000000005,
+      "expected": 11520,
+      "unit": "J",
+      "absoluteError": 5.4569682106375694e-12,
+      "relativeError": 4.736951571734001e-16,
+      "tolerance": 0.001152,
+      "passed": true,
+      "classification": "analytical",
+      "reference": "10²*.2*576."
+    },
+    {
+      "id": "V021",
+      "group": "battery-refinement",
+      "name": "Left-rule energy error dt=4",
+      "actual": 69.44444444446708,
+      "expected": 69.44444444444444,
+      "unit": "J",
+      "absoluteError": 2.2637891561316792e-11,
+      "relativeError": 3.259856384829618e-13,
+      "tolerance": 0.00001,
+      "passed": true,
+      "classification": "analytical",
+      "reference": "Voc_pack=75+25SOC; SOC=1-t/720. Exact integral and Euler error=25*100*dt/144."
+    },
+    {
+      "id": "V022",
+      "group": "battery-refinement",
+      "name": "Left-rule energy error dt=2",
+      "actual": 34.72222222221899,
+      "expected": 34.72222222222222,
+      "unit": "J",
+      "absoluteError": 3.232969447708456e-12,
+      "relativeError": 9.310952009400354e-14,
+      "tolerance": 0.00001,
+      "passed": true,
+      "classification": "analytical",
+      "reference": "Voc_pack=75+25SOC; SOC=1-t/720. Exact integral and Euler error=25*100*dt/144."
+    },
+    {
+      "id": "V023",
+      "group": "battery-refinement",
+      "name": "Left-rule energy error dt=1",
+      "actual": 17.361111111109494,
+      "expected": 17.36111111111111,
+      "unit": "J",
+      "absoluteError": 1.616484723854228e-12,
+      "relativeError": 9.310952009400354e-14,
+      "tolerance": 0.00001,
+      "passed": true,
+      "classification": "analytical",
+      "reference": "Voc_pack=75+25SOC; SOC=1-t/720. Exact integral and Euler error=25*100*dt/144."
+    },
+    {
+      "id": "V024",
+      "group": "equilibrium",
+      "name": "Electric omega k=0.01, command=1, V=0",
+      "actual": 61.80339875472449,
+      "expected": 61.80339887498948,
+      "unit": "rad/s",
+      "absoluteError": 1.2026499263129153e-7,
+      "relativeError": 1.9459284573418537e-9,
+      "tolerance": 0.00002,
+      "passed": true,
+      "classification": "analytical",
+      "reference": "Independent positive quadratic solution; constant coefficients in static/forward map."
+    },
+    {
+      "id": "V025",
+      "group": "equilibrium",
+      "name": "Electric thrust k=0.01, command=1",
+      "actual": 11.85225726749243,
+      "expected": 11.85225731361972,
+      "unit": "N",
+      "absoluteError": 4.612729043174113e-8,
+      "relativeError": 3.891856986494473e-9,
+      "tolerance": 0.00002,
+      "passed": true,
+      "classification": "analytical",
+      "reference": "T=.1*rho*n²*D^4; D=1 m."
+    },
+    {
+      "id": "V026",
+      "group": "equilibrium",
+      "name": "Electric omega k=0.01, command=0.5, V=3",
+      "actual": 36.60254020905485,
+      "expected": 36.60254037844387,
+      "unit": "rad/s",
+      "absoluteError": 1.6938901836738296e-7,
+      "relativeError": 4.62779404423908e-9,
+      "tolerance": 0.00002,
+      "passed": true,
+      "classification": "analytical",
+      "reference": "Independent positive quadratic solution; constant coefficients in static/forward map."
+    },
+    {
+      "id": "V027",
+      "group": "equilibrium",
+      "name": "Electric thrust k=0.01, command=0.5",
+      "actual": 4.157179765658372,
+      "expected": 4.157179804135516,
+      "unit": "N",
+      "absoluteError": 3.847714324933804e-8,
+      "relativeError": 9.25558793753915e-9,
+      "tolerance": 0.00002,
+      "passed": true,
+      "classification": "analytical",
+      "reference": "T=.1*rho*n²*D^4; D=1 m."
+    },
+    {
+      "id": "V028",
+      "group": "equilibrium",
+      "name": "Electric omega k=0.00001, command=1, V=0",
+      "actual": 99.90019938676434,
+      "expected": 99.90019950139582,
+      "unit": "rad/s",
+      "absoluteError": 1.1463147586709965e-7,
+      "relativeError": 1.1474599294018227e-9,
+      "tolerance": 0.00002,
+      "passed": true,
+      "classification": "analytical",
+      "reference": "Independent positive quadratic solution; constant coefficients in static/forward map."
+    },
+    {
+      "id": "V029",
+      "group": "equilibrium",
+      "name": "Electric thrust k=0.00001, command=1",
+      "actual": 30.967707909363643,
+      "expected": 30.967707980432056,
+      "unit": "N",
+      "absoluteError": 7.106841337645164e-8,
+      "relativeError": 2.2949200315812365e-9,
+      "tolerance": 0.00002,
+      "passed": true,
+      "classification": "analytical",
+      "reference": "T=.1*rho*n²*D^4; D=1 m."
+    },
+    {
+      "id": "V030",
+      "group": "equilibrium",
+      "name": "Electric omega k=0.1, command=1, V=0",
+      "actual": 27.01562112034925,
+      "expected": 27.015621187164243,
+      "unit": "rad/s",
+      "absoluteError": 6.681499442606764e-8,
+      "relativeError": 2.4731985232978104e-9,
+      "tolerance": 0.00002,
+      "passed": true,
+      "classification": "analytical",
+      "reference": "Independent positive quadratic solution; constant coefficients in static/forward map."
+    },
+    {
+      "id": "V031",
+      "group": "equilibrium",
+      "name": "Electric thrust k=0.1, command=1",
+      "actual": 2.264676981217675,
+      "expected": 2.264676992419666,
+      "unit": "N",
+      "absoluteError": 1.1201991334530703e-8,
+      "relativeError": 4.946396935203583e-9,
+      "tolerance": 0.00002,
+      "passed": true,
+      "classification": "analytical",
+      "reference": "T=.1*rho*n²*D^4; D=1 m."
+    },
+    {
+      "id": "V032",
+      "group": "equilibrium",
+      "name": "Shared sag-coupled omega",
+      "actual": 56.03749996959917,
+      "expected": 56.03737556189378,
+      "unit": "rad/s",
+      "absoluteError": 0.0001244077053854653,
+      "relativeError": 0.0000022200844371816787,
+      "tolerance": 0.001,
+      "passed": true,
+      "classification": "analytical",
+      "reference": "Identical units: I=.01omega², bus=100-.2*(2I); hence .014omega²+omega-100=0."
+    },
+    {
+      "id": "V033",
+      "group": "equilibrium",
+      "name": "Shared battery current counted once",
+      "actual": 62.804296629453354,
+      "expected": 62.803749197294614,
+      "unit": "A",
+      "absoluteError": 0.00054743215873998,
+      "relativeError": 0.000008716552208057693,
+      "tolerance": 0.001,
+      "passed": true,
+      "classification": "analytical",
+      "reference": "Two motor currents at a single DC bus."
+    },
+    {
+      "id": "V034",
+      "group": "equilibrium",
+      "name": "Shared light-load validity-edge root",
+      "actual": 99.90019938676434,
+      "expected": 99.90019950139582,
+      "unit": "rad/s",
+      "absoluteError": 1.1463147586709965e-7,
+      "relativeError": 1.1474599294018227e-9,
+      "tolerance": 0.00002,
+      "passed": true,
+      "classification": "analytical",
+      "reference": "Ideal common bus: both identical units have the same closed-form light-load root as one unit."
+    },
+    {
+      "id": "V035",
+      "group": "boundaries",
+      "name": "Different shared battery identities rejected",
+      "actual": 1,
+      "expected": 1,
+      "unit": "boolean",
+      "absoluteError": 0,
+      "relativeError": 0,
+      "tolerance": 0,
+      "passed": true,
+      "classification": "contract",
+      "reference": "A shared source must have one explicit physical battery identity; silently using the first is invalid."
+    },
+    {
+      "id": "V036",
+      "group": "equilibrium",
+      "name": "M9.6 light-load boundary regression",
+      "actual": 1,
+      "expected": 1,
+      "unit": "boolean",
+      "absoluteError": 0,
+      "relativeError": 0,
+      "tolerance": 0,
+      "passed": true,
+      "classification": "contract",
+      "reference": "Published-map coverage plus manufactured motor: numerical residual only, not physical validation."
+    },
+    {
+      "id": "V037",
+      "group": "boundaries",
+      "name": "Zero-command no equilibrium",
+      "actual": 1,
+      "expected": 1,
+      "unit": "boolean",
+      "absoluteError": 0,
+      "relativeError": 0,
+      "tolerance": 0,
+      "passed": true,
+      "classification": "contract",
+      "reference": "Powered positive-load map at zero supplied drive."
+    },
+    {
+      "id": "V038",
+      "group": "boundaries",
+      "name": "Invalid map rejected",
+      "actual": 1,
+      "expected": 1,
+      "unit": "boolean",
+      "absoluteError": 0,
+      "relativeError": 0,
+      "tolerance": 0,
+      "passed": true,
+      "classification": "contract",
+      "reference": "Negative powered-propeller CP cannot produce an accepted root."
+    },
+    {
+      "id": "V039",
+      "group": "boundaries",
+      "name": "Forward map coverage rejected",
+      "actual": 1,
+      "expected": 1,
+      "unit": "boolean",
+      "absoluteError": 0,
+      "relativeError": 0,
+      "tolerance": 0,
+      "passed": true,
+      "classification": "contract",
+      "reference": "V=100 gives no covered J/RPM interval."
+    },
+    {
+      "id": "V040",
+      "group": "boundaries",
+      "name": "Stale propeller data rejected",
+      "actual": 1,
+      "expected": 1,
+      "unit": "boolean",
+      "absoluteError": 0,
+      "relativeError": 0,
+      "tolerance": 0,
+      "passed": true,
+      "classification": "contract",
+      "reference": "Requested revision differs from map revision."
+    },
+    {
+      "id": "V041",
+      "group": "piston",
+      "name": "Engine torque",
+      "actual": 2,
+      "expected": 2,
+      "unit": "N m",
+      "absoluteError": 0,
+      "relativeError": 0,
+      "tolerance": 0.000001,
+      "passed": true,
+      "classification": "analytical",
+      "reference": "Declared constant-torque map."
+    },
+    {
+      "id": "V042",
+      "group": "piston",
+      "name": "Reduction output torque",
+      "actual": 3,
+      "expected": 3,
+      "unit": "N m",
+      "absoluteError": 0,
+      "relativeError": 0,
+      "tolerance": 0.000001,
+      "passed": true,
+      "classification": "analytical",
+      "reference": "Qprop=2*.75*2, not Qengine/ratio."
+    },
+    {
+      "id": "V043",
+      "group": "piston",
+      "name": "Gearbox loss",
+      "actual": 200,
+      "expected": 200,
+      "unit": "W",
+      "absoluteError": 0,
+      "relativeError": 0,
+      "tolerance": 0.000019999999999999998,
+      "passed": true,
+      "classification": "analytical",
+      "reference": "Engine800 W; prop600 W."
+    },
+    {
+      "id": "V044",
+      "group": "piston",
+      "name": "Corrected BSFC conversion",
+      "actual": 0.24,
+      "expected": 0.24,
+      "unit": "kg/h",
+      "absoluteError": 0,
+      "relativeError": 0,
+      "tolerance": 0.000001,
+      "passed": true,
+      "classification": "analytical",
+      "reference": ".8 kW *300 g/kWh /1000."
+    },
+    {
+      "id": "V045",
+      "group": "piston",
+      "name": "Half-hour fuel consumption",
+      "actual": 0.12,
+      "expected": 0.12,
+      "unit": "kg",
+      "absoluteError": 0,
+      "relativeError": 0,
+      "tolerance": 0.000001,
+      "passed": true,
+      "classification": "analytical",
+      "reference": ".24 kg/h*.5 h."
+    },
+    {
+      "id": "V046",
+      "group": "piston",
+      "name": "Fuel US aviation units",
+      "actual": 0.07925161570744452,
+      "expected": 0.07925161570744452,
+      "unit": "US gal/h",
+      "absoluteError": 0,
+      "relativeError": 0,
+      "tolerance": 0.000001,
+      "passed": true,
+      "classification": "analytical",
+      "reference": ".24/.8 L/h divided by exact US gallon in litres."
+    },
+    {
+      "id": "V047",
+      "group": "piston",
+      "name": "Fuel mass aviation units",
+      "actual": 0.5291094292437062,
+      "expected": 0.5291094292437062,
+      "unit": "lb/h",
+      "absoluteError": 0,
+      "relativeError": 0,
+      "tolerance": 0.000001,
+      "passed": true,
+      "classification": "analytical",
+      "reference": "Exact international pound definition."
+    },
+    {
+      "id": "V048",
+      "group": "piston",
+      "name": "Reserve endurance",
+      "actual": 11250,
+      "expected": 11250,
+      "unit": "s",
+      "absoluteError": 0,
+      "relativeError": 0,
+      "tolerance": 0.001125,
+      "passed": true,
+      "classification": "analytical",
+      "reference": ".75/.24 hours*3600."
+    },
+    {
+      "id": "V049",
+      "group": "piston",
+      "name": "Altitude/throttle trilinear midpoint",
+      "actual": 540,
+      "expected": 540,
+      "unit": "W",
+      "absoluteError": 0,
+      "relativeError": 0,
+      "tolerance": 0.000054,
+      "passed": true,
+      "classification": "analytical",
+      "reference": "800*.75*.9; manufactured map, not physical altitude validation."
+    },
+    {
+      "id": "V050",
+      "group": "piston",
+      "name": "Closed throttle/altitude boundary 0.5/0",
+      "actual": 314.1592653589793,
+      "expected": 314.1592653589793,
+      "unit": "W",
+      "absoluteError": 0,
+      "relativeError": 0,
+      "tolerance": 0.00003141592653589793,
+      "passed": true,
+      "classification": "analytical",
+      "reference": "Q=2; engine omega=100pi."
+    },
+    {
+      "id": "V051",
+      "group": "piston",
+      "name": "Closed throttle/altitude boundary 1/2000",
+      "actual": 502.654824574367,
+      "expected": 502.65482457436696,
+      "unit": "W",
+      "absoluteError": 5.684341886080802e-14,
+      "relativeError": 1.1308638867425837e-16,
+      "tolerance": 0.00005026548245743669,
+      "passed": true,
+      "classification": "analytical",
+      "reference": "Q=2; engine omega=100pi."
+    },
+    {
+      "id": "V052",
+      "group": "boundaries",
+      "name": "Unsupported engine altitude rejected",
+      "actual": 1,
+      "expected": 1,
+      "unit": "boolean",
+      "absoluteError": 0,
+      "relativeError": 0,
+      "tolerance": 0,
+      "passed": true,
+      "classification": "contract",
+      "reference": "Within declared operating ceiling3000m but beyond map2000m: no extrapolation."
+    },
+    {
+      "id": "V053",
+      "group": "boundaries",
+      "name": "Unsupported engine throttle rejected",
+      "actual": 1,
+      "expected": 1,
+      "unit": "boolean",
+      "absoluteError": 0,
+      "relativeError": 0,
+      "tolerance": 0,
+      "passed": true,
+      "classification": "contract",
+      "reference": "Below map/operating limit .5."
+    },
+    {
+      "id": "V054",
+      "group": "boundaries",
+      "name": "Invalid gearbox efficiency rejected",
+      "actual": 1,
+      "expected": 1,
+      "unit": "boolean",
+      "absoluteError": 0,
+      "relativeError": 0,
+      "tolerance": 0,
+      "passed": true,
+      "classification": "contract",
+      "reference": "Efficiency above unity is invalid."
+    },
+    {
+      "id": "V055",
+      "group": "boundaries",
+      "name": "Invalid gearbox ratio rejected",
+      "actual": 1,
+      "expected": 1,
+      "unit": "boolean",
+      "absoluteError": 0,
+      "relativeError": 0,
+      "tolerance": 0,
+      "passed": true,
+      "classification": "contract",
+      "reference": "Zero reduction ratio cannot map engine shaft speed to propeller speed; separate gearbox RPM limits are not part of the supported contract."
+    },
+    {
+      "id": "V056",
+      "group": "equilibrium",
+      "name": "Geared forward piston omega",
+      "actual": 199.99988781863405,
+      "expected": 200,
+      "unit": "rad/s",
+      "absoluteError": 0.00011218136594948191,
+      "relativeError": 5.609068297474096e-7,
+      "tolerance": 0.001,
+      "passed": true,
+      "classification": "analytical",
+      "reference": "Qprop=3 N m and Qload=(3/40000)omega²."
+    },
+    {
+      "id": "V057",
+      "group": "equilibrium",
+      "name": "Three bounded piston roots",
+      "actual": 3,
+      "expected": 3,
+      "unit": "roots",
+      "absoluteError": 0,
+      "relativeError": 0,
+      "tolerance": 0.000001,
+      "passed": true,
+      "classification": "analytical",
+      "reference": "Qengine-side prop torque=3; alternating Qload=2,4,2,4 brackets exactly one crossing per interval."
+    },
+    {
+      "id": "V058",
+      "group": "equilibrium",
+      "name": "Multiple roots not silently selected",
+      "actual": 1,
+      "expected": 1,
+      "unit": "boolean",
+      "absoluteError": 0,
+      "relativeError": 0,
+      "tolerance": 0,
+      "passed": true,
+      "classification": "contract",
+      "reference": "Ambiguous equilibria cannot be presented as unique."
+    },
+    {
+      "id": "V059",
+      "group": "piston",
+      "name": "M9.4 corrected BSFC regression",
+      "actual": 0.04698275862068966,
+      "expected": 0.04698275862068966,
+      "unit": "kg/h",
+      "absoluteError": 0,
+      "relativeError": 0,
+      "tolerance": 0.000001,
+      "passed": true,
+      "classification": "analytical",
+      "reference": "272.5 g/kWh * .17241379310344828 kW /1000."
+    },
+    {
+      "id": "V060",
+      "group": "mass",
+      "name": "Aircraft component mass closure",
+      "actual": 20.5,
+      "expected": 20.5,
+      "unit": "kg",
+      "absoluteError": 0,
+      "relativeError": 0,
+      "tolerance": 0.00000205,
+      "passed": true,
+      "classification": "analytical",
+      "reference": "10+2+1+4+.5+3."
+    },
+    {
+      "id": "V061",
+      "group": "mass",
+      "name": "Aircraft CG closure",
+      "actual": 1,
+      "expected": 1,
+      "unit": "m",
+      "absoluteError": 0,
+      "relativeError": 0,
+      "tolerance": 0.000001,
+      "passed": true,
+      "classification": "analytical",
+      "reference": "First moment=2+1+8+.5+9=20.5; divide20.5."
+    },
+    {
+      "id": "V062",
+      "group": "mass",
+      "name": "Intrinsic plus parallel-axis Iyy",
+      "actual": 59.333333333333336,
+      "expected": 59.333333333333336,
+      "unit": "kg m²",
+      "absoluteError": 0,
+      "relativeError": 0,
+      "tolerance": 0.000005933333333333333,
+      "passed": true,
+      "classification": "analytical",
+      "reference": "Box10kg(2x4x6): Iyy=100/3; point offsets about CG add26."
+    },
+    {
+      "id": "V063",
+      "group": "mass",
+      "name": "Configured authoritative closure passes",
+      "actual": 1,
+      "expected": 1,
+      "unit": "boolean",
+      "absoluteError": 0,
+      "relativeError": 0,
+      "tolerance": 0,
+      "passed": true,
+      "classification": "contract",
+      "reference": "20.5 kg reference, .001 kg configured tolerance."
+    },
+    {
+      "id": "V064",
+      "group": "mass",
+      "name": "Authoritative mismatch stays diagnostic",
+      "actual": 1,
+      "expected": 1,
+      "unit": "boolean",
+      "absoluteError": 0,
+      "relativeError": 0,
+      "tolerance": 0,
+      "passed": true,
+      "classification": "contract",
+      "reference": "No overwrite of reference or component masses."
+    },
+    {
+      "id": "V065",
+      "group": "mass",
+      "name": "Sampled forward CG",
+      "actual": 0.6571428571428571,
+      "expected": 0.6571428571428571,
+      "unit": "m",
+      "absoluteError": 0,
+      "relativeError": 0,
+      "tolerance": 0.000001,
+      "passed": true,
+      "classification": "analytical",
+      "reference": "Remove3kg at x3; 17.5kg, first moment11.5."
+    },
+    {
+      "id": "V066",
+      "group": "mass",
+      "name": "Sampled aft CG",
+      "actual": 1,
+      "expected": 1,
+      "unit": "m",
+      "absoluteError": 0,
+      "relativeError": 0,
+      "tolerance": 0.000001,
+      "passed": true,
+      "classification": "analytical",
+      "reference": "Loaded case is aft extremum among the two supplied cases."
+    },
+    {
+      "id": "V067",
+      "group": "mass",
+      "name": "Duplicate physical ownership blocked",
+      "actual": 1,
+      "expected": 1,
+      "unit": "boolean",
+      "absoluteError": 0,
+      "relativeError": 0,
+      "tolerance": 0,
+      "passed": true,
+      "classification": "contract",
+      "reference": "Different node ID cannot count the same physical ID twice."
+    },
+    {
+      "id": "V068",
+      "group": "mass",
+      "name": "Zero mass has no CG",
+      "actual": 1,
+      "expected": 1,
+      "unit": "boolean",
+      "absoluteError": 0,
+      "relativeError": 0,
+      "tolerance": 0,
+      "passed": true,
+      "classification": "contract",
+      "reference": "A zero total cannot define mass-normalized moments."
+    },
+    {
+      "id": "V069",
+      "group": "mass",
+      "name": "Impossible supplied inertia rejected",
+      "actual": 1,
+      "expected": 1,
+      "unit": "boolean",
+      "absoluteError": 0,
+      "relativeError": 0,
+      "tolerance": 0,
+      "passed": true,
+      "classification": "contract",
+      "reference": "Ixx>Iyy+Izz violates physical realizability."
+    },
+    {
+      "id": "V070",
+      "group": "inertia",
+      "name": "3D tensor xx",
+      "actual": 30,
+      "expected": 30,
+      "unit": "kg m²",
+      "absoluteError": 0,
+      "relativeError": 0,
+      "tolerance": 0.000003,
+      "passed": true,
+      "classification": "analytical",
+      "reference": "2kg@(1,2,3),6kg@(5,-2,1); CG=(4,-1,1.5); signed off-diagonal entries."
+    },
+    {
+      "id": "V071",
+      "group": "inertia",
+      "name": "3D tensor yy",
+      "actual": 30,
+      "expected": 30,
+      "unit": "kg m²",
+      "absoluteError": 0,
+      "relativeError": 0,
+      "tolerance": 0.000003,
+      "passed": true,
+      "classification": "analytical",
+      "reference": "2kg@(1,2,3),6kg@(5,-2,1); CG=(4,-1,1.5); signed off-diagonal entries."
+    },
+    {
+      "id": "V072",
+      "group": "inertia",
+      "name": "3D tensor zz",
+      "actual": 48,
+      "expected": 48,
+      "unit": "kg m²",
+      "absoluteError": 0,
+      "relativeError": 0,
+      "tolerance": 0.0000048,
+      "passed": true,
+      "classification": "analytical",
+      "reference": "2kg@(1,2,3),6kg@(5,-2,1); CG=(4,-1,1.5); signed off-diagonal entries."
+    },
+    {
+      "id": "V073",
+      "group": "inertia",
+      "name": "3D tensor xy",
+      "actual": 24,
+      "expected": 24,
+      "unit": "kg m²",
+      "absoluteError": 0,
+      "relativeError": 0,
+      "tolerance": 0.0000024,
+      "passed": true,
+      "classification": "analytical",
+      "reference": "2kg@(1,2,3),6kg@(5,-2,1); CG=(4,-1,1.5); signed off-diagonal entries."
+    },
+    {
+      "id": "V074",
+      "group": "inertia",
+      "name": "3D tensor xz",
+      "actual": 12,
+      "expected": 12,
+      "unit": "kg m²",
+      "absoluteError": 0,
+      "relativeError": 0,
+      "tolerance": 0.0000012,
+      "passed": true,
+      "classification": "analytical",
+      "reference": "2kg@(1,2,3),6kg@(5,-2,1); CG=(4,-1,1.5); signed off-diagonal entries."
+    },
+    {
+      "id": "V075",
+      "group": "inertia",
+      "name": "3D tensor yz",
+      "actual": -12,
+      "expected": -12,
+      "unit": "kg m²",
+      "absoluteError": 0,
+      "relativeError": 0,
+      "tolerance": 0.0000012,
+      "passed": true,
+      "classification": "analytical",
+      "reference": "2kg@(1,2,3),6kg@(5,-2,1); CG=(4,-1,1.5); signed off-diagonal entries."
+    },
+    {
+      "id": "V076",
+      "group": "inertia",
+      "name": "Translation invariant CG Ixy",
+      "actual": 24,
+      "expected": 24,
+      "unit": "kg m²",
+      "absoluteError": 0,
+      "relativeError": 0,
+      "tolerance": 0.0000024,
+      "passed": true,
+      "classification": "analytical",
+      "reference": "Common translation changes CG/reference inertia, not inertia about CG."
+    },
+    {
+      "id": "V077",
+      "group": "ownership",
+      "name": "Legacy mass is not added twice",
+      "actual": 2,
+      "expected": 2,
+      "unit": "kg",
+      "absoluteError": 0,
+      "relativeError": 0,
+      "tolerance": 0.000001,
+      "passed": true,
+      "classification": "analytical",
+      "reference": "4kg battery already belongs to authoritative legacy model."
+    },
+    {
+      "id": "V078",
+      "group": "sizing",
+      "name": "Integrated electric charge",
+      "actual": 0.3183050103772959,
+      "expected": 0.31830500937508766,
+      "unit": "Ah",
+      "absoluteError": 1.0022082608251992e-9,
+      "relativeError": 3.148578348775549e-9,
+      "tolerance": 0.00001,
+      "passed": true,
+      "classification": "analytical",
+      "reference": "30 seconds at I=100-omega; divide3600."
+    },
+    {
+      "id": "V079",
+      "group": "sizing",
+      "name": "Single battery reserve",
+      "actual": 1.5,
+      "expected": 1.5,
+      "unit": "Ah",
+      "absoluteError": 0,
+      "relativeError": 0,
+      "tolerance": 0.000001,
+      "passed": true,
+      "classification": "analytical",
+      "reference": "2 Ah*(1-.25), not two reserve applications."
+    },
+    {
+      "id": "V080",
+      "group": "sizing",
+      "name": "Proposed electric mass",
+      "actual": 20.5,
+      "expected": 20.5,
+      "unit": "kg",
+      "absoluteError": 0,
+      "relativeError": 0,
+      "tolerance": 0.00000205,
+      "passed": true,
+      "classification": "analytical",
+      "reference": "Explicit slots replaced with same2+1+4+.5kg, never appended."
+    },
+    {
+      "id": "V081",
+      "group": "sizing",
+      "name": "Installed battery mass unchanged",
+      "actual": 20.5,
+      "expected": 20.5,
+      "unit": "kg",
+      "absoluteError": 0,
+      "relativeError": 0,
+      "tolerance": 0.00000205,
+      "passed": true,
+      "classification": "analytical",
+      "reference": "SOC depletion does not consume installed battery mass."
+    },
+    {
+      "id": "V082",
+      "group": "sizing",
+      "name": "Authoritative inputs unchanged",
+      "actual": 1,
+      "expected": 1,
+      "unit": "boolean",
+      "absoluteError": 0,
+      "relativeError": 0,
+      "tolerance": 0,
+      "passed": true,
+      "classification": "contract",
+      "reference": "Pure proposal evaluation cannot mutate the request."
+    },
+    {
+      "id": "V083",
+      "group": "sizing",
+      "name": "Required piston fuel",
+      "actual": 0.11999993269118046,
+      "expected": 0.12,
+      "unit": "kg",
+      "absoluteError": 6.730881953187495e-8,
+      "relativeError": 5.609068294322913e-7,
+      "tolerance": 0.00001,
+      "passed": true,
+      "classification": "analytical",
+      "reference": "800W*300g/kWh*.5h/1e6."
+    },
+    {
+      "id": "V084",
+      "group": "sizing",
+      "name": "Usable fuel reserve",
+      "actual": 0.03999997756372682,
+      "expected": 0.04,
+      "unit": "kg",
+      "absoluteError": 2.2436273179604616e-8,
+      "relativeError": 5.609068294901154e-7,
+      "tolerance": 0.00001,
+      "passed": true,
+      "classification": "analytical",
+      "reference": ".12*.25/.75."
+    },
+    {
+      "id": "V085",
+      "group": "sizing",
+      "name": "Fuel includes unusable once",
+      "actual": 0.25999991025490726,
+      "expected": 0.26,
+      "unit": "kg",
+      "absoluteError": 8.974509274617404e-8,
+      "relativeError": 3.451734336391309e-7,
+      "tolerance": 0.00001,
+      "passed": true,
+      "classification": "analytical",
+      "reference": ".1 unusable+.12 consumed+.04 reserve."
+    },
+    {
+      "id": "V086",
+      "group": "sizing",
+      "name": "Proposed loaded mass",
+      "actual": 16.759999910254905,
+      "expected": 16.76,
+      "unit": "kg",
+      "absoluteError": 8.974509668746578e-8,
+      "relativeError": 5.354719372760487e-9,
+      "tolerance": 0.00001,
+      "passed": true,
+      "classification": "analytical",
+      "reference": "10+2+1+.5+3+.26; tank slot replaced."
+    },
+    {
+      "id": "V087",
+      "group": "sizing",
+      "name": "Proposed final CG",
+      "actual": 0.768028844492738,
+      "expected": 0.768028846153846,
+      "unit": "m",
+      "absoluteError": 1.6611080289052893e-9,
+      "relativeError": 2.162819843582474e-9,
+      "tolerance": 0.000001,
+      "passed": true,
+      "classification": "analytical",
+      "reference": "End fuel=.14kg atx2; mass16.64kg, first moment12.78."
+    },
+    {
+      "id": "V088",
+      "group": "sizing",
+      "name": "Proposed initial Iyy",
+      "actual": 54.75875086016384,
+      "expected": 54.75875099443119,
+      "unit": "kg m²",
+      "absoluteError": 1.342673456861121e-7,
+      "relativeError": 2.451979697268236e-9,
+      "tolerance": 0.00001,
+      "passed": true,
+      "classification": "analytical",
+      "reference": "Independent origin tensor minus M*cg², with explicit box intrinsic."
+    },
+    {
+      "id": "V089",
+      "group": "sizing",
+      "name": "Insufficient battery budget infeasible",
+      "actual": 1,
+      "expected": 1,
+      "unit": "boolean",
+      "absoluteError": 0,
+      "relativeError": 0,
+      "tolerance": 0,
+      "passed": true,
+      "classification": "contract",
+      "reference": "200*38.1966/3600=2.122Ah exceeds1.5Ah."
+    },
+    {
+      "id": "V090",
+      "group": "sizing",
+      "name": "Insufficient fuel capacity infeasible",
+      "actual": 1,
+      "expected": 1,
+      "unit": "boolean",
+      "absoluteError": 0,
+      "relativeError": 0,
+      "tolerance": 0,
+      "passed": true,
+      "classification": "contract",
+      "reference": ".26kg required exceeds .2kg declared tank capacity."
+    },
+    {
+      "id": "V091",
+      "group": "sizing",
+      "name": "Invalid reserve blocked",
+      "actual": 1,
+      "expected": 1,
+      "unit": "boolean",
+      "absoluteError": 0,
+      "relativeError": 0,
+      "tolerance": 0,
+      "passed": true,
+      "classification": "contract",
+      "reference": "Reserve must be strictly below1."
+    },
+    {
+      "id": "V092",
+      "group": "sizing",
+      "name": "Stale mass proposal blocked",
+      "actual": 1,
+      "expected": 1,
+      "unit": "boolean",
+      "absoluteError": 0,
+      "relativeError": 0,
+      "tolerance": 0,
+      "passed": true,
+      "classification": "contract",
+      "reference": "Current mass revision must match snapshot."
+    },
+    {
+      "id": "V093",
+      "group": "units",
+      "name": "Power versus torque input invariance",
+      "actual": 19.999999999999996,
+      "expected": 20,
+      "unit": "A",
+      "absoluteError": 3.552713678800501e-15,
+      "relativeError": 1.7763568394002506e-16,
+      "tolerance": 0.000002,
+      "passed": true,
+      "classification": "analytical",
+      "reference": "380W/200rad/s=1.9Nm; same independently specified motor point."
+    },
+    {
+      "id": "V094",
+      "group": "units",
+      "name": "Exact horsepower input",
+      "actual": 745.6998715822702,
+      "expected": 745.6998715822702,
+      "unit": "W",
+      "absoluteError": 0,
+      "relativeError": 0,
+      "tolerance": 0.00007456998715822703,
+      "passed": true,
+      "classification": "analytical",
+      "reference": "Mechanical hp=550 ft*lbf/s."
+    },
+    {
+      "id": "V095",
+      "group": "units",
+      "name": "BSFC aviation display",
+      "actual": 0.4931960417999999,
+      "expected": 0.49319604179999993,
+      "unit": "lb/(hp h)",
+      "absoluteError": 5.551115123125783e-17,
+      "relativeError": 1.1255392689012824e-16,
+      "tolerance": 0.000001,
+      "passed": true,
+      "classification": "analytical",
+      "reference": "kg/kWh converted independently by exact lb and mechanical hp."
+    },
+    {
+      "id": "V096",
+      "group": "references",
+      "name": "Rotax torque from published power/RPM",
+      "actual": 121.01263776469973,
+      "expected": 121,
+      "unit": "N m",
+      "absoluteError": 0.012637764699732656,
+      "relativeError": 0.00010444433636142692,
+      "tolerance": 0.06,
+      "passed": true,
+      "classification": "manufacturer-comparison",
+      "reference": "BRP OM912i Ed1/Rev0 page5-3: 73.5kW/5800rpm and rounded121.0Nm; absolute tolerance .06Nm covers printed rounding."
+    },
+    {
+      "id": "V097",
+      "group": "references",
+      "name": "Rotax published volumetric flow",
+      "actual": 26.1,
+      "expected": 26.1,
+      "unit": "L/h",
+      "absoluteError": 0,
+      "relativeError": 0,
+      "tolerance": 1e-8,
+      "passed": true,
+      "classification": "manufacturer-comparison",
+      "reference": "BRP OM912i page1-14, takeoff5800rpm; source recovery, no density validation."
+    },
+    {
+      "id": "V098",
+      "group": "references",
+      "name": "UIUC bounded source CT",
+      "actual": 0.059225000000000014,
+      "expected": 0.059225,
+      "unit": "coefficient",
+      "absoluteError": 1.3877787807814457e-17,
+      "relativeError": 2.3432313732063246e-16,
+      "tolerance": 0.000001,
+      "passed": true,
+      "classification": "experimental-source-recovery",
+      "reference": "UIUC apce_12x6_0631od_4030.txt J=.292675 source row, not withheld prediction."
+    }
+  ],
+  "inputs": {
+    "motor": {
+      "modelVersion": "1.0.0",
+      "id": "m97-motor",
+      "manufacturerOrModel": "Independent compatible-SI motor",
+      "provenance": {
+        "classification": "manufactured-verification",
+        "sourceName": "M9.7 independently specified analytical fixtures",
+        "operatingConditions": {
+          "role": "analytical verification only"
+        },
+        "limitations": [
+          "Artificial component values, not measured hardware or an aircraft validation."
+        ]
+      },
+      "ratedVoltageV": 100,
+      "torqueConstantNmPerA": 0.1,
+      "effectiveWindingResistanceOhm": 0.2,
+      "noLoadCurrentA": 1,
+      "maximumCurrentA": 200,
+      "maximumRotationalSpeedRpm": 12000,
+      "maximumTorqueNm": 200,
+      "continuousPowerW": 1000000,
+      "peakPowerW": 1000000,
+      "massKg": 2,
+      "installationPositionM": [
+        1,
+        0,
+        0
+      ],
+      "convention": {
+        "kvDefinition": "mechanical-rpm-per-volt",
+        "currentDefinition": "compatible-effective-motor-current",
+        "resistanceDefinition": "compatible-effective-winding",
+        "compatibility": "compatible-si",
+        "notes": []
+      },
+      "validityBounds": {
+        "rpm": {
+          "minimum": 1,
+          "maximum": 12000,
+          "unit": "rpm"
+        }
+      }
+    },
+    "esc": {
+      "modelVersion": "1.0.0",
+      "id": "m97-esc",
+      "manufacturerOrModel": "Independent constant-efficiency ESC",
+      "provenance": {
+        "classification": "manufactured-verification",
+        "sourceName": "M9.7 independently specified analytical fixtures",
+        "operatingConditions": {
+          "role": "analytical verification only"
+        },
+        "limitations": [
+          "Artificial component values, not measured hardware or an aircraft validation."
+        ]
+      },
+      "minimumInputVoltageV": 1,
+      "maximumInputVoltageV": 200,
+      "maximumContinuousInputCurrentA": 1000,
+      "maximumPeakInputCurrentA": 1000,
+      "motorSideCurrentLimitA": 1000,
+      "continuousPowerW": 1000000,
+      "peakPowerW": 1000000,
+      "efficiency": 0.9,
+      "massKg": 1,
+      "installationPositionM": [
+        1,
+        0,
+        0
+      ]
+    },
+    "battery": {
+      "modelVersion": "1.0.0",
+      "id": "m97-battery",
+      "cell": {
+        "modelVersion": "1.0.0",
+        "chemistry": "lithium-ion",
+        "manufacturerOrModel": "Artificial 10 V / 1 Ah cell",
+        "provenance": {
+          "classification": "manufactured-verification",
+          "sourceName": "M9.7 independently specified analytical fixtures",
+          "operatingConditions": {
+            "role": "analytical verification only"
+          },
+          "limitations": [
+            "Artificial component values, not measured hardware or an aircraft validation."
+          ]
+        },
+        "nominalVoltageV": 10,
+        "ratedCapacityAh": 1,
+        "cellMassKg": 0.2,
+        "internalResistanceOhm": 0.04,
+        "minimumDischargeVoltageV": 0.1,
+        "maximumChargingVoltageV": 11,
+        "continuousDischargeCurrentA": 1000,
+        "peakDischargeCurrentA": 1000,
+        "initialStateOfCharge": 1,
+        "minimumStateOfCharge": 0.2
+      },
+      "seriesCellCount": 10,
+      "parallelCellCount": 2,
+      "packMass": {
+        "mode": "cells-plus-additions",
+        "enclosureMassKg": 0,
+        "wiringMassKg": 0,
+        "connectorsMassKg": 0,
+        "coolingMassKg": 0,
+        "batteryManagementSystemMassKg": 0
+      },
+      "packResistanceAdditionOhm": 0,
+      "installationPositionM": [
+        2,
+        0,
+        0
+      ],
+      "provenance": {
+        "classification": "manufactured-verification",
+        "sourceName": "M9.7 independently specified analytical fixtures",
+        "operatingConditions": {
+          "role": "analytical verification only"
+        },
+        "limitations": [
+          "Artificial component values, not measured hardware or an aircraft validation."
+        ]
+      }
+    },
+    "coupled": {
+      "motor": {
+        "modelVersion": "1.0.0",
+        "id": "m97-motor",
+        "manufacturerOrModel": "Independent compatible-SI motor",
+        "provenance": {
+          "classification": "manufactured-verification",
+          "sourceName": "M9.7 independently specified analytical fixtures",
+          "operatingConditions": {
+            "role": "analytical verification only"
+          },
+          "limitations": [
+            "Artificial component values, not measured hardware or an aircraft validation."
+          ]
+        },
+        "ratedVoltageV": 100,
+        "torqueConstantNmPerA": 1,
+        "effectiveWindingResistanceOhm": 1,
+        "noLoadCurrentA": 0,
+        "maximumCurrentA": 200,
+        "maximumRotationalSpeedRpm": 12000,
+        "maximumTorqueNm": 200,
+        "continuousPowerW": 1000000,
+        "peakPowerW": 1000000,
+        "massKg": 2,
+        "installationPositionM": [
+          1,
+          0,
+          0
+        ],
+        "convention": {
+          "kvDefinition": "mechanical-rpm-per-volt",
+          "currentDefinition": "compatible-effective-motor-current",
+          "resistanceDefinition": "compatible-effective-winding",
+          "compatibility": "compatible-si",
+          "notes": []
+        },
+        "validityBounds": {
+          "rpm": {
+            "minimum": 1,
+            "maximum": 12000,
+            "unit": "rpm"
+          }
+        }
+      },
+      "esc": {
+        "modelVersion": "1.0.0",
+        "id": "m97-esc",
+        "manufacturerOrModel": "Independent constant-efficiency ESC",
+        "provenance": {
+          "classification": "manufactured-verification",
+          "sourceName": "M9.7 independently specified analytical fixtures",
+          "operatingConditions": {
+            "role": "analytical verification only"
+          },
+          "limitations": [
+            "Artificial component values, not measured hardware or an aircraft validation."
+          ]
+        },
+        "minimumInputVoltageV": 1,
+        "maximumInputVoltageV": 200,
+        "maximumContinuousInputCurrentA": 1000,
+        "maximumPeakInputCurrentA": 1000,
+        "motorSideCurrentLimitA": 1000,
+        "continuousPowerW": 1000000,
+        "peakPowerW": 1000000,
+        "efficiency": 1,
+        "massKg": 1,
+        "installationPositionM": [
+          1,
+          0,
+          0
+        ]
+      },
+      "battery": {
+        "modelVersion": "1.0.0",
+        "id": "m97-battery",
+        "cell": {
+          "modelVersion": "1.0.0",
+          "chemistry": "lithium-ion",
+          "manufacturerOrModel": "Artificial 10 V / 1 Ah cell",
+          "provenance": {
+            "classification": "manufactured-verification",
+            "sourceName": "M9.7 independently specified analytical fixtures",
+            "operatingConditions": {
+              "role": "analytical verification only"
+            },
+            "limitations": [
+              "Artificial component values, not measured hardware or an aircraft validation."
+            ]
+          },
+          "nominalVoltageV": 10,
+          "ratedCapacityAh": 1,
+          "cellMassKg": 0.2,
+          "internalResistanceOhm": 0,
+          "minimumDischargeVoltageV": 0.1,
+          "maximumChargingVoltageV": 11,
+          "continuousDischargeCurrentA": 1000,
+          "peakDischargeCurrentA": 1000,
+          "initialStateOfCharge": 1,
+          "minimumStateOfCharge": 0.2
+        },
+        "seriesCellCount": 10,
+        "parallelCellCount": 2,
+        "packMass": {
+          "mode": "cells-plus-additions",
+          "enclosureMassKg": 0,
+          "wiringMassKg": 0,
+          "connectorsMassKg": 0,
+          "coolingMassKg": 0,
+          "batteryManagementSystemMassKg": 0
+        },
+        "packResistanceAdditionOhm": 0,
+        "installationPositionM": [
+          2,
+          0,
+          0
+        ],
+        "provenance": {
+          "classification": "manufactured-verification",
+          "sourceName": "M9.7 independently specified analytical fixtures",
+          "operatingConditions": {
+            "role": "analytical verification only"
+          },
+          "limitations": [
+            "Artificial component values, not measured hardware or an aircraft validation."
+          ]
+        }
+      },
+      "propeller": {
+        "modelVersion": "1.0.0",
+        "id": "m97-propeller",
+        "manufacturer": "Manufactured",
+        "model": "Constant CT and CP",
+        "diameterM": 1,
+        "nominalPitchM": 0.5,
+        "bladeCount": 2,
+        "dataRevision": 1,
+        "provenance": {
+          "dataClassification": "manufactured-verification",
+          "sourceName": "M9.7 independently specified analytical fixtures",
+          "sourceUrlOrDocumentReference": "manufactured://m9.7",
+          "sourceFiles": [
+            {
+              "id": "m97-analytic-map",
+              "url": "manufactured://m9.7/constant-coefficients",
+              "rawFileRetained": false
+            }
+          ],
+          "operatingConditions": {
+            "densityKgM3": 1.225
+          },
+          "uncertaintiesOrLimitations": [
+            "Artificial component values, not measured hardware or an aircraft validation."
+          ],
+          "extractionProcedure": [
+            "Declared CT=.1 and CP=8*pi^3*k/1.225. No production output used."
+          ]
+        },
+        "staticSweeps": [
+          {
+            "id": "m97-static-100",
+            "rpm": 100,
+            "condition": "static",
+            "sourceFileId": "m97-analytic-map",
+            "operatingConditions": {},
+            "observations": [
+              {
+                "advanceRatio": 0,
+                "thrustCoefficient": 0.1,
+                "powerCoefficient": 2.0248997015706003,
+                "rawValues": [
+                  0,
+                  0.1,
+                  2.0248997015706003
+                ]
+              }
+            ]
+          },
+          {
+            "id": "m97-static-3000",
+            "rpm": 3000,
+            "condition": "static",
+            "sourceFileId": "m97-analytic-map",
+            "operatingConditions": {},
+            "observations": [
+              {
+                "advanceRatio": 0,
+                "thrustCoefficient": 0.1,
+                "powerCoefficient": 2.0248997015706003,
+                "rawValues": [
+                  0,
+                  0.1,
+                  2.0248997015706003
+                ]
+              }
+            ]
+          }
+        ],
+        "forwardSweeps": [
+          {
+            "id": "m97-forward-flight-100",
+            "rpm": 100,
+            "condition": "forward-flight",
+            "sourceFileId": "m97-analytic-map",
+            "operatingConditions": {},
+            "observations": [
+              {
+                "advanceRatio": 0.05,
+                "thrustCoefficient": 0.1,
+                "powerCoefficient": 2.0248997015706003,
+                "rawValues": [
+                  0.05,
+                  0.1,
+                  2.0248997015706003
+                ]
+              },
+              {
+                "advanceRatio": 1,
+                "thrustCoefficient": 0.1,
+                "powerCoefficient": 2.0248997015706003,
+                "rawValues": [
+                  1,
+                  0.1,
+                  2.0248997015706003
+                ]
+              }
+            ]
+          },
+          {
+            "id": "m97-forward-flight-3000",
+            "rpm": 3000,
+            "condition": "forward-flight",
+            "sourceFileId": "m97-analytic-map",
+            "operatingConditions": {},
+            "observations": [
+              {
+                "advanceRatio": 0.05,
+                "thrustCoefficient": 0.1,
+                "powerCoefficient": 2.0248997015706003,
+                "rawValues": [
+                  0.05,
+                  0.1,
+                  2.0248997015706003
+                ]
+              },
+              {
+                "advanceRatio": 1,
+                "thrustCoefficient": 0.1,
+                "powerCoefficient": 2.0248997015706003,
+                "rawValues": [
+                  1,
+                  0.1,
+                  2.0248997015706003
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "altitudeM": 0,
+      "trueAirspeedMs": 0,
+      "densityKgM3": 1.225,
+      "speedOfSoundMs": 340,
+      "effectiveControllerCommand": 1,
+      "requestedDatasetRevision": 1
+    },
+    "engine": {
+      "modelVersion": "1.0.0",
+      "id": "m97-engine",
+      "manufacturerOrModel": "Independent constant-torque engine",
+      "provenance": {
+        "classification": "manufactured-verification",
+        "sourceName": "M9.7 independently specified analytical fixtures",
+        "operatingConditions": {
+          "role": "analytical verification only"
+        },
+        "limitations": [
+          "Artificial component values, not measured hardware or an aircraft validation."
+        ]
+      },
+      "ratedShaftPowerW": 1256.6370614359173,
+      "ratedRpm": 6000,
+      "maximumTorqueNm": 3,
+      "naturallyAspirated": true,
+      "massKg": 2,
+      "installationPositionM": [
+        1,
+        0,
+        0
+      ],
+      "operatingLimits": {
+        "minimumRpm": 1000,
+        "maximumRpm": 6000,
+        "ratedRpm": 6000,
+        "continuousPowerW": 2000,
+        "maximumPowerW": 2000,
+        "minimumThrottle": 0.5,
+        "maximumThrottle": 1,
+        "maximumAltitudeM": 2000
+      },
+      "fuel": {
+        "type": "mogas",
+        "densityKgPerL": 0.8,
+        "lowerHeatingValueJPerKg": 40000000,
+        "dataSource": "manufactured-verification",
+        "limitations": [
+          "Artificial component values, not measured hardware or an aircraft validation."
+        ]
+      },
+      "gearbox": {
+        "id": "m97-gearbox",
+        "engineToPropellerRatio": 2,
+        "efficiency": 0.75,
+        "dataSource": "manufactured-verification",
+        "limitations": [
+          "Gearbox mass included in engine mass."
+        ]
+      },
+      "performanceMap": {
+        "modelVersion": "1.0.0",
+        "id": "m97-engine-map",
+        "engineId": "m97-engine",
+        "rpmAxis": [
+          1000,
+          3000,
+          6000
+        ],
+        "throttleAxis": [
+          0.5,
+          1
+        ],
+        "altitudeAxisM": [
+          0,
+          2000
+        ],
+        "shaftPowerW": [
+          [
+            [
+              104.71975511965977,
+              314.1592653589793,
+              628.3185307179587
+            ],
+            [
+              209.43951023931953,
+              628.3185307179587,
+              1256.6370614359173
+            ]
+          ],
+          [
+            [
+              83.77580409572782,
+              251.32741228718348,
+              502.65482457436696
+            ],
+            [
+              167.55160819145564,
+              502.65482457436696,
+              1005.3096491487339
+            ]
+          ]
+        ],
+        "bsfcGPerKWh": [
+          [
+            [
+              300,
+              300,
+              300
+            ],
+            [
+              300,
+              300,
+              300
+            ]
+          ],
+          [
+            [
+              300,
+              300,
+              300
+            ],
+            [
+              300,
+              300,
+              300
+            ]
+          ]
+        ],
+        "revision": 1,
+        "provenance": {
+          "classification": "manufactured-verification",
+          "sourceName": "M9.7 independently specified analytical fixtures",
+          "operatingConditions": {
+            "role": "analytical verification only"
+          },
+          "limitations": [
+            "Artificial component values, not measured hardware or an aircraft validation."
+          ]
+        },
+        "limitations": [
+          "Artificial component values, not measured hardware or an aircraft validation."
+        ]
+      }
+    },
+    "mass": {
+      "model": {
+        "modelVersion": "1.0.0",
+        "revision": 1,
+        "sourceDesignRevision": 0,
+        "assumptions": [
+          "Artificial component values, not measured hardware or an aircraft validation."
+        ],
+        "nodes": [
+          {
+            "kind": "group",
+            "id": "root",
+            "name": "Aircraft"
+          },
+          {
+            "kind": "component",
+            "id": "frame",
+            "name": "frame",
+            "physicalId": "m97-frame",
+            "parentId": "root",
+            "category": "empty",
+            "massKg": 10,
+            "positionM": [
+              0,
+              0,
+              0
+            ],
+            "inertia": {
+              "kind": "uniform-box",
+              "dimensionsM": [
+                2,
+                4,
+                6
+              ]
+            },
+            "provenance": {
+              "classification": "manufactured-verification",
+              "source": "M9.7 independently specified analytical fixtures",
+              "confidence": "specified",
+              "limitations": [
+                "Artificial component values, not measured hardware or an aircraft validation."
+              ]
+            }
+          },
+          {
+            "kind": "component",
+            "id": "drive",
+            "name": "drive",
+            "physicalId": "m97-drive",
+            "parentId": "root",
+            "category": "empty",
+            "massKg": 2,
+            "positionM": [
+              1,
+              0,
+              0
+            ],
+            "inertia": {
+              "kind": "point-mass"
+            },
+            "provenance": {
+              "classification": "manufactured-verification",
+              "source": "M9.7 independently specified analytical fixtures",
+              "confidence": "specified",
+              "limitations": [
+                "Artificial component values, not measured hardware or an aircraft validation."
+              ]
+            }
+          },
+          {
+            "kind": "component",
+            "id": "controller",
+            "name": "controller",
+            "physicalId": "m97-controller",
+            "parentId": "root",
+            "category": "empty",
+            "massKg": 1,
+            "positionM": [
+              1,
+              0,
+              0
+            ],
+            "inertia": {
+              "kind": "point-mass"
+            },
+            "provenance": {
+              "classification": "manufactured-verification",
+              "source": "M9.7 independently specified analytical fixtures",
+              "confidence": "specified",
+              "limitations": [
+                "Artificial component values, not measured hardware or an aircraft validation."
+              ]
+            }
+          },
+          {
+            "kind": "component",
+            "id": "storage",
+            "name": "storage",
+            "physicalId": "m97-storage",
+            "parentId": "root",
+            "category": "fuel",
+            "massKg": 4,
+            "positionM": [
+              2,
+              0,
+              0
+            ],
+            "inertia": {
+              "kind": "point-mass"
+            },
+            "loadingBoundsKg": {
+              "minimum": 0.1,
+              "maximum": 5
+            },
+            "provenance": {
+              "classification": "manufactured-verification",
+              "source": "M9.7 independently specified analytical fixtures",
+              "confidence": "specified",
+              "limitations": [
+                "Artificial component values, not measured hardware or an aircraft validation."
+              ]
+            }
+          },
+          {
+            "kind": "component",
+            "id": "propeller",
+            "name": "propeller",
+            "physicalId": "m97-propeller",
+            "parentId": "root",
+            "category": "empty",
+            "massKg": 0.5,
+            "positionM": [
+              1,
+              0,
+              0
+            ],
+            "inertia": {
+              "kind": "point-mass"
+            },
+            "provenance": {
+              "classification": "manufactured-verification",
+              "source": "M9.7 independently specified analytical fixtures",
+              "confidence": "specified",
+              "limitations": [
+                "Artificial component values, not measured hardware or an aircraft validation."
+              ]
+            }
+          },
+          {
+            "kind": "component",
+            "id": "payload",
+            "name": "payload",
+            "physicalId": "m97-payload",
+            "parentId": "root",
+            "category": "payload",
+            "massKg": 3,
+            "positionM": [
+              3,
+              0,
+              0
+            ],
+            "inertia": {
+              "kind": "point-mass"
+            },
+            "loadingBoundsKg": {
+              "minimum": 0,
+              "maximum": 3
+            },
+            "provenance": {
+              "classification": "manufactured-verification",
+              "source": "M9.7 independently specified analytical fixtures",
+              "confidence": "specified",
+              "limitations": [
+                "Artificial component values, not measured hardware or an aircraft validation."
+              ]
+            }
+          }
+        ]
+      },
+      "loadingCase": {
+        "id": "loaded",
+        "name": "Loaded",
+        "componentMassKg": {}
+      },
+      "authoritativeMassKg": 20.5,
+      "closureToleranceKg": 0.001,
+      "referencePositionM": [
+        0,
+        0,
+        0
+      ],
+      "currentModelRevision": 1,
+      "currentDesignRevision": 0
+    },
+    "electricSizing": {
+      "modelVersion": "1.0.0",
+      "revision": 1,
+      "currentRevision": 1,
+      "design": {
+        "schemaVersion": 3,
+        "revision": 0,
+        "name": "AeroForge demonstrator",
+        "massKg": 1200,
+        "wing": {
+          "modelVersion": 2,
+          "symmetry": "symmetric",
+          "verticalPositionM": -0.38,
+          "stations": [
+            {
+              "id": "wing-root",
+              "spanPositionM": 0,
+              "chordM": 2,
+              "leadingEdgeXM": 2.2,
+              "geometricTwistDeg": 0,
+              "airfoilId": "NACA 2412"
+            },
+            {
+              "id": "wing-tip",
+              "spanPositionM": 6,
+              "chordM": 1,
+              "leadingEdgeXM": 2.5144466756982475,
+              "geometricTwistDeg": -1.5,
+              "airfoilId": "NACA 2412"
+            }
+          ],
+          "sections": [
+            {
+              "id": "wing-panel",
+              "fromStationId": "wing-root",
+              "toStationId": "wing-tip",
+              "dihedralDeg": 3
+            }
+          ]
+        },
+        "controlSurfaces": {
+          "modelVersion": 1,
+          "surfaces": []
+        },
+        "fuselage": {
+          "modelVersion": 1,
+          "stations": [
+            {
+              "id": "fuselage-nose-tip",
+              "xPositionM": 0,
+              "widthM": 0,
+              "heightM": 0,
+              "lateralCenterM": 0,
+              "verticalCenterM": 0,
+              "shape": "elliptical",
+              "superellipseExponent": 2
+            },
+            {
+              "id": "fuselage-nose-fore",
+              "xPositionM": 0.28,
+              "widthM": 0.32,
+              "heightM": 0.42,
+              "lateralCenterM": 0,
+              "verticalCenterM": 0.02,
+              "shape": "elliptical",
+              "superellipseExponent": 2
+            },
+            {
+              "id": "fuselage-nose-mid",
+              "xPositionM": 0.72,
+              "widthM": 0.78,
+              "heightM": 0.96,
+              "lateralCenterM": 0,
+              "verticalCenterM": 0.04,
+              "shape": "elliptical",
+              "superellipseExponent": 2
+            },
+            {
+              "id": "fuselage-cabin-front",
+              "xPositionM": 1.35,
+              "widthM": 1.22,
+              "heightM": 1.42,
+              "lateralCenterM": 0,
+              "verticalCenterM": 0.05,
+              "shape": "superelliptical",
+              "superellipseExponent": 2.4
+            },
+            {
+              "id": "fuselage-cabin-max",
+              "xPositionM": 2.4,
+              "widthM": 1.34,
+              "heightM": 1.52,
+              "lateralCenterM": 0,
+              "verticalCenterM": 0.04,
+              "shape": "superelliptical",
+              "superellipseExponent": 2.6
+            },
+            {
+              "id": "fuselage-cabin-mid",
+              "xPositionM": 3.65,
+              "widthM": 1.34,
+              "heightM": 1.52,
+              "lateralCenterM": 0,
+              "verticalCenterM": 0.04,
+              "shape": "superelliptical",
+              "superellipseExponent": 2.6
+            },
+            {
+              "id": "fuselage-cabin-rear",
+              "xPositionM": 4.75,
+              "widthM": 1.27,
+              "heightM": 1.42,
+              "lateralCenterM": 0,
+              "verticalCenterM": 0.06,
+              "shape": "superelliptical",
+              "superellipseExponent": 2.4
+            },
+            {
+              "id": "fuselage-tail-shoulder",
+              "xPositionM": 5.65,
+              "widthM": 1.1,
+              "heightM": 1.22,
+              "lateralCenterM": 0,
+              "verticalCenterM": 0.11,
+              "shape": "elliptical",
+              "superellipseExponent": 2
+            },
+            {
+              "id": "fuselage-tail-mid",
+              "xPositionM": 6.75,
+              "widthM": 0.82,
+              "heightM": 0.92,
+              "lateralCenterM": 0,
+              "verticalCenterM": 0.2,
+              "shape": "elliptical",
+              "superellipseExponent": 2
+            },
+            {
+              "id": "fuselage-tail-aft",
+              "xPositionM": 7.8,
+              "widthM": 0.46,
+              "heightM": 0.56,
+              "lateralCenterM": 0,
+              "verticalCenterM": 0.32,
+              "shape": "elliptical",
+              "superellipseExponent": 2
+            },
+            {
+              "id": "fuselage-tail-tip",
+              "xPositionM": 9.2,
+              "widthM": 0,
+              "heightM": 0,
+              "lateralCenterM": 0,
+              "verticalCenterM": 0.48,
+              "shape": "elliptical",
+              "superellipseExponent": 2
+            }
+          ]
+        },
+        "horizontalTail": {
+          "modelVersion": 1,
+          "lateralPositionM": 0,
+          "verticalPositionM": 0.36,
+          "incidenceDeg": 0,
+          "stations": [
+            {
+              "id": "horizontal-tail-root",
+              "spanPositionM": 0,
+              "chordM": 1.25,
+              "leadingEdgeXM": 7.25,
+              "geometricTwistDeg": 0,
+              "airfoilId": "NACA 0012"
+            },
+            {
+              "id": "horizontal-tail-break",
+              "spanPositionM": 1.25,
+              "chordM": 0.9,
+              "leadingEdgeXM": 7.42,
+              "geometricTwistDeg": -0.5,
+              "airfoilId": "NACA 0012"
+            },
+            {
+              "id": "horizontal-tail-tip",
+              "spanPositionM": 2.25,
+              "chordM": 0.52,
+              "leadingEdgeXM": 7.72,
+              "geometricTwistDeg": -1,
+              "airfoilId": "NACA 0012"
+            }
+          ],
+          "sections": [
+            {
+              "id": "horizontal-tail-inner",
+              "fromStationId": "horizontal-tail-root",
+              "toStationId": "horizontal-tail-break",
+              "dihedralDeg": 2
+            },
+            {
+              "id": "horizontal-tail-outer",
+              "fromStationId": "horizontal-tail-break",
+              "toStationId": "horizontal-tail-tip",
+              "dihedralDeg": 2
+            }
+          ]
+        },
+        "verticalTail": {
+          "modelVersion": 1,
+          "lateralPositionM": 0,
+          "baseVerticalPositionM": 0.62,
+          "stations": [
+            {
+              "id": "vertical-tail-root",
+              "spanPositionM": 0,
+              "chordM": 1.85,
+              "leadingEdgeXM": 6.55,
+              "geometricTwistDeg": 0,
+              "airfoilId": "NACA 0012"
+            },
+            {
+              "id": "vertical-tail-break",
+              "spanPositionM": 0.9,
+              "chordM": 1.15,
+              "leadingEdgeXM": 6.98,
+              "geometricTwistDeg": 0,
+              "airfoilId": "NACA 0012"
+            },
+            {
+              "id": "vertical-tail-tip",
+              "spanPositionM": 2.05,
+              "chordM": 0.42,
+              "leadingEdgeXM": 7.78,
+              "geometricTwistDeg": 0,
+              "airfoilId": "NACA 0012"
+            }
+          ],
+          "sections": [
+            {
+              "id": "vertical-tail-lower",
+              "fromStationId": "vertical-tail-root",
+              "toStationId": "vertical-tail-break",
+              "dihedralDeg": 0
+            },
+            {
+              "id": "vertical-tail-upper",
+              "fromStationId": "vertical-tail-break",
+              "toStationId": "vertical-tail-tip",
+              "dihedralDeg": 0
+            }
+          ]
+        },
+        "flightCondition": {
+          "altitudeM": 0,
+          "densitySource": "isa",
+          "densityKgM3": 1.225,
+          "speedMs": 50,
+          "angleOfAttackDeg": 4,
+          "clMax": 1.5,
+          "clMin": -0.8,
+          "zeroLiftAngleDeg": -2,
+          "sectionLiftSlopePerRad": 6.283185307179586,
+          "cd0": 0.025,
+          "oswaldEfficiency": 0.8
+        },
+        "mission": {
+          "aircraftCategory": "light-aircraft",
+          "payloadKg": 170,
+          "requiredRangeM": 1000000,
+          "cruiseSpeedMs": 50,
+          "cruiseAltitudeM": 0,
+          "serviceCeilingM": 3000,
+          "maximumStallSpeedMs": 35,
+          "maximumTakeoffDistanceM": 500,
+          "minimumClimbRateMs": 2,
+          "maxOperatingSpeedMs": 80,
+          "designObjective": "balanced"
+        },
+        "massModel": {
+          "airframeMassKg": 600,
+          "airframeXM": 3.7,
+          "propulsionMassKg": 180,
+          "propulsionXM": 0.9,
+          "energyMassKg": 250,
+          "energyXM": 3.1,
+          "payloadMassKg": 170,
+          "payloadXM": 2.8
+        },
+        "propulsion": {
+          "shaftPowerW": 180000,
+          "propulsiveEfficiency": 0.82,
+          "usableShaftEnergyJ": 1800000000,
+          "reserveFraction": 0.2
+        },
+        "stability": {
+          "tailLiftSlopePerRad": 4.2,
+          "tailEfficiency": 0.9,
+          "downwashGradient": 0.35
+        },
+        "structure": {
+          "loadFactor": 3.8,
+          "negativeLoadFactor": -1.52,
+          "elasticModulusPa": 70000000000,
+          "secondMomentM4": 0.0008,
+          "outerFiberM": 0.12,
+          "allowableStressPa": 250000000
+        }
+      },
+      "massModel": {
+        "modelVersion": "1.0.0",
+        "revision": 1,
+        "sourceDesignRevision": 0,
+        "assumptions": [
+          "Artificial component values, not measured hardware or an aircraft validation."
+        ],
+        "nodes": [
+          {
+            "kind": "group",
+            "id": "root",
+            "name": "Aircraft"
+          },
+          {
+            "kind": "component",
+            "id": "frame",
+            "name": "frame",
+            "physicalId": "m97-frame",
+            "parentId": "root",
+            "category": "empty",
+            "massKg": 10,
+            "positionM": [
+              0,
+              0,
+              0
+            ],
+            "inertia": {
+              "kind": "uniform-box",
+              "dimensionsM": [
+                2,
+                4,
+                6
+              ]
+            },
+            "provenance": {
+              "classification": "manufactured-verification",
+              "source": "M9.7 independently specified analytical fixtures",
+              "confidence": "specified",
+              "limitations": [
+                "Artificial component values, not measured hardware or an aircraft validation."
+              ]
+            }
+          },
+          {
+            "kind": "component",
+            "id": "drive",
+            "name": "drive",
+            "physicalId": "m97-drive",
+            "parentId": "root",
+            "category": "empty",
+            "massKg": 2,
+            "positionM": [
+              1,
+              0,
+              0
+            ],
+            "inertia": {
+              "kind": "point-mass"
+            },
+            "provenance": {
+              "classification": "manufactured-verification",
+              "source": "M9.7 independently specified analytical fixtures",
+              "confidence": "specified",
+              "limitations": [
+                "Artificial component values, not measured hardware or an aircraft validation."
+              ]
+            }
+          },
+          {
+            "kind": "component",
+            "id": "controller",
+            "name": "controller",
+            "physicalId": "m97-controller",
+            "parentId": "root",
+            "category": "empty",
+            "massKg": 1,
+            "positionM": [
+              1,
+              0,
+              0
+            ],
+            "inertia": {
+              "kind": "point-mass"
+            },
+            "provenance": {
+              "classification": "manufactured-verification",
+              "source": "M9.7 independently specified analytical fixtures",
+              "confidence": "specified",
+              "limitations": [
+                "Artificial component values, not measured hardware or an aircraft validation."
+              ]
+            }
+          },
+          {
+            "kind": "component",
+            "id": "storage",
+            "name": "storage",
+            "physicalId": "m97-storage",
+            "parentId": "root",
+            "category": "fuel",
+            "massKg": 4,
+            "positionM": [
+              2,
+              0,
+              0
+            ],
+            "inertia": {
+              "kind": "point-mass"
+            },
+            "loadingBoundsKg": {
+              "minimum": 0.1,
+              "maximum": 5
+            },
+            "provenance": {
+              "classification": "manufactured-verification",
+              "source": "M9.7 independently specified analytical fixtures",
+              "confidence": "specified",
+              "limitations": [
+                "Artificial component values, not measured hardware or an aircraft validation."
+              ]
+            }
+          },
+          {
+            "kind": "component",
+            "id": "propeller",
+            "name": "propeller",
+            "physicalId": "m97-propeller",
+            "parentId": "root",
+            "category": "empty",
+            "massKg": 0.5,
+            "positionM": [
+              1,
+              0,
+              0
+            ],
+            "inertia": {
+              "kind": "point-mass"
+            },
+            "provenance": {
+              "classification": "manufactured-verification",
+              "source": "M9.7 independently specified analytical fixtures",
+              "confidence": "specified",
+              "limitations": [
+                "Artificial component values, not measured hardware or an aircraft validation."
+              ]
+            }
+          },
+          {
+            "kind": "component",
+            "id": "payload",
+            "name": "payload",
+            "physicalId": "m97-payload",
+            "parentId": "root",
+            "category": "payload",
+            "massKg": 3,
+            "positionM": [
+              3,
+              0,
+              0
+            ],
+            "inertia": {
+              "kind": "point-mass"
+            },
+            "loadingBoundsKg": {
+              "minimum": 0,
+              "maximum": 3
+            },
+            "provenance": {
+              "classification": "manufactured-verification",
+              "source": "M9.7 independently specified analytical fixtures",
+              "confidence": "specified",
+              "limitations": [
+                "Artificial component values, not measured hardware or an aircraft validation."
+              ]
+            }
+          }
+        ]
+      },
+      "currentMassRevision": 1,
+      "loadingCase": {
+        "id": "loaded",
+        "name": "Loaded",
+        "componentMassKg": {}
+      },
+      "referencePositionM": [
+        0,
+        0,
+        0
+      ],
+      "closureToleranceKg": 0.001,
+      "points": [
+        {
+          "id": "static",
+          "name": "Independent static requirement",
+          "altitudeM": 0,
+          "airspeedMs": 0,
+          "durationS": 30,
+          "command": 1,
+          "demand": {
+            "kind": "thrust",
+            "thrustN": 0,
+            "source": "M9.7 independently specified analytical fixtures"
+          }
+        }
+      ],
+      "candidates": [
+        {
+          "kind": "electric",
+          "id": "electric",
+          "name": "Independent electric",
+          "revision": 1,
+          "currentRevision": 1,
+          "motor": {
+            "modelVersion": "1.0.0",
+            "id": "m97-motor",
+            "manufacturerOrModel": "Independent compatible-SI motor",
+            "provenance": {
+              "classification": "manufactured-verification",
+              "sourceName": "M9.7 independently specified analytical fixtures",
+              "operatingConditions": {
+                "role": "analytical verification only"
+              },
+              "limitations": [
+                "Artificial component values, not measured hardware or an aircraft validation."
+              ]
+            },
+            "ratedVoltageV": 100,
+            "torqueConstantNmPerA": 1,
+            "effectiveWindingResistanceOhm": 1,
+            "noLoadCurrentA": 0,
+            "maximumCurrentA": 200,
+            "maximumRotationalSpeedRpm": 12000,
+            "maximumTorqueNm": 200,
+            "continuousPowerW": 1000000,
+            "peakPowerW": 1000000,
+            "massKg": 2,
+            "installationPositionM": [
+              1,
+              0,
+              0
+            ],
+            "convention": {
+              "kvDefinition": "mechanical-rpm-per-volt",
+              "currentDefinition": "compatible-effective-motor-current",
+              "resistanceDefinition": "compatible-effective-winding",
+              "compatibility": "compatible-si",
+              "notes": []
+            },
+            "validityBounds": {
+              "rpm": {
+                "minimum": 1,
+                "maximum": 12000,
+                "unit": "rpm"
+              }
+            }
+          },
+          "esc": {
+            "modelVersion": "1.0.0",
+            "id": "m97-esc",
+            "manufacturerOrModel": "Independent constant-efficiency ESC",
+            "provenance": {
+              "classification": "manufactured-verification",
+              "sourceName": "M9.7 independently specified analytical fixtures",
+              "operatingConditions": {
+                "role": "analytical verification only"
+              },
+              "limitations": [
+                "Artificial component values, not measured hardware or an aircraft validation."
+              ]
+            },
+            "minimumInputVoltageV": 1,
+            "maximumInputVoltageV": 200,
+            "maximumContinuousInputCurrentA": 1000,
+            "maximumPeakInputCurrentA": 1000,
+            "motorSideCurrentLimitA": 1000,
+            "continuousPowerW": 1000000,
+            "peakPowerW": 1000000,
+            "efficiency": 1,
+            "massKg": 1,
+            "installationPositionM": [
+              1,
+              0,
+              0
+            ]
+          },
+          "battery": {
+            "modelVersion": "1.0.0",
+            "id": "m97-battery",
+            "cell": {
+              "modelVersion": "1.0.0",
+              "chemistry": "lithium-ion",
+              "manufacturerOrModel": "Artificial 10 V / 1 Ah cell",
+              "provenance": {
+                "classification": "manufactured-verification",
+                "sourceName": "M9.7 independently specified analytical fixtures",
+                "operatingConditions": {
+                  "role": "analytical verification only"
+                },
+                "limitations": [
+                  "Artificial component values, not measured hardware or an aircraft validation."
+                ]
+              },
+              "nominalVoltageV": 10,
+              "ratedCapacityAh": 1,
+              "cellMassKg": 0.2,
+              "internalResistanceOhm": 0,
+              "minimumDischargeVoltageV": 0.1,
+              "maximumChargingVoltageV": 11,
+              "continuousDischargeCurrentA": 1000,
+              "peakDischargeCurrentA": 1000,
+              "initialStateOfCharge": 1,
+              "minimumStateOfCharge": 0.2
+            },
+            "seriesCellCount": 10,
+            "parallelCellCount": 2,
+            "packMass": {
+              "mode": "cells-plus-additions",
+              "enclosureMassKg": 0,
+              "wiringMassKg": 0,
+              "connectorsMassKg": 0,
+              "coolingMassKg": 0,
+              "batteryManagementSystemMassKg": 0
+            },
+            "packResistanceAdditionOhm": 0,
+            "installationPositionM": [
+              2,
+              0,
+              0
+            ],
+            "provenance": {
+              "classification": "manufactured-verification",
+              "sourceName": "M9.7 independently specified analytical fixtures",
+              "operatingConditions": {
+                "role": "analytical verification only"
+              },
+              "limitations": [
+                "Artificial component values, not measured hardware or an aircraft validation."
+              ]
+            }
+          },
+          "propeller": {
+            "modelVersion": "1.0.0",
+            "id": "m97-propeller",
+            "manufacturer": "Manufactured",
+            "model": "Constant CT and CP",
+            "diameterM": 1,
+            "nominalPitchM": 0.5,
+            "bladeCount": 2,
+            "dataRevision": 1,
+            "provenance": {
+              "dataClassification": "manufactured-verification",
+              "sourceName": "M9.7 independently specified analytical fixtures",
+              "sourceUrlOrDocumentReference": "manufactured://m9.7",
+              "sourceFiles": [
+                {
+                  "id": "m97-analytic-map",
+                  "url": "manufactured://m9.7/constant-coefficients",
+                  "rawFileRetained": false
+                }
+              ],
+              "operatingConditions": {
+                "densityKgM3": 1.225
+              },
+              "uncertaintiesOrLimitations": [
+                "Artificial component values, not measured hardware or an aircraft validation."
+              ],
+              "extractionProcedure": [
+                "Declared CT=.1 and CP=8*pi^3*k/1.225. No production output used."
+              ]
+            },
+            "staticSweeps": [
+              {
+                "id": "m97-static-100",
+                "rpm": 100,
+                "condition": "static",
+                "sourceFileId": "m97-analytic-map",
+                "operatingConditions": {},
+                "observations": [
+                  {
+                    "advanceRatio": 0,
+                    "thrustCoefficient": 0.1,
+                    "powerCoefficient": 2.0248996716115273,
+                    "rawValues": [
+                      0,
+                      0.1,
+                      2.0248997015706003
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "m97-static-3000",
+                "rpm": 3000,
+                "condition": "static",
+                "sourceFileId": "m97-analytic-map",
+                "operatingConditions": {},
+                "observations": [
+                  {
+                    "advanceRatio": 0,
+                    "thrustCoefficient": 0.1,
+                    "powerCoefficient": 2.0248996716115273,
+                    "rawValues": [
+                      0,
+                      0.1,
+                      2.0248997015706003
+                    ]
+                  }
+                ]
+              }
+            ],
+            "forwardSweeps": [
+              {
+                "id": "m97-forward-flight-100",
+                "rpm": 100,
+                "condition": "forward-flight",
+                "sourceFileId": "m97-analytic-map",
+                "operatingConditions": {},
+                "observations": [
+                  {
+                    "advanceRatio": 0.05,
+                    "thrustCoefficient": 0.1,
+                    "powerCoefficient": 2.0248996716115273,
+                    "rawValues": [
+                      0.05,
+                      0.1,
+                      2.0248997015706003
+                    ]
+                  },
+                  {
+                    "advanceRatio": 1,
+                    "thrustCoefficient": 0.1,
+                    "powerCoefficient": 2.0248996716115273,
+                    "rawValues": [
+                      1,
+                      0.1,
+                      2.0248997015706003
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "m97-forward-flight-3000",
+                "rpm": 3000,
+                "condition": "forward-flight",
+                "sourceFileId": "m97-analytic-map",
+                "operatingConditions": {},
+                "observations": [
+                  {
+                    "advanceRatio": 0.05,
+                    "thrustCoefficient": 0.1,
+                    "powerCoefficient": 2.0248996716115273,
+                    "rawValues": [
+                      0.05,
+                      0.1,
+                      2.0248997015706003
+                    ]
+                  },
+                  {
+                    "advanceRatio": 1,
+                    "thrustCoefficient": 0.1,
+                    "powerCoefficient": 2.0248996716115273,
+                    "rawValues": [
+                      1,
+                      0.1,
+                      2.0248997015706003
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "requestedPropellerRevision": 1,
+          "propellerMass": {
+            "massKg": 0.5,
+            "positionM": [
+              1,
+              0,
+              0
+            ],
+            "provenance": {
+              "classification": "manufactured-verification",
+              "source": "M9.7 independently specified analytical fixtures",
+              "confidence": "specified",
+              "limitations": [
+                "Artificial component values, not measured hardware or an aircraft validation."
+              ]
+            }
+          },
+          "bindings": {
+            "drive": "drive",
+            "controller": "controller",
+            "storage": "storage",
+            "propeller": "propeller"
+          }
+        }
+      ],
+      "reserveFraction": 0.25,
+      "socSampleCount": 3
+    },
+    "pistonSizing": {
+      "modelVersion": "1.0.0",
+      "revision": 1,
+      "currentRevision": 1,
+      "design": {
+        "schemaVersion": 3,
+        "revision": 0,
+        "name": "AeroForge demonstrator",
+        "massKg": 1200,
+        "wing": {
+          "modelVersion": 2,
+          "symmetry": "symmetric",
+          "verticalPositionM": -0.38,
+          "stations": [
+            {
+              "id": "wing-root",
+              "spanPositionM": 0,
+              "chordM": 2,
+              "leadingEdgeXM": 2.2,
+              "geometricTwistDeg": 0,
+              "airfoilId": "NACA 2412"
+            },
+            {
+              "id": "wing-tip",
+              "spanPositionM": 6,
+              "chordM": 1,
+              "leadingEdgeXM": 2.5144466756982475,
+              "geometricTwistDeg": -1.5,
+              "airfoilId": "NACA 2412"
+            }
+          ],
+          "sections": [
+            {
+              "id": "wing-panel",
+              "fromStationId": "wing-root",
+              "toStationId": "wing-tip",
+              "dihedralDeg": 3
+            }
+          ]
+        },
+        "controlSurfaces": {
+          "modelVersion": 1,
+          "surfaces": []
+        },
+        "fuselage": {
+          "modelVersion": 1,
+          "stations": [
+            {
+              "id": "fuselage-nose-tip",
+              "xPositionM": 0,
+              "widthM": 0,
+              "heightM": 0,
+              "lateralCenterM": 0,
+              "verticalCenterM": 0,
+              "shape": "elliptical",
+              "superellipseExponent": 2
+            },
+            {
+              "id": "fuselage-nose-fore",
+              "xPositionM": 0.28,
+              "widthM": 0.32,
+              "heightM": 0.42,
+              "lateralCenterM": 0,
+              "verticalCenterM": 0.02,
+              "shape": "elliptical",
+              "superellipseExponent": 2
+            },
+            {
+              "id": "fuselage-nose-mid",
+              "xPositionM": 0.72,
+              "widthM": 0.78,
+              "heightM": 0.96,
+              "lateralCenterM": 0,
+              "verticalCenterM": 0.04,
+              "shape": "elliptical",
+              "superellipseExponent": 2
+            },
+            {
+              "id": "fuselage-cabin-front",
+              "xPositionM": 1.35,
+              "widthM": 1.22,
+              "heightM": 1.42,
+              "lateralCenterM": 0,
+              "verticalCenterM": 0.05,
+              "shape": "superelliptical",
+              "superellipseExponent": 2.4
+            },
+            {
+              "id": "fuselage-cabin-max",
+              "xPositionM": 2.4,
+              "widthM": 1.34,
+              "heightM": 1.52,
+              "lateralCenterM": 0,
+              "verticalCenterM": 0.04,
+              "shape": "superelliptical",
+              "superellipseExponent": 2.6
+            },
+            {
+              "id": "fuselage-cabin-mid",
+              "xPositionM": 3.65,
+              "widthM": 1.34,
+              "heightM": 1.52,
+              "lateralCenterM": 0,
+              "verticalCenterM": 0.04,
+              "shape": "superelliptical",
+              "superellipseExponent": 2.6
+            },
+            {
+              "id": "fuselage-cabin-rear",
+              "xPositionM": 4.75,
+              "widthM": 1.27,
+              "heightM": 1.42,
+              "lateralCenterM": 0,
+              "verticalCenterM": 0.06,
+              "shape": "superelliptical",
+              "superellipseExponent": 2.4
+            },
+            {
+              "id": "fuselage-tail-shoulder",
+              "xPositionM": 5.65,
+              "widthM": 1.1,
+              "heightM": 1.22,
+              "lateralCenterM": 0,
+              "verticalCenterM": 0.11,
+              "shape": "elliptical",
+              "superellipseExponent": 2
+            },
+            {
+              "id": "fuselage-tail-mid",
+              "xPositionM": 6.75,
+              "widthM": 0.82,
+              "heightM": 0.92,
+              "lateralCenterM": 0,
+              "verticalCenterM": 0.2,
+              "shape": "elliptical",
+              "superellipseExponent": 2
+            },
+            {
+              "id": "fuselage-tail-aft",
+              "xPositionM": 7.8,
+              "widthM": 0.46,
+              "heightM": 0.56,
+              "lateralCenterM": 0,
+              "verticalCenterM": 0.32,
+              "shape": "elliptical",
+              "superellipseExponent": 2
+            },
+            {
+              "id": "fuselage-tail-tip",
+              "xPositionM": 9.2,
+              "widthM": 0,
+              "heightM": 0,
+              "lateralCenterM": 0,
+              "verticalCenterM": 0.48,
+              "shape": "elliptical",
+              "superellipseExponent": 2
+            }
+          ]
+        },
+        "horizontalTail": {
+          "modelVersion": 1,
+          "lateralPositionM": 0,
+          "verticalPositionM": 0.36,
+          "incidenceDeg": 0,
+          "stations": [
+            {
+              "id": "horizontal-tail-root",
+              "spanPositionM": 0,
+              "chordM": 1.25,
+              "leadingEdgeXM": 7.25,
+              "geometricTwistDeg": 0,
+              "airfoilId": "NACA 0012"
+            },
+            {
+              "id": "horizontal-tail-break",
+              "spanPositionM": 1.25,
+              "chordM": 0.9,
+              "leadingEdgeXM": 7.42,
+              "geometricTwistDeg": -0.5,
+              "airfoilId": "NACA 0012"
+            },
+            {
+              "id": "horizontal-tail-tip",
+              "spanPositionM": 2.25,
+              "chordM": 0.52,
+              "leadingEdgeXM": 7.72,
+              "geometricTwistDeg": -1,
+              "airfoilId": "NACA 0012"
+            }
+          ],
+          "sections": [
+            {
+              "id": "horizontal-tail-inner",
+              "fromStationId": "horizontal-tail-root",
+              "toStationId": "horizontal-tail-break",
+              "dihedralDeg": 2
+            },
+            {
+              "id": "horizontal-tail-outer",
+              "fromStationId": "horizontal-tail-break",
+              "toStationId": "horizontal-tail-tip",
+              "dihedralDeg": 2
+            }
+          ]
+        },
+        "verticalTail": {
+          "modelVersion": 1,
+          "lateralPositionM": 0,
+          "baseVerticalPositionM": 0.62,
+          "stations": [
+            {
+              "id": "vertical-tail-root",
+              "spanPositionM": 0,
+              "chordM": 1.85,
+              "leadingEdgeXM": 6.55,
+              "geometricTwistDeg": 0,
+              "airfoilId": "NACA 0012"
+            },
+            {
+              "id": "vertical-tail-break",
+              "spanPositionM": 0.9,
+              "chordM": 1.15,
+              "leadingEdgeXM": 6.98,
+              "geometricTwistDeg": 0,
+              "airfoilId": "NACA 0012"
+            },
+            {
+              "id": "vertical-tail-tip",
+              "spanPositionM": 2.05,
+              "chordM": 0.42,
+              "leadingEdgeXM": 7.78,
+              "geometricTwistDeg": 0,
+              "airfoilId": "NACA 0012"
+            }
+          ],
+          "sections": [
+            {
+              "id": "vertical-tail-lower",
+              "fromStationId": "vertical-tail-root",
+              "toStationId": "vertical-tail-break",
+              "dihedralDeg": 0
+            },
+            {
+              "id": "vertical-tail-upper",
+              "fromStationId": "vertical-tail-break",
+              "toStationId": "vertical-tail-tip",
+              "dihedralDeg": 0
+            }
+          ]
+        },
+        "flightCondition": {
+          "altitudeM": 0,
+          "densitySource": "isa",
+          "densityKgM3": 1.225,
+          "speedMs": 50,
+          "angleOfAttackDeg": 4,
+          "clMax": 1.5,
+          "clMin": -0.8,
+          "zeroLiftAngleDeg": -2,
+          "sectionLiftSlopePerRad": 6.283185307179586,
+          "cd0": 0.025,
+          "oswaldEfficiency": 0.8
+        },
+        "mission": {
+          "aircraftCategory": "light-aircraft",
+          "payloadKg": 170,
+          "requiredRangeM": 1000000,
+          "cruiseSpeedMs": 50,
+          "cruiseAltitudeM": 0,
+          "serviceCeilingM": 3000,
+          "maximumStallSpeedMs": 35,
+          "maximumTakeoffDistanceM": 500,
+          "minimumClimbRateMs": 2,
+          "maxOperatingSpeedMs": 80,
+          "designObjective": "balanced"
+        },
+        "massModel": {
+          "airframeMassKg": 600,
+          "airframeXM": 3.7,
+          "propulsionMassKg": 180,
+          "propulsionXM": 0.9,
+          "energyMassKg": 250,
+          "energyXM": 3.1,
+          "payloadMassKg": 170,
+          "payloadXM": 2.8
+        },
+        "propulsion": {
+          "shaftPowerW": 180000,
+          "propulsiveEfficiency": 0.82,
+          "usableShaftEnergyJ": 1800000000,
+          "reserveFraction": 0.2
+        },
+        "stability": {
+          "tailLiftSlopePerRad": 4.2,
+          "tailEfficiency": 0.9,
+          "downwashGradient": 0.35
+        },
+        "structure": {
+          "loadFactor": 3.8,
+          "negativeLoadFactor": -1.52,
+          "elasticModulusPa": 70000000000,
+          "secondMomentM4": 0.0008,
+          "outerFiberM": 0.12,
+          "allowableStressPa": 250000000
+        }
+      },
+      "massModel": {
+        "modelVersion": "1.0.0",
+        "revision": 1,
+        "sourceDesignRevision": 0,
+        "assumptions": [
+          "Artificial component values, not measured hardware or an aircraft validation."
+        ],
+        "nodes": [
+          {
+            "kind": "group",
+            "id": "root",
+            "name": "Aircraft"
+          },
+          {
+            "kind": "component",
+            "id": "frame",
+            "name": "frame",
+            "physicalId": "m97-frame",
+            "parentId": "root",
+            "category": "empty",
+            "massKg": 10,
+            "positionM": [
+              0,
+              0,
+              0
+            ],
+            "inertia": {
+              "kind": "uniform-box",
+              "dimensionsM": [
+                2,
+                4,
+                6
+              ]
+            },
+            "provenance": {
+              "classification": "manufactured-verification",
+              "source": "M9.7 independently specified analytical fixtures",
+              "confidence": "specified",
+              "limitations": [
+                "Artificial component values, not measured hardware or an aircraft validation."
+              ]
+            }
+          },
+          {
+            "kind": "component",
+            "id": "drive",
+            "name": "drive",
+            "physicalId": "m97-drive",
+            "parentId": "root",
+            "category": "empty",
+            "massKg": 2,
+            "positionM": [
+              1,
+              0,
+              0
+            ],
+            "inertia": {
+              "kind": "point-mass"
+            },
+            "provenance": {
+              "classification": "manufactured-verification",
+              "source": "M9.7 independently specified analytical fixtures",
+              "confidence": "specified",
+              "limitations": [
+                "Artificial component values, not measured hardware or an aircraft validation."
+              ]
+            }
+          },
+          {
+            "kind": "component",
+            "id": "controller",
+            "name": "controller",
+            "physicalId": "m97-controller",
+            "parentId": "root",
+            "category": "empty",
+            "massKg": 1,
+            "positionM": [
+              1,
+              0,
+              0
+            ],
+            "inertia": {
+              "kind": "point-mass"
+            },
+            "provenance": {
+              "classification": "manufactured-verification",
+              "source": "M9.7 independently specified analytical fixtures",
+              "confidence": "specified",
+              "limitations": [
+                "Artificial component values, not measured hardware or an aircraft validation."
+              ]
+            }
+          },
+          {
+            "kind": "component",
+            "id": "storage",
+            "name": "storage",
+            "physicalId": "m97-storage",
+            "parentId": "root",
+            "category": "fuel",
+            "massKg": 4,
+            "positionM": [
+              2,
+              0,
+              0
+            ],
+            "inertia": {
+              "kind": "point-mass"
+            },
+            "loadingBoundsKg": {
+              "minimum": 0.1,
+              "maximum": 5
+            },
+            "provenance": {
+              "classification": "manufactured-verification",
+              "source": "M9.7 independently specified analytical fixtures",
+              "confidence": "specified",
+              "limitations": [
+                "Artificial component values, not measured hardware or an aircraft validation."
+              ]
+            }
+          },
+          {
+            "kind": "component",
+            "id": "propeller",
+            "name": "propeller",
+            "physicalId": "m97-propeller",
+            "parentId": "root",
+            "category": "empty",
+            "massKg": 0.5,
+            "positionM": [
+              1,
+              0,
+              0
+            ],
+            "inertia": {
+              "kind": "point-mass"
+            },
+            "provenance": {
+              "classification": "manufactured-verification",
+              "source": "M9.7 independently specified analytical fixtures",
+              "confidence": "specified",
+              "limitations": [
+                "Artificial component values, not measured hardware or an aircraft validation."
+              ]
+            }
+          },
+          {
+            "kind": "component",
+            "id": "payload",
+            "name": "payload",
+            "physicalId": "m97-payload",
+            "parentId": "root",
+            "category": "payload",
+            "massKg": 3,
+            "positionM": [
+              3,
+              0,
+              0
+            ],
+            "inertia": {
+              "kind": "point-mass"
+            },
+            "loadingBoundsKg": {
+              "minimum": 0,
+              "maximum": 3
+            },
+            "provenance": {
+              "classification": "manufactured-verification",
+              "source": "M9.7 independently specified analytical fixtures",
+              "confidence": "specified",
+              "limitations": [
+                "Artificial component values, not measured hardware or an aircraft validation."
+              ]
+            }
+          }
+        ]
+      },
+      "currentMassRevision": 1,
+      "loadingCase": {
+        "id": "loaded",
+        "name": "Loaded",
+        "componentMassKg": {}
+      },
+      "referencePositionM": [
+        0,
+        0,
+        0
+      ],
+      "closureToleranceKg": 0.001,
+      "points": [
+        {
+          "id": "static",
+          "name": "Independent static requirement",
+          "altitudeM": 0,
+          "airspeedMs": 0,
+          "durationS": 1800,
+          "command": 1,
+          "demand": {
+            "kind": "thrust",
+            "thrustN": 0,
+            "source": "M9.7 independently specified analytical fixtures"
+          }
+        }
+      ],
+      "candidates": [
+        {
+          "kind": "piston",
+          "id": "piston",
+          "name": "Independent geared piston",
+          "revision": 1,
+          "currentRevision": 1,
+          "engine": {
+            "modelVersion": "1.0.0",
+            "id": "m97-engine",
+            "manufacturerOrModel": "Independent constant-torque engine",
+            "provenance": {
+              "classification": "manufactured-verification",
+              "sourceName": "M9.7 independently specified analytical fixtures",
+              "operatingConditions": {
+                "role": "analytical verification only"
+              },
+              "limitations": [
+                "Artificial component values, not measured hardware or an aircraft validation."
+              ]
+            },
+            "ratedShaftPowerW": 1256.6370614359173,
+            "ratedRpm": 6000,
+            "maximumTorqueNm": 3,
+            "naturallyAspirated": true,
+            "massKg": 2,
+            "installationPositionM": [
+              1,
+              0,
+              0
+            ],
+            "operatingLimits": {
+              "minimumRpm": 1000,
+              "maximumRpm": 6000,
+              "ratedRpm": 6000,
+              "continuousPowerW": 2000,
+              "maximumPowerW": 2000,
+              "minimumThrottle": 0.5,
+              "maximumThrottle": 1,
+              "maximumAltitudeM": 2000
+            },
+            "fuel": {
+              "type": "mogas",
+              "densityKgPerL": 0.8,
+              "lowerHeatingValueJPerKg": 40000000,
+              "dataSource": "manufactured-verification",
+              "limitations": [
+                "Artificial component values, not measured hardware or an aircraft validation."
+              ]
+            },
+            "gearbox": {
+              "id": "m97-gearbox",
+              "engineToPropellerRatio": 2,
+              "efficiency": 0.75,
+              "dataSource": "manufactured-verification",
+              "limitations": [
+                "Gearbox mass included in engine mass."
+              ]
+            },
+            "performanceMap": {
+              "modelVersion": "1.0.0",
+              "id": "m97-engine-map",
+              "engineId": "m97-engine",
+              "rpmAxis": [
+                1000,
+                3000,
+                6000
+              ],
+              "throttleAxis": [
+                0.5,
+                1
+              ],
+              "altitudeAxisM": [
+                0,
+                2000
+              ],
+              "shaftPowerW": [
+                [
+                  [
+                    104.71975511965977,
+                    314.1592653589793,
+                    628.3185307179587
+                  ],
+                  [
+                    209.43951023931953,
+                    628.3185307179587,
+                    1256.6370614359173
+                  ]
+                ],
+                [
+                  [
+                    83.77580409572782,
+                    251.32741228718348,
+                    502.65482457436696
+                  ],
+                  [
+                    167.55160819145564,
+                    502.65482457436696,
+                    1005.3096491487339
+                  ]
+                ]
+              ],
+              "bsfcGPerKWh": [
+                [
+                  [
+                    300,
+                    300,
+                    300
+                  ],
+                  [
+                    300,
+                    300,
+                    300
+                  ]
+                ],
+                [
+                  [
+                    300,
+                    300,
+                    300
+                  ],
+                  [
+                    300,
+                    300,
+                    300
+                  ]
+                ]
+              ],
+              "revision": 1,
+              "provenance": {
+                "classification": "manufactured-verification",
+                "sourceName": "M9.7 independently specified analytical fixtures",
+                "operatingConditions": {
+                  "role": "analytical verification only"
+                },
+                "limitations": [
+                  "Artificial component values, not measured hardware or an aircraft validation."
+                ]
+              },
+              "limitations": [
+                "Artificial component values, not measured hardware or an aircraft validation."
+              ]
+            }
+          },
+          "driveMassBasis": "includes-gearbox",
+          "propeller": {
+            "modelVersion": "1.0.0",
+            "id": "m97-propeller",
+            "manufacturer": "Manufactured",
+            "model": "Constant CT and CP",
+            "diameterM": 1,
+            "nominalPitchM": 0.5,
+            "bladeCount": 2,
+            "dataRevision": 1,
+            "provenance": {
+              "dataClassification": "manufactured-verification",
+              "sourceName": "M9.7 independently specified analytical fixtures",
+              "sourceUrlOrDocumentReference": "manufactured://m9.7",
+              "sourceFiles": [
+                {
+                  "id": "m97-analytic-map",
+                  "url": "manufactured://m9.7/constant-coefficients",
+                  "rawFileRetained": false
+                }
+              ],
+              "operatingConditions": {
+                "densityKgM3": 1.225
+              },
+              "uncertaintiesOrLimitations": [
+                "Artificial component values, not measured hardware or an aircraft validation."
+              ],
+              "extractionProcedure": [
+                "Declared CT=.1 and CP=8*pi^3*k/1.225. No production output used."
+              ]
+            },
+            "staticSweeps": [
+              {
+                "id": "m97-static-100",
+                "rpm": 100,
+                "condition": "static",
+                "sourceFileId": "m97-analytic-map",
+                "operatingConditions": {},
+                "observations": [
+                  {
+                    "advanceRatio": 0,
+                    "thrustCoefficient": 0.1,
+                    "powerCoefficient": 0.01518674753708645,
+                    "rawValues": [
+                      0,
+                      0.1,
+                      0.0151867477617795
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "m97-static-3000",
+                "rpm": 3000,
+                "condition": "static",
+                "sourceFileId": "m97-analytic-map",
+                "operatingConditions": {},
+                "observations": [
+                  {
+                    "advanceRatio": 0,
+                    "thrustCoefficient": 0.1,
+                    "powerCoefficient": 0.01518674753708645,
+                    "rawValues": [
+                      0,
+                      0.1,
+                      0.0151867477617795
+                    ]
+                  }
+                ]
+              }
+            ],
+            "forwardSweeps": [
+              {
+                "id": "m97-forward-flight-100",
+                "rpm": 100,
+                "condition": "forward-flight",
+                "sourceFileId": "m97-analytic-map",
+                "operatingConditions": {},
+                "observations": [
+                  {
+                    "advanceRatio": 0.05,
+                    "thrustCoefficient": 0.1,
+                    "powerCoefficient": 0.01518674753708645,
+                    "rawValues": [
+                      0.05,
+                      0.1,
+                      0.0151867477617795
+                    ]
+                  },
+                  {
+                    "advanceRatio": 1,
+                    "thrustCoefficient": 0.1,
+                    "powerCoefficient": 0.01518674753708645,
+                    "rawValues": [
+                      1,
+                      0.1,
+                      0.0151867477617795
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "m97-forward-flight-3000",
+                "rpm": 3000,
+                "condition": "forward-flight",
+                "sourceFileId": "m97-analytic-map",
+                "operatingConditions": {},
+                "observations": [
+                  {
+                    "advanceRatio": 0.05,
+                    "thrustCoefficient": 0.1,
+                    "powerCoefficient": 0.01518674753708645,
+                    "rawValues": [
+                      0.05,
+                      0.1,
+                      0.0151867477617795
+                    ]
+                  },
+                  {
+                    "advanceRatio": 1,
+                    "thrustCoefficient": 0.1,
+                    "powerCoefficient": 0.01518674753708645,
+                    "rawValues": [
+                      1,
+                      0.1,
+                      0.0151867477617795
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "requestedPropellerRevision": 1,
+          "propellerMass": {
+            "massKg": 0.5,
+            "positionM": [
+              1,
+              0,
+              0
+            ],
+            "provenance": {
+              "classification": "manufactured-verification",
+              "source": "M9.7 independently specified analytical fixtures",
+              "confidence": "specified",
+              "limitations": [
+                "Artificial component values, not measured hardware or an aircraft validation."
+              ]
+            }
+          },
+          "bindings": {
+            "drive": "drive",
+            "storage": "storage",
+            "propeller": "propeller"
+          }
+        }
+      ],
+      "reserveFraction": 0.25,
+      "socSampleCount": 3
+    }
+  },
+  "limitations": [
+    "Analytical/manufactured fixtures and labelled published references; not aircraft physical validation.",
+    "External-solver comparison not required by approved M9.7 scope and not performed.",
+    "Finite supplied-candidate steady budgets and sampled SOC; no full mission or thermal model."
+  ]
+}

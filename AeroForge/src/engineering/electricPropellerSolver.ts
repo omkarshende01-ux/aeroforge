@@ -205,9 +205,9 @@ export function solveCoupledElectricPropellerOperatingPoint(request: ElectricPro
 export function solveSharedCoupledElectricPropellerOperatingPoints(requests: readonly ElectricPropellerOperatingPointRequest[]): SharedCoupledOperatingPointResult {
   if (requests.length === 0) return { contract: solverContract('invalid', ['At least one propulsion unit is required.']), status: 'invalid-input', units: [], totalThrustN: 0, totalShaftPowerW: 0, totalBatteryPowerW: 0, totalComponentLossW: 0, warnings: [] };
   const first = requests[0];
-  const signature = (request: ElectricPropellerOperatingPointRequest) => JSON.stringify({ motor: { ...request.motor, id: '' }, esc: { ...request.esc, id: '' }, propeller: request.propeller.id, command: request.effectiveControllerCommand, inflow: request.axialInflowVelocityMs ?? request.trueAirspeedMs, altitudeM: request.altitudeM });
+  const signature = (request: ElectricPropellerOperatingPointRequest) => JSON.stringify({ motor: { ...request.motor, id: '' }, esc: { ...request.esc, id: '' }, battery: request.battery, batteryStateOfCharge: request.batteryStateOfCharge ?? request.battery.cell.initialStateOfCharge, propeller: request.propeller, requestedDatasetRevision: request.requestedDatasetRevision ?? request.propeller.dataRevision, command: request.effectiveControllerCommand, inflow: request.axialInflowVelocityMs ?? request.trueAirspeedMs, altitudeM: request.altitudeM, densityKgM3: request.densityKgM3 ?? 1.225, speedOfSoundMs: request.speedOfSoundMs ?? 340 });
   const identical = requests.every((request) => signature(request) === signature(first));
-  if (!identical) return { contract: solverContract('unsupported', ['Heterogeneous shared-supply coupled solving is not supported in M9.3; use identical units or separate explicit evaluations.']), status: 'unsupported-map-coverage', units: [], totalThrustN: 0, totalShaftPowerW: 0, totalBatteryPowerW: 0, totalComponentLossW: 0, warnings: ['Heterogeneous shared-supply coupling remains explicitly unsupported.'] };
+  if (!identical) return { contract: solverContract('unsupported', ['Shared coupled solving requires identical units, one matching physical battery/SOC, propeller dataset/revision and atmosphere; use separate explicit evaluations for incompatible requests.']), status: 'unsupported-map-coverage', units: [], totalThrustN: 0, totalShaftPowerW: 0, totalBatteryPowerW: 0, totalComponentLossW: 0, warnings: ['Heterogeneous or incompatible shared-supply coupling remains explicitly unsupported.'] };
   const single = solveCoupledElectricPropellerOperatingPoint(first);
   if (!single.root || single.status === 'multiple-roots') return { contract: single.contract, status: single.status, units: requests.map(() => single), totalThrustN: 0, totalShaftPowerW: 0, totalBatteryPowerW: 0, totalComponentLossW: 0, warnings: single.warnings };
   const multiplierRequest = solveWithMultiplier(first, requests.length);
@@ -219,10 +219,20 @@ export function solveSharedCoupledElectricPropellerOperatingPoints(requests: rea
 function solveWithMultiplier(request: ElectricPropellerOperatingPointRequest, multiplier: number): CoupledOperatingPointResult {
   const intervals = mergeIntervals(speedIntervals(request)); const iterations: OperatingPointIteration[] = []; const roots: CoupledOperatingPointRoot[] = [];
   for (const interval of intervals) {
-    const samples = 80; let previousRpm: number | undefined; let previousResidual: number | undefined; const validSamples: Array<{ rpm: number; residual: number }> = [];
+    const samples = 80; let previousRpm: number | undefined; let previousResidual: number | undefined; let previousInvalidRpm: number | undefined; const validSamples: Array<{ rpm: number; residual: number }> = [];
     for (let index = 0; index <= samples; index += 1) {
       const rpm = interval[0] + (interval[1] - interval[0]) * index / samples; const candidate = evaluateCandidate(request, rpm, multiplier); iterations.push(...candidate.iterations);
-      if (candidate.root && candidate.valid) { if (Math.abs(candidate.root.torqueResidualNm) <= DEFAULT_TOLERANCE_TORQUE) roots.push(candidate.root); validSamples.push({ rpm, residual: candidate.root.torqueResidualNm }); if (previousRpm !== undefined && previousResidual !== undefined && previousResidual * candidate.root.torqueResidualNm < 0) { const root = rootBetween(request, previousRpm, rpm, multiplier, iterations); if (root) roots.push(root); } previousRpm = rpm; previousResidual = candidate.root.torqueResidualNm; } else { previousRpm = undefined; previousResidual = undefined; }
+      if (candidate.root && candidate.valid) {
+        if (previousInvalidRpm !== undefined) { const edge = supportedEdgeRoot(request, rpm, previousInvalidRpm, multiplier, iterations); if (edge) roots.push(edge); }
+        previousInvalidRpm = undefined;
+        if (Math.abs(candidate.root.torqueResidualNm) <= DEFAULT_TOLERANCE_TORQUE) roots.push(candidate.root);
+        validSamples.push({ rpm, residual: candidate.root.torqueResidualNm });
+        if (previousRpm !== undefined && previousResidual !== undefined && previousResidual * candidate.root.torqueResidualNm < 0) { const root = rootBetween(request, previousRpm, rpm, multiplier, iterations); if (root) roots.push(root); }
+        previousRpm = rpm; previousResidual = candidate.root.torqueResidualNm;
+      } else {
+        if (previousRpm !== undefined) { const edge = supportedEdgeRoot(request, previousRpm, rpm, multiplier, iterations); if (edge) roots.push(edge); }
+        previousRpm = undefined; previousResidual = undefined; previousInvalidRpm = rpm;
+      }
     }
     for (let index = 1; index < validSamples.length - 1; index += 1) { const previous = validSamples[index - 1]; const current = validSamples[index]; const next = validSamples[index + 1]; if (Math.abs(current.residual) <= Math.abs(previous.residual) && Math.abs(current.residual) <= Math.abs(next.residual)) { const root = tangentRootBetween(request, previous.rpm, next.rpm, multiplier, iterations); if (root) roots.push(root); } }
   }

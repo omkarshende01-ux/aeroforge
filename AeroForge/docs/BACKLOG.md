@@ -138,7 +138,7 @@ These are public-release gates; this checkpoint does not implement them.
 - Verify the actual 512-panel browser VLM path and compatible structural completion; preserve WebGL, cancellation, stale-result and manual-export limitations explicitly.
 - Record evidence in [`FUNCTIONAL_AUDIT.md`](FUNCTIONAL_AUDIT.md) and [`USER_GUIDE.md`](USER_GUIDE.md).
 
-M9.1–M9.6 are complete for their bounded scopes, with acceptance evidence in PROGRESS.md and [M9_CLOSEOUT.md](M9_CLOSEOUT.md). M9.7 remains owner-gated and unstarted.
+M9.1–M9.7 are complete for their approved bounded software scopes, with acceptance evidence in PROGRESS.md and [M9_CLOSEOUT.md](M9_CLOSEOUT.md). M10 is not started.
 
 ## M9 dependency-ordered propulsion sequence
 
@@ -150,7 +150,7 @@ M9.1–M9.6 are complete for their bounded scopes, with acceptance evidence in P
 | M9.4 | Piston-engine and fuel-consumption modeling | complete for bounded steady-state scope |
 | M9.5 | Aircraft mass hierarchy, loading, CG envelope and inertia | complete for snapshot loading, ownership/closure, user CG limits and body-aligned inertia; 21/21 benchmarks, full tests/build/typecheck and browser acceptance recorded in PROGRESS.md |
 | M9.6 | Integrated sizing and interactive workspace | complete: finite candidates, steady-point budgets, explicit mass proposals, inspector/import/export; 30/30 benchmark cases |
-| M9.7 | Independent propulsion and aircraft-mass verification | owner-gated; not started |
+| M9.7 | Independent propulsion and aircraft-mass verification | complete: 98/98 independent cases; 448 tests, typecheck/build, all M9 runners; dev/prod browser workflows and actual downloaded files |
 
 TR-007 covers the sequence. M10.5 and M11.5 remain mandatory public-release gates.
 
@@ -167,4 +167,4 @@ TR-007 covers the sequence. M10.5 and M11.5 remain mandatory public-release gate
 - Keep transient, thermal, governor, mission/range, turbine/jet and authoritative mass closure outside M9.4.
 ## M9.5 closeout and remaining boundaries
 
-The approved mass-analysis milestone and M9.6 steady-point sizing integration are complete. Remaining boundaries: full mission-dependent consumable trajectories; arbitrary component-frame tensor rotations; tank-fill/slosh geometry; physically measured aircraft mass/inertia evidence; persistence beyond inspector-local drafts. The sampled envelope/SOC checks are not exhaustive continuous proofs. M9.7 independent phase verification remains required; no M10 implementation is started.
+The approved mass-analysis milestone, M9.6 steady-point sizing integration and M9.7 independent phase verification are complete. Remaining boundaries: full mission-dependent consumable trajectories; arbitrary component-frame tensor rotations; tank-fill/slosh geometry; physically measured aircraft mass/inertia evidence; persistence beyond inspector-local drafts. The sampled envelope/SOC checks are not exhaustive continuous proofs. No mandatory M9 gate remains unresolved within the documented scope; no M10 implementation is started.

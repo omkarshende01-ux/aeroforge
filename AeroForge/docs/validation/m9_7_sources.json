@@ -1,0 +1,72 @@
+{
+  "milestone": "M9.7",
+  "version": "1.0.0",
+  "reviewedAt": "2026-12-28",
+  "baselineCommit": "78620b4c1df32fe1b29d48da6abeb24cda97f099",
+  "independence": "Expected values are literal independent tables or closed-form reference equations. Production functions supply actual values only. Fresh input factories do not call engineering functions.",
+  "sources": [
+    {
+      "id": "manufactured-m97",
+      "classification": "analytical-verification",
+      "location": "src/validation/m9_7Fixtures.ts",
+      "referenceLocation": "src/validation/m9_7Benchmarks.ts",
+      "conditions": "Compatible SI DC motor, constant-coefficient propeller, piecewise-linear engine power, explicitly declared fuel and mass geometry.",
+      "method": "Independent equations and mass-moment/tensor tables; artificial component values, not hardware specifications.",
+      "physicalValidation": false
+    },
+    {
+      "id": "rotax-2012",
+      "classification": "manufacturer-specification-comparison",
+      "url": "https://www.rotax-owner.com/pdf/isom.pdf",
+      "publication": "BRP-Powertrain Operator Manual 912 i Series, Edition 1 / Rev. 0, 2012-01-01",
+      "pages": [
+        "1-14 (PDF23)",
+        "2-2 (PDF25)",
+        "5-3 (PDF58)"
+      ],
+      "conditions": {
+        "engine": "older 912 iSc/iS, not later iS Sport",
+        "rpm": 5800,
+        "shaftPowerW": 73500,
+        "printedTorqueNm": 121,
+        "fuelFlowLPerH": 26.1,
+        "maximumTakeoffDurationS": 300
+      },
+      "method": "Torque computed from supplied power/RPM compared with separately printed torque; volumetric flow is source recovery. Printed rounding allowance is 0.06 N m absolute. No map, mixture, fuel-density, installation or altitude validation.",
+      "rawRedistributed": false,
+      "physicalValidation": false
+    },
+    {
+      "id": "uiuc-12x6-4030",
+      "classification": "experimental-source-recovery",
+      "url": "https://m-selig.ae.illinois.edu/props/volume-4/data/apce_12x6_0631od_4030.txt",
+      "databaseUrl": "https://m-selig.ae.illinois.edu/props/volume-4/propDB-volume-4.html",
+      "publication": "Dantsker, Caccamo, Deters and Selig, AIAA 2022-4020",
+      "conditions": {
+        "rpm": 4030,
+        "advanceRatio": 0.292675,
+        "CT": 0.059225,
+        "CP": 0.028794
+      },
+      "retainedM93Sha256": "9CD03FF9D82859758B8C8EBCFC3808DD7DF5FBAE5F0CA44B49346A6B3C100991",
+      "checksumScope": "Retained M9.3 acquisition checksum; source row re-read online in M9.7, no new binary-checksum claim.",
+      "method": "Exact bounded source row recovery only; not a withheld prediction or coupled powertrain experiment. M9.3 withheld interpolation assessment remains separately applicable.",
+      "rawRedistributed": false,
+      "physicalValidation": false
+    }
+  ],
+  "externalSolver": {
+    "requiredByApprovedM97": false,
+    "performed": false,
+    "reason": "Approved propulsion/mass gates specify independent analytical balances, published data and loading regression, not a matched external solver."
+  },
+  "physicalValidation": {
+    "performed": false,
+    "status": "not-claimed",
+    "reason": "No matched complete motor/ESC/battery/propeller or installed piston/aircraft experiment, weighing or inertia measurement is supplied."
+  },
+  "preservedFindings": [
+    "M8.6 unresolved torsion and matched external evidence unchanged.",
+    "M10.5 aircraft realism and M11.5 UI redesign remain future gates."
+  ]
+}

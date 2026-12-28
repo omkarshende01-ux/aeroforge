@@ -1,6 +1,18 @@
 # AeroForge progress
 
-## Latest checkpoint — M9.6, 2026-12-28
+## Latest checkpoint — M9.7 and bounded M9 acceptance, 2026-12-28
+
+Continued from development commit78620b4c1df32fe1b29d48da6abeb24cda97f099 using one agent. Added fresh analytical motor/ESC/battery/propeller/piston and mass fixtures, independent closed-form expectations, 98 verification cases, reproducible JSON/CSV/error plot/source manifest and a development/production browser harness. No production function computes its own expected answer.
+
+Two demonstrated defects are fixed: the shared multi-unit scan missed a light-load supported-edge root, and different physical batteries were silently treated as the first common source. Existing edge refinement and explicit source/SOC/map/atmosphere compatibility guards fix them; governing equations and tolerances remain unchanged. Corrected BSFC units and the existing single-unit light-load case are independently retested.
+
+Acceptance: **448 tests /59 files**, typecheck, production build and all M9.1–M9.7 benchmark runners pass. **98/98 M9.7 cases** pass; largest analytical relative error8.716552208057693e-6, shared-current error0.00054743215873998 A below0.001 A. Variable-OCV Euler error halves69.444→34.722→17.361 J at4/2/1 s. Rotax rounded torque comparison differs0.012637764699732656 N m below0.06 N m; UIUC source recovery is exact. These are analytical/source comparisons, not physical system validation.
+
+Development and production Edge browser runs each pass15 workflow checks and save/read four actual JSON/CSV downloads; zero uncaught page errors. This resolves the M9.6 browser download-delivery limitation. Evidence: [M9 closeout](docs/M9_CLOSEOUT.md), [benchmark ledger](docs/PROPULSION_BENCHMARKS.md), [browser/source evidence](docs/VALIDATION.md).
+
+**M9.1–M9.7 are accepted for their approved bounded software scope; no mandatory M9 gate remains unresolved.** Broader mission simulation and physical validation are not claimed. M10 is ready for owner-directed scope review but is not started. Authoritative aircraft mass/geometry, VLM/structural equations, M8.6 findings, M10.5/M11.5 milestones, owner reference data and unrelated untracked files are preserved.
+
+## M9.6 checkpoint (historical), 2026-12-28
 
 M9.6 integrated propulsion sizing, energy requirements and interactive workspace is complete on development from ba8dcca9a7deaa2da36004985a374bb69b5c3fd7. Finite supplied electric/piston candidates are evaluated against explicit steady operating-point requirements/durations, with bounded SOC or fuel budgets, single reserve accounting, energy closure and proposed start/end mass/CG/inertia. Explicit slot replacement prevents double counting; authoritative aircraft mass/geometry remain untouched. The Performance inspector supports shared mass drafts, candidate comparison/plots, stale suppression and exact JSON/CSV requests/results.
 

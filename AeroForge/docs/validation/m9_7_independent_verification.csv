@@ -1,0 +1,99 @@
+id,group,name,actual,expected,unit,absolute_error,tolerance,passed,classification
+V001,electric,"Motor torque/current",19.999999999999996,20,"A",3.552713678800501e-15,0.000002,true,analytical
+V002,electric,"Motor voltage",24,24,"V",0,0.0000024,true,analytical
+V003,electric,"Motor input",479.9999999999999,480,"W",1.1368683772161603e-13,0.000048,true,analytical
+V004,electric,"Motor losses",99.99999999999989,100,"W",1.1368683772161603e-13,0.000009999999999999999,true,analytical
+V005,electric,"ESC loss",53.33333333333326,53.333333333333336,"W",7.815970093361102e-14,0.000005333333333333334,true,analytical
+V006,electric,"Battery sag current",5.391469213902243,5.391469213902245,"A",1.7763568394002505e-15,0.000001,true,analytical
+V007,electric,"Full stored-power balance",0,0,"W",0,0.001,true,analytical
+V008,electric,"Shared independent ESC demand",1066.666666666666,1066.6666666666667,"W",6.821210263296962e-13,0.00010666666666666667,true,analytical
+V009,battery,"Series-parallel resistance",0.2,0.2,"ohm",0,0.000001,true,analytical
+V010,battery,"Installed cell mass",4,4,"kg",0,0.000001,true,analytical
+V011,battery,"Terminal voltage at 10 A",98,98,"V",0,0.0000098,true,analytical
+V012,battery,"Infeasible high power rejected",1,1,"boolean",0,0,true,contract
+V013,battery,"Depletion time dt=7",576.0000000000009,576,"s",9.094947017729282e-13,0.0000576,true,analytical
+V014,battery,"Reserve SOC dt=7",0.2,0.2,"fraction",0,0.000001,true,analytical
+V015,battery,"Terminal energy dt=7",564480.0000000009,564480,"J",9.313225746154785e-10,0.056448,true,analytical
+V016,battery,"Internal loss dt=7",11520.000000000018,11520,"J",1.8189894035458565e-11,0.001152,true,analytical
+V017,battery,"Depletion time dt=31",576.0000000000002,576,"s",2.2737367544323206e-13,0.0000576,true,analytical
+V018,battery,"Reserve SOC dt=31",0.2,0.2,"fraction",0,0.000001,true,analytical
+V019,battery,"Terminal energy dt=31",564480.0000000002,564480,"J",2.3283064365386963e-10,0.056448,true,analytical
+V020,battery,"Internal loss dt=31",11520.000000000005,11520,"J",5.4569682106375694e-12,0.001152,true,analytical
+V021,battery-refinement,"Left-rule energy error dt=4",69.44444444446708,69.44444444444444,"J",2.2637891561316792e-11,0.00001,true,analytical
+V022,battery-refinement,"Left-rule energy error dt=2",34.72222222221899,34.72222222222222,"J",3.232969447708456e-12,0.00001,true,analytical
+V023,battery-refinement,"Left-rule energy error dt=1",17.361111111109494,17.36111111111111,"J",1.616484723854228e-12,0.00001,true,analytical
+V024,equilibrium,"Electric omega k=0.01, command=1, V=0",61.80339875472449,61.80339887498948,"rad/s",1.2026499263129153e-7,0.00002,true,analytical
+V025,equilibrium,"Electric thrust k=0.01, command=1",11.85225726749243,11.85225731361972,"N",4.612729043174113e-8,0.00002,true,analytical
+V026,equilibrium,"Electric omega k=0.01, command=0.5, V=3",36.60254020905485,36.60254037844387,"rad/s",1.6938901836738296e-7,0.00002,true,analytical
+V027,equilibrium,"Electric thrust k=0.01, command=0.5",4.157179765658372,4.157179804135516,"N",3.847714324933804e-8,0.00002,true,analytical
+V028,equilibrium,"Electric omega k=0.00001, command=1, V=0",99.90019938676434,99.90019950139582,"rad/s",1.1463147586709965e-7,0.00002,true,analytical
+V029,equilibrium,"Electric thrust k=0.00001, command=1",30.967707909363643,30.967707980432056,"N",7.106841337645164e-8,0.00002,true,analytical
+V030,equilibrium,"Electric omega k=0.1, command=1, V=0",27.01562112034925,27.015621187164243,"rad/s",6.681499442606764e-8,0.00002,true,analytical
+V031,equilibrium,"Electric thrust k=0.1, command=1",2.264676981217675,2.264676992419666,"N",1.1201991334530703e-8,0.00002,true,analytical
+V032,equilibrium,"Shared sag-coupled omega",56.03749996959917,56.03737556189378,"rad/s",0.0001244077053854653,0.001,true,analytical
+V033,equilibrium,"Shared battery current counted once",62.804296629453354,62.803749197294614,"A",0.00054743215873998,0.001,true,analytical
+V034,equilibrium,"Shared light-load validity-edge root",99.90019938676434,99.90019950139582,"rad/s",1.1463147586709965e-7,0.00002,true,analytical
+V035,boundaries,"Different shared battery identities rejected",1,1,"boolean",0,0,true,contract
+V036,equilibrium,"M9.6 light-load boundary regression",1,1,"boolean",0,0,true,contract
+V037,boundaries,"Zero-command no equilibrium",1,1,"boolean",0,0,true,contract
+V038,boundaries,"Invalid map rejected",1,1,"boolean",0,0,true,contract
+V039,boundaries,"Forward map coverage rejected",1,1,"boolean",0,0,true,contract
+V040,boundaries,"Stale propeller data rejected",1,1,"boolean",0,0,true,contract
+V041,piston,"Engine torque",2,2,"N m",0,0.000001,true,analytical
+V042,piston,"Reduction output torque",3,3,"N m",0,0.000001,true,analytical
+V043,piston,"Gearbox loss",200,200,"W",0,0.000019999999999999998,true,analytical
+V044,piston,"Corrected BSFC conversion",0.24,0.24,"kg/h",0,0.000001,true,analytical
+V045,piston,"Half-hour fuel consumption",0.12,0.12,"kg",0,0.000001,true,analytical
+V046,piston,"Fuel US aviation units",0.07925161570744452,0.07925161570744452,"US gal/h",0,0.000001,true,analytical
+V047,piston,"Fuel mass aviation units",0.5291094292437062,0.5291094292437062,"lb/h",0,0.000001,true,analytical
+V048,piston,"Reserve endurance",11250,11250,"s",0,0.001125,true,analytical
+V049,piston,"Altitude/throttle trilinear midpoint",540,540,"W",0,0.000054,true,analytical
+V050,piston,"Closed throttle/altitude boundary 0.5/0",314.1592653589793,314.1592653589793,"W",0,0.00003141592653589793,true,analytical
+V051,piston,"Closed throttle/altitude boundary 1/2000",502.654824574367,502.65482457436696,"W",5.684341886080802e-14,0.00005026548245743669,true,analytical
+V052,boundaries,"Unsupported engine altitude rejected",1,1,"boolean",0,0,true,contract
+V053,boundaries,"Unsupported engine throttle rejected",1,1,"boolean",0,0,true,contract
+V054,boundaries,"Invalid gearbox efficiency rejected",1,1,"boolean",0,0,true,contract
+V055,boundaries,"Invalid gearbox ratio rejected",1,1,"boolean",0,0,true,contract
+V056,equilibrium,"Geared forward piston omega",199.99988781863405,200,"rad/s",0.00011218136594948191,0.001,true,analytical
+V057,equilibrium,"Three bounded piston roots",3,3,"roots",0,0.000001,true,analytical
+V058,equilibrium,"Multiple roots not silently selected",1,1,"boolean",0,0,true,contract
+V059,piston,"M9.4 corrected BSFC regression",0.04698275862068966,0.04698275862068966,"kg/h",0,0.000001,true,analytical
+V060,mass,"Aircraft component mass closure",20.5,20.5,"kg",0,0.00000205,true,analytical
+V061,mass,"Aircraft CG closure",1,1,"m",0,0.000001,true,analytical
+V062,mass,"Intrinsic plus parallel-axis Iyy",59.333333333333336,59.333333333333336,"kg m²",0,0.000005933333333333333,true,analytical
+V063,mass,"Configured authoritative closure passes",1,1,"boolean",0,0,true,contract
+V064,mass,"Authoritative mismatch stays diagnostic",1,1,"boolean",0,0,true,contract
+V065,mass,"Sampled forward CG",0.6571428571428571,0.6571428571428571,"m",0,0.000001,true,analytical
+V066,mass,"Sampled aft CG",1,1,"m",0,0.000001,true,analytical
+V067,mass,"Duplicate physical ownership blocked",1,1,"boolean",0,0,true,contract
+V068,mass,"Zero mass has no CG",1,1,"boolean",0,0,true,contract
+V069,mass,"Impossible supplied inertia rejected",1,1,"boolean",0,0,true,contract
+V070,inertia,"3D tensor xx",30,30,"kg m²",0,0.000003,true,analytical
+V071,inertia,"3D tensor yy",30,30,"kg m²",0,0.000003,true,analytical
+V072,inertia,"3D tensor zz",48,48,"kg m²",0,0.0000048,true,analytical
+V073,inertia,"3D tensor xy",24,24,"kg m²",0,0.0000024,true,analytical
+V074,inertia,"3D tensor xz",12,12,"kg m²",0,0.0000012,true,analytical
+V075,inertia,"3D tensor yz",-12,-12,"kg m²",0,0.0000012,true,analytical
+V076,inertia,"Translation invariant CG Ixy",24,24,"kg m²",0,0.0000024,true,analytical
+V077,ownership,"Legacy mass is not added twice",2,2,"kg",0,0.000001,true,analytical
+V078,sizing,"Integrated electric charge",0.3183050103772959,0.31830500937508766,"Ah",1.0022082608251992e-9,0.00001,true,analytical
+V079,sizing,"Single battery reserve",1.5,1.5,"Ah",0,0.000001,true,analytical
+V080,sizing,"Proposed electric mass",20.5,20.5,"kg",0,0.00000205,true,analytical
+V081,sizing,"Installed battery mass unchanged",20.5,20.5,"kg",0,0.00000205,true,analytical
+V082,sizing,"Authoritative inputs unchanged",1,1,"boolean",0,0,true,contract
+V083,sizing,"Required piston fuel",0.11999993269118046,0.12,"kg",6.730881953187495e-8,0.00001,true,analytical
+V084,sizing,"Usable fuel reserve",0.03999997756372682,0.04,"kg",2.2436273179604616e-8,0.00001,true,analytical
+V085,sizing,"Fuel includes unusable once",0.25999991025490726,0.26,"kg",8.974509274617404e-8,0.00001,true,analytical
+V086,sizing,"Proposed loaded mass",16.759999910254905,16.76,"kg",8.974509668746578e-8,0.00001,true,analytical
+V087,sizing,"Proposed final CG",0.768028844492738,0.768028846153846,"m",1.6611080289052893e-9,0.000001,true,analytical
+V088,sizing,"Proposed initial Iyy",54.75875086016384,54.75875099443119,"kg m²",1.342673456861121e-7,0.00001,true,analytical
+V089,sizing,"Insufficient battery budget infeasible",1,1,"boolean",0,0,true,contract
+V090,sizing,"Insufficient fuel capacity infeasible",1,1,"boolean",0,0,true,contract
+V091,sizing,"Invalid reserve blocked",1,1,"boolean",0,0,true,contract
+V092,sizing,"Stale mass proposal blocked",1,1,"boolean",0,0,true,contract
+V093,units,"Power versus torque input invariance",19.999999999999996,20,"A",3.552713678800501e-15,0.000002,true,analytical
+V094,units,"Exact horsepower input",745.6998715822702,745.6998715822702,"W",0,0.00007456998715822703,true,analytical
+V095,units,"BSFC aviation display",0.4931960417999999,0.49319604179999993,"lb/(hp h)",5.551115123125783e-17,0.000001,true,analytical
+V096,references,"Rotax torque from published power/RPM",121.01263776469973,121,"N m",0.012637764699732656,0.06,true,manufacturer-comparison
+V097,references,"Rotax published volumetric flow",26.1,26.1,"L/h",0,1e-8,true,manufacturer-comparison
+V098,references,"UIUC bounded source CT",0.059225000000000014,0.059225,"coefficient",1.3877787807814457e-17,0.000001,true,experimental-source-recovery

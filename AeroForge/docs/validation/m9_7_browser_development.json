@@ -1,0 +1,100 @@
+{
+  "mode": "development",
+  "baseUrl": "http://127.0.0.1:5173",
+  "browser": "159.0.4402.78",
+  "runAtUtc": "2026-12-28T20:49:58.558Z",
+  "status": "passed",
+  "checks": [
+    {
+      "name": "Electric prescribed point and static propeller equilibrium",
+      "passed": true
+    },
+    {
+      "name": "Electric forward unsupported coverage stays explicit",
+      "passed": true
+    },
+    {
+      "name": "Piston equilibrium, throttle, fuel and endurance",
+      "passed": true
+    },
+    {
+      "name": "Piston invalid altitude",
+      "passed": true
+    },
+    {
+      "name": "Mass closure, CG envelope and missing inertia",
+      "passed": true
+    },
+    {
+      "name": "Mass invalid and stale handling",
+      "passed": true
+    },
+    {
+      "name": "Mass loading cases and explicit inertia assumptions",
+      "passed": true
+    },
+    {
+      "name": "Candidate electric sizing and budget",
+      "passed": true
+    },
+    {
+      "name": "Observe and inspect electric JSON/CSV files",
+      "passed": true
+    },
+    {
+      "name": "Sizing invalid reserve and stale exports",
+      "passed": true
+    },
+    {
+      "name": "Shared mass draft invalidates integrated results",
+      "passed": true
+    },
+    {
+      "name": "Candidate piston sizing",
+      "passed": true
+    },
+    {
+      "name": "Imported analytical piston fuel/CG/inertia and observed exports",
+      "passed": true
+    },
+    {
+      "name": "Imported stale revision is not repaired silently",
+      "passed": true
+    },
+    {
+      "name": "Navigation outside M9 and authoritative mass preserved",
+      "passed": true
+    }
+  ],
+  "downloads": [
+    {
+      "path": "C:\\Users\\omkar\\AppData\\Local\\Temp\\vscode-agent-codex-sandbox-ipSl7e\\aeroforge-m97-development-downloads\\electric.json",
+      "suggestedName": "aeroforge-m9.6-sizing.json",
+      "bytes": 84512,
+      "sha256": "b6f019adf2cc0cc94c672172545be116c0e44f385d6790b239bb8ec19c7cc612",
+      "contentChecked": true
+    },
+    {
+      "path": "C:\\Users\\omkar\\AppData\\Local\\Temp\\vscode-agent-codex-sandbox-ipSl7e\\aeroforge-m97-development-downloads\\electric.csv",
+      "suggestedName": "aeroforge-m9.6-sizing.csv",
+      "bytes": 355,
+      "sha256": "ec0e85bc73fdd51acb8658648819df21646b7dadb2843a36fe6a3f7cc160146e",
+      "contentChecked": true
+    },
+    {
+      "path": "C:\\Users\\omkar\\AppData\\Local\\Temp\\vscode-agent-codex-sandbox-ipSl7e\\aeroforge-m97-development-downloads\\piston.json",
+      "suggestedName": "aeroforge-m9.6-sizing.json",
+      "bytes": 46791,
+      "sha256": "970dd03f61837efd1e42913cbf943f9234a8a39d3b4c4f9f0938b24dee3ee8c7",
+      "contentChecked": true
+    },
+    {
+      "path": "C:\\Users\\omkar\\AppData\\Local\\Temp\\vscode-agent-codex-sandbox-ipSl7e\\aeroforge-m97-development-downloads\\piston.csv",
+      "suggestedName": "aeroforge-m9.6-sizing.csv",
+      "bytes": 201,
+      "sha256": "a651004c54239a864ffbe5a2815ec56a8b7855dbf3f1e5b55afa3db7fb8548db",
+      "contentChecked": true
+    }
+  ],
+  "pageErrors": []
+}

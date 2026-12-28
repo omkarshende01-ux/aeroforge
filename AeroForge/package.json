@@ -16,6 +16,8 @@
     "benchmark:m9.5:export": "vitest run src/validation/m9_5Benchmark.test.ts --mode benchmark-export",
     "benchmark:m9.6": "vitest run src/validation/m9_6Benchmark.test.ts",
     "benchmark:m9.6:export": "vitest run src/validation/m9_6Benchmark.test.ts --mode benchmark-export",
+    "benchmark:m9.7": "vitest run src/validation/m9_7Benchmark.test.ts",
+    "benchmark:m9.7:export": "vitest run src/validation/m9_7Benchmark.test.ts --mode benchmark-export",
     "preview": "vite preview"
   },
   "dependencies": {

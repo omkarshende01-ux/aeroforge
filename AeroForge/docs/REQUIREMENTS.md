@@ -183,7 +183,7 @@ M9.1 is satisfied for the bounded propulsion numerical-foundation scope: indepen
 
 ## M9.2 requirements status
 
-M9.2 is complete for its bounded electric component scope: compatible-SI motor equivalent-circuit evaluation, bounded motor maps, ESC loss/current/voltage limits, explicit cell-to-pack scaling and mass modes, internal-resistance sag, constant-current/constant-power SOC endurance, single-unit and shared-battery accounting, component mass ownership, physical source provenance, independent A-J benchmarks, and a focused Performance-workspace inspector. M9.3 is complete for its bounded fixed-pitch propeller and steady-state coupling scope. M9.4 is complete for bounded piston modeling, including the M9.6 BSFC unit correction. M9.5 mass analysis and M9.6 sizing/workflow integration are complete for documented bounds; M9.7 independent verification remains owner-gated.
+M9.2 is complete for its bounded electric component scope: compatible-SI motor equivalent-circuit evaluation, bounded motor maps, ESC loss/current/voltage limits, explicit cell-to-pack scaling and mass modes, internal-resistance sag, constant-current/constant-power SOC endurance, single-unit and shared-battery accounting, component mass ownership, physical source provenance, independent A-J benchmarks, and a focused Performance-workspace inspector. M9.3 is complete for its bounded fixed-pitch propeller and steady-state coupling scope. M9.4 is complete for bounded piston modeling, including the M9.6 BSFC unit correction. M9.5 mass analysis, M9.6 sizing/workflow integration and M9.7 independent verification are complete for documented bounds. M9.7 additionally closes demonstrated shared-source/root-scan defects without changing governing equations.
 
 ## M9.3 requirements status
 
@@ -203,3 +203,7 @@ Turbine/jet, detailed engine-cycle/thermal, full mission simulation and M9.5 mas
 ## M9.5 acceptance boundary
 
 WGT-002 and WGT-003 are implemented for the approved component hierarchy, bounded snapshot loading, empty/operating/loaded mass definitions, mass closure, 3-D CG, supplied-case envelope, intrinsic inertia inputs/primitive estimates and parallel-axis aggregation. Provenance/confidence, ownership, validity bounds, stale results and unsupported frames remain explicit. WGT-004 mission feedback and integrated sizing/workflow coupling remain outside M9.5. No authoritative aircraft-mass replacement is automatic.
+
+## M9.7 acceptance boundary
+
+TR-007 and the bounded PRO-01/PRO-02/WGT-01 roadmap gates are independently verified: supplied operating points either pass or expose infeasibility; bounded map/source checks, power/energy/reserve closure, explicit mass ownership, configured authoritative closure, reproducible CG/loading cases and signed parallel-axis inertia pass. The final [gate ledger](M9_CLOSEOUT.md) records 98 independent cases and actual development/production exports. M9.1–M9.7 are accepted within these documented bounds. Broader PRO-004/WGT-004 full-mission functionality remains explicitly partial; no full mission, automatic mass overwrite, hardware qualification or measured-aircraft validation is inferred from M9 acceptance.

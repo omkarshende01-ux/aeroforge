@@ -89,3 +89,27 @@ Eighteen focused integration tests additionally cover malformed imports, missing
 Physical-reference boundary: the [BRP-Powertrain 912 i Series manual](https://www.rotax-owner.com/pdf/isom.pdf) supplies the older non-Sport rating conditions. The associated manufacturer mass reference includes the reduction gearbox, not every installation accessory. Do not mix the older 69 kW continuous rating with later Sport data. These cases recover supplied manufacturer values; they do **not** validate a coupled engine/propeller/aircraft prediction. Full independent M9 closeout is still M9.7.
 
 M9.4 cases C/D are corrected for the inherited BSFC W-to-kW and g-to-kg error (division by 1e6, not 1000). All M9.1–M9.5 gates are rerun after this correction; historical passing counts alone were not evidence that the old conversion was dimensionally correct.
+## M9.7 independent phase verification — accepted
+
+Runner: [m9_7Benchmarks.ts](../src/validation/m9_7Benchmarks.ts); independent inputs: [m9_7Fixtures.ts](../src/validation/m9_7Fixtures.ts). Run `npm.cmd run benchmark:m9.7`; reproduce with `npm.cmd run benchmark:m9.7:export`. Normal mode checks committed evidence equality (Windows line endings normalized).
+
+Artifacts: [JSON exact inputs/results](validation/m9_7_independent_verification.json), [unit-labelled CSV](validation/m9_7_independent_verification.csv), [normalized-error engineering plot](validation/m9_7_independent_verification.svg), [source/provenance manifest](validation/m9_7_sources.json), [acceptance ledger](M9_CLOSEOUT.md). **98/98 independent cases pass**; artifact reproduction is a further automated test.
+
+| Evidence group | Coverage / independent reference |
+|---|---|
+| Electric / battery | Motor, ESC and shared DC source balance; independent low-current quadratic branch; Ns/Np resistance/mass; sag, maximum-power boundary and reserve depletion |
+| Battery refinement | Exact variable-OCV integral; dt4/2/1 s errors69.44444444/34.72222222/17.36111111 J, halving at each refinement |
+| Equilibria | Static/forward, high/light load, direct/shared closed-form roots; known geared piston root; three distinct bounded roots; zero-command missing root |
+| Boundaries | Invalid CP, missing forward coverage, stale map revision, incompatible physical shared batteries, map/operating altitude and throttle, invalid gearbox ratio/efficiency |
+| Piston / units | Corrected BSFC, duration integration, reserve endurance, trilinear altitude/throttle points, exact international-pound/US-gallon/hp conversions and torque-versus-power input invariance |
+| Mass / inertia / ownership | Authoritative closure and mismatch, two loading extrema, duplicate ownership, zero mass, impossible tensors, complete3-D signed parallel-axis table and common-translation invariance |
+| Integrated proposals | Independently calculated charge/fuel/reserve, loaded/end mass/CG/Iyy, capacity infeasibility, stale/invalid states and immutable authoritative inputs |
+| Published references | Rotax separately printed torque versus power/RPM; volumetric-flow source recovery; UIUC exact bounded source CT recovery |
+
+Largest analytical relative error is **8.716552208057693e-6**, from shared battery current: absolute error **0.00054743215873998 A**, threshold **0.001 A**. Shared omega error is0.0001244077053854653 rad/s (threshold.001); forward piston omega error0.00011218136594948191 rad/s (threshold.001). Maximum error/tolerance across all cases is **0.54743215873998** (<1). Expected-zero cases use absolute tolerance, not a relative ratio.
+
+The older [Rotax manual](https://www.rotax-owner.com/pdf/isom.pdf), Ed1/Rev0 (2012), page5-3 lists73.5 kW at5800 RPM and rounded121.0 N m. Calculated torque is121.01263776469973 N m: difference **0.012637764699732656 N m**, below the predeclared0.06 N m rounding threshold. Page1-14 fuel26.1 L/h is recovered exactly; this is not independent engine prediction or fuel-density validation. Do not combine takeoff operation (maximum300 s above5500 RPM) with a continuous-power claim.
+
+The [UIUC source row](https://m-selig.ae.illinois.edu/props/volume-4/data/apce_12x6_0631od_4030.txt) at4030 RPM,J=.292675 has CT=.059225 and CP=.028794. CT recovery is exact; this point defines the existing map and is not withheld validation. Earlier M9.3 withheld interpolation evidence remains separate. No new raw manufacturer/experimental file is redistributed.
+
+Two shared-solver regressions initially failed and now pass after supported-edge refinement and a common-source compatibility guard. Governing equations and predeclared tolerances are unchanged. Physical complete-system validation and new external-solver comparisons are **not performed/not claimed**, not silently labelled passed.

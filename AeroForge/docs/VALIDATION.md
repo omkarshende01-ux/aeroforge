@@ -373,3 +373,27 @@ Browser verification used the shared local Vite page at 1440×1100:
 JSON/CSV export buttons generated verified Blob contents: JSON included exact versioned request, result, selected piston candidate and start/end CG; CSV contained unit-labelled headers and one analytical data row. The integrated browser's download-event wait timed out for both formats: actual downloaded-file delivery is **not verified**. Practical alternative verified the exact generated payloads, and committed artifact serialization is tested reproducibly. Temporary export instrumentation was restored/removed. Initial stopped-server connection and occasional HMR lookup timeouts were recovered by restarting/reopening Performance, not reported as passing browser actions.
 
 This is analytical/manufactured/source-recovery evidence, not physical powertrain or aircraft validation. The BSFC unit correction and supported-edge electric root regression are explicitly included. M9.7 remains a separate required phase-verification gate; unresolved M8.6 external/experimental findings are unchanged.
+## M9.7 independent verification and final bounded M9 acceptance
+
+Baseline:78620b4c1df32fe1b29d48da6abeb24cda97f099, development,2026-12-28. [Acceptance ledger](M9_CLOSEOUT.md), [source manifest](validation/m9_7_sources.json), [benchmark evidence](PROPULSION_BENCHMARKS.md).
+
+**98/98 independent M9.7 cases pass**; full suite **448 tests /59 files**, typecheck and production build pass. All dedicated M9.1–M9.7 runners pass. The build retains only its existing large-chunk advisory. Standard evidence export reproduces JSON, CSV, SVG and provenance JSON exactly. Independent expected equations/tables are not computed by production functions.
+
+Demonstrated findings and disposition:
+1. Shared light-load root absent although the ideal common-bus closed-form root exists: **fixed**, using supported-edge bracket refinement; direct and shared cases retested.
+2. Different physical batteries accepted as a single common source: **fixed**, with explicit shared battery/SOC/map/atmosphere compatibility rejection.
+3. The M9.6 corrected BSFC conversion and single-unit light-load regression both pass. No new governing equation, VLM or structural change is made.
+
+### Development and production browser execution
+
+Executed [reproducible local Playwright/Edge harness](../scripts/m9_7_browser_verification.mjs) against Vite development5173 and the newly built production preview4173. Each environment passes **15 checks**, records **zero uncaught page errors**, and observes/saves/reads **four actual download files**. Reports: [development](validation/m9_7_browser_development.json), [production](validation/m9_7_browser_production.json). Each file entry records its observed path, size, suggested name and SHA-256 after content inspection. These are actual saved downloads, not simulated Blob/export initiation.
+
+Checks cover electric prescribed/static equilibrium and plot marker; forward unsupported coverage; piston equilibrium, throttle changes, fuel/endurance and invalid altitude; nominal mass closure, two-case CG plot, invalid/stale mass, explicit point/box inertia (Iyy3096.19 kg m²), no-payload1030 kg; electric/piston candidate budgets; invalidreserve/stale exports; live mass-draft changes; imported analytical CG/inertia; stale imported revision; navigation and unchanged1200 kg authoritative mass. Export JSON contains the exact versioned request/result and correct propulsion type; CSV has unit-labelled headers and data rows. Imported analytical piston CG x1.01405→1.00773 m and Iyy6.114→6.063 kg m² are checked.
+
+The integrated shared browser retained a stopped old server/WebSocket-error history initially; the local dev server was restarted. The dedicated headless Edge harness bypassed the earlier integrated-browser download-event limitation and verified filesystem delivery in **both** builds. The M9.6 historical download-delivery limitation is therefore resolved for these workflows.
+
+Reproduce (PowerShell, from project root): install `playwright` into an external temporary tooling folder; set `AEROFORGE_PLAYWRIGHT_MODULE` to that folder's `node_modules/playwright`. No application dependency is added. Default browser is locally installed Microsoft Edge; override `AEROFORGE_BROWSER_EXE` for another Chromium executable. Run `node scripts/m9_7_browser_verification.mjs http://127.0.0.1:5173 development` and the corresponding4173 production command with servers running. Reports are runtime evidence (timestamp/browser version), not byte-for-byte benchmark snapshots.
+
+Optional manual spot-check: Performance→Integrated sizing→Calculate; export JSON/CSV and inspect downloaded files; set reserve1 to see stale thenINVALID; restore. Open Aircraft mass & loading and calculate/alter a component; return to sizing and verify stale suppression. Import the committed analytical piston request and recalculate. No mandatory browser workflow remains unverified in the executed harness. Other browsers/mobile, physical systems and arbitrary configurations are not certified.
+
+M9 is accepted **only for the approved M9.1–M9.7 bounded software scope**. Physical validation and a new external-solver comparison are not claims or required gates. M8.6 failed/unresolved external findings remain unchanged; M10.5/M11.5 remain future requirements. M10 may be considered next by the owner; it is not started here.
